@@ -1,4 +1,6 @@
-# P900ST2-V4-12JUN23
+## Version v1.0.23
+
+1. Fixed "reboot" button 
 
 ## Version v1.0.22
 

@@ -2158,7 +2158,8 @@ def eth1setting(request):
     return HttpResponse(status = 204)
 
 def set_protocol(request):
-    new_protocol = int(request.POST.get('protocol'))
+    protocol_dict = {'ADNET': 1, 'CLEX': 2, 'OSDP': 3}
+    new_protocol = protocol_dict.get(request.POST.get('protocol'))
     reboot_flag = int(request.POST.get('reboot'))
     #protocol_list = ['ASIS', 'CLEX', 'OSDP']
     
@@ -2190,7 +2191,6 @@ def set_protocol(request):
     #        for line in lines:
     #            outfile.write(line)
     try:
-        protocol_dict = {'ADNET': 1, 'CLEX': 2, 'OSDP': 3}
         config = ConfigParser()
         config.read(FILE_SYSTEM_CONFIG)
         old_protocol = 0
