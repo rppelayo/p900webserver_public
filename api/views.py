@@ -18,7 +18,7 @@ import json
 from psycopg2._json import json
 import socket, subprocess, time
 from time import strftime, gmtime, time
-from monitoring.views import recv_timeout, calc_checksum
+from monitoring.views import recv_timeout, calc_checksum, split_device_zone
 from script.forms import ScriptForm
 from script.models import Script, Safelist, CardReader, Transaction, DestinatedReader
 from hardware.models import DeviceInputs, DeviceOutputs, DeviceReaders
@@ -40,8 +40,8 @@ import globals
 import requests
 from requests.auth import HTTPBasicAuth
 
-UDPHOST = 'localhost';
-UDPPORT = 50001;
+UDPHOST = 'localhost'
+UDPPORT = 50001
 ACCESSLIMIT_FILE_NAME = "/root/settings/accessLimit.bin"
 ACCESSLIMIT_MAX_SUM = 64
 ACCESSLIMIT_INFO_BYTES = 8
@@ -229,6 +229,7 @@ class DeviceOnlineControlView(APIView):
                         print('message', message)
                 else:
                     device_zone = x['device_zone']
+                    device_zone_high_byte, device_zone_low_byte = split_device_zone(device_zone)
 
                 send_byte = []
 
@@ -245,7 +246,7 @@ class DeviceOnlineControlView(APIView):
                         dev_status = 0x35
                     else:
                         dev_status = 0
-                    send_byte = [0x80, 0x09, 0x78, 0x41, 0x52, device_zone, dev_status]
+                    send_byte = [0x80, 0x0A, 0x78, 0x41, 0x52, device_zone_high_byte, device_zone_low_byte, dev_status]
                 elif device_type == 'input':
                     if online_ctrl == 'arm':
                         dev_status = 1
@@ -253,13 +254,13 @@ class DeviceOnlineControlView(APIView):
                         dev_status = 2
                     else:
                         dev_status = 0
-                    send_byte = [0x80, 0x09, 0x78, 0x41, 0x49, device_zone, dev_status]
+                    send_byte = [0x80, 0x0A, 0x78, 0x41, 0x49, device_zone_high_byte, device_zone_low_byte, dev_status]
                 elif device_type == 'output':
                     if online_ctrl == 'activated':
                         dev_status = 1
                     else:
                         dev_status = 0
-                    send_byte = [0x80, 0x09, 0x78, 0x41, 0x4F, device_zone, dev_status]
+                    send_byte = [0x80, 0x0A, 0x78, 0x41, 0x4F, device_zone_high_byte, device_zone_low_byte, dev_status]
 
                 send_byte = calc_checksum(send_byte)
                 send_byte = bytearray(send_byte)
@@ -422,7 +423,8 @@ class DeviceReaderSetting(APIView):
         except socket.error:
             print('Failed to create socket')
             return HttpResponse(status=204)
-        send_byte = [0x80, 0x08, 0x78, 0x45, 0x52, int(pk)]  # Reader Status
+        device_zone_high_byte, device_zone_low_byte = split_device_zone(int(pk))
+        send_byte = [0x80, 0x09, 0x78, 0x45, 0x52, device_zone_high_byte, device_zone_low_byte]
         send_byte = calc_checksum(send_byte)
         send_byte = bytearray(send_byte)
 

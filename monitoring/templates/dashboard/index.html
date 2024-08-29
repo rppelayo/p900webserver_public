@@ -142,19 +142,22 @@
                 }
 </style>
 <script type="text/javascript">
-
-  $(document).ready(function() {
-	        	       
+    $(document).ready(function() {
+  
       var e = document.getElementById('divDashboardChart');
       e.style.display = (e.style.display == 'block') ? 'none' : 'block';
-      
-		/*
-      $(document).ready(MemoryStatusPieChart);
-      $(document).bind("kendo:skinChange", MemoryStatusPieChart);
-	*/
-    setInterval(function(){ refreshMode() }, 1000);
-	setInterval(function(){ dashboardupdate() }, 5000);
-	
+  
+      var refreshModeInterval = 5000;
+      var dashboardUpdateInterval = 5000;
+      var minInterval = 1000;
+      var maxInterval = 15000;
+      var unchangedCounter = 0;
+  
+      var lastDashboardData = null;
+  
+      var refreshModeId = setInterval(refreshMode, refreshModeInterval);
+      var dashboardUpdateId = setInterval(dashboardupdate, dashboardUpdateInterval);
+  
       $("#databasechart").kendoChart({
           title: {
               text: "Configuration Status"
@@ -195,136 +198,57 @@
               template: "#= series.name #: #= value #"
           }
       });
-  });
-  /*
-  function MemoryStatusPieChart() {
-
-	    var eventBarChartFunc = null;
-     
-      getURL = "/monitoring/dashinput/";
-      eventBarChartFunc =
-            $.ajax({
-                url: getURL,
-                type: 'GET',
-                dataType: 'json'
-            });
-
-      var dataEventList = null;
-      var chart_title = null;
-      eventBarChartFunc.then(function (result)
-      {
-        var noofcard = result[0].value;
-        var noofevent = result[1].value;
-        var cardid_per = 100.0 * noofcard / 200000
-        var event_per = 100.0 * noofevent / 2500000
-        var space_per = 100.0 -(event_per + cardid_per)
-        dataEventList = [{'category': 'MemorySpace', 'value': space_per },{'category': 'CardID', 'value': cardid_per},{'category': 'Event', 'value': event_per}]
-        chart_title = "Maximum Card : 200K,  No of Card :" + noofcard +"\nMaximum Event : 2.5Million,  No of Events :"+noofevent+"\n Card and Event Memory Chart";
-			  $("#chart").kendoChart({
-
-               	title: {
-                    align: "center",
-                    text: chart_title,
-                    margin: 1,
-                    visible: true,
-                },
-                legend: {
-                    position: "right",
-                    visible: false,
-                },
-                seriesDefaults: {
-                    labels: {
-                        template: "#= category # - #= kendo.format('{0:P}', percentage)#",
-                        position: "outsideEnd",
-                        visible: true,
-                        background: "transparent"
-                    }
-                },
-                chartArea: {
-                    margin: 1,
-                },
-                series: [{
-                    type: "donut",
-                    data: dataEventList
-                }],
-                tooltip: {
-                    visible: false,
-                    template: "#= category # - #= kendo.format('{0:P}', percentage) #"
-                }
-          });
-                             $("#temperature").kendoLinearGauge({
-
-                                 pointer: {
-
-                                     value: 28,
-                                     shape: "arrow",
-                                     text: "CPU Temperature",
-                                     margin: 1,
-                                     visible: true,
-
-                                 },
-
-                                 scale: {
-                                     majorUnit: 20,
-                                     minorUnit: 2,
-                                     min: 0,
-                                     max: 80,
-                                     vertical: false,
-                                     ranges: [
-                                        {
-                                             from: 40,
-                                             to: 60,
-                                             color: "#ffc700"
-                                         }, {
-                                             from: 60,
-                                             to: 80,
-                                             color: "#c20000"
-                                         }
-                                     ]
-                                 }
-                             });
-		    });
+  
+      function adjustInterval(isChanged) {
+          if (isChanged) {
+              dashboardUpdateInterval = minInterval;
+              unchangedCounter = 0;
+          } else {
+              unchangedCounter++;
+              if (unchangedCounter >= 3 && dashboardUpdateInterval < maxInterval) {
+                  dashboardUpdateInterval += 1000;
+              }
+          }
+  
+          clearInterval(dashboardUpdateId);
+          dashboardUpdateId = setInterval(dashboardupdate, dashboardUpdateInterval);
       }
-
-	*/
-  function refreshMode()
-	{
-		var req = $.ajax({
-		url: "/monitoring/dashinput_mode/",
-		type : "GET",
-		dataType: "json"
-		});
-
-		req.done(function(time_data) {
-      /*
-			var modestatus = json_data[0].mode;
-      $("#controllermode").html(modestatus);
-      */
-      
-      $("#lblUpTimeVal").html(time_data.time);
-		});
-	}
-
-	function dashboardupdate()
-	{
-		var dashinput = $.ajax({
-			url: "/monitoring/dashinput_view/",
-			type : "GET",
-			dataType: "json"
-			});     
-		dashinput.done(function(dashdata)
-    	{   
-			
-		if(!dashdata.totalNoOfCards)
-		{
-			dashdata.totalNoOfCards	=0;
-		}
-    		$("#operationmodeID").html(dashdata.operationmode);
-    		$("#cardID").html(dashdata.totalNoOfCards);
-    		$("#eventID").html(dashdata.eventbalance);
-    		$("#clientID").html(dashdata.clientstatus);
-    		$("#clientipID").html(dashdata.remoteip);			
-    	});
-	}
-</script>
+  
+      function refreshMode() {
+          var req = $.ajax({
+              url: "/monitoring/dashinput_mode/",
+              type: "GET",
+              dataType: "json"
+          });
+  
+          req.done(function(time_data) {
+              $("#lblUpTimeVal").html(time_data.time);
+          });
+      }
+  
+      function dashboardupdate() {
+          var dashinput = $.ajax({
+              url: "/monitoring/dashinput_view/",
+              type: "GET",
+              dataType: "json"
+          });
+  
+          dashinput.done(function(dashdata) {
+              var isChanged = JSON.stringify(dashdata) !== JSON.stringify(lastDashboardData);
+              lastDashboardData = dashdata;
+  
+              if (!dashdata.totalNoOfCards) dashdata.totalNoOfCards = 0;
+              
+              $("#operationmodeID").html(dashdata.operationmode);
+              $("#cardID").html(dashdata.totalNoOfCards);
+              $("#eventID").html(dashdata.eventbalance);
+              $("#clientID").html(dashdata.clientstatus);
+              $("#clientipID").html(dashdata.remoteip);
+  
+              adjustInterval(isChanged);
+          });
+      }
+    });
+  </script>
+  
 {% endblock %}

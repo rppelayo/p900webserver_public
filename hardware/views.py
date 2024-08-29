@@ -17,7 +17,7 @@ from time import strftime, gmtime, localtime, ctime
 from .forms import GroupsForm, LiftOutputForm, EventActionForm, CardFormatForm, InputEventActionForm, ReaderEventActionForm, FireGroupsForm, FirmwareForm, ImportConfigurationForm, ReaderScriptForm, InputScriptForm
 from .models import DeviceInputs, DeviceInputsAction, DeviceOutputs, DeviceReaders, DeviceReadersAction, ControllerGroups, LiftControllerOutputs, EventAction, CardFormat, ModuleConfig, R385config, R385Function, R385Default, Firmware
 from monitoring.models import FloorPlans
-from monitoring.views import recv_timeout, calc_checksum
+from monitoring.views import recv_timeout, calc_checksum, split_device_zone
 from report.audit_log import log_addition, log_change, log_deletion, controller_log, backup_log, restore_log
 from setting.models import AccessSchedules
 from hardware.forms.lift_output_form import EditLiftOutputForm 
@@ -135,53 +135,183 @@ def edit_cardformat(request, pk):
 
 @permission_required('hardware.view_deviceoutputs', raise_exception = True)
 def output_index(request):
-    #board_config = readControllerType()
-    board_config = DeviceOutputs.objects.filter(is_active = True).order_by('id')
-    #BOARD_OUTPUT = DeviceOutputs.objects.count()
+    # Convert QuerySet to list to allow appending
+    board_config = list(DeviceOutputs.objects.filter(is_active = True).order_by('id'))
     outputs = []
 
     try:
         sock_udp = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
     except socket.error:
         print('Failed to create socket')
-        return HttpResponse(status = 204)
+        return HttpResponse(status=204)
 
-    send_byte = [0x80, 0x07, 0x78, 0x53, 0x4F] #Output Status
+    send_byte = [0x80, 0x07, 0x78, 0x53, 0x4F]  # Output Status
     send_byte = calc_checksum(send_byte)
     send_byte = bytearray(send_byte)
 
-    try :          
-        sock_udp.sendto(send_byte, (UDPHOST, UDPPORT))         
+    try:
+        sock_udp.sendto(send_byte, (UDPHOST, UDPPORT))
         recvdata = recv_timeout(sock_udp)
         command = chr(recvdata[3])
         subcommand = chr(recvdata[4])
         if command != 'S' or subcommand != 'O':
-            return HttpResponse(status = 204)
-        #for i in range(1,BOARD_OUTPUT+1):
-        #    name = DeviceOutputs.objects.get(id = i).name 
-        #    status = int.from_bytes(recvdata[(4+i):(4+i)+1], 'big', signed=False)                        
-        
+            return HttpResponse(status=204)
+        modules = request.session.get('modules', [])
+        for module in modules:
+            if module['address'] == 136:
+                if module['model_no'] == "P920":
+                    for i in range(8):
+                        board_config.append(DeviceOutputs(
+                            id=97 + i,
+                            name=f"Output {97 + i}",
+                            device_zone=97 + i,
+                            is_active=True,
+                        ))
+                elif module['model_no'] == "P930":
+                    for i in range(32):
+                        board_config.append(DeviceOutputs(
+                            id=97 + i,
+                            name=f"Output {97 + i}",
+                            device_zone=97 + i,
+                            is_active=True,
+                        ))
+            if module['address'] == 137:
+                if module['model_no'] == "P920":
+                    for i in range(8):
+                        board_config.append(DeviceOutputs(
+                            id=129 + i,
+                            name=f"Output {129 + i}",
+                            device_zone=129 + i,
+                            is_active=True,
+                        ))
+                elif module['model_no'] == "P930":
+                    for i in range(32):
+                        board_config.append(DeviceOutputs(
+                            id=129 + i,
+                            name=f"Output {129 + i}",
+                            device_zone=129 + i,
+                            is_active=True,
+                        ))
+            if module['address'] == 138:
+                if module['model_no'] == "P920":
+                    for i in range(8):
+                        board_config.append(DeviceOutputs(
+                            id=161 + i,
+                            name=f"Output {161 + i}",
+                            device_zone=161 + i,
+                            is_active=True,
+                        ))
+                elif module['model_no'] == "P930":
+                    for i in range(32):
+                        board_config.append(DeviceOutputs(
+                            id=161 + i,
+                            name=f"Output {161 + i}",
+                            device_zone=161 + i,
+                            is_active=True,
+                        ))
+            if module['address'] == 139:
+                if module['model_no'] == "P920":
+                    for i in range(8):
+                        board_config.append(DeviceOutputs(
+                            id=193 + i,
+                            name=f"Output {193 + i}",
+                            device_zone=193 + i,
+                            is_active=True,
+                        ))
+                elif module['model_no'] == "P930":
+                    for i in range(32):
+                        board_config.append(DeviceOutputs(
+                            id=193 + i,
+                            name=f"Output {193 + i}",
+                            device_zone=193 + i,
+                            is_active=True,
+                        ))
+            if module['address'] == 140:
+                if module['model_no'] == "P920":
+                    for i in range(8):
+                        board_config.append(DeviceOutputs(
+                            id=225 + i,
+                            name=f"Output {225 + i}",
+                            device_zone=225 + i,
+                            is_active=True,
+                        ))
+                elif module['model_no'] == "P930":
+                    for i in range(32):
+                        board_config.append(DeviceOutputs(
+                            id=225 + i,
+                            name=f"Output {225 + i}",
+                            device_zone=225 + i,
+                            is_active=True,
+                        ))
+            if module['address'] == 141:
+                if module['model_no'] == "P920":
+                    for i in range(8):
+                        board_config.append(DeviceOutputs(
+                            id=257 + i,
+                            name=f"Output {257 + i}",
+                            device_zone=257 + i,
+                            is_active=True,
+                        ))
+                elif module['model_no'] == "P930":
+                    for i in range(32):
+                        board_config.append(DeviceOutputs(
+                            id=257 + i,
+                            name=f"Output {257 + i}",
+                            device_zone=257 + i,
+                            is_active=True,
+                        ))
+            if module['address'] == 142:
+                if module['model_no'] == "P920":
+                    for i in range(8):
+                        board_config.append(DeviceOutputs(
+                            id=289 + i,
+                            name=f"Output {289 + i}",
+                            device_zone=289 + i,
+                            is_active=True,
+                        ))
+                elif module['model_no'] == "P930":
+                    for i in range(32):
+                        board_config.append(DeviceOutputs(
+                            id=289 + i,
+                            name=f"Output {289 + i}",
+                            device_zone=289 + i,
+                            is_active=True,
+                        ))
+            if module['address'] == 143:
+                if module['model_no'] == "P920":
+                    for i in range(8):
+                        board_config.append(DeviceOutputs(
+                            id=321 + i,
+                            name=f"Output {321 + i}",
+                            device_zone=321 + i,
+                            is_active=True,
+                        ))
+                elif module['model_no'] == "P930":
+                    for i in range(32):
+                        board_config.append(DeviceOutputs(
+                            id=321 + i,
+                            name=f"Output {321 + i}",
+                            device_zone=321 + i,
+                            is_active=True,
+                        ))
         for i in board_config:
             status = int.from_bytes(recvdata[(4+i.device_zone):(4+i.device_zone)+1], 'big', signed=False)
             output_mode = status & 0x2f
-            if status & 0x40:
-                output_status = 1
-            else:
-                output_status = 0
-            if status & 0x80:
-                output_isolate = 'Isolate'      
-            else:
-                output_isolate = 'Normal'                 
-            #output_dict =  {'id':i,'name':name,'output_status':output_status,'output_mode':output_mode,'device_zone':i,'output_isolate':output_isolate}
+            output_status = 1 if status & 0x40 else 0
+            output_isolate = 'Isolate' if status & 0x80 else 'Normal'
             output_dict =  {'id':i.device_zone,'name':i.name,'output_status':output_status,'output_mode':output_mode,'device_zone':i.device_zone,'output_isolate':output_isolate}
             outputs.append(output_dict)
-    except:
+        
+        print("Outputs:", outputs)
+    except Exception as e:
+        print('Error:', str(e))
         pass
+    
     context = {
         'outputs': outputs,
-    }   
+    }
     sock_udp.close()
-    return render(request, "output/index.html", context) 
+    return render(request, "output/index.html", context)
 
 
 @permission_required('hardware.change_deviceoutputs', raise_exception = True)
@@ -194,7 +324,8 @@ def edit_output(request, pk):
         print('Failed to create socket')
         return HttpResponse(status = 204)
     dev_no = int(pk)
-    send_byte = [0x80, 0x08, 0x78, 0x45, 0x4F, dev_no] #Edit Status
+    device_zone_high_byte, device_zone_low_byte = split_device_zone(dev_no)
+    send_byte = [0x80, 0x09, 0x78, 0x45, 0x4F, device_zone_high_byte, device_zone_low_byte]
     send_byte = calc_checksum(send_byte)
     send_byte = bytearray(send_byte)
      
@@ -241,11 +372,9 @@ def update_output(request):
     for i in range(1,len(update_data)):
         update_data[i]=int(update_data[i])
     output_obj = DeviceOutputs.objects.filter(pk = update_data[1]).update(name = update_data[0])
-    #send_byte = [0x80, 0x0D, 0x78, 0x55, 0x4F, update_data[1], update_data[2],
+    #send_byte = [0x80, 0x0E, 0x78, 0x55, 0x4F, update_data[1], update_data[2],
     #            update_data[3], update_data[4], update_data[5],update_data[6]]
-    outputid_lsb = update_data[1] & 0xFF
-    update_data[1] >>= 8
-    outputid_msb = update_data[1] & 0xFF
+    outputid_msb, outputid_lsb = split_device_zone(update_data[1])
     send_byte = [0x80, 0x0C, 0x64, outputid_msb, outputid_lsb, update_data[4], update_data[3], update_data[5],
     update_data[6], update_data[2]]
     send_byte = calc_checksum(send_byte)
@@ -265,12 +394,13 @@ def update_output(request):
 def arm_output(request, pk):
     online_ctrl = request.POST.get('online_ctrl')
     dev_no = int(pk)
+    device_zone_high_byte, device_zone_low_byte = split_device_zone(dev_no)
     if online_ctrl == 'Activated':
         dev_status = 1
     else:
         dev_status = 0
 
-    send_byte = [0x80, 0x09, 0x78, 0x41, 0x4F, dev_no, dev_status]
+    send_byte = [0x80, 0x0A, 0x78, 0x41, 0x4F, device_zone_high_byte, device_zone_low_byte, dev_status]
                 
     send_byte = calc_checksum(send_byte)
     send_byte = bytearray(send_byte)
@@ -386,9 +516,7 @@ def output_status(request, pk):
 
 @permission_required('hardware.view_deviceinputs', raise_exception = True)
 def input_index(request):
-    board_config = DeviceInputs.objects.filter(is_active = True).order_by('id')
-    #board_config = readControllerType()
-    #BOARD_INPUT = DeviceInputs.objects.count()   
+    board_config = list(DeviceInputs.objects.filter(is_active = True).order_by('id'))
     inputs = [] 
     try:
         sock_udp = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
@@ -408,26 +536,252 @@ def input_index(request):
        
         if command != 'S' or subcommand != 'I':
             return HttpResponse(status = 204)
-        #for i in range(1,BOARD_INPUT+1):
-        #    name = DeviceInputs.objects.get(id = i).name 
-        #    status = int.from_bytes(recvdata[(4+i):(4+i)+1], 'big', signed=False)                        
-        #for i in board_config['inputs']:
+        modules = request.session.get('modules', [])
+        for module in modules:
+            if module['address'] == 136:
+                if module['model_no'] == "P920":
+                    for i in range(32):
+                        board_config.append(DeviceInputs(
+                            id=193 + i,
+                            name=f"Input {193 + i}",
+                            device_zone=193 + i,
+                            alarm_eventact=1,
+                            restore_eventact=1,
+                            fault_eventact=1,
+                            global_alarm_eventact=1,
+                            global_restore_eventact=1,
+                            global_fault_eventact=1,
+                            is_active=True,
+                        ))
+                elif module['model_no'] == "P930":
+                    for i in range(8):
+                        board_config.append(DeviceInputs(
+                            id=193 + i,
+                            name=f"Input {193 + i}",
+                            device_zone=193 + i,
+                            alarm_eventact=1,
+                            restore_eventact=1,
+                            fault_eventact=1,
+                            global_alarm_eventact=1,
+                            global_restore_eventact=1,
+                            global_fault_eventact=1,
+                            is_active=True,
+                        ))
+            if module['address'] == 137:
+                if module['model_no'] == "P920":
+                    for i in range(32):
+                        board_config.append(DeviceInputs(
+                            id=225 + i,
+                            name=f"Input {225 + i}",
+                            device_zone=225 + i,
+                            alarm_eventact=1,
+                            restore_eventact=1,
+                            fault_eventact=1,
+                            global_alarm_eventact=1,
+                            global_restore_eventact=1,
+                            global_fault_eventact=1,
+                            is_active=True,
+                        ))
+                elif module['model_no'] == "P930":
+                    for i in range(8):
+                        board_config.append(DeviceInputs(
+                            id=225 + i,
+                            name=f"Input {225 + i}",
+                            device_zone=225 + i,
+                            alarm_eventact=1,
+                            restore_eventact=1,
+                            fault_eventact=1,
+                            global_alarm_eventact=1,
+                            global_restore_eventact=1,
+                            global_fault_eventact=1,
+                            is_active=True,
+                        ))
+            if module['address'] == 138:
+                if module['model_no'] == "P920":
+                    for i in range(32):
+                        board_config.append(DeviceInputs(
+                            id=257 + i,
+                            name=f"Input {257 + i}",
+                            device_zone=257 + i,
+                            alarm_eventact=1,
+                            restore_eventact=1,
+                            fault_eventact=1,
+                            global_alarm_eventact=1,
+                            global_restore_eventact=1,
+                            global_fault_eventact=1,
+                            is_active=True,
+                        ))
+                elif module['model_no'] == "P930":
+                    for i in range(8):
+                        board_config.append(DeviceInputs(
+                            id=257 + i,
+                            name=f"Input {257 + i}",
+                            device_zone=257 + i,
+                            alarm_eventact=1,
+                            restore_eventact=1,
+                            fault_eventact=1,
+                            global_alarm_eventact=1,
+                            global_restore_eventact=1,
+                            global_fault_eventact=1,
+                            is_active=True,
+                        ))
+            if module['address'] == 139:
+                if module['model_no'] == "P920":
+                    for i in range(32):
+                        board_config.append(DeviceInputs(
+                            id=289 + i,
+                            name=f"Input {289 + i}",
+                            device_zone=289 + i,
+                            alarm_eventact=1,
+                            restore_eventact=1,
+                            fault_eventact=1,
+                            global_alarm_eventact=1,
+                            global_restore_eventact=1,
+                            global_fault_eventact=1,
+                            is_active=True,
+                        ))
+                elif module['model_no'] == "P930":
+                    for i in range(8):
+                        board_config.append(DeviceInputs(
+                            id=289 + i,
+                            name=f"Input {289 + i}",
+                            device_zone=289 + i,
+                            alarm_eventact=1,
+                            restore_eventact=1,
+                            fault_eventact=1,
+                            global_alarm_eventact=1,
+                            global_restore_eventact=1,
+                            global_fault_eventact=1,
+                            is_active=True,
+                        ))
+            if module['address'] == 140:
+                if module['model_no'] == "P920":
+                    for i in range(32):
+                        board_config.append(DeviceInputs(
+                            id=321 + i,
+                            name=f"Input {321 + i}",
+                            device_zone=321 + i,
+                            alarm_eventact=1,
+                            restore_eventact=1,
+                            fault_eventact=1,
+                            global_alarm_eventact=1,
+                            global_restore_eventact=1,
+                            global_fault_eventact=1,
+                            is_active=True,
+                        ))
+                elif module['model_no'] == "P930":
+                    for i in range(8):
+                        board_config.append(DeviceInputs(
+                            id=321 + i,
+                            name=f"Input {321 + i}",
+                            device_zone=321 + i,
+                            alarm_eventact=1,
+                            restore_eventact=1,
+                            fault_eventact=1,
+                            global_alarm_eventact=1,
+                            global_restore_eventact=1,
+                            global_fault_eventact=1,
+                            is_active=True,
+                        ))
+            if module['address'] == 141:
+                if module['model_no'] == "P920":
+                    for i in range(32):
+                        board_config.append(DeviceInputs(
+                            id=353 + i,
+                            name=f"Input {353 + i}",
+                            device_zone=353 + i,
+                            alarm_eventact=1,
+                            restore_eventact=1,
+                            fault_eventact=1,
+                            global_alarm_eventact=1,
+                            global_restore_eventact=1,
+                            global_fault_eventact=1,
+                            is_active=True,
+                        ))
+                elif module['model_no'] == "P930":
+                    for i in range(8):
+                        board_config.append(DeviceInputs(
+                            id=353 + i,
+                            name=f"Input {353 + i}",
+                            device_zone=353 + i,
+                            alarm_eventact=1,
+                            restore_eventact=1,
+                            fault_eventact=1,
+                            global_alarm_eventact=1,
+                            global_restore_eventact=1,
+                            global_fault_eventact=1,
+                            is_active=True,
+                        ))
+            if module['address'] == 142:
+                if module['model_no'] == "P920":
+                    for i in range(32):
+                        board_config.append(DeviceInputs(
+                            id=385 + i,
+                            name=f"Input {385 + i}",
+                            device_zone=385 + i,
+                            alarm_eventact=1,
+                            restore_eventact=1,
+                            fault_eventact=1,
+                            global_alarm_eventact=1,
+                            global_restore_eventact=1,
+                            global_fault_eventact=1,
+                            is_active=True,
+                        ))
+                elif module['model_no'] == "P930":
+                    for i in range(8):
+                        board_config.append(DeviceInputs(
+                            id=385 + i,
+                            name=f"Input {385 + i}",
+                            device_zone=385 + i,
+                            alarm_eventact=1,
+                            restore_eventact=1,
+                            fault_eventact=1,
+                            global_alarm_eventact=1,
+                            global_restore_eventact=1,
+                            global_fault_eventact=1,
+                            is_active=True,
+                        ))
+            if module['address'] == 143:
+                if module['model_no'] == "P920":
+                    for i in range(32):
+                        board_config.append(DeviceInputs(
+                            id=417 + i,
+                            name=f"Input {417 + i}",
+                            device_zone=417 + i,
+                            alarm_eventact=1,
+                            restore_eventact=1,
+                            fault_eventact=1,
+                            global_alarm_eventact=1,
+                            global_restore_eventact=1,
+                            global_fault_eventact=1,
+                            is_active=True,
+                        ))
+                elif module['model_no'] == "P930":
+                    for i in range(8):
+                        board_config.append(DeviceInputs(
+                            id=417 + i,
+                            name=f"Input {417 + i}",
+                            device_zone=417 + i,
+                            alarm_eventact=1,
+                            restore_eventact=1,
+                            fault_eventact=1,
+                            global_alarm_eventact=1,
+                            global_restore_eventact=1,
+                            global_fault_eventact=1,
+                            is_active=True,
+                        ))
         for i in board_config:
             status = int.from_bytes(recvdata[(4+i.device_zone):(4+i.device_zone)+1], 'big', signed=False) 
             input_status = status & 0x2f 
-            if status & 0x40:
-                input_mode = 'ARM'
-            else:
-                input_mode = 'DISARM'            
-            if status & 0x80:
-                input_isolate = 'Isolate'      
-            else:
-                input_isolate = 'Normal'                            
-            #input_dict =  {'id':i,'name':name,'input_status':input_status,'input_mode':input_mode,'device_zone':i,'input_isolate':input_isolate}
+            input_mode = 'ARM' if status & 0x40 else 'DISARM'
+            input_isolate = 'Isolate' if status & 0x80 else 'Normal'
+            
             input_dict =  {'id':i.device_zone,'name':i.name,'input_status':input_status,'input_mode':input_mode,'device_zone':i.device_zone,'input_isolate':input_isolate}
             inputs.append(input_dict)
+        
+        print("Inputs:", inputs)
     except Exception as e:
-        #print('Failed to upload to ftp: '+ str(e))
+        print('Error:', str(e))
         pass
       
     context = {
@@ -447,7 +801,8 @@ def edit_input(request, pk):
         print('Failed to create socket')
         return HttpResponse(status = 204)
     dev_no = int(pk)
-    send_byte = [0x80, 0x08, 0x78, 0x45, 0x49, dev_no] #Edit Input
+    device_zone_high_byte, device_zone_low_byte = split_device_zone(dev_no)
+    send_byte = [0x80, 0x09, 0x78, 0x45, 0x49, device_zone_high_byte, device_zone_low_byte]
     send_byte = calc_checksum(send_byte)
     send_byte = bytearray(send_byte)
      
@@ -515,7 +870,8 @@ def update_input(request):
         #update_data[i]=int(update_data[i])
         update_data[i]=int(datatemp)
     input_obj = DeviceInputs.objects.filter(pk = update_data[1]).update(name = update_data[0])
-    send_byte = [0x80, 0x10, 0x78, 0x55, 0x49, update_data[1], update_data[2],
+    device_zone_high_byte, device_zone_low_byte = split_device_zone(update_data[1])
+    send_byte = [0x80, 0x11, 0x78, 0x55, 0x49, device_zone_high_byte, device_zone_low_byte, update_data[2],
                 update_data[3], update_data[4], update_data[5],update_data[6],update_data[7],update_data[8],update_data[9]]
     send_byte = calc_checksum(send_byte)
     send_byte = bytearray(send_byte)
@@ -533,6 +889,7 @@ def update_input(request):
 def arm_input(request, pk):
     online_ctrl = request.POST.get('online_ctrl')
     dev_no = int(pk)
+    device_zone_high_byte, device_zone_low_byte = split_device_zone(dev_no)
     if online_ctrl == 'ARM':
         dev_status = 1
     elif online_ctrl == 'DISARM':
@@ -540,7 +897,7 @@ def arm_input(request, pk):
     else:
         dev_status = 0
     
-    send_byte = [0x80, 0x09, 0x78, 0x41, 0x49, dev_no, dev_status]
+    send_byte = [0x80, 0x0A, 0x78, 0x41, 0x49, device_zone_high_byte, device_zone_low_byte, dev_status]
     send_byte = calc_checksum(send_byte)
     send_byte = bytearray(send_byte)
     
@@ -661,7 +1018,8 @@ def edit_reader(request, pk):
         print('Failed to create socket')
         return HttpResponse(status = 204)
     dev_no = int(pk)
-    send_byte = [0x80, 0x08, 0x78, 0x45, 0x52, dev_no] #Edit Reader
+    device_zone_high_byte, device_zone_low_byte = split_device_zone(dev_no)
+    send_byte = [0x80, 0x09, 0x78, 0x45, 0x52, device_zone_high_byte, device_zone_low_byte]
     send_byte = calc_checksum(send_byte)
     send_byte = bytearray(send_byte)
     
@@ -765,7 +1123,8 @@ def update_reader(request):
     apbresettime_msb = update_data[20] & 0xFF
     
     reader_obj = DeviceReaders.objects.filter(pk = update_data[1]).update(name = update_data[0])
-    send_byte = [0x80, 0x1C, 0x78, 0x55, 0x52, update_data[1], update_data[2],update_data[3], update_data[4],
+    device_zone_high_byte, device_zone_low_byte = split_device_zone(update_data[1])
+    send_byte = [0x80, 0x1D, 0x78, 0x55, 0x52, device_zone_high_byte, device_zone_low_byte, update_data[2],update_data[3], update_data[4],
                  update_data[5],update_data[6], update_data[7],update_data[8], update_data[9],update_data[10],
                  update_data[11],update_data[12], update_data[13],update_data[14], update_data[15],update_data[16],
                  update_data[17],update_data[18], update_data[19], apbresettime_msb, apbresettime_lsb]
@@ -803,6 +1162,7 @@ def update_reader(request):
 def arm_reader(request, pk):
     online_ctrl = request.POST.get('online_ctrl')   
     dev_no = int(pk)
+    device_zone_high_byte, device_zone_low_byte = split_device_zone(dev_no)
     if online_ctrl == 'UNLOCK':
         dev_status = 0x31
     elif online_ctrl == 'LOCK':
@@ -816,7 +1176,7 @@ def arm_reader(request, pk):
     else:
         dev_status = 0
 
-    send_byte = [0x80, 0x09, 0x78, 0x41, 0x52, dev_no, dev_status]
+    send_byte = [0x80, 0x0A, 0x78, 0x41, 0x52, device_zone_high_byte, device_zone_low_byte, dev_status]
     send_byte = calc_checksum(send_byte)
     send_byte = bytearray(send_byte)
     
@@ -853,9 +1213,9 @@ def groups_command(group_id):
     inputs = controller_grp.input_id.all().values_list('device_zone', flat = True)
     outputs = controller_grp.output_id.all().values_list('device_zone', flat = True)
 
-    reader_groups = ['1' if i+1 in readers else x for i,x in enumerate(['0']*64)]
-    input_groups = ['1' if i+1 in inputs else x for i,x in enumerate(['0']*224)]
-    output_groups = ['1' if i+1 in outputs else x for i,x in enumerate(['0']*176)]
+    reader_groups = ['1' if i+1 in readers else x for i,x in enumerate(['0']*128)]
+    input_groups = ['1' if i+1 in inputs else x for i,x in enumerate(['0']*448)]
+    output_groups = ['1' if i+1 in outputs else x for i,x in enumerate(['0']*352)]
     
     reader_groups = [int(''.join(reader_groups[x:x+8][::-1]), 2) for x in range(0,len(reader_groups),8)]
     input_groups = [int(''.join(input_groups[x:x+8][::-1]), 2) for x in range(0,len(input_groups),8)]
@@ -867,7 +1227,7 @@ def groups_command(group_id):
 
     try:
         sock_udp = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
-        send_byte = [0x80, 0x40, 0x72, group_id] + reader_groups + input_groups + output_groups
+        send_byte = [0x80, 0x7B, 0x72, group_id] + reader_groups + input_groups + output_groups
         
         send_byte = calc_checksum(send_byte)
         send_byte = bytearray(send_byte)
@@ -1394,7 +1754,11 @@ def del_eventact(request, pk):
 def update_eventact(request):
     data = request.POST
     devicetype = request.POST['devicetype']
-    
+    try:
+        device_zone_high_byte, device_zone_low_byte = split_device_zone(int(data['deviceno']))
+    except Exception as e:
+        print('Failed to split device zone: ' + str(e))
+        return JsonResponse('Failed to save!', safe=False)
     if devicetype == 'input':
         device = DeviceInputs.objects.get(id = data.get('deviceno'))
         try:
@@ -1446,12 +1810,9 @@ def update_eventact(request):
             
             for i in range(0,len(update_data)):
                 update_data[i]=int(update_data[i]) 
+            apbresettime_msb, apbresettime_lsb = split_device_zone(update_data[18])
             
-            apbresettime_lsb = update_data[18] & 0xFF
-            update_data[18] >>= 8
-            apbresettime_msb = update_data[18] & 0xFF
-            
-            send_byte = [0x80, 0x26, 0x78, 0x55, 0x52, int(data['deviceno']), update_data[0], update_data[1], update_data[2],
+            send_byte = [0x80, 0x1D, 0x78, 0x55, 0x52, device_zone_high_byte, device_zone_low_byte, update_data[0], update_data[1], update_data[2],
             update_data[3], update_data[4], update_data[5], update_data[6], update_data[7], update_data[8],
             update_data[9], update_data[10], update_data[11], update_data[12], update_data[13], update_data[14],
             update_data[15], update_data[16], update_data[17], apbresettime_msb, apbresettime_lsb,
@@ -1460,7 +1821,7 @@ def update_eventact(request):
             
             
         elif devicetype == 'input':
-            send_byte = [0x80, 0x10, 0x78, 0x55, 0x49, int(data['deviceno']),
+            send_byte = [0x80, 0x11, 0x78, 0x55, 0x49, device_zone_high_byte, device_zone_low_byte,
             int(data.get('NormalIsolate')) if data.get('NormalIsolate') else 0,
             int(data.get('Armmode')) if data.get('Armmode') else 0,
             int(data.get('DisarmSchID')) if 'DisarmSchID' in locals() else 0,
@@ -1499,15 +1860,13 @@ def floorplan_eventact(request, pk):
     
     reader_dict = {'1': 0x33, '2': 0x31, '3': 0x32, '4': 0x34, '7': 0x35}
     for r in readers:
+        device_zone_high_byte, device_zone_low_byte = split_device_zone(r)
         if reader_cmd in list(reader_dict.keys()):
-            send_byte = [0x80, 0x09, 0x78, 0x41, 0x52, r, reader_dict[reader_cmd]]
+            send_byte = [0x80, 0x0A, 0x78, 0x41, 0x52, device_zone_high_byte, device_zone_low_byte, reader_dict[reader_cmd]]
             controller_log(request, DeviceReaders.objects.get(device_zone = int(r)))
         elif reader_cmd == '5' or reader_cmd == '6':
             iso_norm = {'5': 2, '6': 1}
-            deviceid_lsb = r & 0xFF
-            r >>= 8
-            deviceid_msb = r & 0xFF
-            send_byte = [0x80, 0x09, 0x6D, deviceid_lsb, deviceid_msb, iso_norm[reader_cmd], 1]
+            send_byte = [0x80, 0x09, 0x6D, device_zone_high_byte, device_zone_low_byte, iso_norm[reader_cmd], 1]
         else:
             break
         
@@ -1520,15 +1879,13 @@ def floorplan_eventact(request, pk):
                 pass
     
     for i in inputs:
+        device_zone_high_byte, device_zone_low_byte = split_device_zone(i)
         if input_cmd == '1' or input_cmd == '2':
-            send_byte = [0x80, 0x09, 0x78, 0x41, 0x49, i, int(input_cmd)]
+            send_byte = [0x80, 0x0A, 0x78, 0x41, 0x49, device_zone_high_byte, device_zone_low_byte, int(input_cmd)]
             controller_log(request, DeviceInputs.objects.get(pk = int(i)))
         elif input_cmd == '3' or input_cmd == 4:
             iso_norm = {'3': 2, '4': 1}
-            deviceid_lsb = i & 0xFF
-            i >>= 8
-            deviceid_msb = i & 0xFF
-            send_byte = [0x80, 0x09, 0x6D, deviceid_lsb, deviceid_msb, iso_norm[input_cmd], 2]
+            send_byte = [0x80, 0x09, 0x6D, device_zone_high_byte, device_zone_low_byte, iso_norm[input_cmd], 2]
         else:
             break
         
@@ -1541,18 +1898,16 @@ def floorplan_eventact(request, pk):
                 pass
     
     for o in outputs:
+        device_zone_high_byte, device_zone_low_byte = split_device_zone(o)
         if output_cmd == '1' or output_cmd == '2':
             print('OUTPUT CMD')
             if output_cmd == '2':
                 output_cmd = '0'
-            send_byte = [0x80, 0x09, 0x78, 0x41, 0x4F, o, int(output_cmd)]
+            send_byte = [0x80, 0x0A, 0x78, 0x41, 0x4F, device_zone_high_byte, device_zone_low_byte, int(output_cmd)]
             controller_log(request, DeviceOutputs.objects.get(pk = int(o)))
         elif output_cmd == '3' or output_cmd == 4:
             iso_norm = {'3': 2, '4': 1}
-            deviceid_lsb = o & 0xFF
-            o >>= 8
-            deviceid_msb = o & 0xFF
-            send_byte = [0x80, 0x09, 0x6D, deviceid_lsb, deviceid_msb, iso_norm[output_cmd], 3]
+            send_byte = [0x80, 0x09, 0x6D, device_zone_high_byte, device_zone_low_byte, iso_norm[output_cmd], 3]
         
         if output_cmd != 0:
             try:
@@ -1653,7 +2008,7 @@ def datetime_json2(request):
     for x in send_byte:
         print(hex(x), end = ',')
     print('')
-    #print(send_byte)
+    #print(send_byte)F
     try :          
         sock_udp.sendto(send_byte, (UDPHOST, UDPPORT))
     except:
@@ -1676,13 +2031,22 @@ def dateTime_update(request):
 #region Communication
 
 def getmac(interface):
+    mac_file = '/etc/network/mac_addresses.conf'
+    default_mac = "00:00:00:00:00:00"
 
     try:
-        mac = open('/sys/class/net/'+interface+'/address').readline()
-    except:
-        mac = "00:00:00:00:00:00"
+        with open(mac_file, 'r') as f:
+            for line in f:
+                if line.strip() and not line.startswith('#'):
+                    iface, mac = line.strip().split()
+                    if iface == interface:
+                        return mac
+    except FileNotFoundError:
+        print(f"Warning: {mac_file} not found.")
+    except Exception as e:
+        print(f"Error reading {mac_file}: {e}")
 
-    return mac[0:17]
+    return default_mac
 
 
 @csrf_exempt
@@ -1815,33 +2179,23 @@ def communication_index(request):
         subnet_mask_lan2 = ""
         mac_address_lan2 = ""
         with open("/etc/network/interfaces") as network_file:
-            device = 0
             for line in network_file:
                 if line.strip():
                     words = line.split()
                     try:
-                        if words[1] == "eth0":
-                            device = 1
-                        elif words[1] == "eth1":
-                            device = 2
-                        if device == 1:
-                            if words[0] == "address":
-                                ip_address_lan1 = words[1]
-                            elif words[0] == "gateway":
-                                gateway_lan1 = words[1]
-                            elif words[0] == "netmask":
-                                subnet_mask_lan1 = words[1]
-                        elif device == 2:
-                            if words[0] == "address":
-                                ip_address_lan2 = words[1]
-                            elif words[0] == "gateway":
-                                gateway_lan2 = words[1]
-                            elif words[0] == "netmask":
-                                subnet_mask_lan2 = words[1]
+                        if words[0] == "address":
+                            ip_address_lan2 = words[1]
+                            ip_address_lan1 = words[1]
+                        elif words[0] == "gateway":
+                            gateway_lan2 = words[1]
+                            gateway_lan1 = words[1]
+                        elif words[0] == "netmask":
+                            subnet_mask_lan2 = words[1]
+                            subnet_mask_lan1 = words[1]
                     except ValueError:
                         pass
         mac_address_lan1 = getmac("eth0")
-        # mac_address_lan2 = getmac("eth1")
+        mac_address_lan2 = getmac("eth1")
         eth0data = {
             "controller_name_lan1": controller_name_lan1,
             "ip_address_lan1": ip_address_lan1,
@@ -1936,7 +2290,7 @@ def readControllerType():
     device = {}
     #1. get total registered module:
     try:
-        modules = ModuleConfig.objects.filter(address__range = (129, 135)).exclude(model_no = '').order_by('id')    # IO modules
+        modules = ModuleConfig.objects.filter(address__range = (129, 143)).exclude(model_no = '').order_by('id')    # IO modules
     except:
         print('Update is_active error')
     
@@ -1971,7 +2325,7 @@ def readControllerType():
         #3. get total device
     
         for i in modules:
-            if i.address == 129 or i.address == 130 or i.address == 131:
+            if 129 <= i.address <= 135:
                 if i.model_no == 'P918':
                     device_range = {'reader': 16, 'input': 24, 'output': 12}
                 else:
@@ -1989,28 +2343,60 @@ def readControllerType():
                     slave_reader = DeviceReaders.objects.filter(device_zone__range = (49, 49 + device_range['reader'] - 1)).update(is_active = True) #49,64
                     slave_input = DeviceInputs.objects.filter(device_zone__range = (73, 73 + device_range['input'] - 1)).update(is_active = True) #73,96
                     slave_output = DeviceOutputs.objects.filter(device_zone__range = (37, 37 + device_range['output'] - 1)).update(is_active = True) #37,48
-            else:
+                elif i.address == 132:
+                    slave_reader = DeviceReaders.objects.filter(device_zone__range = (65, 65 + device_range['reader'] - 1)).update(is_active = True)
+                    slave_input = DeviceInputs.objects.filter(device_zone__range = (97, 97 + device_range['input'] - 1)).update(is_active = True)
+                    slave_output = DeviceOutputs.objects.filter(device_zone__range = (49, 49 + device_range['output'] - 1)).update(is_active = True)
+                elif i.address == 133:
+                    slave_reader = DeviceReaders.objects.filter(device_zone__range = (81, 81 + device_range['reader'] - 1)).update(is_active = True)
+                    slave_input = DeviceInputs.objects.filter(device_zone__range = (121, 121 + device_range['input'] - 1)).update(is_active = True)
+                    slave_output = DeviceOutputs.objects.filter(device_zone__range = (61, 61 + device_range['output'] - 1)).update(is_active = True)
+                elif i.address == 134:
+                    slave_reader = DeviceReaders.objects.filter(device_zone__range = (97, 97 + device_range['reader'] - 1)).update(is_active = True)
+                    slave_input = DeviceInputs.objects.filter(device_zone__range = (145, 145 + device_range['input'] - 1)).update(is_active = True)
+                    slave_output = DeviceOutputs.objects.filter(device_zone__range = (73, 73 + device_range['output'] - 1)).update(is_active = True)
+                elif i.address == 135:
+                    slave_reader = DeviceReaders.objects.filter(device_zone__range = (113, 113 + device_range['reader'] - 1)).update(is_active = True)
+                    slave_input = DeviceInputs.objects.filter(device_zone__range = (169, 169 + device_range['input'] - 1)).update(is_active = True)
+                    slave_output = DeviceOutputs.objects.filter(device_zone__range = (85, 85 + device_range['output'] - 1)).update(is_active = True)
+            elif 136 <= i.address <= 143:
                 if i.model_no == 'P920':
                     io_range = {'reader': 0, 'input': 32, 'output': 8}
                 else:
                     io_range = {'reader': 0, 'input': 8, 'output': 32}           
             
-                if i.address == 132:
-                    slave_reader = []
-                    slave_input = DeviceInputs.objects.filter(device_zone__range = (97, 97 + io_range['input'] - 1)).update(is_active = True) #97,128
-                    slave_output = DeviceOutputs.objects.filter(device_zone__range = (49, 49 + io_range['output'] - 1)).update(is_active = True) #49,80
-                elif i.address == 133:
-                    slave_reader = []
-                    slave_input = DeviceInputs.objects.filter(device_zone__range = (129, 129 + io_range['input'] - 1)).update(is_active = True) #129,160
-                    slave_output = DeviceOutputs.objects.filter(device_zone__range = (81, 81 + io_range['output'] - 1)).update(is_active = True) #81,112
-                elif i.address == 134:
-                    slave_reader = []
-                    slave_input = DeviceInputs.objects.filter(device_zone__range = (161, 161 + io_range['input'] - 1)).update(is_active = True) #161,192
-                    slave_output = DeviceOutputs.objects.filter(device_zone__range = (113, 113 + io_range['output'] - 1)).update(is_active = True) #113,144
-                elif i.address == 135:
+                if i.address == 136:
                     slave_reader = []
                     slave_input = DeviceInputs.objects.filter(device_zone__range = (193, 193 + io_range['input'] - 1)).update(is_active = True) #193,224
-                    slave_output = DeviceOutputs.objects.filter(device_zone__range = (145, 145 + io_range['output'] - 1)).update(is_active = True) #145,176
+                    slave_output = DeviceOutputs.objects.filter(device_zone__range = (97, 97 + io_range['output'] - 1)).update(is_active = True) #97,128
+                elif i.address == 137:
+                    slave_reader = []
+                    slave_input = DeviceInputs.objects.filter(device_zone__range = (225, 225 + io_range['input'] - 1)).update(is_active = True)
+                    slave_output = DeviceOutputs.objects.filter(device_zone__range = (129, 129 + io_range['output'] - 1)).update(is_active = True)
+                elif i.address == 138:
+                    slave_reader = []
+                    slave_input = DeviceInputs.objects.filter(device_zone__range = (257, 257 + io_range['input'] - 1)).update(is_active = True)
+                    slave_output = DeviceOutputs.objects.filter(device_zone__range = (161, 161 + io_range['output'] - 1)).update(is_active = True)
+                elif i.address == 139:
+                    slave_reader = []
+                    slave_input = DeviceInputs.objects.filter(device_zone__range = (289, 289 + io_range['input'] - 1)).update(is_active = True)
+                    slave_output = DeviceOutputs.objects.filter(device_zone__range = (193, 193 + io_range['output'] - 1)).update(is_active = True)
+                elif i.address == 140:
+                    slave_reader = []
+                    slave_input = DeviceInputs.objects.filter(device_zone__range = (321, 321 + io_range['input'] - 1)).update(is_active = True)
+                    slave_output = DeviceOutputs.objects.filter(device_zone__range = (225, 225 + io_range['output'] - 1)).update(is_active = True)
+                elif i.address == 141:
+                    slave_reader = []
+                    slave_input = DeviceInputs.objects.filter(device_zone__range = (353, 353 + io_range['input'] - 1)).update(is_active = True)
+                    slave_output = DeviceOutputs.objects.filter(device_zone__range = (257, 257 + io_range['output'] - 1)).update(is_active = True)
+                elif i.address == 142:
+                    slave_reader = []
+                    slave_input = DeviceInputs.objects.filter(device_zone__range = (385, 385 + io_range['input'] - 1)).update(is_active = True)
+                    slave_output = DeviceOutputs.objects.filter(device_zone__range = (289, 289 + io_range['output'] - 1)).update(is_active = True)
+                elif i.address == 143:
+                    slave_reader = []
+                    slave_input = DeviceInputs.objects.filter(device_zone__range = (417, 417 + io_range['input'] - 1)).update(is_active = True)
+                    slave_output = DeviceOutputs.objects.filter(device_zone__range = (321, 321 + io_range['output'] - 1)).update(is_active = True)
                         
             #readers.append(slave_reader)
             #inputs.append(slave_input)
@@ -2064,23 +2450,18 @@ def eth0setting(request):
             if line.strip():
                 words = line.split()
                 try:
-                    if words[1] == 'eth0':
-                        device = 1
-                    if words[1] == 'eth1':
-                        device = 2
-                    if device == 1:  
-                        if words[0] == 'address': 
-                            if words[1] != eth0_value[1]:    
-                                line = line.replace(words[1], eth0_value[1])
-                                modify_flag = 1
-                        elif words[0] == 'netmask': 
-                            if words[1] != eth0_value[2]:
-                                line = line.replace(words[1], eth0_value[2])
-                                modify_flag = 1
-                        elif words[0] == 'gateway': 
-                            if words[1] != eth0_value[3]:
-                                line = line.replace(words[1], eth0_value[3])
-                                modify_flag = 1
+                    if words[0] == 'address': 
+                        if words[1] != eth0_value[1]:    
+                            line = line.replace(words[1], eth0_value[1])
+                            modify_flag = 1
+                    elif words[0] == 'netmask': 
+                        if words[1] != eth0_value[2]:
+                            line = line.replace(words[1], eth0_value[2])
+                            modify_flag = 1
+                    elif words[0] == 'gateway': 
+                        if words[1] != eth0_value[3]:
+                            line = line.replace(words[1], eth0_value[3])
+                            modify_flag = 1
                      
                 except ValueError:
                     pass   
@@ -2107,7 +2488,7 @@ def eth0setting(request):
 
 def eth1setting(request):
 
-    eth1_value = request.POST.getlist('eth1value[]') 
+    eth1_value = request.POST.getlist('eth0value[]') 
     
     lines = [] 
     modify_flag = 0
@@ -2116,24 +2497,19 @@ def eth1setting(request):
         for line in infile:
             if line.strip():
                 words = line.split()
-                try:
-                    if words[1] == 'eth0':
-                        device = 1
-                    if words[1] == 'eth1':
-                        device = 2
-                    if device == 2:  
-                        if words[0] == 'address': 
-                            if words[1] != eth1_value[1]:    
-                                line = line.replace(words[1], eth1_value[1])
-                                modify_flag = 1
-                        elif words[0] == 'netmask': 
-                            if words[1] != eth1_value[2]:
-                                line = line.replace(words[1], eth1_value[2])
-                                modify_flag = 1
-                        elif words[0] == 'gateway': 
-                            if words[1] != eth1_value[3]:
-                                line = line.replace(words[1], eth1_value[3])
-                                modify_flag = 1
+                try: 
+                    if words[0] == 'address': 
+                        if words[1] != eth1_value[1]:    
+                            line = line.replace(words[1], eth1_value[1])
+                            modify_flag = 1
+                    elif words[0] == 'netmask': 
+                        if words[1] != eth1_value[2]:
+                            line = line.replace(words[1], eth1_value[2])
+                            modify_flag = 1
+                    elif words[0] == 'gateway': 
+                        if words[1] != eth1_value[3]:
+                            line = line.replace(words[1], eth1_value[3])
+                            modify_flag = 1
                      
                 except ValueError:
                     pass   
@@ -2265,8 +2641,8 @@ def module_config(request):
     #module3 = ModuleConfig.objects.filter(address__range = (6, 7)).order_by('address')      #P930
     #module4 = ModuleConfig.objects.filter(address__range = (26, 31)).order_by('address')    #P940
 
-    module1 = ModuleConfig.objects.filter(address__range = (129, 131)).order_by('id')    # Reader modules
-    module2 = ModuleConfig.objects.filter(address__range = (132, 135)).order_by('id')    # IO modules
+    module1 = ModuleConfig.objects.filter(address__range = (129, 135)).order_by('id')    # Reader modules
+    module2 = ModuleConfig.objects.filter(address__range = (136, 143)).order_by('id')    # IO modules
     #all_model1 = ModuleConfig.objects.filter(model_no = 'P918').values('id', 'module_id')
     all_model1 = ModuleConfig.objects.filter(model_no__in = ['P918', 'P914']).values('id', 'module_id')
     all_model2 = ModuleConfig.objects.filter(model_no__in = ['P920', 'P930']).values('id', 'module_id')
@@ -2286,57 +2662,82 @@ def module_config(request):
 
 
 def scan_module(request):
-    send_byte = [0x80, 0x06, 0x74, 0x01] # 74H Scan slave module
+    send_byte = [0x80, 0x06, 0x74, 0x01]  # 74H Scan slave module
+    print("Scan module from webserver")
     send_byte = calc_checksum(send_byte)
     send_byte = bytearray(send_byte)
+
+    def clean_string(s):
+        return ''.join(chr(x) for x in s if x != 0)
 
     try:
         sock_udp = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
         sock_udp.sendto(send_byte, (UDPHOST, UDPPORT))         
         recvdata = module_data(sock_udp)
-        #print([format(x,'x') for x in list(recvdata[0])])
-        #recvdata = [b'\x80t\x00\x02\x02\x01\x1f\x00\x08\x00"@EN\x91\xc0l\x97\x00\x00\x12\x00P930P9309304PV1.0007032017\x04\x00\x00\x00\x15$', 
-        #            b'\x80t\x00\x02\x02\x02\x11\x00\x08\x00"@EN\x91\xc0l\x97\x00\x00.\x00P920P9204052PV1.0007032017\x04\x85\x01\x01\x15-']
     
-        ModuleConfig.objects.filter(address__range = [129, 135]).update(status = 0, module_id = '', is_isolate = 0, bom_rev = '', test_date = '', serial_no = '', model_no = '')
-        ModuleConfig.objects.filter(address = 0).delete()
+        ModuleConfig.objects.filter(address__range=[129, 143]).update(
+            status=0, module_id='', is_isolate=0, bom_rev='', test_date='', serial_no='', model_no=''
+        )
+        ModuleConfig.objects.filter(address=0).delete()
 
         modules = []
 
         for i in range(len(recvdata)):
             address = int(recvdata[i][49])
             status = int(recvdata[i][50])
-            module_id = ''.join(list(reversed([x.zfill(2) for x in [format(x,'x') for x in list(recvdata[i][6:22])]]))).upper()
+            module_id = ''.join(list(reversed([x.zfill(2) for x in [format(x, 'x') for x in list(recvdata[i][6:22])]]))).upper()
             is_isolate = int(recvdata[i][51])
-            bom_rev = ''.join(chr(int(x)) for x in recvdata[i][35:40])
-            test_date = ''.join(chr(int(x)) for x in recvdata[i][40:48])
-            serial_no = ''.join(chr(int(x)) for x in recvdata[i][26:35])
-            model_no = ''.join(chr(int(x)) for x in recvdata[i][22:26])
+            bom_rev = clean_string(recvdata[i][35:40])
+            test_date = clean_string(recvdata[i][40:48])
+            serial_no = clean_string(recvdata[i][26:35])
+            model_no = clean_string(recvdata[i][22:26])
 
             if address:
-                obj = ModuleConfig.objects.filter(address = address).update(status = status, module_id = module_id, is_isolate = is_isolate, bom_rev = bom_rev, test_date = test_date, serial_no = serial_no, model_no = model_no)
+                obj, created = ModuleConfig.objects.update_or_create(
+                    address=address,
+                    defaults={
+                        'status': status,
+                        'module_id': module_id,
+                        'is_isolate': is_isolate,
+                        'bom_rev': bom_rev,
+                        'test_date': test_date,
+                        'serial_no': serial_no,
+                        'model_no': model_no
+                    }
+                )
             else:
-                obj = ModuleConfig.objects.create(id = ModuleConfig.objects.count()+1, address = address, status = status, module_id = module_id, is_isolate = is_isolate, bom_rev = bom_rev, test_date = test_date, serial_no = serial_no, model_no = model_no)
+                obj = ModuleConfig.objects.create(
+                    id=ModuleConfig.objects.count() + 1,
+                    address=address,
+                    status=status,
+                    module_id=module_id,
+                    is_isolate=is_isolate,
+                    bom_rev=bom_rev,
+                    test_date=test_date,
+                    serial_no=serial_no,
+                    model_no=model_no
+                )
 
-            modules.append({'id':ModuleConfig.objects.get(module_id = module_id).id, 
-                            'address':address, 
-                            'model_no':model_no,
-                            'status':status, 
-                            'module_id':module_id, 
-                            'description':ModuleConfig.objects.get(address = address).description if address else '', 
-                            'is_isolate':is_isolate
-                            })
+            modules.append({
+                'id': obj.id,
+                'address': address,
+                'model_no': model_no,
+                'status': status,
+                'module_id': module_id,
+                'description': obj.description if address else '',
+                'is_isolate': is_isolate
+            })
 
         sock_udp.close()
-        return HttpResponse(json.dumps(modules), content_type = "application/json")
-    except:
-        return HttpResponse(status = 204)
+        request.session['modules'] = modules
+        return HttpResponse(json.dumps(modules), content_type="application/json")
+    except Exception as e:
+        print(f"Error: {e}")
+        return HttpResponse(status=204)
 
 
 def module_status(request, pk):
-    module = get_object_or_404(ModuleConfig, pk = pk)
-    #print(module)
-    #status = Unregister_Module.objects.get(id = module).status if module else None
+    module = get_object_or_404(ModuleConfig, pk=pk)
 
     status = []
 
@@ -2349,19 +2750,22 @@ def module_status(request, pk):
         sock_udp.sendto(send_byte, (UDPHOST, UDPPORT))         
         recvdata = module_data(sock_udp)
         
+
         for i in range(len(recvdata)):
             uid_range = recvdata[i][4:20] if module.address else recvdata[i][6:22]
             module_id = ''.join(list(reversed([x.zfill(2) for x in [format(x,'x') for x in list(uid_range)]]))).upper()
             if module.module_id == module_id:
                 online_status = int(recvdata[i][48]) if module.address else int(recvdata[i][50])
                 status.append(online_status)
+                module.status = online_status
+                module.save()
             else:
                 pass
         sock_udp.close()
-    except:
-        return HttpResponse(status = 204)
+    except Exception as e:
+        return HttpResponse(status=204)
 
-    return HttpResponse(json.dumps(status[0]), content_type = "application/json")
+    return HttpResponse(json.dumps(status[0]), content_type="application/json")
 
 
 def module_details(request, pk):
@@ -2387,7 +2791,7 @@ def update_module(request):
             i.update({'status':m.status, 'bom_rev': m.bom_rev, 'test_date':m.test_date, 'serial_no':m.serial_no, 'model_no':m.model_no})
         #print(modules)
         unregister_modules = list(ModuleConfig.objects.exclude(module_id__in = modules_id).exclude(module_id = '').values())
-        ModuleConfig.objects.filter(address__range = [129, 135]).update(status = 0, module_id = '', is_isolate = 0, description = '', bom_rev = '', test_date = '', serial_no = '', model_no = '')
+        ModuleConfig.objects.filter(address__range = [129, 143]).update(status = 0, module_id = '', is_isolate = 0, description = '', bom_rev = '', test_date = '', serial_no = '', model_no = '')
         ModuleConfig.objects.filter(address = 0).delete()
         for i in modules:
             #ModuleConfig.objects.filter(id = i['id']).update(status=i['status'], module_id=i['module_id'], is_isolate=i['is_isolate'], bom_rev=i['bom_rev'], test_date=i['test_date'], serial_no=i['serial_no'], model_no=i['model_no'])
@@ -2706,7 +3110,7 @@ def update_r385(request):
     updateR385 = request.POST.getlist('updateR385[]')    
     rdr_no = int(updateR385[1])
     setting_value = 0
-    function_number = 0;
+    function_number = 0
     setting_flag = int(updateR385[5])
     
     if setting_flag == 1:
@@ -2733,8 +3137,8 @@ def update_r385(request):
         R385Function.objects.filter(device_zone = rdr_no, fn_number = function_number).update(fn_data = updateR385[2], fn_color = updateR385[4])   
     else:
         return HttpResponse(status = 204)
-        
-    send_byte = [0x80, 0x0B, 0x78, 0x55, 0x53, rdr_no, setting_flag, setting_value, function_number]               
+    device_zone_high_byte, device_zone_low_byte = split_high_low_byte(rdr_no)      
+    send_byte = [0x80, 0x0B, 0x78, 0x55, 0x53, device_zone_high_byte, device_zone_low_byte, setting_flag, setting_value, function_number]
     send_byte = calc_checksum(send_byte)
     send_byte = bytearray(send_byte)
    
@@ -2904,7 +3308,7 @@ def export_reader_config(request):
                 rdr_dict =  {'id':i,'name':devicereader.name,'reader_status':reader_status,'reader_mode':reader_mode,'device_zone':i,'reader_isolate':reader_isolate, 'is_active':devicereader.is_active}
                 
                 # 2.1: get details of reader
-                send_byte_2 = [0x80, 0x08, 0x78, 0x45, 0x52, i] #Edit Reader
+                send_byte_2 = [0x80, 0x09, 0x78, 0x45, 0x52, i] #Edit Reader
                 send_byte_2 = calc_checksum(send_byte_2)
                 send_byte_2 = bytearray(send_byte_2)
                 
@@ -3082,11 +3486,10 @@ def handle_reader_config(hardware_type, file):
                     
                     # 2. update config
                     apbresettime = data['value21']
-                    apbresettime_lsb = apbresettime & 0xFF
-                    apbresettime >>= 8
-                    apbresettime_msb = apbresettime & 0xFF
+                    apbresettime_msb, apbresettime_lsb = split_high_low_byte(apbresettime)
+                    device_zone_high_byte, device_zone_low_byte = split_high_low_byte(data['id'])
                     
-                    send_byte = [0x80, 0x1C, 0x78, 0x55, 0x52, data['id'], data['value3'], data['value4'], data['value5'], 
+                    send_byte = [0x80, 0x1D, 0x78, 0x55, 0x52, device_zone_high_byte, device_zone_low_byte, data['value3'], data['value4'], data['value5'], 
                     data['value6'], data['value7'], data['value8'], data['value9'], data['value10'],data['value11'],
                     data['value12'], data['value13'], data['value14'], data['value15'], data['value16'], 0,
                     data['value18'], data['value19'], data['value20'], apbresettime_msb, apbresettime_lsb]
@@ -3115,7 +3518,7 @@ def handle_reader_config(hardware_type, file):
                     vip_eventact = data['value36'], management_eventact = data['value37'], dotl_eventact = data['value38'], 
                     door_force_eventact = data['value39'], dotl_restore_eventact = data['value40'], 
                     force_open_restore_eventact = data['value41'])
-                    send_byte = [0x80, 0x10, 0x78, 0x55, 0x49, data['id'],
+                    send_byte = [0x80, 0x11, 0x78, 0x55, 0x49, device_zone_high_byte, device_zone_low_byte,
                     data['value3'] if data['value3'] else 0,
                     data['value6'] if data['value6'] else 0,
                     data['value7'] if 'DisarmSchID' in locals() else 0, 0, 0, 0, 0, 0]
@@ -3202,7 +3605,8 @@ def export_input_config(request):
             # 2.1: get details of input
             device_data = {}
             dev_no = int(i)
-            send_byte = [0x80, 0x08, 0x78, 0x45, 0x49, dev_no] #Edit Input
+            device_zone_high_byte, device_zone_low_byte = split_high_low_byte(dev_no)
+            send_byte = [0x80, 0x09, 0x78, 0x45, 0x49, device_zone_high_byte, device_zone_low_byte] #Edit Input
             send_byte = calc_checksum(send_byte)
             send_byte = bytearray(send_byte)
             
@@ -3282,8 +3686,9 @@ def handle_input_config(hardware_type, file):
                     #controller_log(request, input_obj)
                     #print(data['name'])
                     
-                    # 2. update config 
-                    send_byte = [0x80, 0x10, 0x78, 0x55, 0x49, data['id'], data['value3'],
+                    # 2. update config
+                    device_zone_high_byte, device_zone_low_byte = split_high_low_byte(data['id'])
+                    send_byte = [0x80, 0x11, 0x78, 0x55, 0x49, device_zone_high_byte, device_zone_low_byte, data['value3'],
                     data['value4'], data['value5'], data['value6'], data['value7'], data['value8'], data['value9'], data['value10']]
                     
                     #print(send_byte)
@@ -3297,7 +3702,7 @@ def handle_input_config(hardware_type, file):
                     
                     #update eventact
                     DeviceInputs.objects.filter(device_zone = data['id']).update(alarm_eventact = data['value8'], restore_eventact = data['value9'], fault_eventact = data['value10'])
-                    send_byte = [0x80, 0x10, 0x78, 0x55, 0x49, data['id'],
+                    send_byte = [0x80, 0x11, 0x78, 0x55, 0x49, device_zone_high_byte, device_zone_low_byte,
                     data['value3'] if data['value3'] else 0,
                     data['value4'] if data['value4'] else 0,
                     data['value5'] if 'DisarmSchID' in locals() else 0,
@@ -3305,7 +3710,7 @@ def handle_input_config(hardware_type, file):
                     data['value7'] if data['value7'] else 0, 
                     data['value8'] if data['value8'] else 0,
                     data['value9'] if data['value9'] else 0,
-                    data['value10'] if data['value10'] else 0] 
+                    data['value10'] if data['value10'] else 0]
                     
                     send_byte = calc_checksum(send_byte)
                     send_byte = bytearray(send_byte)
@@ -3371,7 +3776,8 @@ def export_output_config(request):
             # 2.1: get details of outpuy
             device_data = {}
             dev_no = int(i)
-            send_byte = [0x80, 0x08, 0x78, 0x45, 0x4F, dev_no] #Edit Status
+            device_zone_high_byte, device_zone_low_byte = split_high_low_byte(dev_no)
+            send_byte = [0x80, 0x09, 0x78, 0x45, 0x4F, device_zone_high_byte, device_zone_low_byte] #Edit Status
             send_byte = calc_checksum(send_byte)
             send_byte = bytearray(send_byte)
             
@@ -3445,9 +3851,10 @@ def handle_output_config(hardware_type, file):
                     #controller_log(request, output_obj)
                     #print(data['name'])
                     
-                    # 2. update config 
-                    send_byte = [0x80, 0x0D, 0x78, 0x55, 0x4F, data['id'], data['value3'],
-                    data['value4'], data['value7'], data['value5'], data['value6']]                    
+                    # 2. update config
+                    device_zone_high_byte, device_zone_low_byte = split_high_low_byte(data['id'])
+                    send_byte = [0x80, 0x0E, 0x78, 0x55, 0x4F, device_zone_high_byte, device_zone_low_byte, data['value3'],
+                    data['value4'], data['value7'], data['value5'], data['value6']]
                     
                     #print(send_byte)
                     send_byte = calc_checksum(send_byte)
@@ -3511,7 +3918,7 @@ def handle_module_config(file):
             return HttpResponse(status = 204)
         else:
             unregister_modules = list(ModuleConfig.objects.exclude(module_id__in = modules_id).exclude(module_id = '').values())
-            ModuleConfig.objects.filter(address__range = [129, 135]).update(status = 0, module_id = '', is_isolate = 0, description = '', bom_rev = '', test_date = '', serial_no = '', model_no = '')
+            ModuleConfig.objects.filter(address__range = [129, 143]).update(status = 0, module_id = '', is_isolate = 0, description = '', bom_rev = '', test_date = '', serial_no = '', model_no = '')
             ModuleConfig.objects.filter(address = 0).delete()
             
             #print(modules)

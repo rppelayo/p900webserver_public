@@ -1,3 +1,8 @@
+## Version v3.0.23test20240828
+
+1. V5 board support, 15 slave modules, 448 inputs, 352 outputs, 128 readers
+2. Modified the webserver communication protocol to expand the number of slave modules, readers, inputs, and outputs
+
 ## Version v1.0.23
 
 1. Fixed "reboot" button 

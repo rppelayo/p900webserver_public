@@ -42,8 +42,7 @@
 					    {% for a in event %}
                         <tr>
                             <td style="display:none;">{{ a.id }}</td>
-                            <td><span class="iconBox" id="iconbox_1" style="background-color:{% event_backcolor a.devicetype a.eventid %}; color:{% event_iconcolor a.devicetype a.eventid %}"><i id="icon_1" style="font-size:20pt" class="fa {% event_iconname a.devicetype a.eventid %}"></i></span></td>
-                            <!--td>{{ a.event_time|date:"Y-m-d " }}{{ a.event_time|date:"H:i:s" }}</td-->
+                            <td><span class="iconBox" id="iconbox_1" style="background-color:{% event_backcolor a.devicetype a.eventid a.deviceid %}; color:{% event_iconcolor a.devicetype a.eventid a.deviceid %}"><i id="icon_1" style="font-size:20pt" class="fa {% event_iconname a.devicetype a.eventid a.deviceid %}"></i></span></td>
                             <td>{{ a.event_time }}</td>
                             <td>{% device_tag a.deviceid a.devicetype %}</td>
                             <td>{% event_message a.devicetype a.eventid a.deviceid %}</td>
@@ -97,36 +96,58 @@
 </style>
 <script type="text/javascript">
     jQuery(document).ready(function () {
-        setInterval(function () { eventupdate() }, 1000);
+        var updateInterval = 10000;
+        var maxInterval = 10000;
+        var minInterval = 1000;
+        var noEventCounter = 0;
+
+        function adjustInterval() {
+            if (noEventCounter >= 3 && updateInterval < maxInterval) {
+                updateInterval += 1000;
+            } else if (updateInterval > minInterval) {
+                updateInterval = minInterval;
+            }
+        }
+
+        function eventupdate() {
+            var eventdataFunc = null;
+            debugger;
+            var getURL = "/monitoring/event_update/";
+
+            eventdataFunc = $.ajax({
+                url: getURL,
+                type: 'GET',
+                dataType: 'json'
+            });
+
+            eventdataFunc.then(function (data, textStatus, jqXHR) {
+                if (jqXHR.status !== 200) {
+                    noEventCounter++;
+                    adjustInterval();
+                    return;
+                }
+
+                noEventCounter = 0;
+                adjustInterval();
+
+                var $tableBody = $('#event_table').find("tbody"),
+                    $trLast = $tableBody.find("tr:first"),
+                    $trNew = $trLast.clone();
+                $trNew.find('td:eq(1)').html('<span class="iconBox" id="iconbox_1" style="background-color:' + data.backcolor + '; color:' + data.color + '"><i id="icon_1" style="font-size:20pt" class="fa ' + data.icon + '"></i></span>');
+                $trNew.find('td:eq(2)').html(data.datevalue);
+                $trNew.find('td:eq(3)').html(data.device_tag);
+                $trNew.find('td:eq(4)').html(data.event_message);
+                $trNew.find('td:eq(5)').html(data.cardid);
+                $tableBody.find('tr:gt(0):last').remove();
+                $trLast.before($trNew);
+            });
+
+            clearInterval(intervalId);
+            intervalId = setInterval(eventupdate, updateInterval);
+        }
+
+        var intervalId = setInterval(eventupdate, updateInterval);
     });
-    
-    function eventupdate()
-	{
-    	var eventdataFunc = null;
-    	debugger
-    	getURL = "/monitoring/event_update/";
-    	eventdataFunc =
-              $.ajax({
-                  url: getURL,
-                  type: 'GET',
-                  dataType: 'json'
-        });      
-    	eventdataFunc.then(function (data, textStatus, jqXHR)
-    	{    		
-    		if(jqXHR.status !== 200) {
-    			return;
-    		}   			
-			var $tableBody = $('#event_table').find("tbody"),
-        	$trLast = $tableBody.find("tr:first"),
-        	$trNew = $trLast.clone();
-			$trNew.find('td:eq(1)').html('<span class="iconBox" id="iconbox_1" style="background-color:' + data.backcolor + '; color:' + data.color + '"><i id="icon_1" style="font-size:20pt" class="fa ' + data.icon + '"></i></span>');
-			$trNew.find('td:eq(2)').html(data.datevalue);
-			$trNew.find('td:eq(3)').html(data.device_tag); 
-			$trNew.find('td:eq(4)').html(data.event_message); 
-			$trNew.find('td:eq(5)').html(data.cardid); 			
-			$tableBody.find('tr:gt(0):last').remove();
-    		$trLast.before($trNew);
-    	});
-	}
 </script>
+
 {% endblock %}

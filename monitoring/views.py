@@ -25,44 +25,18 @@ import os
 import itertools
 import threading
 
-#from twisted.internet import task, reactor
-#timeout = 3.0
-
 
 MAX_EVENT = 50000
 MAX_DISPLAYEVENT = 50
 latest_eventid = 0
-#event_type = list(EventType.objects.all())
 dev_event_type = EventType.objects.all().values()
 latest_event = []
 
 latest_alarmid = 0
 
-UDPHOST = 'localhost';
-UDPPORT = 50001;
+UDPHOST = 'localhost'
+UDPPORT = 50001
 
-# NTP server 
-#def getNTPTime(host = "asia.pool.ntp.org"):
-#    port = 123
-#    buf = 1024
-#    address = (host,port)
-#    msg = '\x1b' + 47 * '\0'
-
-    # reference time (in seconds since 1900-01-01 00:00:00)
-#    TIME1970 = 2208988800 #2208988800L # 1970-01-01 00:00:00
-
-    # connect to server
-#    client = socket.socket(socket.AF_INET, socket.SOCK_DGRAM) 
-#    print('MSG: ')
-#    print(msg)
-#    print('ADDRESS: ')
-#    print(address)
-#    client.sendto(msg.encode(), address)
-#    msg, address = client.recvfrom( buf )
-
-#    t = struct.unpack( "!12I", msg )[10]
-#    t -= TIME1970
-#    return time.ctime(t).replace("  "," ")
 
 
 #region Floorplan
@@ -99,101 +73,10 @@ def konva_test(request, pk = None):
         #"floorplan": floorplan,
     }
     return render(request, "floorplan/konva_test.html", context)
-
-
-#def dev_prop(request):
-#    type = request.GET.get("devicetype")
-#    deviceid = request.GET.get("deviceid")
-#    devicestatus = request.GET.get("status")
-    #print(devicestatus)
-#    try:
-#        sock_udp = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
-#    except socket.error:
-#        print('Failed to create socket')
-#        return HttpResponse(status = 204)
-
-#    if type == "Reader":
-#        device = DeviceReaders.objects.get(pk = deviceid)
-        #status = device.get_reader_status_display()
-#        type_id = [1, 5]
-#        send_byte = [0x80, 0x07, 0x78, 0x53, 0x52] #Reader Status
-#    elif type == "Input":
-#        device = DeviceInputs.objects.get(pk = deviceid)
-        #status = device.get_input_status_display()
-#        type_id = [2]
-#        send_byte = [0x80, 0x07, 0x78, 0x53, 0x49] #Input Status
-#    else:
-#        device = DeviceOutputs.objects.get(pk = deviceid)
-        #status = device.get_output_status_display()
-#        type_id = [3]
-#        send_byte = [0x80, 0x07, 0x78, 0x53, 0x4F] #Output Status
-#    send_byte = calc_checksum(send_byte)
-#    send_byte = bytearray(send_byte)
-    
-#    try : 
-#        sock_udp.sendto(send_byte, (UDPHOST, UDPPORT))
-#        recvdata = recv_timeout(sock_udp)
-#        status = int.from_bytes(recvdata[(4+int(deviceid)):(4+int(deviceid))+1], 'big', signed=False)            
-#        if type == "Reader":
-#            device_mode = status & 0x07
-#            device_status = status & 0x78 
-#        elif type == "Input":
-#            device_status = status & 0x2f 
-#            if status & 0x40:
-#                device_mode = 1  #'ARM'
-#            else:
-#                device_mode = 0  #'DISARM'
-#        else:
-#            if status & 0x40:
-#                device_status = 1  #"Activated"
-#            else:
-#                device_status = 0  #"Deactivated"
-#            device_mode = status & 0x2f
-        
-#    except:
-#        print("error")
-#        pass
-#    try:
-#        event = Event.objects.filter(devicetype__in = type_id, deviceid = device.device_zone).last()
-#    except:
-#        event = None
-
-#    img_path = "/media/icons/" + type + "/" + type + "-G.png"
-    #device_status = device_status
-    #device_mode = device_mode
-#    context = {
-#        "type": type,
-#        "device": device,
-#        "status": device_status,
-#        "mode": device_mode,
-#        "event": event,
-#        "img_path": img_path,
-#    }
-#    return render(request, "floorplan/dev_prop.html", context)
-
-
-#@permission_required('monitoring.change_floorplans', raise_exception = True)
-#def floorplan_design(request, pk = None):
-#    title = "Edit Mode"
-#    floorplan_id = FloorPlans.objects.order_by('id').values_list('id', flat = True)
-#    if pk:
-#        floorplan = get_object_or_404(FloorPlans, pk = pk)
-#    else:
-#        try:
-#            floorplan = FloorPlans.objects.first()
-#        except:
-#            floorplan = None
-#    context = {
-#        "title": title,
-#        "floorplan_id": floorplan_id,
-#        "floorplan": floorplan,
-#    }
-#    return render(request, "floorplan/floorplan_design.html", context)
-
 #endregion
 
-#region Floorplan Design
 
+#region Floorplan Design
 @permission_required('monitoring.add_floorplans', raise_exception = True)
 def new_floorplan(request):
     title = "New Floor Plan"
@@ -201,7 +84,6 @@ def new_floorplan(request):
     if form.is_valid():
         new_obj = form.save()
         log_addition(request, form, new_obj)
-        #print(FloorPlans.objects.get(name = form.cleaned_data['name']).id)
         return redirect("monitoring:floorplan_design", pk = FloorPlans.objects.get(name = form.cleaned_data['name']).id)
     context = {
         "title": title,
@@ -219,7 +101,6 @@ def edit_floorplan(request, pk):
     if form.is_valid():
         new_obj = form.save()
         log_change(request, form, old_obj, new_obj)
-        #print(FloorPlans.objects.get(name = form.cleaned_data['name']).id)
         return redirect("monitoring:floorplan_design", pk = FloorPlans.objects.get(name = form.cleaned_data['name']).id)
     context = {
         "floorplan": floorplan,
@@ -227,15 +108,6 @@ def edit_floorplan(request, pk):
         "form": form
     }
     return render(request, "floorplan/floorplan_form.html", context)
-
-
-@permission_required('monitoring.delete_floorplans', raise_exception = True)
-#def del_floorplan(request, pk):
-#    floorplan = get_object_or_404(FloorPlans, pk = pk)
-#    floorplan.img_path.delete()
-#    floorplan.delete()
-#    log_deletion(request, floorplan)
-#    return redirect("monitoring:floorplan_design")
     
 
 @permission_required('monitoring.change_floorplans', raise_exception = True)
@@ -245,12 +117,10 @@ def new_floorplan_dev(request):
     try:
         sock_udp = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
     except socket.error:
-        print('Failed to create socket')
         return HttpResponse(status = 204)
     
     if form.is_valid():
         dev_data = form.cleaned_data
-        #print(dev_data)
         floorplan = FloorPlans.objects.get(pk = dev_data['floorplan_id'])
         dev_data['key'] = dev_data['type'] + ":" + str(dev_data['deviceid'])
         dev_data['size'] = "32 32"
@@ -280,7 +150,6 @@ def new_floorplan_dev(request):
         unused_data = ('rd', 'input', 'output', 'loc_x', 'loc_y', 'floorplan_id')
         for k in unused_data:
             dev_data.pop(k, None)
-        #print(dev_data)
         floorplan.coordinates['nodeDataArray'].append(dev_data)
         new_obj = floorplan.save()
         log_change(request, form, None, new_obj)
@@ -296,19 +165,18 @@ def new_floorplan_dev(request):
 @permission_required('monitoring.change_floorplans', raise_exception = True)
 def update_device(request, pk):
     coordinates = json.loads(request.POST.get('coordinates'))
-    #print(coordinates)
     new_obj = FloorPlans.objects.filter(pk = pk).update(coordinates = coordinates)
     log_change(request, None, None, new_obj)
     return HttpResponse(status = 204)
-
 #endregion
 
-#endregion
 
 
 def recv_timeout(the_socket,timeout=2):
     the_socket.setblocking(0)
-    total_data=[];recvdata='';begin=time.time()
+    total_data=[]
+    recvdata=''
+    begin=time.time()
     while 1:
         #if you got some data, then break after wait sec
         if total_data and time.time()-begin>timeout:
@@ -335,25 +203,31 @@ def recv_timeout(the_socket,timeout=2):
     cal_checksum_two =  data & 0x7f     
     checksum_two = int.from_bytes(recvdata[(total_len-1):(total_len-1)+1], 'big', signed=False)
     if cal_checksum_one == checksum_one and cal_checksum_two == checksum_two:
-#         print("Sucess")
         return recvdata
     else:
         return ''
+
+
+def split_device_zone(device_zone):
+    """
+    Splits the device zone into high and low bytes.
     
+    Parameters:
+    device_zone (int): The input value representing the device zone.
+    
+    Returns:
+    tuple: A tuple containing the high byte (bits 13-7) and the low byte (bits 6-0).
+    """
+    high_byte = (device_zone >> 7) & 0xFF
+    low_byte = device_zone & 0x7F
+    return high_byte, low_byte
+
 
 def calc_checksum(list_data):   
-#     total= 0; 
-#     string = string.decode("hex")
-#     for i in range(len(string)) :
-#         total = total + ord(string[i])
-#          
-#     checksum = hex((total >> 7) & 0x7f )[2:].zfill(2) + hex(total & 0x7f)[2:].zfill(2)
     total = sum(list_data) 
-    #print(total)
     list_data.extend([(total >> 7) & 0x7f, total & 0x7f, 0x73, 0x7c])  
     list_data.insert(0, 0xf5)
     list_data.insert(0, 0xfa)    
-    #print(list_data)
     return list_data
 
 
@@ -374,7 +248,6 @@ def event_view(request):
     try:
         sock_udp = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
     except socket.error:
-        print('Failed to create socket')
         return HttpResponse(status = 204)
     
     send_byte = [0x80, 0x07, 0x78, 0x21, 0x00]
@@ -383,7 +256,6 @@ def event_view(request):
     
     try:        
         sock_udp.sendto(send_byte, (UDPHOST, UDPPORT))
-        #print('Socket Error')
         recvdata = recv_timeout(sock_udp)
         command = recvdata[3]
         subcommand = recvdata[4]
@@ -399,10 +271,7 @@ def event_view(request):
                 else:  
                     event = Event.objects.filter(id__range = (1, record_event))[::-1]              
                     event_ext = Event.objects.order_by('-id')[:(MAX_DISPLAYEVENT-record_event)]
-#                     event = chain(event_lst,event_ext) 
                     event.extend(event_ext)
-#                     print(record_event)
-#                     print(total_event) 
             else:    
                 event = Event.objects.order_by('-id')[:MAX_DISPLAYEVENT] 
             paginator = Paginator(event, 20)
@@ -434,50 +303,30 @@ def event_view(request):
             }
         sock_udp.close()
         return render(request, "event/index.html", context)
-    
     except:          
         sock_udp.close()
         return HttpResponse(status = 204)
-
-#@permission_required('monitoring.view_event', raise_exception = True)
-#def event_json(request):
-#    events = Event.objects.all().order_by('-eventkey')[:10]
-#    print(events[0].eventkey)
-#    events_list = []
-#    for event in events:
-#        eventkey = event.eventkey
-#        date = event_tags.event_dt(event.date, event.month, event.year, event.hour, event.min, event.sec)
-#        event_message = event_tags.event_message(event.devicetype, event.id, event.cardid)
-#        device_tag = event_tags.device_tag(event.deviceidmsb, event.deviceidlsb, event.devicetype)
-#        cardid = event_tags.cardholder_name(event.cardid)
-#        json_event = {'eventkey':eventkey, 'date':date, 'event_message':event_message, 'device_tag': device_tag, 'cardid':cardid}
-#        events_list.append(json_event)
-#    event_data = {}
-#    event_data['aaData'] = events_list
-#    return JsonResponse(event_data, safe=False)
 
 
 def event_update(request):
     global latest_eventid   
     try:
         sock_udp = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
-    except socket.error:
-        print('Failed to create socket')
-        return HttpResponse(status = 204)
+    except socket.error as e:
+        return HttpResponse(status=204)
     
     send_byte = [0x80, 0x07, 0x78, 0x21, 0x00]
     send_byte = calc_checksum(send_byte)
-    #print(send_byte)
     send_byte = bytearray(send_byte)
-    #print(send_byte)
    
-    try :          
+    try:          
         sock_udp.sendto(send_byte, (UDPHOST, UDPPORT))
         recvdata = recv_timeout(sock_udp)
         command = recvdata[3]
         subcommand = recvdata[4]
         if command != 33 or subcommand != 1:
-            return HttpResponse(status = 204)
+            return HttpResponse(status=204)
+        
         record_event = int.from_bytes(recvdata[5:5+4], 'big', signed=False)
         
         if record_event != latest_eventid or latest_eventid == 0:
@@ -487,28 +336,27 @@ def event_update(request):
                 latest_eventid += 1
                 if latest_eventid > MAX_EVENT:
                     latest_eventid = 1
-#             print(latest_eventid)    
+            
             event = Event.objects.get(pk=latest_eventid)
-           
-            eventkey = event.id
-            datevalue = str(event.event_time)
-            datevalue = datevalue[0:19]            
-            event_message = event_tags.event_message(event.devicetype, event.eventid, event.deviceid)
-            device_tag = event_tags.device_tag(event.deviceid, event.devicetype)
-            cardid = event_tags.cardholder_name(event.cardid)
-            backcolor = event_tags.event_backcolor(event.devicetype, event.eventid)
-            color = event_tags.event_iconcolor(event.devicetype, event.eventid)
-            icon = event_tags.event_iconname(event.devicetype, event.eventid)
-#             event_data = [{'eventkey':eventkey}, {'datevalue':datevalue},{'event_message':event_message}, {'device_tag': device_tag}, {'cardid':cardid}]
-            event_data = {'eventkey':eventkey, 'datevalue':datevalue,'event_message':event_message, 'device_tag': device_tag, 'cardid':cardid, 'backcolor':backcolor, 'color':color, 'icon':icon}
+            
+            event_data = {
+                'eventkey': event.id,
+                'datevalue': str(event.event_time)[0:19],
+                'event_message': event_tags.event_message(event.devicetype, event.eventid, event.deviceid),
+                'device_tag': event_tags.device_tag(event.deviceid, event.devicetype),
+                'cardid': event_tags.cardholder_name(event.cardid),
+                'backcolor': event_tags.event_backcolor(event.devicetype, event.eventid, event.deviceid),
+                'color': event_tags.event_iconcolor(event.devicetype, event.eventid, event.deviceid),
+                'icon': event_tags.event_iconname(event.devicetype, event.eventid, event.deviceid),
+            }
             sock_udp.close()
             return HttpResponse(json.dumps(event_data), content_type='application/json')
         else:
             sock_udp.close()
-            return HttpResponse(status = 204)
-    except: 
+            return HttpResponse(status=204)
+    except Exception as e:
         sock_udp.close()
-        return HttpResponse(status = 204)
+        return HttpResponse(status=204)
 
 #endregion
 
@@ -539,20 +387,13 @@ alert_dict['2C'] = '1C'    # Remote Button
 # Alert index page
 def alert_view(request):
     global latest_alarmid
-    #print(os.path.expanduser("~"))
     is_refresh = request.POST.get('is_refresh')
     alarms = Alarm.objects.exclude(id = 0)
     if alarms:
         latest_alarmid = alarms.last().id
-    #print('alert_view')
-    #print(latest_alarmid)
     alerts = []
     for e in alarms:
         #alerts.append({'id':e.id, 'event_code':e.event_code, 'event_time':e.event_time, 'deviceid':e.deviceid, 'devicetype':e.devicetype, 'ack':e.is_acknowledge, 'reset':e.is_restore})
-        #print(e.event_time)
-        #print(datetime.strftime(timezone.localtime(e.event_time), '%Y-%m-%d %H:%M:%S'))
-        #print(str(e.event_time)[0:19])
-        #print('DATE')
         alerts.append({'id':e.id,
                        'event_code':e.event_code,
                        #'datevalue':datetime.strftime(timezone.localtime(e.event_time), '%Y-%m-%d %H:%M:%S'),
@@ -574,7 +415,6 @@ def alert_view(request):
 
 
 def acknowledge_alert(request):
-    #print(request.POST.get('id'))
     Alarm.objects.filter(id = request.POST.get('id')).update(is_acknowledge = True)
     return HttpResponse(status = 204)
 
@@ -599,50 +439,6 @@ def reset_all(request):
     return HttpResponse(json.dumps(reset_ids), content_type = 'application/json')
 
 
-#def alert_update(request):
-#    first_alarm = Alarm.objects.filter(id = 0)
-#    event_codes = Alarm.objects.values_list('event_code', flat = True)
-#    try:
-#        #if first_alarm[0].event_id:    # Check if there is any event having id or datetime greater than first alarm object's event_id or event_time
-#        #    events = Event.objects.filter(id__gt = first_alarm[0].event_id)
-#        #else:
-        
-#        events = Event.objects.filter(event_time__gt = first_alarm[0].event_time)
-        
-#        if events:    # If there is any event found, update the last event id and datetime to first alarm object for the next checking
-#            #print(events)
-#            event_list = []
-#            last_e = events.last()
-#            #tz = timezone.get_current_timezone()
-#            #first_alarm.update(event_id = last_e.id, event_time = tz.normalize(last_e.event_time.astimezone(tz)))
-#            first_alarm.update(event_id = last_e.id, event_time = timezone.localtime(last_e.event_time))
-#            for e in events:
-#                if e.eventid in list(alert_dict.keys()) and event_tags.event_type(e.devicetype, e.eventid).event_category_id_id == 5:    # If it's a RESTORE event in alert_dict
-#                    Alarm.objects.filter(event_code = alert_dict[e.eventid], deviceid = e.deviceid, devicetype = e.devicetype).update(is_restore = True)
-#                elif e.eventid in list(alert_dict.values())+['03', '0F'] and event_tags.event_type(e.devicetype, e.eventid).system_alarm:    # If it's a ALARM event in alert_dict
-#                    if e.eventid in ['03', '0F']:
-#                        restore_status = True
-#                    else:
-#                        restore_status = False
-#                    obj, created = Alarm.objects.update_or_create(event_code = e.eventid, deviceid = e.deviceid, devicetype = e.devicetype, defaults = {'event_id': e.id, 'event_time': e.event_time, 'is_acknowledge': False, 'is_restore': restore_status})
-#                    #if created:
-#                    event_obj = {'id':obj.id, 
-#                                 'event_code': obj.event_code,
-#                                 'datevalue':str(timezone.localtime(obj.event_time))[0:19],
-#                                 'event_msg':event_tags.event_message(obj.devicetype, obj.event_code, obj.deviceid), 
-#                                 'device': event_tags.device_tag(obj.deviceid, obj.devicetype), 
-#                                 'backcolor':event_tags.event_backcolor(obj.devicetype, obj.event_code), 
-#                                 'color':event_tags.event_iconcolor(obj.devicetype, obj.event_code), 
-#                                 'icon':event_tags.event_iconname(obj.devicetype, obj.event_code), 
-#                                 'ack': obj.is_acknowledge}
-#                    event_list.append(event_obj)
-#            return HttpResponse(json.dumps(event_list), content_type = "application/json")
-#        return HttpResponse(status = 204)
-#    except:
-#        print('Alarm with "0" id doesn\'t exist!')
-#        return HttpResponse(status = 204)
-
-
 def scheduler_alert_update():
     try:
         first_alarm = Alarm.objects.filter(id = 0)
@@ -659,7 +455,6 @@ def scheduler_alert_update():
                         restore_status = True
                     else:
                         restore_status = False
-                    #obj, created = Alarm.objects.update_or_create(event_code = e.eventid, deviceid = e.deviceid, devicetype = e.devicetype, defaults = {'event_id': e.id, 'event_time': e.event_time, 'is_acknowledge': False, 'is_restore': restore_status})
                     
                     #previously, system store multiple alarm for each device, now only one alarm record per device
                     old_obj = Alarm.objects.filter(deviceid = e.deviceid, devicetype = e.devicetype)
@@ -671,19 +466,13 @@ def scheduler_alert_update():
                     first_alarm.update(event_id = e.id, event_time = timezone.localtime(e.event_time))
                     break      
     except Exception as e:
-        print('Exception for scheduler::::')
-        print(e)
-        #print('Alarm with "0" id doesn\'t exist!')
         pass
 
 def alert_update(request):  
     global latest_alarmid
     try : 
-        print('ALERT UPDATE')
-        print(latest_alarmid)
         event_list = []
         alarms = Alarm.objects.filter(id__gt = latest_alarmid)
-        print(alarms)
         if alarms:
             latest_alarmid = alarms.last().id
             for obj in alarms:
@@ -705,8 +494,6 @@ def alert_update(request):
         else:
             return HttpResponse(status = 204)
     except Exception as e:
-        print('ALERT UPDATE ERROR:')
-        print(e)
         return HttpResponse(status = 204)
         
 #endregion
@@ -729,24 +516,27 @@ def dashboard_view(request):
             if line.strip():
                 words = line.split()
                 try:
-                    if words[1] == 'eth0':
-                        device = 1
-                    if words[1] == 'eth1':
+                    if words[1] == 'bond0':
                         device = 2
-                    if device == 1:  
+                    else:
+                        device = 1
+                    if device == 2:  
+                        if words[0] == 'address':
+                            eth0addr = words[1]
+                            eth1addr = words[1]
+                        elif words[0] == 'netmask':
+                            eth0mask = words[1]
+                            eth1mask = words[1]
+                        elif words[0] == 'gateway':
+                            eth0gw = words[1]
+                            eth1gw = words[1]
+                    else:  
                         if words[0] == 'address':     
-                            eth0addr = words[1];
+                            eth0addr = words[1]
                         elif words[0] == 'netmask': 
-                            eth0mask = words[1];
+                            eth0mask = words[1]
                         elif words[0] == 'gateway': 
-                            eth0gw = words[1];
-                    elif device == 2:  
-                        if words[0] == 'address':     
-                            eth1addr = words[1];
-                        elif words[0] == 'netmask': 
-                            eth1mask = words[1];
-                        elif words[0] == 'gateway': 
-                            eth1gw = words[1];  
+                            eth0gw = words[1]
                 except ValueError:
                     pass
     try:
@@ -766,7 +556,6 @@ def dashboard_view(request):
     dipswitchinfo = {}
     #totalNoOfCards = CardholderCard.objects.aggregate(Max('id'))['id__max']
     totalNoOfCards = CardholderCard.objects.count()
-    #print(totalNoOfCards)
     try:
         sock_udp = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)          
         update_no = 1
@@ -781,13 +570,6 @@ def dashboard_view(request):
             subcommand = chr(recvdata[4])
             if command != 'D' or subcommand != 'U':
                 return HttpResponse(status = 204)
-#             totalNoOfCards = int.from_bytes(recvdata[5:5+4], 'big', signed=False)
-#             eventRecordPtr = int.from_bytes(recvdata[9:9+4], 'big', signed=False)
-#             eventSendPtr = int.from_bytes(recvdata[13:13+4], 'big', signed=False)
-#             if eventSendPtr > eventRecordPtr:
-#                 eventbalance = (MAX_EVENT - eventSendPtr)+eventRecordPtr
-#             else:
-#                 eventbalance = eventRecordPtr - eventSendPtr
             eventbalance = int.from_bytes(recvdata[13:13+4], 'big', signed=False)
             temp_flag = int.from_bytes(recvdata[17:17+1], 'big', signed=False)
             if temp_flag:
@@ -819,27 +601,13 @@ def dashboard_view(request):
             sock_udp.close()
     
     except socket.error:
-        print('Failed to create socket')    
+        pass
     
     context={'dipswitchinfo' : dipswitchinfo,'versioninfo': versioninfo,'eth0data' : eth0data,'databaseinfo':databaseinfo}
     return render(request, "dashboard/index.html", context)
 
 
 def dashinput_view(request):
-#    max_event = Event.objects.aggregate(Max('id'))['id__max']
-#    max_cardid = CardholderCard.objects.aggregate(Max('id'))['id__max']
-#    if not max_cardid:
-#        max_cardid = 0
-#    if not max_event:
-#        max_event = 0
-##     event_per = 100.0 * max_event / 300000
-##     cardid_per = 100.0 * max_cardid / 300000
-##     space_per = 100.0 -(event_per + cardid_per)
-##    print("maximum event :%d and maximum cardholder %d\n" % (max_event, max_cardid))
-##    data = [{'category': 'MemorySpace', 'value': space_per },{'category': 'CardID', 'value': cardid_per},{'category': 'Event', 'value': event_per}]
-#    data = [{'category': 'CardID', 'value': max_cardid},{'category': 'Event', 'value': max_event}]
-#    return HttpResponse(json.dumps(data), content_type='application/json')
-    #totalNoOfCards = CardholderCard.objects.aggregate(Max('id'))['id__max']
     totalNoOfCards = CardholderCard.objects.count()
     try:
         sock_udp = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)          
@@ -855,13 +623,6 @@ def dashinput_view(request):
             subcommand = chr(recvdata[4])
             if command != 'D' or subcommand != 'U':
                 return HttpResponse(status = 204)
-#             totalNoOfCards = int.from_bytes(recvdata[5:5+4], 'big', signed=False)
-#             eventRecordPtr = int.from_bytes(recvdata[9:9+4], 'big', signed=False)
-#             eventSendPtr = int.from_bytes(recvdata[13:13+4], 'big', signed=False)
-#             if eventSendPtr > eventRecordPtr:
-#                 eventbalance = (MAX_EVENT - eventSendPtr)+eventRecordPtr
-#             else:
-#                 eventbalance = eventRecordPtr - eventSendPtr
             eventbalance = int.from_bytes(recvdata[13:13+4], 'big', signed=False)
             temp_flag = int.from_bytes(recvdata[17:17+1], 'big', signed=False)
             if temp_flag:
@@ -888,18 +649,12 @@ def dashinput_view(request):
             return HttpResponse(status = 204)
     
     except socket.error:
-        print('Failed to create socket') 
         return HttpResponse(status = 204)
 
 
 def dashinput_mode(request):
-#    modestatus = "Master Mode"
     time_now = strftime("%a,%d %b %Y %H:%M:%S", gmtime())
-#    mode_dict = [{'mode': modestatus},{'time': time_now}]
     time_update = {'time': time_now}
-    #if __name__ == "__main__":
-        #print('TEST')
-    # time_update = {'time': getNTPTime()}
     return HttpResponse(json.dumps(time_update), content_type='application/json')
 
 #endregion
@@ -973,7 +728,6 @@ def new_konva(request):
     if form.is_valid():
         new_obj = form.save()
         log_addition(request, form, new_obj)
-        #print(KonvaFloorPlans.objects.get(name = form.cleaned_data['name']).id)
         return redirect("monitoring:konva_import", pk = KonvaFloorPlans.objects.get(name = form.cleaned_data['name']).id)
         
     context = {
@@ -990,7 +744,6 @@ def new_konva_dev(request):
     try:
         sock_udp = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
     except socket.error:
-        print('Failed to create socket')
         return HttpResponse(status = 204) 
     
     context = {
@@ -1010,14 +763,13 @@ def new_konva_dev(request):
             try:
                 for i in floorplan_devices:
                     if i["attrs"]["id"] == key: 
-                        print('DATA EXISTS')
                         data = {
                             'is_exists': True,
                             'error_message': str(dev_data['devicename']) + ' already existed in floorplan'
                         }
                         return JsonResponse(data)
             except Exception as e:
-                print(e)
+                pass
                     
             if dev_data['type'] == "Reader":
                 device = DeviceReaders.objects.get(pk = dev_data['deviceid'])
@@ -1084,16 +836,9 @@ def update_device_status(id):
     floorplan_attrs = KonvaFloorPlans.objects.get(id = id).coordinates["attrs"]
     device_status = []
     
-    #reader_fault = EventType.objects.filter(event_source = 'Reader', event_category_id_id = 3).values_list('event_code', flat = True)
-    #input_fault = EventType.objects.filter(event_source = 'Input', event_category_id_id = 3).values_list('event_code', flat = True)
-    #reader_alarm = EventType.objects.filter(event_source = 'Reader', event_category_id_id = 2).values_list('event_code', flat = True)
-    #input_alarm = EventType.objects.filter(event_source = 'Input', event_category_id_id = 2).values_list('event_code', flat = True)
-    #reader_restored = EventType.objects.filter(event_source = 'Reader', event_category_id_id = 5).values_list('event_code', flat = True)
-    
     try:
         sock_udp = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
     except socket.error:
-        print('Failed to create socket')
         return HttpResponse(status = 204)
     
     send_byte_reader = [0x80, 0x07, 0x78, 0x53, 0x52] #Reader Status
@@ -1153,41 +898,6 @@ def update_device_status(id):
             ### 2. get status from event table:
             if status == 'Normal':
                 if type == "Reader" or type == "Input":
-                    #event = Event.objects.filter(devicetype__in = type_id, deviceid = deviceid).last() #get the latest status of device 
-                    #event = latestevent_contains(deviceid, type_id)
-                  
-                    #if event:
-                    #    alarm = Alarm.objects.filter(deviceid = event['deviceid'], devicetype = event['devicetype']).last() # get only latest and one alarm detail
-                    #    if event['eventid'] in list(alert_dict.keys()):
-                    #        if type == "Reader" and event['eventid'] in reader_restored:
-                	#            if alert_dict[event['eventid']] in reader_fault:
-                	#                status = 'Fault'
-                	#                active_alarm = False
-                	#            else:
-                	#                status = 'Normal'
-                	#                active_alarm = False
-                    #    elif event['eventid'] in list(alert_dict.values())+['03', '0F']:
-                    #        if type == "Reader" and event['eventid'] in reader_alarm:
-                    #            status = 'Alarm'
-                    #            active_alarm = True
-                    #        elif type == "Input" and event['eventid'] in input_alarm:
-                    #            status = 'Alarm'
-                    #            active_alarm = True
-                    #    else:
-                    #        if type == "Reader":
-                    #            if event['eventid'] in reader_fault:
-                    #                status = 'Fault'
-                    #            elif event['eventid'] in reader_alarm:
-                    #                status = 'Alarm'
-                    #            else:
-                    #                status = 'Normal'
-                    #        else:
-                    #            if event['eventid'] in input_fault:
-                    #                status = 'Fault'
-                    #            elif event['eventid'] in input_alarm:
-                    #               status = 'Alarm'
-                    #            else:
-                    #                status = 'Normal'
                     alarm = Alarm.objects.filter(deviceid = deviceid, devicetype__in = type_id).last() # get only latest and one alarm detail
                     if alarm: # if event is still not been reset
                 	    status = 'Alarm'
@@ -1208,18 +918,10 @@ def konva_dev_prop(request):
     floorplan_id = request.GET.get('floorplan_id')
     floorplan_devices = KonvaFloorPlans.objects.get(id = floorplan_id).coordinates["children"]
     device_status = []
-    #getEventLatest()
-    
-    #reader_fault = EventType.objects.filter(event_source = 'Reader', event_category_id_id = 3).values_list('event_code', flat = True)
-    #input_fault = EventType.objects.filter(event_source = 'Input', event_category_id_id = 3).values_list('event_code', flat = True)
-    #reader_alarm = EventType.objects.filter(event_source = 'Reader', event_category_id_id = 2).values_list('event_code', flat = True)
-    #input_alarm = EventType.objects.filter(event_source = 'Input', event_category_id_id = 2).values_list('event_code', flat = True)
-    #reader_restored = EventType.objects.filter(event_source = 'Reader', event_category_id_id = 5).values_list('event_code', flat = True)
     
     try:
         sock_udp = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
     except socket.error:
-        print('Failed to create socket')
         return HttpResponse(status = 204)
     
     send_byte_reader = [0x80, 0x07, 0x78, 0x53, 0x52] #Reader Status
@@ -1251,7 +953,6 @@ def konva_dev_prop(request):
     sock_udp.close() 
     
     for i in floorplan_devices:
-        #if i["className"] == 'Image' and i["attrs"]["id"] != 'floorplanImage':
         if i["className"] == 'Image' and i["attrs"]["name"] == 'device':
             type = i["attrs"]["type"]
             deviceid = i["attrs"]["deviceid"]
@@ -1280,40 +981,6 @@ def konva_dev_prop(request):
             ### 2. get status from event table:
             if status == 'Normal':
                 if type == "Reader" or type == "Input":
-                    #event = Event.objects.filter(devicetype__in = type_id, deviceid = deviceid).last() #get the latest status of device 
-                    #event = latestevent_contains(deviceid, type_id)
-                    #if event:
-                        #alarm = Alarm.objects.filter(deviceid = event['deviceid'], devicetype = event['devicetype']).last() # get only latest and one alarm detail
-                        #if event['eventid'] in list(alert_dict.keys()):
-                            #if type == "Reader" and event['eventid'] in reader_restored:
-                	            #if alert_dict[event['eventid']] in reader_fault:
-                	                #status = 'Fault'
-                	                #active_alarm = False
-                	            #else:
-                	                #status = 'Normal'
-                	                #active_alarm = False
-                        #elif event['eventid'] in list(alert_dict.values())+['03', '0F']:
-                            #if type == "Reader" and event['eventid'] in reader_alarm:
-                                #status = 'Alarm'
-                                #active_alarm = True
-                            #elif type == "Input" and event['eventid'] in input_alarm:
-                                #status = 'Alarm'
-                                #active_alarm = True
-                        #else:
-                            #if type == "Reader":
-                                #if event['eventid'] in reader_fault:
-                                    #status = 'Fault'
-                                #elif event['eventid'] in reader_alarm:
-                                    #status = 'Alarm'
-                                #else:
-                                #    status = 'Normal'
-                            #else:
-                            #    if event['eventid'] in input_fault:
-                            #        status = 'Fault'
-                            #   elif event['eventid'] in input_alarm:
-                            #        status = 'Alarm'
-                            #    else:
-                            #        status = 'Normal'
                     alarm = Alarm.objects.filter(deviceid = deviceid, devicetype__in = type_id).last() # get only latest and one alarm detail
                     if alarm: # if event is still not been reset
                 	    status = 'Alarm'
@@ -1331,10 +998,6 @@ def konva_dev_prop(request):
                 "status": status,
                 "active_alarm": active_alarm
             }
-            #if ori_status != status:
-            #    device_status.append(new_status)        
-            #elif status == 'Alarm' and ori_active_alarm != active_alarm:
-            #    device_status.append(new_status)
             device_status.append(new_status)
 
     return JsonResponse(device_status, safe=False) 
@@ -1348,7 +1011,6 @@ def konva_dev_info(request):
     try:
         sock_udp = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
     except socket.error:
-        print('Failed to create socket')
         return HttpResponse(status = 204)
         
     if type == "Reader":
@@ -1388,7 +1050,6 @@ def konva_dev_info(request):
             device_mode = status & 0x2f
         
     except:
-        print("error")
         pass
     
     acknowledge_enable = False
@@ -1460,7 +1121,6 @@ def konva_edit_floorplan(request, pk):
     elif KonvaFloorPlans.objects.filter(is_main = True).exists():
         main_exists = True
     
-    #print(main_exists)  
     if form.is_valid():
         new_obj = form.save()
         log_change(request, form, old_obj, new_obj)
@@ -1491,7 +1151,9 @@ def eventtype_contains(type, event_id):
     elif type == 2:  #Input              
         eventsource = 'Input'  
     elif type == 3:  #Output     
-        eventsource = 'Output' 
+        eventsource = 'Output'
+    elif type == 8 or type == 11:
+        eventsource = 'Module'
     else:   
         eventsource = 'Not in Event List'
     
@@ -1499,12 +1161,8 @@ def eventtype_contains(type, event_id):
     l_event_id = lambda x: x['event_code'] == event_id
     l_test = lambda x: x['event_source'] == eventsource and x['event_code'] == event_id 
     
-    #test = itertools.ifilter(lambda x: x['event_source'] == eventsource and x['event_code'] == event_id, event_type)
-    
     for x in dev_event_type:
-        #if l_type(x) and l_event_id(x):
         if l_test(x):
-            #return x['event_category_id_id']
             return x
     return 1
 
@@ -1515,7 +1173,6 @@ def getEventLatest():
     try:
         sock_udp = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
     except socket.error:
-        print('Failed to create socket')
         return HttpResponse(status = 204)
     
     send_byte = [0x80, 0x07, 0x78, 0x21, 0x00]
@@ -1524,7 +1181,6 @@ def getEventLatest():
     
     try:        
         sock_udp.sendto(send_byte, (UDPHOST, UDPPORT))
-        #print('Socket Error')
         recvdata = recv_timeout(sock_udp)
         command = recvdata[3]
         subcommand = recvdata[4]
@@ -1551,24 +1207,27 @@ def getEventLatest():
       
 
 def latestevent_contains(deviceid, devicetype):
-    if type == 5: # Card Event        
+    if devicetype == 5:  # Card Event        
         eventsource = 'Card'
-    elif type == 0: #Controller Tyep          
+    elif devicetype == 0:  # Controller Type          
         eventsource = 'Controller'
-    elif type == 1:  #Reader             
+    elif devicetype == 1:  # Reader             
         eventsource = 'Reader' 
-    elif type == 2:  #Input              
+    elif devicetype == 2:  # Input              
         eventsource = 'Input'  
-    elif type == 3:  #Output     
-        eventsource = 'Output' 
+    elif devicetype == 3:  # Output     
+        eventsource = 'Output'
+    elif devicetype == 8 or devicetype == 11:  # Module Types
+        eventsource = 'Module'
     else:   
         eventsource = 'Not in Event List'
      
-    l_event = lambda x: x['deviceid'] == deviceid and x['devicetype'] in devicetype
+    l_event = lambda x: x['deviceid'] == deviceid and x['devicetype'] == devicetype
     for x in latest_event:
         if l_event(x):
             return x
     return None
+
 
 @permission_required('monitoring.change_floorplans', raise_exception = True)   
 def konva_edit_sector(request, pk):
@@ -1580,13 +1239,11 @@ def konva_edit_sector(request, pk):
         "form": form,
         
     }
-    print(form)
     if request.method == 'POST':
         if form.is_valid():
             sector_data = form.cleaned_data
             data = {'floorplanid': sector_data['floorplan_id']}
-           
-            #return HttpResponse(status = 204)
+
             return JsonResponse(data)
             
     return render(request, "floorplan/konva_sector_form.html", context)
@@ -1597,7 +1254,6 @@ def konva_add_command(request):
     try:
         sock_udp = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
     except socket.error:
-        print('Failed to create socket')
         return HttpResponse(status = 204) 
     
     context = {
@@ -1612,23 +1268,3 @@ def konva_add_command(request):
             
     return render(request, "floorplan/konva_command_form.html", context)
 #endregion
-
-#scheduler region
-# need to stop run on dashboard
-def run_alarm_update():
-    try:
-    #    threading.Timer(3.0, run_alarm_update).start()
-    #    scheduler_alert_update()
-    #    #print("Doing stuff8...!!")
-        t = threading.Timer(3.0, run_alarm_update)
-        t.daemon = True
-        t.start()
-        scheduler_alert_update()
-    except Exception as e:
-        print('run_alarm_update ERROR::')
-        print(e)
-        pass
-
-
-# run_alarm_update() #calling this function degrades webserver performance over time and eventually hang the system
-
