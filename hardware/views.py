@@ -5,6 +5,7 @@ from django.shortcuts import get_object_or_404, render, redirect
 from django.utils.safestring import mark_safe
 from django.contrib import messages
 from django.conf import settings
+from django.views.decorators.csrf import csrf_exempt
 
 #from datetime import datetime
 from os import system
@@ -41,8 +42,8 @@ import timeit
 #BOARD_INPUT = 24
 #BOARD_OUTPUT = 12
 
-UDPHOST = 'localhost';
-UDPPORT = 50001;
+UDPHOST = 'localhost'
+UDPPORT = 50001
 
 DEVICEGROUP_FILE_NAME  = "/root/settings/devicegroup.bin"
 DEVICEGROUP_MAX_SUM    = 54
@@ -58,10 +59,10 @@ LIFTASSIGNMENT_INFO_BYTES = (176 + 8)
 MASTERBOARDTYPE_FILE_NAME = "/root/settings/masterboardType.bin"
 
 FILE_UpgradeFlag       = "/root/upload/UpgradePending"
-FILE_P900Master        = "/root/upload/P900Master.zip"
-FILE_P900MasterMD5     = "/root/upload/P900Master.zip.md5"
-FILE_P900Webserver     = "/root/upload/P900Webserver.zip"
-FILE_P900WebserverMD5  = "/root/upload/P900Webserver.zip.md5"
+FILE_P900Master        = "/root/upload/p900master.zip"
+FILE_P900MasterMD5     = "/root/upload/p900master.zip.md5"
+FILE_P900Webserver     = "/root/upload/p900webserver.zip"
+FILE_P900WebserverMD5  = "/root/upload/p900webserver.zip.md5"
 
 FILE_SYSTEM_CONFIG = "/root/systemConfig.ini"
 
@@ -1684,56 +1685,218 @@ def getmac(interface):
     return mac[0:17]
 
 
+@csrf_exempt
 def communication_index(request):
-    eth0addr =""
-    eth0gw = ""
-    eth0mask = ""    
-    eth1addr = ""
-    eth1gw = ""
-    eth1mask =""
-    protocol = 0
-    with open('/etc/network/interfaces') as infile:
-        device = 0
-        for line in infile:
-            if line.strip():
-                words = line.split()
-                try:
-                    if words[1] == 'eth0':
-                        device = 1
-                    if words[1] == 'eth1':
-                        device = 2
-                    if device == 1:  
-                        if words[0] == 'address':     
-                            eth0addr = words[1];
-                        elif words[0] == 'netmask': 
-                            eth0mask = words[1];
-                        elif words[0] == 'gateway': 
-                            eth0gw = words[1];
-                    elif device == 2:  
-                        if words[0] == 'address':     
-                            eth1addr = words[1];
-                        elif words[0] == 'netmask': 
-                            eth1mask = words[1];
-                        elif words[0] == 'gateway': 
-                            eth1gw = words[1];  
-                except ValueError:
-                    pass
-    
-    eth0mac = getmac("eth0")
-    eth1mac = getmac("eth1")
-    ethhost = socket.gethostname()
-    # logname = environ['LOGNAME']
-    logname = 'root'
-    eth0data = {'addr':eth0addr, 'gw':eth0gw, 'mask':eth0mask, 'mac':eth0mac, 'hostname':ethhost, 'logname':logname}
-    eth1data = {'addr':eth1addr, 'gw':eth1gw, 'mask':eth1mask, 'mac':eth1mac, 'hostname':ethhost, 'logname':logname}
-    
-    # protocol:
-    protocol = readReaderType()
-    # python script:
-    python_script = readScriptSetting(request)
-    print(python_script)
-    context={'eth0data' : eth0data, 'eth1data' : eth1data, 'protocol' : protocol, 'python_script': python_script}
-    return render(request, 'communication/index.html', context)
+    if request.method == "POST":
+        data = json.loads(request.body)
+        filename = FILE_SYSTEM_CONFIG
+
+        # Direct-to-Cloud
+        update_system_config_file(
+            filename,
+            "NETWORK",
+            "TcpMode",
+            "CLIENT" if data.get("direct_to_cloud") else "SERVER",
+        )
+        update_system_config_file(
+            filename, "NETWORK", "TcpServerIp", str(data.get("ibss_ip_address"))
+        )
+        update_system_config_file(
+            filename, "NETWORK", "TcpServerPort", str(data.get("ibss_port"))
+        )
+
+        # Network
+        update_system_config_file(
+            filename,
+            "NETWORK",
+            "DualNetBridge",
+            "ENABLE" if data.get("dual_network_port") else "DISABLE",
+        )
+
+        update_system_config_file(
+            filename,
+            "NETWORK",
+            "ControllerNameLAN1",
+            str(data.get("controller_name_lan1")),
+        )
+        update_system_config_file(
+            filename, "NETWORK", "IpAddressLAN1", f'"{data.get("ip_address_lan1")}"'
+        )
+        update_system_config_file(
+            filename, "NETWORK", "GatewayLAN1", f'"{data.get("gateway_lan1")}"'
+        )
+        update_system_config_file(
+            filename, "NETWORK", "SubnetMaskLAN1", f'"{data.get("subnet_mask_lan1")}"'
+        )
+        update_system_config_file(
+            filename, "NETWORK", "MacAddressLAN1", f'"{data.get("mac_address_lan1")}"'
+        )
+
+        update_system_config_file(
+            filename,
+            "NETWORK",
+            "ControllerNameLAN2",
+            str(data.get("controller_name_lan2")),
+        )
+        update_system_config_file(
+            filename, "NETWORK", "IpAddressLAN2", f'"{data.get("ip_address_lan2")}"'
+        )
+        update_system_config_file(
+            filename, "NETWORK", "GatewayLAN2", f'"{data.get("gateway_lan2")}"'
+        )
+        update_system_config_file(
+            filename, "NETWORK", "SubnetMaskLAN2", f'"{data.get("subnet_mask_lan2")}"'
+        )
+        update_system_config_file(
+            filename, "NETWORK", "MacAddressLAN2", f'"{data.get("mac_address_lan2")}"'
+        )
+
+        # RS485(DEV) Protocols
+        update_system_config_file(
+            filename, "READER", "Protocol", str(data.get("protocol"))
+        )
+        update_system_config_file(
+            filename, "READER", "BaudRate", str(data.get("baud_rate"))
+        )
+
+        # CAN Bus
+        update_system_config_file(
+            filename,
+            "CANBUS",
+            "CanBus0",
+            "ENABLE" if data.get("canbus1") else "DISABLE",
+        )
+        update_system_config_file(
+            filename,
+            "CANBUS",
+            "CanBus1",
+            "ENABLE" if data.get("canbus2") else "DISABLE",
+        )
+
+        # Data Encryption
+        update_system_config_file(
+            filename,
+            "READER",
+            "Sam",
+            "ENABLE" if data.get("on_board_sam") else "DISABLE",
+        )
+        update_system_config_file(
+            filename, "NETWORK", "TcpHashType", str(data.get("type_of_hashing"))
+        )
+
+        subprocess.call("/etc/init.d/S40network restart", shell=True)
+
+        return JsonResponse({"status": "success"})
+    else:
+        config = CaseSensitiveConfigParser()
+        config.read(FILE_SYSTEM_CONFIG)
+        tcp_mode_dict = {"CLIENT": 1, "SERVER": 0}
+        direct_to_cloud = tcp_mode_dict[config.get("NETWORK", "TcpMode")]
+        ibss_ip_address = config.get("NETWORK", "TcpServerIp")
+        ibss_port = config.get("NETWORK", "TcpServerPort")
+        direct_to_cloud_data = {
+            "direct_to_cloud": direct_to_cloud,
+            "ibss_ip_address": ibss_ip_address,
+            "ibss_port": ibss_port,
+        }
+
+        dual_network_port_dict = {"ENABLE": 1, "DISABLE": 0}
+        dual_network_port = dual_network_port_dict[
+            config.get("NETWORK", "DualNetBridge")
+        ]
+        controller_name_lan1 = "Asis"
+        ip_address_lan1 = ""
+        gateway_lan1 = ""
+        subnet_mask_lan1 = ""
+        mac_address_lan1 = ""
+        controller_name_lan2 = "Asis"
+        ip_address_lan2 = ""
+        gateway_lan2 = ""
+        subnet_mask_lan2 = ""
+        mac_address_lan2 = ""
+        with open("/etc/network/interfaces") as network_file:
+            device = 0
+            for line in network_file:
+                if line.strip():
+                    words = line.split()
+                    try:
+                        if words[1] == "eth0":
+                            device = 1
+                        elif words[1] == "eth1":
+                            device = 2
+                        if device == 1:
+                            if words[0] == "address":
+                                ip_address_lan1 = words[1]
+                            elif words[0] == "gateway":
+                                gateway_lan1 = words[1]
+                            elif words[0] == "netmask":
+                                subnet_mask_lan1 = words[1]
+                        elif device == 2:
+                            if words[0] == "address":
+                                ip_address_lan2 = words[1]
+                            elif words[0] == "gateway":
+                                gateway_lan2 = words[1]
+                            elif words[0] == "netmask":
+                                subnet_mask_lan2 = words[1]
+                    except ValueError:
+                        pass
+        mac_address_lan1 = getmac("eth0")
+        # mac_address_lan2 = getmac("eth1")
+        eth0data = {
+            "controller_name_lan1": controller_name_lan1,
+            "ip_address_lan1": ip_address_lan1,
+            "gateway_lan1": gateway_lan1,
+            "subnet_mask_lan1": subnet_mask_lan1,
+            "mac_address_lan1": mac_address_lan1,
+        }
+        eth1data = {
+            "controller_name_lan2": controller_name_lan2,
+            "ip_address_lan2": ip_address_lan2,
+            "gateway_lan2": gateway_lan2,
+            "subnet_mask_lan2": subnet_mask_lan2,
+            "mac_address_lan2": mac_address_lan2,
+        }
+
+        protocol = config.get("READER", "Protocol")
+        baud_rate = config.get("READER", "BaudRate")
+
+        canbus0_dict = {"ENABLE": 1, "DISABLE": 0}
+        canbus0 = canbus0_dict[config.get("CANBUS", "CanBus0")]
+        canbus1_dict = {"ENABLE": 1, "DISABLE": 0}
+        canbus1 = canbus1_dict[config.get("CANBUS", "CanBus1")]
+
+        sam_dict = {"ENABLE": 1, "DISABLE": 0}
+        sam = sam_dict[config.get("READER", "Sam")]
+
+        tcp_hash_type_dict = {
+            "NONE": 0,
+            "MD5": 1,
+            "SHA1": 2,
+            "SHA224": 3,
+            "SHA256": 4,
+            "SHA384": 5,
+            "SHA512": 6,
+        }
+        type_of_hashing = tcp_hash_type_dict[config.get("NETWORK", "TcpHashType")]
+
+        ethhost = socket.gethostname()
+        logname = "root"
+
+        context = {
+            "direct_to_cloud_data": direct_to_cloud_data,
+            "dual_network_port": dual_network_port,
+            "eth0data": eth0data,
+            "eth1data": eth1data,
+            "protocol": protocol,
+            "baud_rate": baud_rate,
+            "canbus0": canbus0,
+            "canbus1": canbus1,
+            "sam": sam,
+            "type_of_hashing": type_of_hashing,
+            "ethhost": ethhost,
+            "logname": logname,
+        }
+        return render(request, "communication/index.html", context)
 
 def readReaderType():
     protocol = 0
@@ -3595,3 +3758,17 @@ def handle_eventact_config(file):
     restore_log(request, file, 'EventAction', str(error))
           
 readControllerType()
+
+
+class CaseSensitiveConfigParser(ConfigParser):
+    def optionxform(self, optionstr):
+        return optionstr
+
+
+def update_system_config_file(filename, section, option, value):
+    config = CaseSensitiveConfigParser()
+    config.read(filename)
+    config.set(section, option, value)
+
+    with open(filename, "w") as f:
+        config.write(f)

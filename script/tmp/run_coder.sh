@@ -1,7 +1,7 @@
 
 # run image as container named "py", mount code to tmp dir from host to container, execute, output content to file on host
 echo "running python image and code"
-python /root/P900Webserver/script/tmp/executeCode.py  > /root/P900Webserver/script/tmp/code.out 2>&1
+python /root/p900webserver/script/tmp/executeCode.py  > /root/p900webserver/script/tmp/code.out 2>&1
 
 echo "done"
 

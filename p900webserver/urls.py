@@ -1,5 +1,5 @@
 """
-Definition of urls for P900Webserver.
+Definition of urls for p900webserver.
 """
 
 from datetime import datetime
@@ -8,6 +8,7 @@ from django.conf import settings
 from django.http import HttpResponseRedirect
 from django import views as django_views
 from monitoring import views as monitoring_views
+from setting import views as setting_views
 #from app.forms import BootstrapAuthenticationForm
 from django.conf.urls.static import static
 
@@ -28,6 +29,16 @@ urlpatterns = [
     url(r'^script/', include('script.urls', namespace = 'script')),
     url(r'^report/', include('report.urls', namespace ='report')),
     url(r'^setting/', include('setting.urls', namespace = 'setting')),
+    url(
+        r"^photo-event/configuration/",
+        setting_views.cardholder_photo_event_index,
+        name="cardholder_photo_event_index",
+    ),
+    url(
+        r"^lift-integration/configuration/",
+        setting_views.lift_integration_index,
+        name="lift_integration_index",
+    ),
     #url(r'^api/(?P<version>(v1|v2))/', include('general.urls')),
     #url(r'^api/', include('general.urls')),
     url(r'^api/', include('api.urls')),

@@ -2,6 +2,7 @@
 from datetime import datetime as dt, time
 #from dateutil.parser import parse, tz
 from django.http import JsonResponse, HttpResponse
+from django.views.decorators.csrf import csrf_exempt
 from django.conf import settings
 from django.contrib.auth.decorators import permission_required
 from django.core import serializers
@@ -21,6 +22,7 @@ from .models import Holiday, AccessSchedules, Guidance, AccessSchedulesTimings
 from report.audit_log import log_addition, log_change, log_deletion, backup_log, restore_log
 from .settings import settings_write, settings_read
 from hardware.forms import ImportConfigurationForm
+from hardware.views import update_system_config_file, CaseSensitiveConfigParser, FILE_SYSTEM_CONFIG
 
 #region Holiday
 HOLIDAY_FILE_NAME  = "/root/settings/holiday.bin"
@@ -698,3 +700,217 @@ def handle_schedule_config(file):
     restore_log(request, file, 'Schedule', str(error))
 
 # endregion
+
+
+@csrf_exempt
+def system_index(request):
+    if request.method == 'POST':
+        data = json.loads(request.body)
+        filename = FILE_SYSTEM_CONFIG
+
+        update_system_config_file(filename, 'READER', 'Watchdog', "ENABLE" if data.get('watchdog') else "DISABLE")
+        update_system_config_file(filename, 'SYSTEM', 'Idle_TimeHour', str(data.get('idle_time')))
+        update_system_config_file(filename, 'SCRIPT', 'pythonscript', 'ENABLE' if data.get('python_scripting') else 'DISABLE')
+
+        if not data.get('lift_integration'):
+            update_system_config_file(filename, 'LIFT', 'LiftExternal', 'DISABLE')
+            update_system_config_file(filename, 'LIFT2', 'LiftMitsubishi', 'DISABLE')
+
+        update_system_config_file(filename, 'EVENT', 'PhotoEvent', 'ENABLE' if data.get('photo_event') else 'DISABLE')
+
+        return JsonResponse({"status": "success"})
+    else:
+        config = CaseSensitiveConfigParser()
+        config.read(FILE_SYSTEM_CONFIG)
+        watchdog_dict = {'ENABLE': 1, 'DISABLE': 0}
+        python_scripting_dict = {'ENABLE': 1, 'DISABLE': 0}
+        lift_external_dict = {'ENABLE': 1, 'DISABLE': 0}
+        lift_mitsubishi_dict = {'ENABLE': 1, 'DISABLE': 0}
+        photo_event_dict = {'ENABLE': 1, 'DISABLE': 0}
+        watchdog = watchdog_dict[config.get('READER', 'Watchdog')]
+        idle_time = config.get('SYSTEM', 'Idle_TimeHour')
+        python_scripting = python_scripting_dict[config.get('SCRIPT', 'pythonscript')]
+        if lift_external_dict[config.get('LIFT', 'LiftExternal')] == 0 and lift_mitsubishi_dict[config.get('LIFT2', 'LiftMitsubishi')] == 0:
+            lift_integration = 0
+        else:
+            lift_integration = 1
+        photo_event = photo_event_dict[config.get('EVENT', 'PhotoEvent')]
+
+        context = { 
+            'watchdog': watchdog,
+            'idle_time': idle_time,
+            'python_scripting': python_scripting,
+            'lift_integration': lift_integration,
+            'photo_event': photo_event,
+        }
+
+        return render(request, 'system/index.html', context)
+
+
+@csrf_exempt
+def cardholder_photo_event_index(request):  
+    if request.method == 'POST':
+        data = json.loads(request.body)
+        filename = FILE_SYSTEM_CONFIG
+
+        update_system_config_file(filename, 'EVENT', 'PhotoEvent', "ENABLE" if data.get('photo_event') else "DISABLE")
+        update_system_config_file(filename, 'EVENT', 'Reader_1_ip', f'"{data.get("reader_1_ip")}"')
+        update_system_config_file(filename, 'EVENT', 'Reader_2_ip', f'"{data.get("reader_2_ip")}"')
+        update_system_config_file(filename, 'EVENT', 'Reader_3_ip', f'"{data.get("reader_3_ip")}"')
+        update_system_config_file(filename, 'EVENT', 'Reader_4_ip', f'"{data.get("reader_4_ip")}"')
+        update_system_config_file(filename, 'EVENT', 'Reader_5_ip', f'"{data.get("reader_5_ip")}"')
+        update_system_config_file(filename, 'EVENT', 'Reader_6_ip', f'"{data.get("reader_6_ip")}"')
+        update_system_config_file(filename, 'EVENT', 'Reader_7_ip', f'"{data.get("reader_7_ip")}"')
+        update_system_config_file(filename, 'EVENT', 'Reader_8_ip', f'"{data.get("reader_8_ip")}"')
+        update_system_config_file(filename, 'EVENT', 'Reader_9_ip', f'"{data.get("reader_9_ip")}"')
+        update_system_config_file(filename, 'EVENT', 'Reader_10_ip', f'"{data.get("reader_10_ip")}"')
+        update_system_config_file(filename, 'EVENT', 'Reader_11_ip', f'"{data.get("reader_11_ip")}"')
+        update_system_config_file(filename, 'EVENT', 'Reader_12_ip', f'"{data.get("reader_12_ip")}"')
+        update_system_config_file(filename, 'EVENT', 'Reader_13_ip', f'"{data.get("reader_13_ip")}"')
+        update_system_config_file(filename, 'EVENT', 'Reader_14_ip', f'"{data.get("reader_14_ip")}"')
+        update_system_config_file(filename, 'EVENT', 'Reader_15_ip', f'"{data.get("reader_15_ip")}"')
+        update_system_config_file(filename, 'EVENT', 'Reader_16_ip', f'"{data.get("reader_16_ip")}"')
+        update_system_config_file(filename, 'EVENT', 'Remote_port', str(data.get('remote_port')))
+        update_system_config_file(filename, 'EVENT', 'Local_port', str(data.get('local_port')))
+
+        return JsonResponse({"status": "success"})
+    else:
+        config = CaseSensitiveConfigParser()
+        config.read(FILE_SYSTEM_CONFIG)
+        photo_event_dict = {'ENABLE': 1, 'DISABLE': 0}
+        photo_event = photo_event_dict[config.get('EVENT', 'PhotoEvent')]
+        reader_1_ip = config.get('EVENT', 'Reader_1_ip')
+        reader_1_ip = reader_1_ip.replace('"', '')
+        reader_2_ip = config.get('EVENT', 'Reader_2_ip')
+        reader_2_ip = reader_2_ip.replace('"', '')
+        reader_3_ip = config.get('EVENT', 'Reader_3_ip')
+        reader_3_ip = reader_3_ip.replace('"', '')
+        reader_4_ip = config.get('EVENT', 'Reader_4_ip')
+        reader_4_ip = reader_4_ip.replace('"', '')
+        reader_5_ip = config.get('EVENT', 'Reader_5_ip')
+        reader_5_ip = reader_5_ip.replace('"', '')
+        reader_6_ip = config.get('EVENT', 'Reader_6_ip')
+        reader_6_ip = reader_6_ip.replace('"', '')
+        reader_7_ip = config.get('EVENT', 'Reader_7_ip')
+        reader_7_ip = reader_7_ip.replace('"', '')
+        reader_8_ip = config.get('EVENT', 'Reader_8_ip')
+        reader_8_ip = reader_8_ip.replace('"', '')
+        reader_9_ip = config.get('EVENT', 'Reader_9_ip')
+        reader_9_ip = reader_9_ip.replace('"', '')
+        reader_10_ip = config.get('EVENT', 'Reader_10_ip')
+        reader_10_ip = reader_10_ip.replace('"', '')
+        reader_11_ip = config.get('EVENT', 'Reader_11_ip')
+        reader_11_ip = reader_11_ip.replace('"', '')
+        reader_12_ip = config.get('EVENT', 'Reader_12_ip')
+        reader_12_ip = reader_12_ip.replace('"', '')
+        reader_13_ip = config.get('EVENT', 'Reader_13_ip')
+        reader_13_ip = reader_13_ip.replace('"', '')
+        reader_14_ip = config.get('EVENT', 'Reader_14_ip')
+        reader_14_ip = reader_14_ip.replace('"', '')
+        reader_15_ip = config.get('EVENT', 'Reader_15_ip')
+        reader_15_ip = reader_15_ip.replace('"', '')
+        reader_16_ip = config.get('EVENT', 'Reader_16_ip')
+        reader_16_ip = reader_16_ip.replace('"', '')
+        remote_port = config.get('EVENT', 'Remote_port')
+        local_port = config.get('EVENT', 'Local_port')
+
+        context = {
+            'photo_event': photo_event,
+            'reader_1_ip': reader_1_ip,
+            'reader_2_ip': reader_2_ip,
+            'reader_3_ip': reader_3_ip,
+            'reader_4_ip': reader_4_ip,
+            'reader_5_ip': reader_5_ip,
+            'reader_6_ip': reader_6_ip,
+            'reader_7_ip': reader_7_ip,
+            'reader_8_ip': reader_8_ip,
+            'reader_9_ip': reader_9_ip,
+            'reader_10_ip': reader_10_ip,
+            'reader_11_ip': reader_11_ip,
+            'reader_12_ip': reader_12_ip,
+            'reader_13_ip': reader_13_ip,
+            'reader_14_ip': reader_14_ip,
+            'reader_15_ip': reader_15_ip,
+            'reader_16_ip': reader_16_ip,
+            'remote_port': remote_port,
+            'local_port': local_port,
+        }
+
+        return render(request, 'cardholder_photo_event/index.html', context)
+
+
+@csrf_exempt
+def lift_integration_index(request):  
+    if request.method == 'POST':
+        data = json.loads(request.body)
+        filename = FILE_SYSTEM_CONFIG
+        if data.get('lift_integration') == "disable_lift":
+            update_system_config_file(filename, 'LIFT', 'LiftExternal', "DISABLE")
+            update_system_config_file(filename, 'LIFT2', 'LiftMitsubishi', "DISABLE")
+        elif data.get('lift_integration') == "hitachi_lift":
+            update_system_config_file(filename, 'LIFT', 'LiftExternal', "ENABLE")
+            update_system_config_file(filename, 'LIFT2', 'LiftMitsubishi', "DISABLE")
+        elif data.get('lift_integration') == "mitsubishi_lift":
+            update_system_config_file(filename, 'LIFT', 'LiftExternal', "DISABLE")
+            update_system_config_file(filename, 'LIFT2', 'LiftMitsubishi', "ENABLE")
+
+        update_system_config_file(filename, 'LIFT', 'TranslatorIP', f'"{data.get("translator_ip")}"')
+        update_system_config_file(filename, 'LIFT', 'TranslatorPORT', str(data.get('translator_port')))
+        update_system_config_file(filename, 'LIFT', 'MicroPcIP', f'"{data.get("micro_pc_ip")}"')
+        update_system_config_file(filename, 'LIFT', 'MicroPcPORT', str(data.get('micro_pc_port')))
+        update_system_config_file(filename, 'LIFT', 'LocalPORT', str(data.get('local_port')))
+
+        update_system_config_file(filename, 'LIFT2', 'ElsgwIP', f'"{data.get("elsgw_ip")}"')
+        update_system_config_file(filename, 'LIFT2', 'ElsgwPORT', str(data.get('elsgw_port')))
+        update_system_config_file(filename, 'LIFT2', 'AcsPORT', str(data.get('acs_port')))
+        update_system_config_file(filename, 'LIFT2', 'ElsgwDeviceNumber', str(data.get('elsgw_device_number')))
+        update_system_config_file(filename, 'LIFT2', 'AcsDeviceNumber', str(data.get('acs_device_number')))
+        update_system_config_file(filename, 'LIFT2', 'BoardingFloor', str(data.get('boarding_floor')))
+        update_system_config_file(filename, 'LIFT2', 'NonstopOperation', "1" if data.get('non_stop_operation') else "0")
+
+        return JsonResponse({"status": "success"})
+    else:
+        config = CaseSensitiveConfigParser()
+        config.read(FILE_SYSTEM_CONFIG)
+        lift_external_dict = {'ENABLE': 1, 'DISABLE': 0}
+        lift_mitsubishi_dict = {'ENABLE': 1, 'DISABLE': 0}
+        if lift_external_dict[config.get('LIFT', 'LiftExternal')] == 0 and lift_mitsubishi_dict[config.get('LIFT2', 'LiftMitsubishi')] == 0:
+            lift_integration = "disable_lift"
+        elif lift_external_dict[config.get('LIFT', 'LiftExternal')] == 1 and lift_mitsubishi_dict[config.get('LIFT2', 'LiftMitsubishi')] == 0:
+            lift_integration = "hitachi_lift"
+        elif lift_external_dict[config.get('LIFT', 'LiftExternal')] == 0 and lift_mitsubishi_dict[config.get('LIFT2', 'LiftMitsubishi')] == 1:
+            lift_integration = "mitsubishi_lift"
+        translator_ip = config.get('LIFT', 'TranslatorIP')
+        translator_ip = translator_ip.replace('"', '')
+        translator_port = config.get('LIFT', 'TranslatorPORT')
+        micro_pc_ip = config.get('LIFT', 'MicroPcIP')
+        micro_pc_ip = micro_pc_ip.replace('"', '')
+        micro_pc_port = config.get('LIFT', 'MicroPcPORT')
+        local_port = config.get('LIFT', 'LocalPORT')
+
+        elsgw_ip = config.get('LIFT2', 'ElsgwIP')
+        elsgw_ip = elsgw_ip.replace('"', '')
+        elsgw_port = config.get('LIFT2', 'ElsgwPORT')
+        acs_port = config.get('LIFT2', 'AcsPORT')
+        elsgw_device_number = config.get('LIFT2', 'ElsgwDeviceNumber')
+        acs_device_number = config.get('LIFT2', 'AcsDeviceNumber')
+        boarding_floor = config.get('LIFT2', 'BoardingFloor')
+        non_stop_operation = config.get('LIFT2', 'NonstopOperation')
+
+        context = {
+            'lift_integration': lift_integration,
+            'translator_ip': translator_ip,
+            'translator_port': translator_port,
+            'micro_pc_ip': micro_pc_ip,
+            'micro_pc_port': micro_pc_port,
+            'local_port': local_port,
+            'elsgw_ip': elsgw_ip,
+            'elsgw_port': elsgw_port,
+            'acs_port': acs_port,
+            'elsgw_device_number': elsgw_device_number,
+            'acs_device_number': acs_device_number,
+            'boarding_floor': boarding_floor,
+            'non_stop_operation': non_stop_operation,
+        }
+
+        return render(request, 'lift_integration/index.html', context)

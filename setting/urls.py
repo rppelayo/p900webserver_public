@@ -24,6 +24,7 @@ urlpatterns = [
     url(r'^guidance/new$', views.new_guidance, name = 'new_guidance'),
     url(r'^guidance/edit/(?P<pk>\d+)$', views.edit_guidance, name = 'edit_guidance'),
     url(r'^guidance/delete/(?P<pk>\d+)$', views.delete_guidance, name = 'delete_guidance'),
+    url(r"^system/$", views.system_index, name="system_index"),
     url(r'^trigger/$', views.trigger_index, name = 'trigger_index'),
     url(r'^import/(?P<setting_type>[^/]+)$', views.import_config, name = 'import_config'),
     url(r'^export/holiday$', views.export_holiday_config, name = 'export_holiday_config'),

@@ -64,7 +64,7 @@ def edit_script(request, pk):
     form = ScriptForm(request.POST or None, request.FILES or None, instance = instance)
  
     #test purposes
-    with open('/root/P900Webserver/script/import/' + instance.script_path.name, 'r') as f:
+    with open('/root/p900webserver/script/import/' + instance.script_path.name, 'r') as f:
         script_content = f.read()
 
     #try:
@@ -170,11 +170,11 @@ def execute(request):
     with open(path, "w") as f:
         f.write(code)
 
-    with open("/root/P900Webserver/script/tmp/code.out", "w+") as output:
-       subprocess.call(["python", "/root/P900Webserver/script/tmp/executeCode.py"], stdout=output, timeout=40);
+    with open("/root/p900webserver/script/tmp/code.out", "w+") as output:
+       subprocess.call(["python", "/root/p900webserver/script/tmp/executeCode.py"], stdout=output, timeout=40);
 
-    # sys.path.append("/root/P900Webserver/script/tmp/")
-    # process = subprocess.run("/root/P900Webserver/script/tmp/run_code.sh", shell=True, stderr=subprocess.STDOUT, timeout=5, check=False)
+    # sys.path.append("/root/p900webserver/script/tmp/")
+    # process = subprocess.run("/root/p900webserver/script/tmp/run_code.sh", shell=True, stderr=subprocess.STDOUT, timeout=5, check=False)
 
     result_file = Path(__file__).parent / "./tmp/code.out"
     print("result path", result_file)

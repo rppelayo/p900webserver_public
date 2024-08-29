@@ -289,6 +289,7 @@
                     </li>
                     
                     <!-- SCRIPT MENU -->
+                    {% if python_scripting_enabled %}
                     <li class="{% block script %}{% endblock %}" id="scriptMenu">
                         <!--a href="{% if perms.script.view_script %}{% url 'script:script_index' %}{% endif %}">
                         <i class="fa fa-file"></i>
@@ -297,7 +298,7 @@
                         </a-->
                         <a href="javascript:;">
                         <i class="fa fa-file"></i>
-                        <span class="title">Script</span>
+                        <span class="title">Python Scripting</span>
                         <span class="arrow"></span>
                         </a>
                         <ul class="sub-menu">
@@ -307,6 +308,31 @@
                             {% if perms.script.view_safelist %}
                             <li><a href="{% url 'script:safelist_index' %}">Safe List</a></li>
                             {% endif %}
+                        </ul>
+                    </li>
+                    {% endif %}
+
+                    <!--LIFT INTEGRATION MENU-->
+                    <li class="{% block lift_integration %}{% endblock %}" id="lift_integration_menu">
+                        <a href="javascript:;">
+                            <i class="fa fa-building"></i>
+                            <span class="title">Lift Integration</span>
+                            <span class="arrow"></span>
+                        </a>
+                        <ul class="sub-menu">
+                            <li><a href="{% url 'lift_integration_index' %}">Configuration</a> </li>
+                        </ul>
+                    </li>
+
+                    <!-- PHOTO EVENT MENU -->
+                    <li class="{% block photo_event %}{% endblock %}" id="photo_event_menu" >
+                        <a href="javascript:;">
+                          <i class="fa fa-camera"></i>
+                          <span class="title">Photo Event</span>
+                          <span class="arrow"></span>
+                        </a>
+                        <ul class="sub-menu">
+                          <li><a href="{% url 'cardholder_photo_event_index' %}">Configuration</a> </li>
                         </ul>
                     </li>
 
@@ -422,7 +448,7 @@
     <!-- BEGIN FOOTER -->
     <div class="page-footer">
         <div class="page-footer-inner">
-            2019 &#169; ASIS Technologies Pte Ltd - version 1.1000
+            2024 &#169; ASIS Technologies Pte Ltd - version 1.0.22
         </div>
         <div class="page-footer-tools">
             <span class="go-top">

@@ -1,5 +1,5 @@
 """
-Django settings for P900Webserver project.
+Django settings for p900webserver project.
 """
 import os
 from os import path
@@ -125,7 +125,7 @@ MIDDLEWARE_CLASSES = (
     # 'django.middleware.clickjacking.XFrameOptionsMiddleware',
 )
 
-ROOT_URLCONF = 'P900Webserver.urls'
+ROOT_URLCONF = 'p900webserver.urls'
 
 TEMPLATES = [
     {
@@ -145,6 +145,7 @@ TEMPLATES = [
                 'django.contrib.auth.context_processors.auth',
                 'django.contrib.messages.context_processors.messages',
                 'django.template.context_processors.media',
+                'hardware.context_processors.scripting_enabled',
             ],
             'debug': DEBUG,
         },
@@ -152,7 +153,7 @@ TEMPLATES = [
 ]
 
 # Python dotted path to the WSGI application used by Django's runserver.
-WSGI_APPLICATION = 'P900Webserver.wsgi.application'
+WSGI_APPLICATION = 'p900webserver.wsgi.application'
 
 #TEMPLATE_DIRS = (
     #join(PROJECT_ROOT, 'templates'),
@@ -241,7 +242,7 @@ SESSION_EXPIRE_AT_BROWSER_CLOSE = True
 REST_FRAMEWORK = {    
     'DEFAULT_PERMISSION_CLASSES': [
         #'rest_framework.permissions.DjangoModelPermissionsOrAnonReadOnly'
-        #'P900Webserver.api.views.SafelistPermission',
+        #'p900webserver.api.views.SafelistPermission',
         #'rest_framework.permissions.AllowAny'
     ],
     'TEST_REQUEST_DEFAULT_FORMAT': 'json'
@@ -255,14 +256,13 @@ REST_FRAMEWORK = {
 FIRMWARE_UPGRADE_STORAGE_ROOT = '/root/upload'
 
 # Specify path to store script file
-SCRIPT_UPLOAD_STORAGE = '/root/P900Webserver/script/import'
+SCRIPT_UPLOAD_STORAGE = '/root/p900webserver/script/import'
 
 # Specify product version
 MAJOR_VERSION = 1
 MINOR_VERSION = 0
-BUILD_NO = '0017'
-BUILD_YEAR = 21
-VERSION =  str(MAJOR_VERSION) + '.' + str(MINOR_VERSION) + '.' + BUILD_NO + '.' + str(BUILD_YEAR)
+PATCH_VERSION = 22
+VERSION = f'v{MAJOR_VERSION}.{MINOR_VERSION}.{PATCH_VERSION}'
 
 #CURRENT VERSION = (0, 0, 0, 0)
 #VERSION = '.'.join(str(c) for c in CURRENT_VERSION)

@@ -1,7 +1,7 @@
 import os, sys
 
-sys.path.insert(0, '/root/P900Webserver')
-os.environ.setdefault("DJANGO_SETTINGS_MODULE", "P900Webserver.settings")
+sys.path.insert(0, '/root/p900webserver')
+os.environ.setdefault("DJANGO_SETTINGS_MODULE", "p900webserver.settings")
 import django
 
 django.setup()
@@ -34,7 +34,7 @@ def import_script(eaEvtCode, cardId, deviceId, deviceType, datetime, scriptId):
 
         script = Script.objects.get(pk=scriptId)
         script_path = str(script.script_path)
-        sys.path.append("/root/P900Webserver/script/import/")
+        sys.path.append("/root/p900webserver/script/import/")
         new_module = __import__(script_path[:-3])
         # print('script path', script_path)
         # print('new module', new_module)

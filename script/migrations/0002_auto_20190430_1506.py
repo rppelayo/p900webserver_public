@@ -15,6 +15,6 @@ class Migration(migrations.Migration):
         migrations.AlterField(
             model_name='script',
             name='script_path',
-            field=models.FileField(storage=django.core.files.storage.FileSystemStorage(location='/root/P900Webserver/script/import'), upload_to=''),
+            field=models.FileField(storage=django.core.files.storage.FileSystemStorage(location='/root/p900webserver/script/import'), upload_to=''),
         ),
     ]

@@ -1,0 +1,183 @@
+{% extends "base.html" %} 
+{% load static %} 
+
+{% block css %}
+<style>
+  .make-switch {
+    appearance: none;
+    outline: none;
+    width: 50px;
+    height: 25px;
+    background: #ddd;
+    border-radius: 12.5px;  /* Half of the height */
+    position: relative;
+    cursor: pointer;
+    transition: background 0.3s ease-in-out;
+  }
+
+  .make-switch:before {
+    content: "";
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 21px;
+    height: 21px;
+    background: #fff;
+    border-radius: 50%; /* To make it a circle */
+    transition: transform 0.3s ease-in-out;
+  }
+
+  .make-switch-checked {
+    background: #0458b2; /* Even darker blue */
+  }
+
+  .make-switch-checked:before {
+    transform: translateX(25px);
+  }
+</style>
+{% endblock %}
+
+{% block settings %} active open {% endblock %}
+
+{% block title %}
+<h3 class="page-title">System</h3>
+{% endblock %}
+
+{% block path %}
+<li>
+  <i class="fa fa-cogs"></i>
+  <a href="#">Settings</a>
+  <i class="fa fa-angle-right"></i>
+  <a href="#">System</a>
+</li>
+{% endblock %}
+
+{% block content %}
+<div class="portlet box blue-hoki">
+  <div class="portlet-title">
+    <div class="caption">{{ title }}</div>
+  </div>
+
+  <div class="portlet-body">
+    <form id="myForm" class="form-horizontal">
+      <div class="form-group">
+        <label class="col-md-3 control-label">Watchdog</label>
+        <div class="col-md-4">
+          <input id="watchdog" class="make-switch" type="checkbox" name="watchdog" value={{ watchdog }} {% if watchdog == 1 %}checked{% endif %} />
+          <p class="help-block">{{ form.help_text }}</p>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="control-label col-md-3">Idle Time (Hour)</label>
+        <div class="col-md-4">
+          <input id="idle_time" class="form-control" type="text" name="idle_time" value="{{ idle_time }}"/>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="col-md-3 control-label">Python Scripting</label>
+        <div class="col-md-4">
+          <input id="python_scripting" class="make-switch" type="checkbox" name="python_scripting" value={{ python_scripting }} {% if python_scripting == 1 %}checked{% endif %} />
+          <p class="help-block">{{ form.help_text }}</p>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="col-md-3 control-label">Lift Integration</label>
+        <div class="col-md-4">
+          <input id="lift_integration" class="make-switch" type="checkbox" name="lift_integration" value={{ lift_integration }} {% if lift_integration == 1 %}checked{% endif %} />
+          <p class="help-block">{{ form.help_text }}</p>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="col-md-3 control-label">Photo Event</label>
+        <div class="col-md-4">
+          <input id="photo_event" class="make-switch" type="checkbox" name="photo_event" value={{ photo_event }} {% if photo_event == 1 %}checked{% endif %} />
+          <p class="help-block">{{ form.help_text }}</p>
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <div class="col-md-offset-9">
+          <button type="submit" class="btn blue" onclick="displayMessage()">Save</button>
+          <button type="button" class="btn default" onclick="history.go(-1);">
+            Cancel
+          </button>
+        </div>
+        <div id="message" style="margin-top: 20px;"></div> <!-- Placeholder for the message -->
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script
+  src="{% static 'global/plugins/bootstrap-colorpicker/js/bootstrap-colorpicker.js' %}"
+  type="text/javascript"
+></script>
+<script
+  src="{% static 'global/plugins/nouislider/jquery.nouislider.min.js' %}"
+  type="text/javascript"
+></script>
+<script src="{% static 'global/plugins/bootstrap-toastr/toastr.min.js' %}"></script>
+
+<script>
+  document.getElementById('myForm').addEventListener('submit', function(e){
+      e.preventDefault();
+      
+      const formData = {
+          'watchdog': document.getElementById('watchdog').checked,
+          'idle_time': document.getElementById('idle_time').value,
+          'python_scripting': document.getElementById('python_scripting').checked,
+          'lift_integration': document.getElementById('lift_integration').checked,
+          'photo_event': document.getElementById('photo_event').checked,
+      }
+
+      fetch('{% url 'setting:system_index' %}', {
+          method: 'POST',
+          body: JSON.stringify(formData),
+          headers: { 'Content-Type': 'application/json' }
+      });
+  });
+</script>
+
+<script>
+  const checkboxIds = ['watchdog', 'python_scripting', 'lift_integration', 'photo_event'];
+
+  checkboxIds.forEach(id => {
+    let checkbox = document.getElementById(id);
+    
+    if (checkbox) { // check if the checkbox with the id exists on the page
+      checkbox.addEventListener('change', function(e) {
+        if(this.checked) {
+            this.classList.add("make-switch-checked");
+        } else {
+            this.classList.remove("make-switch-checked");
+        }
+      });
+
+      // Apply the initial class
+      if (checkbox.checked) {
+        checkbox.classList.add("make-switch-checked");
+      }
+    }
+  });
+</script>
+
+<script>
+  function displayMessage() {
+    var messageDiv = document.getElementById('message');
+    messageDiv.innerText = "The configuration has been saved!";
+
+    // Hide the message after 2 seconds
+    setTimeout(function() {
+        messageDiv.innerText = "";
+    }, 2000);
+  }
+</script>
+
+{% endblock %}
+

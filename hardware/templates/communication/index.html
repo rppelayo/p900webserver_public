@@ -1,12 +1,57 @@
-﻿<!DOCTYPE html>
-{% extends "base.html" %}
-{% load static %}
+{% extends "base.html" %} 
+{% load static %} 
 
-{% block css %}   
-    <link rel="stylesheet" href="{%static 'custom/dashboard/kendo.common.min.css' %}" />
-    <link rel="stylesheet" href="{%static 'custom/dashboard/kendo.default.min.css' %}" />
-    <link rel="stylesheet" href="{%static 'custom/dashboard/kendo.default.mobile.min.css' %}" />
-    <link rel="stylesheet" href="{%static 'custom/dashboard/kendo.common1.css' %}" />
+{% block css %}
+<link rel="stylesheet" href="{%static 'custom/dashboard/kendo.common.min.css' %}" />
+<link rel="stylesheet" href="{%static 'custom/dashboard/kendo.default.min.css' %}" />
+<link rel="stylesheet" href="{%static 'custom/dashboard/kendo.default.mobile.min.css' %}" />
+<link rel="stylesheet" href="{%static 'custom/dashboard/kendo.common1.css' %}" />
+<style>
+  .make-switch {
+    appearance: none;
+    outline: none;
+    width: 50px;
+    height: 25px;
+    background: #ddd;
+    border-radius: 12.5px;  /* Half of the height */
+    position: relative;
+    cursor: pointer;
+    transition: background 0.3s ease-in-out;
+  }
+
+  .make-switch:before {
+    content: "";
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 21px;
+    height: 21px;
+    background: #fff;
+    border-radius: 50%; /* To make it a circle */
+    transition: transform 0.3s ease-in-out;
+  }
+
+  .make-switch-checked {
+    background: #0458b2; /* Even darker blue */
+  }
+
+  .make-switch-checked:before {
+    transform: translateX(25px);
+  }
+
+  .dropdown-list {
+    width: 100%;
+    height: 30px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    margin-top: 5px;
+  }
+
+  .btn-orange {
+    background-color: #FFA500;
+    color: #fff;
+  }
+</style>
 {% endblock %}
 
 {% block hardware %} active open {% endblock %}
@@ -17,247 +62,439 @@
 
 {% block path %}
 <li>
-    <i class="fa fa-eye"></i>
-    <a href="#">Hardware</a>
-    <i class="fa fa-angle-right"></i>
-    <a href="#">Communication</a>
+  <i class="fa fa-cogs"></i>
+  <a href="#">Hardware</a>
+  <i class="fa fa-angle-right"></i>
+  <a href="#">Communication</a>
 </li>
 {% endblock %}
 
 {% block content %}
+<div class="portlet box blue-hoki">
+  <div class="portlet-title">
+    <div class="caption">{{ title }}</div>
+  </div>
 
-<div id="k" >
-<fieldset>
-	<h1 style="color:black; font-family: verdana; font-size: 200%;">Protocol Selection</h1>
-   	<div class="demo-section k-content" style="float:left;">
-  		<form id="protocolForm" data-role="validator" novalidate="novalidate">
-            <ul id="fieldlist">                      	                    
-   				<li>
-   					<label for="rs485">RS485(DEV): </label>
-   				</li>
-   				<li>
-        			<label style="padding-left: 10px" for="protocol_1">ADNET &nbsp;<input type="radio" name="protocol" id="protocol_1" value="1" {% if protocol == 1 %} checked {% endif %}></label>
-    			</li>                	                   
-            	<li>
-                	<label style="padding-left: 10px" for="protocol_2">Clex &nbsp;&nbsp;&nbsp;&nbsp;<input type="radio" name="protocol" id="protocol_2" value="2" {% if protocol == 2 %} checked {% endif %}></label>
-            	</li>
-            	<li>
-                	<label style="padding-left: 10px" for="protocol_3">OSDP &nbsp;&nbsp;&nbsp;<input type="radio" name="protocol" id="protocol_3" value="3" {% if protocol == 3 %} checked {% endif %}></label>                			
-            	</li>
-                <li class="actions">
-                     <button type="button" data-role="button" data-sprite-css-class="k-icon k-i-tick" onclick="setProtocol()" {% if not perms.hardware.change_communication %} disabled {% endif %}>Set Protocol</button><br><br>
-                     <button type="button" style="background-color: #FFF; color: grey;" data-role="button" data-sprite-css-class="k-icon k-i-tick" onclick='systemReboot()' {% if not perms.hardware.change_communication %} disabled {% endif %}>Reboot</button>
-                     &nbsp;&nbsp;&nbsp; <span style="font-size: 12px;">* Reboot is required for changes to take effect.</span>
-                </li>
-            </ul>
-        </form>
-        <div class="demo-section k-content" id="rebootDiv" hidden>
-        	<i class="fa fa-warning"></i> Controller will restart in <span id="reboot_msg" style="font-weight: bold"></span> seconds.
-        	<!--div id="progressBar" style="display: block; width: 100%; margin-bottom: 10px;"></div-->
+  <div class="portlet-body">
+    <form id="myForm" class="form-horizontal">
+      
+      <!-- Direct-to-Cloud field -->
+      <div class="form-group">
+        <div class="col-md-12">
+          <h3 class="form-subtitle">Direct-to-cloud</h3>
         </div>
-    </div>
-</fieldset>
-<fieldset>
-	<h1 style="color:black; font-family: verdana; font-size: 200%;">Ethernet Configuration</h1>
-   	<div class="demo-section k-content" style="float:left;">
-   	<!--h1 style="color:black; font-family: verdana; font-size: 200%;">Eth0 Configuration</h1-->
-          	<form id="eth0value" data-role="validator" novalidate="novalidate">
-                    <ul id="fieldlist">                      	                    
-               			 <li>
-               			 	<label for="lan1">LAN1: </label>
-               			 	<!--label for="FirstName">Login Name:&emsp;{{ eth0data.logname }}</label-->
-                    		<label for="hosteth0_name" style="text-transform: none;">Host Name:</label>
-                    		<input id="hosteth0_name" value={{ eth0data.hostname }} />
-                		</li>                	                   
-                        <li>
-                            <label for="eth0addr" style="text-transform: none;">IP Address:</label>
-                            <input type="text" class="k-textbox" name="eth0addr" id="eth0addr" size="50" value={{ eth0data.addr }} />
-                        </li>
-                        <li>
-                            <label for="eth0gw" style="text-transform: none;">Gateway:</label>
-                            <input type="text" class="k-textbox" name="eth0gw" id="eth0gw" size="50" value={{ eth0data.gw }} />
-                        </li>
-                        <li>
-                            <label for="eth0mask" style="text-transform: none;">Netmask:</label>
-                            <input type="text" class="k-textbox" name="eth0mask" id="eth0mask" size="50" value={{ eth0data.mask }} />
-                        </li>
-                      	<li>
-                    		<label for="eth0mac" style="text-transform: none;">MAC Address:</label>
-                    		<input id="eth0mac" value={{ eth0data.mac }} disabled="disabled" />
-               			</li>
-                        <li class="actions">
-                             <button type="button" data-role="button" data-sprite-css-class="k-icon k-i-tick" data-click='save_eth0' {% if not perms.hardware.change_communication %} disabled {% endif %}>Save</button>
-                        </li>
-                    </ul>
-                </form>
-            </div>
-            
-            <div class="demo-section k-content" style="float:left;">
-   				<!--h1 style="color:black; font-family: verdana; font-size: 200%;">Eth1 Configuration</h1--->
-                <form id="eth1value" data-role="validator" novalidate="novalidate" >
-                     <ul id="fieldlist">                     	                   
-               			 <li>
-               			 	<label for="lan2">LAN2:</label>
-               			 	<!--label for="FirstName">LoginName:&emsp;{{ eth1data.logname }}</label-->  
-                    		<label for="hosteth1_name" style="text-transform: none;">Host Name:</label>
-                    		<input id="hosteth1_name" value={{ eth1data.hostname }} />
-                		</li>                	                   
-                        <li>
-                            <label for="eth1addr" style="text-transform: none;">IP Address:</label>
-                            <input type="text" class="k-textbox" name="eth1addr" id="eth1addr" size="50" value={{ eth1data.addr }} />
-                        </li>
-                        <li>
-                            <label for="eth1gw" style="text-transform: none;">Gateway:</label>
-                            <input type="text" class="k-textbox" name="eth1gw" id="eth1gw" size="50" value={{ eth1data.gw }} />
-                        </li>
-                        <li>
-                            <label for="eth1mask" style="text-transform: none;">Netmask:</label>
-                            <input type="text" class="k-textbox" name="eth1mask" id="eth1mask" size="50" value={{ eth1data.mask }} />
-                        </li>
-                      	<li>
-                    		<label for="eth1mac" style="text-transform: none;">MAC Address:</label>
-                    		<input id="eth1mac" value={{ eth1data.mac }} disabled="disabled" />
-               			</li>
-                        <li class="actions">
-                             <button type="button" data-role="button" data-sprite-css-class="k-icon k-i-tick" data-click='save_eth1' {% if not perms.hardware.change_communication %} disabled {% endif %}>Save</button>
-                        </li>
-                    </ul>
-                </form>
-            </div>
-	</fieldset>
-    <i class="fa fa-exclamation-circle"></i>&nbsp;Please note that system will reboot itself automatically when IP address is changed.
-<fieldset>
-	<h1 style="color:black; font-family: verdana; font-size: 200%;">Python Script</h1>
-   	<div class="demo-section k-content" style="float:left;">
-  		<form id="scriptForm" data-role="validator" novalidate="novalidate">
-            <ul id="fieldlist">
-   				<li>
-        			<input id="pythonScript" class="textbox" type="checkbox" name="pythonScript" {% if python_script == 1 %} checked {% endif %}>&nbsp;&nbsp;<b>Enable Python Script</b> (Experimental Feature)
-    			</li>
-                <li class="actions">
-                	<button type="button" data-role="button" data-sprite-css-class="k-icon k-i-tick" onclick="setScriptSetting()" {% if not perms.hardware.change_communication %} disabled {% endif %}>Set</button>
-                	&nbsp;&nbsp;<span style="font-size: 12px;"><i class="fa fa-exclamation-circle"></i>Please note that this feature is experimental, and may result in instabilities and unexpected behavior. Please proceed with caution!</span>
-                	<br><br><br>
-                </li>
-            </ul>
-        </form>
-    </div>
-</fieldset>
-</div>
+      </div>
 
+      <div class="form-group">
+        <label class="col-md-3 control-label">Direct-to-Cloud</label>
+        <div class="col-md-4">
+          <input id="direct_to_cloud" class="make-switch" type="checkbox" name="direct_to_cloud" value={{ direct_to_cloud_data.direct_to_cloud }} {% if direct_to_cloud_data.direct_to_cloud == 1 %}checked{% endif %}/>
+          <p class="help-block">{{ form.help_text }}</p>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="control-label col-md-3">IBSSweb Server IP Address</label>
+        <div class="col-md-4">
+          <input id="ibss_ip_address" class="form-control" type="text" name="ibss_ip_address" value={{ direct_to_cloud_data.ibss_ip_address }} />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="control-label col-md-3">IBSSweb Server Port</label>
+        <div class="col-md-4">
+          <input id="ibss_port" class="form-control" type="text" name="ibss_port" value={{ direct_to_cloud_data.ibss_port }} />
+        </div>
+      </div>
+
+      <!-- Network field -->
+      <div class="form-group">
+        <div class="col-md-12">
+          <h3 class="form-subtitle">Network</h3>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="col-md-3 control-label">Dual Network Port</label>
+        <div class="col-md-4">
+          <input id="dual_network_port" class="make-switch" type="checkbox" name="dual_network_port" value={{ dual_network_port }} {% if dual_network_port == 1 %}checked{% endif %}/>
+          <p class="help-block">{{ form.help_text }}</p>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="control-label col-md-3">Controller Name (LAN1)</label>
+        <div class="col-md-4">
+          <input id="controller_name_lan1" class="form-control" type="text" name="controller_name_lan1" value={{ eth0data.controller_name_lan1 }} />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="control-label col-md-3">IP Address (LAN1)</label>
+        <div class="col-md-4">
+          <input id="ip_address_lan1" class="form-control" type="text" name="ip_address_lan1" value={{ eth0data.ip_address_lan1 }} />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="control-label col-md-3">Gateway (LAN1)</label>
+        <div class="col-md-4">
+          <input id="gateway_lan1" class="form-control" type="text" name="gateway_lan1" value={{ eth0data.gateway_lan1 }} />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="control-label col-md-3">Subnet Mask (LAN1)</label>
+        <div class="col-md-4">
+          <input id="subnet_mask_lan1" class="form-control" type="text" name="subnet_mask_lan1" value={{ eth0data.subnet_mask_lan1 }} />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="control-label col-md-3">MAC Address (LAN1)</label>
+        <div class="col-md-4">
+          <input id="mac_address_lan1" class="form-control" type="text" name="mac_address_lan1" value={{ eth0data.mac_address_lan1 }} />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="control-label col-md-3">Controller Name (LAN2)</label>
+        <div class="col-md-4">
+          <input id="controller_name_lan2" class="form-control" type="text" name="controller_name_lan2" value={{ eth1data.controller_name_lan2 }} />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="control-label col-md-3">IP Address (LAN2)</label>
+        <div class="col-md-4">
+          <input id="ip_address_lan2" class="form-control" type="text" name="ip_address_lan2" value={{ eth1data.ip_address_lan2 }} />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="control-label col-md-3">Gateway (LAN2)</label>
+        <div class="col-md-4">
+          <input id="gateway_lan2" class="form-control" type="text" name="gateway_lan2" value={{ eth1data.gateway_lan2 }} />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="control-label col-md-3">Subnet Mask (LAN2)</label>
+        <div class="col-md-4">
+          <input id="subnet_mask_lan2" class="form-control" type="text" name="subnet_mask_lan2" value={{ eth1data.subnet_mask_lan2 }} />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="control-label col-md-3">MAC Address (LAN2)</label>
+        <div class="col-md-4">
+          <input id="mac_address_lan2" class="form-control" type="text" name="mac_address_lan2" value={{ eth1data.mac_address_lan2 }} />
+        </div>
+      </div>
+
+      <!-- RS485(DEV) Protocol field -->
+      <div class="form-group">
+        <div class="col-md-12">
+          <h3 class="form-subtitle">RS485(DEV) Protocol</h3>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="control-label col-md-3">RS485(DEV) Protocol</label>
+        <div class="col-md-4">
+          <div class="radio-list">
+            <label><input type="radio" name="protocol" id="protocol_adnet" value="ADNET" {% if protocol == 'ADNET' %}checked{% endif %} /> ADNET</label>
+            <label><input type="radio" name="protocol" id="protocol_clex" value="CLEX" {% if protocol == 'CLEX' %}checked{% endif %} /> CLEX</label>
+            <label><input type="radio" name="protocol" id="protocol_osdp" value="OSDP" {% if protocol == 'OSDP' %}checked{% endif %} /> OSDP</label>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="control-label col-md-3">Baud Rate</label>
+        <div class="col-md-4">
+          <input id="baud_rate" class="form-control" type="text" name="baud_rate" value={{ baud_rate }} />
+        </div>
+      </div>
+
+      <!-- CAN Bus field -->
+      <div class="form-group">
+        <div class="col-md-12">
+          <h3 class="form-subtitle">CAN Bus</h3>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="col-md-3 control-label">CANbus1</label>
+        <div class="col-md-4">
+          <input id="canbus1" class="make-switch" type="checkbox" name="canbus1" value={{ canbus0 }} {% if canbus0 == 1 %}checked{% endif %} />
+          <p class="help-block">{{ form.help_text }}</p>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="col-md-3 control-label">CANbus2</label>
+        <div class="col-md-4">
+          <input id="canbus2" class="make-switch" type="checkbox" name="canbus2" value={{ canbus1 }} {% if canbus1 == 1 %}checked{% endif %} />
+          <p class="help-block">{{ form.help_text }}</p>
+        </div>
+      </div>
+
+      <!-- Data Encryption field -->
+      <div class="form-group">
+        <div class="col-md-12">
+          <h3 class="form-subtitle">Data Encryption</h3>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="col-md-3 control-label">On-board SAM</label>
+        <div class="col-md-4">
+          <input id="on_board_sam" class="make-switch" type="checkbox" name="on_board_sam" value={{ sam }} {% if on_board_sam == 1 %}checked{% endif %} />
+          <p class="help-block">{{ form.help_text }}</p>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="control-label col-md-3">Type of Hashing</label>
+        <div class="col-md-4">
+          <select id="type_of_hashing" class="dropdown-list" name="type_of_hashing" />
+            <option value="NONE" {% if type_of_hashing == "NONE" %}selected{% endif %}>NONE</option>
+            <option value="MD5" {% if type_of_hashing == "MD5" %}selected{% endif %}>MD5</option>
+            <option value="SHA1" {% if type_of_hashing == "SHA1" %}selected{% endif %}>SHA1</option>
+            <option value="SHA224" {% if type_of_hashing == "SHA224" %}selected{% endif %}>SHA224</option>
+            <option value="SHA256" {% if type_of_hashing == "SHA256" %}selected{% endif %}>SHA256</option>
+            <option value="SHA384" {% if type_of_hashing == "SHA384" %}selected{% endif %}>SHA384</option>
+            <option value="SHA512" {% if type_of_hashing == "SHA512" %}selected{% endif %}>SHA512</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <div class="col-md-offset-9">
+          <div class="form-group">
+            <button type="submit" class="btn blue" onclick="save_eth0()" {% if not perms.hardware.change_communication %} disabled {% endif %}>Save</button>
+            <button type="button" class="btn default" onclick="history.go(-1);"> Cancel</button>
+          </div>
+          <div class="form-group">
+            <button type="button" class="btn btn-orange" onclick="systemReboot()">Reboot</button>
+            &nbsp; <span style="font-size: 12px;">* Reboot is required for changes to take effect.</span>
+          </div>
+        </div>
+        <div id="message" style="margin-top: 20px;"></div> <!-- Placeholder for the message -->
+      </div>
+    </form>
+  </div>
+</div>
 {% endblock %}
 
 {% block scripts %}
-    <script src="{%static 'custom/dashboard/kendo.all.min.js' %}"></script>
+<script
+  src="{% static 'global/plugins/bootstrap-colorpicker/js/bootstrap-colorpicker.js' %}"
+  type="text/javascript"
+></script>
+<script
+  src="{% static 'global/plugins/nouislider/jquery.nouislider.min.js' %}"
+  type="text/javascript"
+></script>
+<script src="{% static 'global/plugins/bootstrap-toastr/toastr.min.js' %}"></script>
+<script src="http://ajax.googleapis.com/ajax/libs/jquery/1.7.2/jquery.min.js" type="text/javascript"></script>
+<script>
+  document.getElementById('myForm').addEventListener('submit', function(e){
+      e.preventDefault();
+      
+      const formData = {
+          'direct_to_cloud': document.getElementById('direct_to_cloud').checked,
+          'ibss_ip_address': document.getElementById('ibss_ip_address').value,
+          'ibss_port': document.getElementById('ibss_port').value,
+          'dual_network_port': document.getElementById('dual_network_port').checked,
+          'controller_name_lan1': document.getElementById('controller_name_lan1').value,
+          'ip_address_lan1': document.getElementById('ip_address_lan1').value,
+          'gateway_lan1': document.getElementById('gateway_lan1').value,
+          'subnet_mask_lan1': document.getElementById('subnet_mask_lan1').value,
+          'mac_address_lan1': document.getElementById('mac_address_lan1').value,
+          'controller_name_lan2': document.getElementById('controller_name_lan2').value,
+          'ip_address_lan2': document.getElementById('ip_address_lan2').value,
+          'gateway_lan2': document.getElementById('gateway_lan2').value,
+          'subnet_mask_lan2': document.getElementById('subnet_mask_lan2').value,
+          'mac_address_lan2': document.getElementById('mac_address_lan2').value,
+          'protocol': document.querySelector('input[name="protocol"]:checked').value,
+          'baud_rate': document.getElementById('baud_rate').value,
+          'canbus1': document.getElementById('canbus1').checked,
+          'canbus2': document.getElementById('canbus2').checked,
+          'on_board_sam': document.getElementById('on_board_sam').checked,
+          'type_of_hashing': document.getElementById('type_of_hashing').value
+
+      }
+
+      fetch('{% url 'hardware:communication_index' %}', {
+          method: 'POST',
+          body: JSON.stringify(formData),
+          headers: { 'Content-Type': 'application/json' }
+      });
+    });
+</script>
+
+<script>
+  const checkboxIds = ['direct_to_cloud', 'dual_network_port', 'canbus1', 'canbus2', 'on_board_sam'];
+
+  checkboxIds.forEach(id => {
+    let checkbox = document.getElementById(id);
+    
+    if (checkbox) { // check if the checkbox with the id exists on the page
+      checkbox.addEventListener('change', function(e) {
+        if(this.checked) {
+            this.classList.add("make-switch-checked");
+        } else {
+            this.classList.remove("make-switch-checked");
+        }
+      });
+
+      // Apply the initial class
+      if (checkbox.checked) {
+        checkbox.classList.add("make-switch-checked");
+      }
+    }
+  });
+</script>
+<script>
+  $(document).ready(function() {
+      $('#direct_to_cloud').change(function() {
+          if($(this).is(":checked")) {
+              $('#ibss_ip_address').parent().parent().show();
+              $('#ibss_port').parent().parent().show();
+          } else {
+              $('#ibss_ip_address').parent().parent().hide();
+              $('#ibss_port').parent().parent().hide();
+          }
+      });
+  
+      // Trigger the change event to hide the fields initially if checkbox is not checked
+      $('#direct_to_cloud').change();
+  });
+</script>
+<script>
+  $(document).ready(function() {
+      $('#dual_network_port').change(function() {
+          if($(this).is(":checked")) {
+              $('#controller_name_lan2').parent().parent().show();
+              $('#ip_address_lan2').parent().parent().show();
+              $('#gateway_lan2').parent().parent().show();
+              $('#subnet_mask_lan2').parent().parent().show();
+              $('#mac_address_lan2').parent().parent().show();
+          } else {
+              $('#controller_name_lan2').parent().parent().hide();
+              $('#ip_address_lan2').parent().parent().hide();
+              $('#gateway_lan2').parent().parent().hide();
+              $('#subnet_mask_lan2').parent().parent().hide();
+              $('#mac_address_lan2').parent().parent().hide();
+          }
+      });
+  
+      // Trigger the change event to hide the fields initially if checkbox is not checked
+      $('#dual_network_port').change();
+  });
+</script>
+<script>
+  $(document).ready(function() {
+      $('#on_board_sam').change(function() {
+          if($(this).is(":checked")) {
+              $('#baud_rate').val('19200');
+          } else {
+              $('#baud_rate').val('9600');
+          }
+      });
+  
+      // Trigger the change event to set the initial value
+      $('#on_board_sam').change();
+  });
+</script>
+
 {% endblock %}
 
 {% block pglvl_js %}
 <script type="text/javascript">
 
 $(document).ready(function() {
-    $("#hosteth0_name").kendoMaskedTextBox({
+    $("#controller_name_lan1").kendoMaskedTextBox({
         mask: "AAAAAAAAAAAAAAAAAAAA",
         promptChar: " "
     });
-    $("#hosteth1_name").kendoMaskedTextBox({
+    $("#controller_name_lan2").kendoMaskedTextBox({
         mask: "AAAAAAAAAAAAAAAAAAAA",
         promptChar: " "
     });
-    $("#eth0mac").kendoMaskedTextBox({
+    $("#mac_address_lan1").kendoMaskedTextBox({
         mask: "AA:AA:AA:AA:AA:AA",
     });
-    $("#eth1mac").kendoMaskedTextBox({
+    $("#mac_address_lan2").kendoMaskedTextBox({
         mask: "AA:AA:AA:AA:AA:AA",
     });
 
 });    
 
 $(function () {
-    var eth0container = $("#eth0value");
-    kendo.init(eth0container);
-    var eth0container = $("#eth1value");
-    kendo.init(eth0container);
-    /*
-    container.kendoValidator({
-        rules: {
-            validmask: function (input) {
-                console.log(input);
-                if (input.is("[data-validmask-msg]") && input.val() != "") {
-                    var maskedtextbox = input.data("kendoMaskedTextBox");
-                    return maskedtextbox.value().indexOf(maskedtextbox.options.promptChar) === -1;
-                }
-
-                return true;
-            }
-        }
-    });
-    */
+    var container = $("#myForm");
+    kendo.init(container);
 });
 
 function savehost(e) {	
-    // var validator = $("#employeeForm").data("kendoValidator");
     var maskedtextbox = $("#host_name").data("kendoMaskedTextBox");
     var value = maskedtextbox.value();
     value =value.replace(/\s/g, "") 
     debugger
-    /*
-    if (validator.validate()) {
-        alert("Employee Saved");
-    }
-    */
 }
 
 function save_eth0(e) {
-    // var validator = $("#employeeForm").data("kendoValidator");
-    //var maskedtextbox = $("#eth0addr").data("kendoMaskedTextBox");    
-    var hostname = $("#hosteth0_name").val();
+    var hostname = $("#controller_name_lan1").val();
     hostname =hostname.replace(/\s/g, "")
-    var addr = $("#eth0addr").val();
+    var addr = $("#ip_address_lan1").val();
     var valid_flag = ValidateIPaddress(addr ,"IP")  
     if(valid_flag == false)
     	return;
    
-    var gateway = $("#eth0gw").val();
+    var gateway = $("#gateway_lan1").val();
     valid_flag = ValidateIPaddress(gateway ,"Gateway")
     if(valid_flag == false)
     	return;
     
-    var mask = $("#eth0mask").val(); 
+    var mask = $("#subnet_mask_lan1").val(); 
     valid_flag = ValidateIPaddress(mask ,"NetMask")
     if(valid_flag == false)
     	return;
     
     var eth0value = [hostname,addr,mask,gateway];
     $.ajax({
-        url : "/hardware/eth0setting/", 
-        type : "POST",
-        dataType: "json", 
-        data : {
-           'eth0value[]' : eth0value,
-            csrfmiddlewaretoken: '{{ csrf_token }}'
-         },  
-         success : function() {         	 
-         	window.location.reload(true);                                                      	
-         },
-         error : function(xhr,errmsg,err) {        	 
-               alert(xhr.status + ": " + xhr.responseText);
-         }                                             
-   });                      
-    /*
-    if (validator.validate()) {
-        alert("Employee Saved");
-    }
-    */
+      url : "/hardware/eth0setting/", 
+      type : "POST",
+      dataType: "json", 
+      data : {
+          'eth0value[]' : eth0value,
+          csrfmiddlewaretoken: '{{ csrf_token }}'
+        },  
+        success : function() {         	 
+        window.location.reload(true);                                                      	
+        },
+        error : function(xhr,errmsg,err) {        	 
+              alert(xhr.status + ": " + xhr.responseText);
+        }
+    }); 
+
+    // Display a message
+    var messageDiv = document.getElementById('message');
+    messageDiv.innerHTML = "The configuration has been saved!";
+    // Hide the message after 2 seconds
+    setTimeout(function() {
+      messageDiv.style.display = "none";
+    }, 2000);
 }
 
 function save_eth1(e) {
-    // var validator = $("#employeeForm").data("kendoValidator");
-    //var maskedtextbox = $("#eth0addr").data("kendoMaskedTextBox");
-    var hostname = $("#hosteth1_name").val();
+    var hostname = $("#controller_name_lan2").val();
     hostname =hostname.replace(/\s/g, "")
-    var addr = $("#eth1addr").val();
-    var gateway = $("#eth1gw").val();
-    var mask = $("#eth1mask").val();       
+    var addr = $("#ip_address_lan2").val();
+    var gateway = $("#gateway_lan2").val();
+    var mask = $("#subnet_mask_lan2").val();       
     var eth0value = [hostname,addr,mask,gateway];
     $.ajax({
         url : "/hardware/eth1setting/", 
@@ -274,11 +511,6 @@ function save_eth1(e) {
                alert(xhr.status + ": " + xhr.responseText);
          }                                             
    });                      
-    /*
-    if (validator.validate()) {
-        alert("Employee Saved");
-    }
-    */
 }
 
 function ValidateIPaddress(ipaddress, message)   
@@ -290,11 +522,17 @@ function ValidateIPaddress(ipaddress, message)
 
 alert("You have entered an invalid "+message+" address!")  
 return (false)  
-} 
+}
+
+function save_and_update(e) {
+    savehost(e);
+    save_eth0(e);
+    save_eth1(e);
+}
 
 function updateProtocol(reboot) {
 	var protocolValue = $("input[name='protocol']:checked"). val();
-	
+
 	if (reboot == 1) {
 		reboot_start();
 	}
@@ -338,21 +576,13 @@ function setProtocol() {
 	    	}
 	        console.log('This was logged in the callback: ' + result);
 	    }	
-		    
-	});
 
-    /*if(confirm("Setting only take effect after controller reboot. Do you want to reboot controller?")) {
-		reboot = 1;    
-    } else {
-    	reboot = 0;
-    }*/
-    
-	 //updateProtocol(reboot);                  
+	});              
 } 
 
 function setScriptSetting() {
 	var settingValue = $("input[name='pythonScript']:checked").length;
-	
+
 	$.ajax({
         url : "/hardware/pythonscript/", 
         type : "POST",
@@ -372,7 +602,7 @@ function setScriptSetting() {
 
 function systemReboot() {
     var reboot = 0;
-    
+
     bootbox.confirm({
 	    message: "Are you sure you want to reboot the controller? All readers/inputs/outputs will be disarmed/deactivated during rebooting.",
 	    buttons: {
@@ -391,15 +621,8 @@ function systemReboot() {
 	    	}
 	        console.log('This was logged in the callback: ' + result);
 	    }	
-		    
+
 	});
-    /*if(confirm("Are you sure you want to reboot the controller? All readers/inputs/outputs will be disarmed/deactivated during rebooting.")) {
-		reboot = 1;    
-    } else {
-    	reboot = 0;
-    }*/
-    
-	 //updateProtocol(reboot)                  
 } 
 
 function reboot_start() {
@@ -413,12 +636,10 @@ function reboot_start() {
             clearInterval(interval);
             $("#rebootDiv").attr('hidden', true);
         }
-        
+
     }, 1000);
     //setTimeout("location.reload(true);",60000);
 }
-
-
-
 </script>
 {% endblock %}
+

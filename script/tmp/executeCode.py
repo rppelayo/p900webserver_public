@@ -1,9 +1,9 @@
 import os, sys
 from datetime import datetime
 
-sys.path.insert(0, '/root/P900Webserver')
-os.environ.setdefault("DJANGO_SETTINGS_MODULE", "P900Webserver.settings")
-sys.path.append("/root/P900Webserver/script/tmp/")
+sys.path.insert(0, '/root/p900webserver')
+os.environ.setdefault("DJANGO_SETTINGS_MODULE", "p900webserver.settings")
+sys.path.append("/root/p900webserver/script/tmp/")
 #print(sys.path)
 import django
 

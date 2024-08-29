@@ -614,7 +614,7 @@ def floorplan_script(request, pk):
         script = Script.objects.get(pk=pk)
         script_path = str(script.script_path)
 
-        sys.path.append("/root/P900Webserver/script/import/")
+        sys.path.append("/root/p900webserver/script/import/")
 
         new_module = __import__(script_path[:-3])
         event = {}
