@@ -1,0 +1,198 @@
+﻿<!DOCTYPE html>
+{% extends "base.html" %}
+{% load widget_tweaks %}
+{% load static %}
+
+{% block css %}
+<link rel="stylesheet" type="text/css" href="{% static 'global/plugins/select2/select2.css' %}"/>
+<link rel="stylesheet" type="text/css" href="{% static 'global/plugins/bootstrap-datetimepicker/css/datetimepicker.css' %}"/>
+{% endblock %}
+
+{% block reports %} active open {% endblock %}
+
+{% block title %}
+<h3 class="page-title">{{ title }}</h3>
+{% endblock %}
+
+{% block path %}
+<li>
+    <i class="fa fa-file-text"></i>
+    <a href="#">Reports</a>
+    <i class="fa fa-angle-right"></i>
+    <a href="#">{{ title }}</a>
+</li>
+{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-12">
+        <div class="portlet box blue-hoki">
+            <div class="portlet-title">
+	            <div class="caption">{{ title }}</div>
+            </div>
+			<div class="portlet-body form">
+                <br />
+               <!-- <form action="#" class="form-horizontal" style="margin-bottom:0">
+                    <div class="form-body">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="col-md-3 control-label">Cardholder ID</label>
+                                    <div class="col-md-7">
+                                        <input type="text" class="form-control" placeholder="Cardholder ID">
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="col-md-3 control-label">Card ID</label>
+                                    <div class="col-md-7">
+                                        <input type="text" class="form-control" placeholder="Card ID">
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="col-md-3 control-label">Department</label>
+									<div class="col-md-7">
+									    <select class="form-control select2me" name="options2">
+										    <option value="Option 1">Department 1</option>
+											<option value="Option 2">Department 2</option>
+									    </select>
+									</div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="col-md-3 control-label">Event Type</label>
+									<div class="col-md-7">
+									    <select class="form-control select2me" name="options2">
+										    <option value="Option 1">Event Type 1</option>
+											<option value="Option 2">Event Type 2</option>
+									    </select>
+									</div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="col-md-3 control-label">Event Message</label>
+									<div class="col-md-7">
+									    <select class="form-control select2me" name="options2">
+										    <option value="Option 1">Message 1</option>
+											<option value="Option 2">Message 2</option>
+									    </select>
+									</div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="col-md-3 control-label">Sort By (1)</label>
+									<div class="col-md-7">
+									    <select class="form-control select2me" name="options2">
+										    <option value="Option 1">Device</option>
+											<option value="Option 2">Event Type</option>
+                                            <option value="Option 3">Event Message</option>
+									    </select>
+									</div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="col-md-3 control-label">Sort By (2)</label>
+									<div class="col-md-7">
+									    <select class="form-control select2me" name="options2">
+										    <option value="Option 1">Device</option>
+											<option value="Option 2">Event Type</option>
+                                            <option value="Option 3">Event Message</option>
+									    </select>
+									</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </form> -->
+                <form class="form-horizontal" method="post" action="">
+            {% csrf_token %}
+                    <div class="form-body">
+                        <div class="row">
+					        <div class="col-md-12">
+                                <!--<div class="form-group">
+                                    <label class="col-md-3 control-label">Date Range</label>
+                                    <div class="col-md-4">
+                                        <div class="input-group date-picker input-daterange" data-date-format="mm/dd/yyyy">
+									        <!--<input type="text" class="form-control" name="from">{{ form.from_date|add_class:"form-control" }}
+										    <span class="input-group-addon">to</span>
+										    <!--<input type="text" class="form-control" name="to">{{ form.to_date|add_class:"form-control" }}
+									    </div>
+                                    </div>
+                                </div>-->
+                                <div class="form-group">
+                                    <label class="col-md-3 control-label">Start Date</label>
+									<div class="col-md-4">
+									    <div class="input-group date start_datetime">
+										    <!-- <input type="text" size="16" class="form-control"> -->{{ form.from_date|add_class:"form-control" }}
+											<span class="input-group-btn"><button class="btn default date-reset" type="button"><i class="fa fa-times"></i></button></span>
+											<span class="input-group-btn"><button class="btn default date-set" type="button"><i class="fa fa-calendar"></i></button></span>
+										</div>
+									</div>
+                                </div>
+                                <div class="form-group">
+								    <label class="control-label col-md-3">End Date</label>
+									<div class="col-md-4">
+                                        <div class="input-group date end_datetime">
+										    <!-- <input type="text" size="16" class="form-control"> -->{{ form.to_date|add_class:"form-control" }}
+											<span class="input-group-btn"><button class="btn default date-reset" type="button"><i class="fa fa-times"></i></button></span>
+											<span class="input-group-btn"><button class="btn default date-set" type="button"><i class="fa fa-calendar"></i></button></span>
+										</div>
+									</div>
+                                </div>
+                                <div class="form-group rd_list">
+                                    <label class="col-md-3 control-label">{{ form.rd.label }}</label>
+                                    <div class="col-md-4 select2">{{ form.rd|add_class:"form-control select2me" }}</div>
+                                </div>
+                                <div class="form-group in_list">
+                                    <label class="col-md-3 control-label">{{ form.input.label }}</label>
+                                    <div class="col-md-4">{{ form.input|add_class:"form-control device_list select2me" }}</div>
+                                </div>
+                                <div class="form-group out_list">
+                                    <label class="col-md-3 control-label">{{ form.output.label }}</label>
+                                    <div class="col-md-4">{{ form.output|add_class:"form-control device_list select2me" }}</div>
+                                </div>
+                                {% for hidden in form.hidden_fields %}{{ hidden }}{% endfor %}
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-actions">
+                        <div class="col-md-offset-9">
+                            <button type="submit" name="CSV" data-loading-text="Loading..." class="demo-loading-btn btn green-seagreen" onclick="">CSV Report</button>&nbsp;&nbsp;&nbsp;
+                            <button type="submit" name="PDF" data-loading-text="Loading..." class="demo-loading-btn btn green-seagreen" onclick="">PDF Report</button>
+                        </div>
+                    </div>
+                </form>
+			</div>
+		</div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script type="text/javascript" src="{% static 'global/plugins/select2/select2.min.js' %}"></script>
+<script type="text/javascript" src="{% static 'global/plugins/bootstrap-datetimepicker/js/bootstrap-datetimepicker.min.js' %}"></script>
+<script type="text/javascript" src="{% static 'scripts/pickers.js' %}"></script>
+{% endblock %}
+
+{% block pglvl_js %}
+<style>
+    .input-group {
+        width: 100%
+    }
+</style>
+<script type="text/javascript">
+    jQuery(document).ready(function () {
+        ComponentsPickers.init();
+        //$('#id_rd').select2({
+        //    placeholder: "Select readers",
+        //    allowClear: true
+        //});
+        //$('#id_input').select2({
+        //    placeholder: "Select inputs",
+        //    allowClear: true
+        //});
+        //$('#id_output').select2({
+        //    placeholder: "Select outputs",
+        //    allowClear: true
+        //});
+        
+    });
+</script>
+{% endblock %}

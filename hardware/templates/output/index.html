@@ -1,0 +1,255 @@
+﻿<!DOCTYPE html>
+{% extends "base.html" %}
+
+{% load static %}
+
+{% block css %}
+<link href="{% static 'custom/ListviewGrid.css' %}" rel="stylesheet" type="text/css"/>
+<link rel="stylesheet" href="{%static 'custom/dashboard/kendo.common.min.css' %}" />
+<link rel="stylesheet" href="{%static 'custom/dashboard/kendo.default.min.css' %}" />
+<link rel="stylesheet" href="{%static 'custom/dashboard/kendo.default.mobile.min.css' %}" />
+<link rel="stylesheet" href="{%static 'custom/dashboard/kendo.common1.css' %}" />
+{% endblock %}
+
+{% block hardware %} active open {% endblock %}
+
+{% block title %}
+<h3 class="page-title">Output</h3>
+{% endblock %}
+
+{% block path %}
+<li>
+    <i class="fa fa-wrench"></i>
+    <a href="#">Hardware</a>
+    <i class="fa fa-angle-right"></i>
+    <a href="#">Output</a>
+</li>
+{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-12">
+        <div class="k-content" id="progressDiv" style="display: none;">
+	        <div id="progressBar" style="width: 100%;"></div>
+	    </div><br>
+        <div class="portlet box blue-hoki">
+            <div class="portlet-title">
+	            <div class="caption">Output</div>
+	            <div class="actions">
+                	<button {% if not perms.hardware.change_deviceoutputs %} disabled {% endif %} class="btn btn-default tooltips import_config" data-placement="bottom" data-original-title="Import Output Configuration" data-url="{% url 'hardware:import_config' 'output' %}"><i class="fa fa-upload"></i>&nbsp;Import</button>
+                	<button {% if not perms.hardware.change_deviceoutputs %} disabled {% endif %} class="btn btn-default tooltips export_config" data-placement="bottom" data-original-title="Export Output Configuration" data-url="{% url 'hardware:export_output_config' %}"><i class="fa fa-download"></i>&nbsp;Export</button>
+                </div>
+            </div>
+            {% block form %}
+			<div class="portlet-body">
+				    	<div class="tab-pane active" id="tab_1_1_3">	
+				    		<br />		
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <div class="input-group">
+                                        <input type="text" value="" placeholder="Search Output..." id="txtOutputZone" class="form-control">
+                                        <div class="input-group-btn">
+                                            <!--a href="#" class="btn btn-primary" id="info_reader" onclick=""><i class="fa fa-refresh"></i></a-->&nbsp;&nbsp;
+                                        </div>
+                                    </div>
+                                </div>
+						    </div>
+                            {% csrf_token %}
+                            <br />
+                           {% for c in outputs %}
+                            <div class="row listview-block">
+                                <div class="col-md-2 listview-btn">
+                                    <span class="label label-success">{{ c.output_isolate }}</span>
+                                </div>
+                                <div class="col-md-3 listview-text">
+                                    <h4><b>{{ c.name }}</b></h4>
+                                </div>
+                                <div class="col-md-3">
+                                    {% if c.output_mode == 1 %}
+                                    <div class="listview-info">
+                                        <h5><b>Zone & Mode</b></h5>
+			                            <span style="text-align: center">{{ c.device_zone }} & Latch</span>
+                                    </div>
+                                    {% elif c.output_mode == 2 %}
+                                    <div class="listview-info">
+                                        <h5><b>Zone & Mode</b></h5>
+			                            <span style="text-align: center">{{ c.device_zone }} & Toggle</span>
+                                    </div>
+                                    {% elif c.output_mode == 3 %}
+                                    <div class="listview-info">
+                                        <h5><b>Zone & Mode</b></h5>
+			                            <span style="text-align: center">{{ c.device_zone }} & Pulse</span>
+                                    </div>
+                                    {% elif c.output_mode == 4 %}
+                                    <div class="listview-info">
+                                        <h5><b>Zone & Mode</b></h5>
+
+			                            <span style="text-align: center">{{ c.device_zone }} & Cycle</span>
+                                    </div>
+                                    {% elif c.output_mode == 5 %}
+                                    <div class="listview-info">
+                                        <h5><b>Zone & Mode</b></h5>
+			                            <span style="text-align: center">{{ c.device_zone }} & Schedule</span>
+                                    </div>
+                                    {% elif c.output_mode == 6 %}
+                                    <div class="listview-info">
+                                        <h5><b>Zone & Mode</b></h5>
+			                            <span style="text-align: center">{{ c.device_zone }} & DoorLock</span>
+                                    </div>
+                                    {% else %}
+                                    <div class="listview-info">
+                                        <h5><b>Zone & Mode</b></h5>
+			                            <span style="text-align: center">{{ c.device_zone }} & DISABLE</span>
+                                    </div>
+                                    {% endif %}
+                                </div>
+                                <div class="col-md-2" style="text-align:center">
+                                    <div class="listview-info" id="device_status_{{ c.device_zone }}">
+                                        <h5><b>Status</b></h5>
+                                        {% if c.output_status == 1 %}
+                                        	<div id="osr_3" class="stat">
+                                         	 	<span><i class="fa fa-lightbulb-o"></i></span>
+                                         	 	<p style="padding-top:5px">Activated</p>
+                                         	 </div>
+                                         {% else %}
+                                        	<div id="osr_2" class="stat">
+                                         	 	<span><i class="fa fa-lightbulb-o" style="color:black"></i></span>
+                                         	 	<p style="padding-top:5px">Deactivated</p>
+                                         	 </div>
+                                        {% endif %}
+                                    </div>
+                                </div>
+                                <div class="col-md-2">
+                                    <div class="btn-group pull-right">
+			                            <button class="btn blue-hoki" data-placement="bottom" data-original-title="Edit Output" onclick="location.href='{% url 'hardware:edit_output' c.id %}'"><i class="fa fa-edit"></i></button>
+                                        <button {% if not perms.hardware.change_deviceoutputs %} disabled {% endif %} class="btn blue-hoki dropdown-toggle" data-toggle="dropdown"><i class="fa fa-magic"></i>&nbsp; <i class="fa fa-angle-down"></i></button>
+                                        <ul class="dropdown-menu" id="output-ctrl" data-url="{% url 'hardware:arm_output' c.device_zone %}">
+		                                    <li><a class="online-control" id="Activated"><i class="fa fa-lightbulb-o" style="color:red"></i>Activate</a></li>
+		                                    <li><a class="online-control" id="Deactivated"><i class="fa fa-lightbulb-o"></i>Deactivate</a></li>
+	                                    </ul>
+                                    </div>
+                                </div>
+                            </div>
+                            {% endfor %}
+						</div>		
+			</div>
+            {% endblock %}
+            <div class="modal fade" id="import-configuration-form" tabindex="-1" aria-hidden="true">{% include 'import/hardware_configuration_form.html' %}</div>
+		</div>
+    </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script type="text/javascript" src="{% static 'custom/dashboard/kendo.all.min.js' %}"></script>
+{% endblock %}
+{% block pglvl_js %}
+<script type="text/javascript">
+    jQuery(document).ready(function () {
+       
+        $("#txtOutputZone").on("keyup", function () {
+            var id = $(this).val();
+            $.each($('#tab_1_1_3 .listview-block'), function () {
+                if ($(this).text().toLowerCase().indexOf(id) === -1)
+                    $(this).hide();
+                else
+                    $(this).show();
+            });
+        });
+
+        $(document).on("click", ".online-control", function () {
+        	
+            var online_ctrl = this.id;
+            var url = $(this).closest('ul').data("url");          
+            var content = $(this).closest('div .tab-pane').prop('id');
+        
+            $.ajax({
+                data: { 
+                		csrfmiddlewaretoken: $('input[name=csrfmiddlewaretoken]').val(),             
+                		online_ctrl: online_ctrl 
+                	},               
+                type: "POST",
+                url: url,
+                success: function (data) {
+                    $.ajax({
+                        data: {
+                            csrfmiddlewaretoken: $('input[name=csrfmiddlewaretoken]').val(),
+                            online_ctrl: online_ctrl
+                        },
+                        type: "GET",
+                        url: '/hardware/output/status/' + url.substring(url.lastIndexOf('/') + 1),
+                        success: function (data) {
+                            if (data) {
+                                output_status = '<h5><b>Status</b></h5><span><i class="fa fa-lightbulb-o" style="color:red"></i></span><p style="padding-top:5px">ACTIVATED</p>'
+                            } else {
+                                output_status = '<h5><b>Status</b></h5><span><i class="fa fa-lightbulb-o"></i></span><p style="padding-top:5px">DEACTIVATED</p>'
+                            }
+                            $('#device_status_' + url.substring(url.lastIndexOf('/') + 1)).html(output_status);
+                        },
+                        error: function (data) {
+                            //$('#' + content).load(location.href + ' #' + content);
+                            //console.log("Server error!");
+                        }
+                    })
+                    //if (data) {
+                    //    output_status = '<h5><b>Status</b></h5><span><i class="fa fa-eye"></i></span><p>ACTIVATED</p>'
+                    //} else {
+                    //    output_status = '<h5><b>Status</b></h5><span><i class="fa fa-eye-slash"></i></span><p>DEACTIVATED</p>'
+                    //}
+                    //$('#device_status_' + url.substring(url.lastIndexOf('/') + 1)).html(output_status);
+                },
+                error: function (data) {
+                    //$('#' + content).load(location.href + ' #' + content);
+                    //console.log("Server error!");
+                }
+            })
+        });
+        
+        $('.import_config').on('click', function (e) {
+	        e.preventDefault();
+	        var url = $(this).data("url");
+	       	$("#import-configuration-form").load(url, function () {
+                $(this).modal('show');
+                $(".form-content").prop("action", url);
+            });
+	    });
+        
+        $('.export_config').on('click', function (e) {
+	        e.preventDefault();
+	        var pb = $("#progressBar").kendoProgressBar({
+	            min: 0,
+	            max: 100,
+	            type: "value",
+	            animation: {
+	                duration: 400
+	            }
+	        }).data("kendoProgressBar");
+	        
+	        $("#progressDiv").show();
+	        pb.value(false);
+	        var url = $(this).data("url");
+            $.ajax({
+            	data: { 
+            		csrfmiddlewaretoken: $('input[name=csrfmiddlewaretoken]').val(), 
+            	}, 
+                type: "POST",
+                url: url,
+                success: function (data) {
+                    console.log(data);
+					var link = document.createElement("a");
+            		link.download = 'output_configuration.json';
+            		link.href = '/media/export_configuration/output_configuration.json';
+            		document.body.appendChild(link);
+            		link.click();
+            		document.body.removeChild(link);
+            		delete link;
+            		$("#progressDiv").hide();
+                },
+                error: function (response) {
+                    console.log("Error export configuration");
+                },
+                //async: false
+            })
+	    });
+    });
+</script>
+{% endblock %}

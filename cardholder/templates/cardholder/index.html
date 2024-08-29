@@ -1,0 +1,437 @@
+﻿<!DOCTYPE html>
+{% extends "base.html" %}
+{% load cardholder_tags %}
+{% load event_tags %}
+
+{% load static %}
+
+{% block css %}
+<link rel="stylesheet" type="text/css" href="{% static 'global/plugins/bootstrap-select/bootstrap-select.min.css' %}"/>
+<link rel="stylesheet" type="text/css" href="{% static 'global/plugins/select2/select2.css' %}"/>
+<link rel="stylesheet" href="{% static 'global/plugins/data-tables/DT_bootstrap.css' %}"/>
+<link rel="stylesheet" href="{%static 'custom/dashboard/kendo.common.min.css' %}" />
+<link rel="stylesheet" href="{%static 'custom/dashboard/kendo.default.min.css' %}" />
+<link rel="stylesheet" href="{%static 'custom/dashboard/kendo.default.mobile.min.css' %}" />
+<link rel="stylesheet" href="{%static 'custom/dashboard/kendo.common1.css' %}" />
+{% endblock %}
+
+{% block cardholder %} active open {% endblock %}
+
+{% block title %}
+<h3 class="page-title">Cardholders</h3>
+{% endblock %}
+
+{% block path %}
+<li>
+    <i class="fa fa-drivers-license"></i>
+    <a href="#">Cardholders</a>
+</li>
+{% endblock %}
+
+{% block content %}
+<!-- <div class="row">
+    <div class="col-md-12">
+        <div class="portlet box blue-hoki">
+            <div class="portlet-title">
+                <div class="caption">Filters</div>
+                <div class="tools"><a href="javascript:;" class="collapse"></a></div>
+            </div>
+            <div class="portlet-body">
+                <div class="row">
+                    <div class="col-md-5">
+                        <div class="form-group">
+                            <label class="col-md-4 control-label" style="padding-right:0px;">Cardholder Name</label>
+                            <div class="col-md-8">
+                                <input class="form-control" id="" type="text">
+                                <p class="help-block">Minimum 4 character.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-5">
+                        <div class="form-group">
+                            <label class="col-md-4 control-label" style="padding-right:0px;">Cardholder No.</label>
+                            <div class="col-md-8">
+                                <input class="form-control" id="" type="text">
+                                <p class="help-block">Minimum 4 characters.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-2">
+                        <button class="k-edit-button btn blue-madison tooltips" data-placement="bottom" data-original-title="Edit Cardholder" onclick="">Apply Filter</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div> -->
+<div class="row">
+    <div class="col-md-12">
+    	<div class="k-content" id="progressDiv" style="display: none;">
+	        <div id="progressBar" style="width: 100%;"></div>
+	    </div><br>
+        <div class="portlet box blue-hoki">
+            <div class="portlet-title">
+                <div class="caption">{{ title }}</div>
+                <div class="actions">
+                    <!-- <button class="btn btn-default tooltips" data-placement="bottom" data-original-title="Add new cardholder" onclick="location.href='{% url 'cardholder:new_cardholder' %}'"><i class="fa fa-plus"></i>&nbsp;New</button> -->
+                    <button {% if not perms.cardholder.change_cardholder %} disabled {% endif %} class="btn btn-default tooltips import_config" data-placement="bottom" data-original-title="Import Cardholders Configuration" data-url="{% url 'cardholder:import_config' 'card' %}"><i class="fa fa-upload"></i>&nbsp;Import</button>
+                	<button {% if not perms.cardholder.change_cardholder %} disabled {% endif %} class="btn btn-default tooltips export_config" data-placement="bottom" data-original-title="Export Cardholders Configuration" data-url="{% url 'cardholder:export_card_config' %}"><i class="fa fa-download"></i>&nbsp;Export</button>
+                    <button {% if not perms.cardholder.add_cardholder %} disabled {% endif 	%} class="btn btn-default tooltips new-btn" data-placement="bottom" data-original-title="Add new cardholder" data-url="{% url 'cardholder:new_cardholder' %}"><i class="fa fa-plus"></i>&nbsp;New</button>
+                </div>
+            </div>
+            {% block form %}
+            <div class="portlet-body">
+                {% csrf_token %}
+                <input type="hidden" id="ch_json_url" value="{% url 'cardholder:ch_json' %}"/>
+                <input type="hidden" id="card_sum_url" value="{% url 'cardholder:card_sum' %}"/>
+                <input type="hidden" id="ch_new_url" value="{% url 'cardholder:new_cardholder' %}"/>
+                <input type="hidden" id="ch_edit_url" value="{% url 'cardholder:edit_cardholder' %}"/>
+                <input type="hidden" id="ch_delete_url" value="{% url 'cardholder:del_ch' %}"/>
+                <input type="hidden" id="card_new_url" value="{% url 'cardholder:new_card' %}"/>
+                <div class="modal fade" id="card-sum" tabindex="-1" aria-hidden="true">{% include 'cardholder/card_sum.html' %}</div>
+                <div class="modal fade" id="new-cardholder" tabindex="-1" aria-hidden="true">{% include 'cardholder/ch_form2.html' %}</div>
+                <div class="row">
+                    <div class="col-md-12">
+                        <ul class="nav navbar-nav">
+                            <li>
+                                <select id="SearchBy" class="bs-select form-control" data-width="150px" data-style="blue">
+                                    <option value="">Search By.. </option>
+                                    <option value="0">Name</option>
+                                    <option value="1">Cardholder ID/NRIC</option>
+                                    <option value="2">Department</option>
+                                    <option value="3">Card Id</option>
+                                </select>
+                            </li>
+                            <li>
+                                <input type="text" class="form-control input-medium" placeholder="Search" id="txtSearch">
+                            </li>
+                            <li>
+                                <button class="btn blue" type="button" id="btnSearch"><i class="fa fa-search"></i></button>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="table-container">
+				    <table class="table table-striped table-bordered table-hover display" id="example">
+					    <thead>
+					        <tr>
+						        <th>Name</th>
+						        <th>Cardholder ID/NRIC</th>
+                                <th>Department</th>
+                                <th>Card ID</th>
+                                <th></th>
+                            </tr>
+				        </thead>
+					    <!-- <tbody>
+                            {% for a in ch %}
+					        <tr>
+					            <td>{{ a.ch_name }}</td>
+						        <td>{{ a.cardholder_no }}</td>
+                                <td>{{ a.department_id }}</td>
+                                <td>
+                                    <button class="btn blue-madison tooltips sum-btn" data-placement="bottom" data-original-title="Card Details" data-url="{% url 'cardholder:card_sum' a.id %}"><i class="fa fa-table"></i></button>
+				                    <button class="k-edit-button btn blue-madison tooltips" data-placement="bottom" data-original-title="Edit Cardholder" onclick="location.href='{% url 'cardholder:edit_cardholder' a.id %}'"><i class="fa fa-pencil"></i></button>
+                                    {% csrf_token %}<button class="btn red tooltips dltbtn" data-placement="bottom" data-original-title="Delete Cardholder" id="{{ a.id }}" data-url="{% url 'cardholder:del_ch' a.id %}"><i class="fa fa-trash-o"></i></button>
+                                </td>
+				            </tr>
+                            {% endfor %}
+					    </tbody> -->
+					</table>
+				</div>
+            </div>
+            {% endblock %}
+            <div class="modal fade" id="import-configuration-form" tabindex="-1" aria-hidden="true">{% include 'import/configuration_form.html' %}</div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script type="text/javascript" src="{% static 'global/plugins/bootstrap-select/bootstrap-select.min.js' %}"></script>
+<script type="text/javascript" src="{% static 'global/plugins/select2/select2.min.js' %}"></script>
+<script type="text/javascript" src="{% static 'global/plugins/data-tables/jquery.dataTables.min.js' %}"></script>
+<script type="text/javascript" src="{% static 'global/plugins/data-tables/tabletools/js/dataTables.tableTools.min.js' %}"></script>
+<script type="text/javascript" src="{% static 'global/plugins/data-tables/DT_bootstrap.js' %}"></script>
+<script type="text/javascript" src="{% static 'custom/dashboard/kendo.all.min.js' %}"></script>
+{% endblock %}
+
+{% block pglvl_js %}
+<style>
+    #example {
+        width: 100%;
+        /*table-layout: fixed;*/
+        word-wrap: break-word;
+    }
+</style>
+<script type="text/javascript">
+    jQuery(document).ready(function () {
+        $('.bs-select').selectpicker({
+            iconBase: 'fa',
+            tickIcon: 'fa-check'
+        });
+        var card_sum_url = $('#card_sum_url').val()
+        var ch_edit_url = $('#ch_edit_url').val()
+        var ch_delete_url = $('#ch_delete_url').val()
+        var table = $('#example').dataTable({
+            //"order": [[3, "desc"]],
+            "bSort": false,
+            "bProcessing": true,
+            "bServerSide": true,
+            "sAjaxSource": $('#ch_json_url').val(),
+            "fnServerParams": function (aoData) {
+                aoData.push({ "name": "column_filter", "value": $('#SearchBy').val() });
+            },
+            "oLanguage": {  // language settings
+                "sInfoEmpty": "No records found to show",
+                "sAjaxRequestGeneralError": "Could not complete request. Please check your internet connection",
+                "sEmptyTable": "No data available in table",
+                "sZeroRecords": "No matching records found",
+                "oPaginate": {
+                    "sPrevious": "Prev",
+                    "sNext": "Next",
+                    "sPage": "Page",
+                    "sPageOf": "of"
+                }
+            },
+            "sDom": "<'row'<'col-md-8'l>>rt<'row'<'col-md-9 col-sm-8'i><'col-md-3 col-sm-4'p>>>",
+            "sPaginationType": "bootstrap_extended",
+            "aoColumns": [
+                { "mData": "ch_name", "sWidth": "30%" },
+                { "mData": "cardholder_no", "sWidth": "15%" },
+                { "mData": "department", "sWidth": "15%" },
+                { "mData": "card_id", "sWidth": "20%" },
+                {
+                    "mData": "id", "sWidth": "20%", "bSortable": false, "mRender": function (data, type, full) {
+                        return '<button {% if not perms.cardholder.view_cardholdercard %} disabled {% endif %}class="btn blue-madison tooltips sum-btn" data-placement="bottom" data-original-title="Card Details" data-url="' + card_sum_url + data + '"><i class="fa fa-list-alt"></i></button>' +
+                            '<button {% if not perms.cardholder.change_cardholder %} disabled {% endif %} class="edit-ch-btn btn blue-madison tooltips" data-placement="bottom" data-original-title="Edit Cardholder" id="' + data + '" data-url="' + ch_edit_url + data + '"><i class="fa fa-pencil"></i></button>' +
+                            '<button {% if not perms.cardholder.delete_cardholder %} disabled {% endif %}class="btn red tooltips dltbtn" data-placement="bottom" data-original-title="Delete Cardholder" id="' + data + '" data-url="' + ch_delete_url + data + '"><i class="fa fa-trash-o"></i></button>'
+                    }
+                }, ]
+        });
+
+        if ('#txtSearch') {
+            table.fnFilter($("#txtSearch").val(), $('#SearchBy').val());
+        }
+
+        //$(".pagination").append('<li class="prev disabled"><a href="#" title="Previous"><i class="fa fa-angle-left"></i></a></li>')
+        //$(".dataTables_paginate .next").before("<a class='paginate_button quick_next'>>></a>")
+        //table.fnPageChange('last');
+
+        // Disable auto filter table
+        //$("div.dataTables_filter input").unbind();
+        //$('div.dataTables_filter input').after('<button class="btn btn-primary" type="button" id="btnSearch" style="height:38px;margin-bottom:3px;"><i class="fa fa-search"></i></button>');
+
+        $('#btnSearch').on('click', function () {
+            table.fnFilter($("#txtSearch").val(), $('#SearchBy').val());
+        });
+
+        //$('#txtSearch').keypress(function (e) {
+        $('#txtSearch').on('keypress',function (e) {
+            if (e.which == 13) {
+                table.fnFilter($("#txtSearch").val(), $('#SearchBy').val());
+            }
+        })
+
+        //$('.table').bind('click', function () {
+        //    table.fnDraw();
+        //})
+
+        //var tableColumnToggler = $('#example_column_toggler');
+        //function fnFormatDetails(table, nTr) {
+        //    var aData = table.fnGetData(nTr);
+        //    var sOut = '<table class="col-md-12">';
+        //    sOut += '<tr class="col-md-6"><td>Isolate:</td><td>' + aData[6] + '</td></tr>';
+        //    sOut += '<tr class="col-md-6"><td>Access:</td><td>' + aData[7] + '</td></tr>';
+        //    sOut += '<tr class="col-md-6"><td>Guardtour:</td><td>' + aData[8] + '</td></tr>';
+        //    sOut += '<tr class="col-md-6"><td>Engineering:</td><td>' + aData[9] + '</td></tr>';
+        //    sOut += '<tr class="col-md-6"><td>VIP:</td><td>' + aData[10] + '</td></tr>';
+        //    sOut += '<tr class="col-md-6"><td>Management:</td><td>' + aData[11] + '</td></tr>';
+        //    sOut += '<tr class="col-md-6"><td>Visitor:</td><td>' + aData[12] + '</td></tr>';
+        //    sOut += '<tr class="col-md-6"><td>Handicap:</td><td>' + aData[13] + '</td></tr>';
+        //    sOut += '<tr class="col-md-6"><td>Carpark:</td><td>' + aData[14] + '</td></tr>';
+        //    sOut += '</table>';
+        //    return sOut;
+        //}
+        //table.on('click', ' tbody td .row-details', function () {
+        //    var nTr = $(this).parents('tr')[0]
+        //    if (table.fnIsOpen(nTr)) {
+        //        /* This row is already open - close it */
+        //        $(this).addClass("row-details-close").removeClass("row-details-open");
+        //        table.fnClose(nTr);
+        //    } else {
+        //        /* Open this row */
+        //        $(this).addClass("row-details-open").removeClass("row-details-close");
+        //        table.fnOpen(nTr, fnFormatDetails(table, nTr), 'details');
+        //    }
+        //});
+        $(document).on("click", ".sum-btn", function () {
+            var url = $(this).data("url");
+            $("#card-sum").load(url, function () {
+                $(this).modal('show');
+                $('.new-card-btn').val(url.substring(url.lastIndexOf('/') + 1));
+            });
+        });
+
+        $(document).on("click", ".new-btn", function () {
+            var url = $(this).data("url");
+            $("#new-cardholder").load(url, function () {
+                $(this).modal('show');
+            });
+        });
+
+        $(document).on("click", ".edit-ch-btn", function () {
+            var url = $(this).data("url");
+            var cardholder_id = this.id
+            $("#new-cardholder").load(url, function () {
+                $(this).modal('show');
+                {% if perms.cardholder.add_cardholdercard %}
+                $('.new-card-btn').prop('disabled', false);
+                {% endif %}
+                $('.new-card-btn').val(cardholder_id);
+            });
+        });
+
+        $(document).on('click', '.new-card-btn', function () {
+        	validNavigation = true;
+            window.location.href = $('#card_new_url').val() + $('.new-card-btn').val()
+        })
+
+        $(document).on("click", ".dltbtn", function () {
+            var id = this.id;
+            var url = $(this).data("url");
+            var tr = $(this).closest('tr');
+            bootbox.dialog({
+                title: "Delete",
+                message: "Are you sure you want to delete this?",
+                onEscape: true,
+                buttons: {
+                    danger: {
+                        label: "Remove",
+                        className: "red",
+                        callback: function () {
+                            $.ajax({
+                                data: { csrfmiddlewaretoken: $('input[name=csrfmiddlewaretoken]').val(), id: id },
+                                type: 'POST',
+                                url: url,
+                                success: function (data, status, xhr) {
+                                    if (data == 'cardholder') {
+                                        //table.api().ajax.reload();
+                                        table.fnDraw();
+                                        bootbox.hideAll();
+                                    } else {
+                                        tr.remove();
+                                    }
+                                },
+                                error: function (data, status, xhr) {
+                                    bootbox.alert("Fail to delete object!");
+                                }
+                            });
+                        }
+                    },
+                    main: {
+                        label: "Cancel",
+                        className: "btn-default",
+                    }
+                }
+            });
+        });
+        
+        $('.import_config').on('click', function (e) {
+	        e.preventDefault();
+	        var url = $(this).data("url");
+	       	$("#import-configuration-form").load(url, function () {
+                $(this).modal('show');
+                $(".form-content").prop("action", url);
+            });
+	    });
+	    
+        $('.export_config').on('click', function (e) {
+	        e.preventDefault();
+	        var pb = $("#progressBar").kendoProgressBar({
+	            min: 0,
+	            max: 100,
+	            type: "value",
+	            animation: {
+	                duration: 400
+	            }
+	        }).data("kendoProgressBar");
+	        
+	        $("#progressDiv").show();
+	        pb.value(false);
+	        var url = $(this).data("url");
+	        
+            $.ajax({
+            	data: { 
+            		csrfmiddlewaretoken: $('input[name=csrfmiddlewaretoken]').val(), 
+            	}, 
+                type: "POST",
+                url: url,
+                success: function (data) {
+                    //console.log(data);
+					var link = document.createElement("a");
+            		link.download = 'card_configuration.json';
+            		link.href = '/media/export_configuration/card_configuration.json';
+            		document.body.appendChild(link);
+            		link.click();
+            		document.body.removeChild(link);
+            		delete link;
+            		$("#progressDiv").hide();
+                },
+                error: function (response) {
+                    console.log("Error export card configuration");
+                },
+                //async: false
+            })
+	    });
+        
+    });
+    function saveCardholder(action) {
+        if (action == "new") {
+            var url = $('#ch_new_url').val();
+        } else {
+            var url = $('#ch_edit_url').val() + $('.new-card-btn').val();
+        }
+        $.ajax({
+            type: $('.form-content').attr('method'),
+            url: url,
+            data: $('.form-content').serialize(),
+            success: function (data, status, xhr) {
+                if ($.isNumeric(data) || typeof data == 'string') {
+                    Metronic.alert({
+                        container: "#alert_msg",
+                        type: "success",  // alert's type
+                        message: " Cardholder is saved successfully!",  // alert's message
+                        reset: ":checked", // close all previouse alerts first
+                        closeInSeconds: 5, // auto close after defined seconds
+                        icon: "check" // put icon before the message
+                    });
+                    if (action == "new") {
+                        $('.new-card-btn').prop('disabled', false);
+                        $('.new-card-btn').val(data);
+                    } else {
+                        $('#id_old_no').val(data);
+                    }
+                } else {
+                    $.each(data, function (key, value) {
+                        $.each(value, function (key, value) {
+                            //console.log(key)
+                            //console.log(value)
+                            Metronic.alert({
+                                container: "#alert_msg",
+                                type: "danger",  // alert's type
+                                message: key + ': ' + value,  // alert's message
+                                reset: "", // close all previouse alerts first
+                                closeInSeconds: 5, // auto close after defined seconds
+                                icon: "warning" // put icon before the message
+                            });
+                        })
+                    })
+                }
+            },
+            error: function (xhr, ajaxOptions, thrownError) {
+                console.log("Server error!");
+            }
+        });
+    }
+</script>
+{% endblock %}

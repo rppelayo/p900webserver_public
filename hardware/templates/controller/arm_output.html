@@ -1,0 +1,110 @@
+﻿<!DOCTYPE html>
+{% extends 'controller/index.html' %}
+{% load widget_tweaks %}
+{% load static %}
+
+{% block css %}
+<link rel="stylesheet" type="text/css" href="{% static 'global/plugins/bootstrap-switch/css/bootstrap-switch.min.css' %}"/>
+{% endblock %}
+
+{% block form %}
+    <div class="portlet-body form">
+        <form class="form-horizontal" method="post" action="">
+            {% csrf_token %}
+                <div class="form-body">
+                    <h3 class="form-section">{{ device_output.name }}</h3>
+                    <div class="row">
+					    <div class="col-md-12">
+                            <div class="form-group">
+                                <label class="col-md-3 control-label">{{ form.name.label_tag }}</label>
+                                <div class="col-md-6">{{ form.name|add_class:"form-control" }}</div>
+                            </div>  
+                            <div class="form-group">
+                                <label class="col-md-3 control-label">{{ form.device_zone.label_tag }}</label>
+                                <div class="col-md-6">{{ form.device_zone|add_class:"form-control" }}</div>
+                            </div>                         
+                            <div class="form-group">
+                                <label class="col-md-3 control-label">{{ form.output_online_control.label_tag }}</label>
+                                <div class="col-md-6">{{ form.output_online_control|add_class:"form-control" }}</div>
+                            </div>                                                                                                        
+                            {% for hidden in field.hidden_fields %}{{ hidden }}{% endfor %}
+                        </div>
+                    </div>
+                </div>
+            <div class="form-actions">
+                <div class="col-md-offset-10">
+                    <button type="submit" name="submit" class="btn blue">Save</button>&nbsp;
+                    <button type="button" class="btn default" onclick="history.go(-1);">Cancel</button>
+                </div>
+            </div>
+        </form>
+    </div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{% static 'global/plugins/bootstrap-switch/js/bootstrap-switch.min.js' %}" type="text/javascript"></script>
+<script src="{% static 'global/scripts/metronic.js' %}" type="text/javascript"></script>
+<script src="{% static 'admin/layout/scripts/layout.js' %}" type="text/javascript"></script>
+<script src="{% static 'admin/pages/scripts/components-form-tools.js' %}"></script>
+{% endblock %}
+
+{% block pglvl_js %}
+<style>
+    .form-horizontal .control-label {
+        text-align: left;
+        padding-left: 70px;
+    }
+</style>
+<script type="text/javascript">
+    jQuery(document).ready(function () {
+
+        $('#id_trigger_method').on('change', function () {
+            var selection = $(this).val();
+            //alert(selection);
+            //if (selection === "Pulse") {
+            //    $('#id_Pulse').show()
+            //}
+            //else if (selection === "Cycle") {
+            //    $('#id_CycleOn').show()
+            //    $('#id_CycleOff').show()
+            //}
+            //else if (selection === "ActBySch") {
+            //    $('#id_ActBySch').show()
+            //}
+            //else {
+            //    $('#id_Pulse').hide()
+            //    $('#id_CycleOn').hide()
+            //    $('#id_CycleOff').hide()
+            //    $('#id_ActBySch').hide()
+            //}
+            switch (selection) {
+                case "Pulse":
+                    $('#id_Pulse').show()
+                    $('#id_CycleOn').hide()
+                    $('#id_CycleOff').hide()
+                    $('#id_ActBySch').hide()
+                    break;
+                case "Cycle":
+                    $('#id_Pulse').hide()
+                    $('#id_CycleOn').show()
+                    $('#id_CycleOff').show()
+                    $('#id_ActBySch').hide()
+                    break;
+                case "ActBySch":
+                    $('#id_Pulse').hide()
+                    $('#id_CycleOn').hide()
+                    $('#id_CycleOff').hide()
+                    $('#id_ActBySch').show()
+                    break;
+                default:
+                    $('#id_Pulse').hide()
+                    $('#id_CycleOn').hide()
+                    $('#id_CycleOff').hide()
+                    $('#id_ActBySch').hide()
+            }
+            //$('.trigger_options').hide();
+            //$('#id_' + $(this).val() ).show();
+        });
+    });
+</script>
+{% endblock %}

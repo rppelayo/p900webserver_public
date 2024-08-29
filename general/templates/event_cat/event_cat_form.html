@@ -1,0 +1,422 @@
+﻿<!DOCTYPE html>
+{% extends index_temp %}
+{% load widget_tweaks %}
+{% load static %}
+
+{% block css %}
+<link href="{% static 'global/plugins/bootstrap-colorpicker/css/colorpicker.css' %}" rel="stylesheet"/>
+<link rel="stylesheet" type="text/css" href="{% static 'global/plugins/bootstrap-switch/css/bootstrap-switch.min.css' %}"/>
+<link rel="stylesheet" type="text/css" href="{% static 'global/plugins/nouislider/jquery.nouislider.css' %}"/>
+<link rel="stylesheet" type="text/css" href="{% static 'global/plugins/bootstrap-toastr/toastr.min.css' %}"/>
+{% endblock %}
+
+{% block form %}
+<div class="portlet-body form">
+    <form class="form-horizontal" method="post" action="">
+    {% csrf_token %}
+        <div class="form-body">
+            {#{% for field in form.visible_fields %}#}
+            <!--<div class="form-group">
+                <label class="col-md-3 control-label" for="{{ field.auto_id }}">{{ field.label }}</label>
+                <div class="col-md-4">{{ field|add_class:"form-control"}}<p class="help-block">{{ field.help_text }}</p></div>
+                {{ field.errors|striptags }}
+            </div>-->
+            {#{% endfor %}#}
+            {#{% for hidden in form.hidden_fields %}{{ hidden }}{% endfor %}#}
+            <p>{{ form.non_field_errors|striptags }}</p>
+            <input id="id_sound_dir" type="hidden" value="{{ sound_dir }}"/>
+            <div class="panel-group accordion" id="accordion3">
+			    <div class="panel panel-default">
+				    <div class="panel-heading">
+					    <h4 class="panel-title"><a class="accordion-toggle accordion-toggle-styled" data-toggle="collapse" data-parent="#accordion3" href="#collapse_3_1">Normal</a></h4>
+					</div>
+					<div id="collapse_3_1" class="panel-collapse in">
+					    <div class="panel-body">
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <div class="form-group">
+                                        <label class="col-md-3 control-label">{{ form.name.label }}</label>
+                                        <div class="col-md-4">{{ form.name|add_class:"form-control" }}<p class="help-block">{{ form.help_text }}</p></div>
+                                    </div>
+                                </div>
+                                <div class="col-md-12">
+                                    <div class="form-group">
+                                        <label class="col-md-3 control-label">{{ form.icon_name.label }}</label>
+                                        <div class="col-md-1">
+                                            <label class="checkbox-inline">
+                                            {{ form.icon_name }}
+                                            <span class="iconBox" id="currIconBox"><i style="font-size:20pt" id="currIcon" class="fa {{ eventcat.icon_name }}"></i></span>
+                                            </label>
+                                        </div>
+                                        <div class="col-md-2">
+                                            <div class="col-md-12" style="padding-left:0px;"><label class="control-label">{{ form.icon_color.label }}</label></div>
+											<div id="icolor_picker" class="col-md-12 input-group color colorpicker-default" data-color="#000000" data-color-format="rgba">
+											    <!-- <input type="hidden" class="form-control" value="#110000" readonly> -->
+                                                {{ form.icon_color }}
+												<span class="input-group-btn"><button class="btn btn-default" type="button" style="width:100%;"><i style="background-color: #110000; width:90%"></i>&nbsp;</button></span>
+											</div>
+										</div>
+                                        <div class="col-md-2">
+                                            <div class="col-md-12" style="padding-left:0px;"><label class="control-label">{{ form.back_color.label }}</label></div>
+											<div id="bcolor_picker" class="col-md-12 input-group color colorpicker-default" data-color="#ffffff" data-color-format="rgba">
+											    <!-- <input type="hidden" class="form-control" value="#ffffff" readonly> -->
+                                                {{ form.back_color }}
+												<span class="input-group-btn"><button class="btn btn-default" type="button" style="width:100%;"><i style="background-color: #ffffff; width:90%"></i>&nbsp;</button></span>
+											</div>
+										</div>
+                                        <div class="col-md-offset-3">
+                                            <div class="row">
+                                                <div class="col-md-12" style="padding-left: 30px;">
+                                                    <div class="glyphicons-demo">
+                                                        <ul class="list-unstyled1">
+                                                            <li class="liIcon" id="fa-adjust"><i class="fa fa-adjust"></i></li>
+                                                            <li class="liIcon" id="fa-asterisk"><i class="fa fa-asterisk"></i></li>
+                                                            <li class="liIcon" id="fa-ban"><i class="fa fa-ban"></i></li>
+                                                            <li class="liIcon" id="fa-bar-chart-o"><i class="fa fa-bar-chart-o"></i></li>
+                                                            <li class="liIcon" id="fa-barcode"><i class="fa fa-barcode"></i></li>
+                                                            <li class="liIcon" id="fa-bell-o"><i class="fa fa-bell-o"></i></li>
+                                                            <li class="liIcon" id="fa-bolt"><i class="fa fa-bolt"></i></li>
+                                                            <li class="liIcon" id="fa-book"><i class="fa fa-book"></i></li>
+                                                            <li class="liIcon" id="fa-bookmark"><i class="fa fa-bookmark"></i></li>
+                                                            <li class="liIcon" id="fa-bookmark-o"><i class="fa fa-bookmark-o"></i></li>
+                                                            <li class="liIcon" id="fa-briefcase"><i class="fa fa-briefcase"></i></li>
+                                                            <li class="liIcon" id="fa-bullhorn"><i class="fa fa-bullhorn"></i></li>
+                                                            <li class="liIcon" id="fa-calendar"><i class="fa fa-calendar"></i></li>
+                                                            <li class="liIcon" id="fa-camera"><i class="fa fa-camera"></i></li>
+                                                            <li class="liIcon" id="fa-camera-retro"><i class="fa fa-camera-retro"></i></li>
+                                                            <li class="liIcon" id="fa-certificate"><i class="fa fa-certificate"></i></li>
+                                                            <li class="liIcon" id="fa-check"><i class="fa fa-check"></i></li>
+                                                            <li class="liIcon" id="fa-check-square"><i class="fa fa-check-square"></i></li>
+                                                            <li class="liIcon" id="fa-cloud"><i class="fa fa-cloud"></i></li>
+                                                            <li class="liIcon" id="fa-cog"><i class="fa fa-cog"></i></li>
+                                                            <li class="liIcon" id="fa-cogs"><i class="fa fa-cogs"></i></li>
+                                                            <li class="liIcon" id="fa-comment"><i class="fa fa-comment"></i></li>
+                                                            <li class="liIcon" id="fa-comments"><i class="fa fa-comments"></i></li>
+                                                            <li class="liIcon" id="fa-credit-card"><i class="fa fa-credit-card"></i></li>
+                                                            <li class="liIcon" id="fa-dashboard"><i class="fa fa-dashboard"></i></li>
+                                                            <li class="liIcon" id="fa-download"><i class="fa fa-download"></i></li>
+                                                            <li class="liIcon" id="fa-edit"><i class="fa fa-edit"></i></li>
+                                                            <li class="liIcon" id="fa-envelope"><i class="fa fa-envelope"></i></li>
+                                                            <li id="fa-exclamation" class="liIcon"><i class="fa fa-exclamation"></i></li>
+                                                            <li id="fa-exclamation-circle" class="liIcon"><i class="fa fa-exclamation-circle"></i></li>
+                                                            <li id="fa-exclamation-triangle" class="liIcon"><i class="fa fa-exclamation-triangle"></i></li>
+                                                            <li id="fa-external-link" class="liIcon"><i class="fa fa-external-link"></i></li>
+                                                            <li id="fa-eye" class="liIcon"><i class="fa fa-eye"></i></li>
+                                                            <li id="fa-eye-slash" class="liIcon"><i class="fa fa-eye-slash"></i></li>
+                                                            <li id="fa-video-camera" class="liIcon"><i class="fa fa-video-camera"></i></li>
+                                                            <li id="fa-film" class="liIcon"><i class="fa fa-film"></i></li>
+                                                            <li id="fa-filter" class="liIcon"><i class="fa fa-filter"></i></li>
+                                                            <li id="fa-fire" class="liIcon"><i class="fa fa-fire"></i></li>
+                                                            <li id="fa-flag" class="liIcon"><i class="fa fa-flag"></i></li>
+                                                            <li id="fa-folder" class="liIcon"><i class="fa fa-folder"></i></li>
+                                                            <li id="fa-folder-open" class="liIcon"><i class="fa fa-folder-open"></i></li>
+                                                            <li id="fa-gift" class="liIcon"><i class="fa fa-gift"></i></li>
+                                                            <li id="fa-glass" class="liIcon"><i class="fa fa-glass"></i></li>
+                                                            <li id="fa-globe" class="liIcon"><i class="fa fa-globe"></i></li>
+                                                            <li id="fa-group" class="liIcon"><i class="fa fa-group"></i></li>
+                                                            <li id="fa-hdd-o" class="liIcon"><i class="fa fa-hdd-o"></i></li>
+                                                            <li id="fa-headphones" class="liIcon"><i class="fa fa-headphones"></i></li>
+                                                            <li id="fa-heart" class="liIcon"><i class="fa fa-heart"></i></li>
+                                                            <li id="fa-heart-o" class="liIcon"><i class="fa fa-heart-o"></i></li>
+                                                            <li id="fa-home" class="liIcon"><i class="fa fa-home"></i></li>
+                                                            <li id="fa-inbox" class="liIcon"><i class="fa fa-inbox"></i></li>
+                                                            <li id="fa-info" class="liIcon"><i class="fa fa-info"></i></li>
+                                                            <li id="fa-info-circle" class="liIcon"><i class="fa fa-info-circle"></i></li>
+                                                            <li id="fa-key" class="liIcon"><i class="fa fa-key"></i></li>
+                                                            <li id="fa-leaf" class="liIcon"><i class="fa fa-leaf"></i></li>
+                                                            <li id="fa-legal" class="liIcon"><i class="fa fa-legal"></i></li>
+                                                            <li id="fa-lemon-o" class="liIcon"><i class="fa fa-lemon-o"></i></li>
+                                                            <li id="fa-lock" class="liIcon"><i class="fa fa-lock"></i></li>
+                                                            <li id="fa-unlock" class="liIcon"><i class="fa fa-unlock"></i></li>
+                                                            <li id="fa-magic" class="liIcon"><i class="fa fa-magic"></i></li>
+                                                            <li id="fa-magnet" class="liIcon"><i class="fa fa-magnet"></i></li>
+                                                            <li id="fa-map-marker" class="liIcon"><i class="fa fa-map-marker"></i></li>
+                                                            <li id="fa-minus" class="liIcon"><i class="fa fa-minus"></i></li>
+                                                            <li id="fa-minus-square" class="liIcon"><i class="fa fa-minus-square"></i></li>
+                                                            <li id="fa-minus-square-o" class="liIcon"><i class="fa fa-minus-square-o"></i></li>
+                                                            <li id="fa-minus-circle" class="liIcon"><i class="fa fa-minus-circle"></i></li>
+                                                            <li id="fa-money" class="liIcon"><i class="fa fa-money"></i></li>
+                                                            <li id="fa-music" class="liIcon"><i class="fa fa-music"></i></li>
+                                                            <li id="fa-power-off" class="liIcon"><i class="fa fa-power-off"></i></li>
+                                                            <li id="fa-pencil" class="liIcon"><i class="fa fa-pencil"></i></li>
+                                                            <li id="fa-picture-o" class="liIcon"><i class="fa fa-picture-o"></i></li>
+                                                            <li id="fa-plane" class="liIcon"><i class="fa fa-plane"></i></li>
+                                                            <li id="fa-plus" class="liIcon"><i class="fa fa-plus"></i></li>
+                                                            <li id="fa-plus-circle" class="liIcon"><i class="fa fa-plus-circle"></i></li>
+                                                            <li id="fa-plus-square" class="liIcon"><i class="fa fa-plus-square"></i></li>
+                                                            <li id="fa-print" class="liIcon"><i class="fa fa-print"></i></li>
+                                                            <li id="fa-qrcode" class="liIcon"><i class="fa fa-qrcode"></i></li>
+                                                            <li id="fa-question" class="liIcon"><i class="fa fa-question"></i></li>
+                                                            <li id="fa-random" class="liIcon"><i class="fa fa-random"></i></li>
+                                                            <li id="fa-refresh" class="liIcon"><i class="fa fa-refresh"></i></li>
+                                                            <li id="fa-reply" class="liIcon"><i class="fa fa-reply"></i></li>
+                                                            <li id="fa-reply-all" class="liIcon"><i class="fa fa-reply-all"></i></li>
+                                                            <li id="fa-retweet" class="liIcon"><i class="fa fa-retweet"></i></li>
+                                                            <li id="fa-road" class="liIcon"><i class="fa fa-road"></i></li>
+                                                            <li id="fa-rss" class="liIcon"><i class="fa fa-rss"></i></li>
+                                                            <li id="fa-search" class="liIcon"><i class="fa fa-search"></i></li>
+                                                            <li id="fa-share" class="liIcon"><i class="fa fa-share"></i></li>
+                                                            <li id="fa-shopping-cart" class="liIcon"><i class="fa fa-shopping-cart"></i></li>
+                                                            <li id="fa-sitemap" class="liIcon"><i class="fa fa-sitemap"></i></li>
+                                                            <li id="fa-sort" class="liIcon"><i class="fa fa-sort"></i></li>
+                                                            <li id="fa-sort-down" class="liIcon"><i class="fa fa-sort-down"></i></li>
+                                                            <li id="fa-sort-up" class="liIcon"><i class="fa fa-sort-up"></i></li>
+                                                            <li id="fa-star" class="liIcon"><i class="fa fa-star"></i></li>
+                                                            <li id="fa-star-o" class="liIcon"><i class="fa fa-star-o"></i></li>
+                                                            <li id="fa-star-half" class="liIcon"><i class="fa fa-star-half"></i></li>
+                                                            <li id="fa-tag" class="liIcon"><i class="fa fa-tag"></i></li>
+                                                            <li id="fa-tags" class="liIcon"><i class="fa fa-tags"></i></li>
+                                                            <li id="fa-tasks" class="liIcon"><i class="fa fa-tasks"></i></li>
+                                                            <li id="fa-thumbs-down" class="liIcon"><i class="fa fa-thumbs-down"></i></li>
+                                                            <li id="fa-thumbs-up" class="liIcon"><i class="fa fa-thumbs-up"></i></li>
+                                                            <li id="fa-tint" class="liIcon"><i class="fa fa-tint"></i></li>
+                                                            <li id="fa-trash-o" class="liIcon"><i class="fa fa-trash-o"></i></li>
+                                                            <li id="fa-trophy" class="liIcon"><i class="fa fa-trophy"></i></li>
+                                                            <li id="fa-truck" class="liIcon"><i class="fa fa-truck"></i></li>
+                                                            <li id="fa-umbrella" class="liIcon"><i class="fa fa-umbrella"></i></li>
+                                                            <li id="fa-upload" class="liIcon"><i class="fa fa-upload"></i></li>
+                                                            <li id="fa-user" class="liIcon"><i class="fa fa-user"></i></li>
+                                                            <li id="fa-user-md" class="liIcon"><i class="fa fa-user-md"></i></li>
+                                                            <li id="fa-volume-off" class="liIcon"><i class="fa fa-volume-off"></i></li>
+                                                            <li id="fa-volume-down" class="liIcon"><i class="fa fa-volume-down"></i></li>
+                                                            <li id="fa-volume-up" class="liIcon"><i class="fa fa-volume-up"></i></li>
+                                                            <li id="fa-warning" class="liIcon"><i class="fa fa-warning"></i></li>
+                                                            <li id="fa-wrench" class="liIcon"><i class="fa fa-wrench"></i></li>
+                                                            <li id="fa-search-plus" class="liIcon"><i class="fa  fa-search-plus"></i></li>
+                                                            <li id="fa-search-minus" class="liIcon"><i class="fa  fa-search-minus"></i></li>
+                                                        </ul>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-12">
+                                    <div class="form-group">
+                                        <label class="col-md-3 control-label">{{ form.raise_alert.label }}</label>
+                                        <div class="col-md-4">{{ form.raise_alert|add_class:"make-switch chkSwitch"|attr:"onchange:onRaisedAlert()" }}<p class="help-block">{{ form.help_text }}</p></div>
+                                    </div>
+                                </div>
+                                <div class="alarm-setting">
+                                    <div class="col-md-12">
+                                        <div class="form-group">
+                                            <label class="col-md-3 control-label">{{ form.importance_level.label }}</label>
+                                            {{ form.importance_level }}
+                                            <div class="col-md-4">
+                                                <div class="noUi-control noUi-danger" id="importance_lvl"></div>
+                                                <div>Level: <span id="slider_value"></span></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-12">
+                                        <div class="form-group">
+                                            <label class="col-md-3 control-label">{{ form.alert_sound_on.label }}</label>
+                                            <div class="col-md-4">{{ form.alert_sound_on|add_class:"make-switch" }}<p class="help-block">{{ form.help_text }}</p></div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-12">
+                                        <div class="form-group">
+                                            <label class="col-md-3 control-label">{{ form.alert_sound_repeat.label }}</label>
+                                            <div class="col-md-4">{{ form.alert_sound_repeat|add_class:"make-switch" }}<p class="help-block">{{ form.help_text }}</p></div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-12">
+                                        <div class="form-group">
+                                            <label class="col-md-3 control-label">{{ form.alert_sound.label }}</label>
+                                            <div class="col-md-4">{{ form.alert_sound|add_class:"form-control" }}<p class="help-block">{{ form.help_text }}</p></div>
+                                            <div class="btn-group">
+                                                <a title="Play" href="javascript:;" class="btn btn-default btn-sm play"><i class="fa fa-volume-up" style="vertical-align:bottom;"></i></a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-12">
+                                        <div class="form-group">
+                                            <label class="col-md-3 control-label">{{ form.redirect_floorplan.label }}</label>
+                                            <div class="col-md-4">{{ form.redirect_floorplan|add_class:"make-switch" }}<p class="help-block">{{ form.help_text }}</p></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+						</div>
+					</div>
+				</div>
+				<div class="panel panel-default">
+				    <div class="panel-heading">
+					    <h4 class="panel-title"><a class="accordion-toggle accordion-toggle-styled collapsed" data-toggle="collapse" data-parent="#accordion3" href="#collapse_3_2">Toast</a></h4>
+					</div>
+					<div id="collapse_3_2" class="panel-collapse collapse">
+					    <div class="panel-body">
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label class="control-label col-md-4">{{ form.popup.label }}</label>
+                                            <div class="col-md-8"><div class="checkbox-list">{{ form.popup|add_class:"make-switch" }}</div></div>
+                                        </div>
+                                        <div class="form-group" id="positionGroup">
+                                            <label class="control-label col-md-4">{{ form.popup_position.label }}</label>
+                                            <div class="col-md-8">{{ form.popup_position|add_class:"form-control" }}</div>
+                                        </div>
+                                        <div class="form-group" id="toastTypeGroup">
+                                            <label class="control-label col-md-4">{{ form.popup_type.label }}</label>
+                                            <div class="col-md-8">{{ form.popup_type|add_class:"form-control" }}</div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label class="control-label col-md-4">{{ form.popup_close_btn.label }}</label>
+                                            <div class="col-md-8">
+                                                <div class="checkbox-list">{{ form.popup_close_btn|add_class:"make-switch" }}</div>
+                                            </div>
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="control-label col-md-4">{{ form.popup_click_behaviour.label }}</label>
+                                            <div class="col-md-8">
+                                                <div class="checkbox-list">{{ form.popup_click_behaviour|add_class:"make-switch" }}</div>
+                                            </div>
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="control-label col-md-4">{{ form.popup_duration.label }}</label>
+                                            <div class="col-md-8">{{ form.popup_duration|add_class:"form-control" }}</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <br /><br /><br /><br /><br />
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <button type="button" class="btn green" id="showtoast">Show Toast</button>
+                                    <button type="button" class="btn red" id="cleartoasts">Clear Toast</button>
+                                    <button type="button" class="btn red" id="clearlasttoast">Clear Last Toast</button>
+                                </div>
+                            </div>
+					    </div>
+				    </div>
+			    </div>
+		    </div>
+
+        </div>
+        <div class="form-actions">
+            <div class="col-md-offset-9">
+                <button type="submit" class="btn blue">Save</button>
+                <button type="button" class="btn default" onclick="history.go(-1);">Cancel</button>
+            </div>
+        </div>
+    </form>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{% static 'global/plugins/bootstrap-colorpicker/js/bootstrap-colorpicker.js' %}" type="text/javascript"></script>
+<script src="{% static 'global/plugins/bootstrap-switch/js/bootstrap-switch.min.js' %}" type="text/javascript"></script>
+<script src="{% static 'global/plugins/nouislider/jquery.nouislider.min.js' %}" type="text/javascript"></script>
+<script src="{% static 'global/plugins/bootstrap-toastr/toastr.min.js' %}"></script>
+<script src="{% static 'scripts/pages/eventCategoryToastr.js' %}" type="text/javascript"></script>
+{% endblock %}
+
+{% block pglvl_js %}
+<style>
+    .checkbox-inline {
+        padding-left: 0px;
+    }
+    .iconBox {
+        width: 51px;
+        height: 45px;
+        border: 1px solid grey;
+        -moz-border-radius: 20px;
+        -webkit-border-radius: 20px;
+        border-radius: 50px;
+        margin-left: auto;
+        margin-right: auto;
+        vertical-align: middle;
+        text-align: center;
+        padding-top: 5px;
+        padding-left: 5px;
+        padding-right: 5px;
+        /*padding-bottom:4px;*/
+        font-size: x-large;
+        display: inline-block;
+    }
+    .glyphicons-demo ul li {
+        width: auto;
+        height: auto;
+        cursor: pointer;
+    }
+</style>
+<script type="text/javascript">
+        $(document).ready(function() {
+            UIToastr.init();
+            $(".chkSwitch").bootstrapSwitch();
+            onRaisedAlert();
+
+            $('#icolor_picker').colorpicker({
+                format: 'hex',
+            }).on('changeColor', function (event) {
+                console.log(event.color.toHex());
+                $('#currIconBox').css({ "color": event.color.toHex() });
+            });
+
+            $('#bcolor_picker').colorpicker({
+                format: 'hex',
+            }).on('changeColor', function (event) {
+                console.log(event.color.toHex());
+                $('#currIconBox').css({ "background-color": event.color.toHex() });
+            });
+
+            var icolor = $('#id_icon_color').val();
+            var ibcolor = $('#id_back_color').val();
+
+            if (ibcolor == icolor) {
+                ibcolor = '#fffff';
+            }
+
+            $('#currIconBox').css({ "background-color": ibcolor, "color": icolor });
+
+            $('#importance_lvl').noUiSlider({
+                direction: (Metronic.isRTL() ? "rtl" : "ltr"),
+                start: [ 0 ],
+                tooltips: [ true ],
+                step: 1,
+                handles: 1,
+                connect: "lower",
+                range: {
+                    'min': [ 0 ],
+                    'max': [ 10 ]
+                }
+            });
+            $('#slider_value').text(Math.round($('#importance_lvl').val()));
+            $('#importance_lvl').on("change", function (values, handle) {
+                //alert(handle)
+                $('#slider_value').text(Math.round(handle));
+                $('#id_importance_level').val(Math.round(handle));
+            });
+            
+            var audioElement;
+
+            $('#id_alert_sound').on('change', function () {
+                //audioElement = $(this).val();
+                audioElement = document.createElement('audio');
+                audioElement.setAttribute('src', $('#id_sound_dir').val() + $(this).val());
+            })
+
+            $(".play").click(function () {
+                audioElement.play();
+            })
+        });
+        
+        function onRaisedAlert() {
+            if ($('#id_raise_alert').is(':checked')) {
+                $(".alarm-setting").show();
+            } else {
+                $(".alarm-setting").hide();
+            }
+            //alert($('#id_raise_alert').is(':checked'));
+        }
+        $('.liIcon').live('click', function () {
+            var oldicon = $('#id_icon_name').val();
+            $('#id_icon_name').val($(this).prop('id'));
+            $('#currIcon').removeClass(oldicon).addClass('fa ' + $('#id_icon_name').val());
+        });
+
+</script>
+{% endblock %} 

@@ -1,0 +1,16 @@
+﻿#grid .k-grid-header {
+  padding-left: 17px;
+}
+
+#grid .k-grid-header tr:first{
+  height: 150px;
+}
+
+#grid .k-grid-header .k-header{
+  -webkit-transform: rotate(-90deg);
+  -moz-transform: rotate(-90deg);
+  -ms-transform: rotate(-90deg);
+  -o-transform: rotate(-90deg);
+  height: 150px !important;
+  width: 130px !important;
+}

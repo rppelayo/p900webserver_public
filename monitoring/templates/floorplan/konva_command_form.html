@@ -1,0 +1,210 @@
+﻿{% load widget_tweaks %}
+<div class="modal-dialog">
+    <div class="modal-content">
+    	<input type="hidden" id="cmd_status" value="new" cmdx="0" cmdy="0" scalex="1" scaley="1" btnx="0" btny="0">
+        <form class="command-button-form form-horizontal" method='post' action="{% url 'monitoring:konva_add_command' %}">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-hidden="true">×</button>
+                <h4 class="modal-title">{{ title }}</h4>
+            </div>
+            <div class="modal-body">{% csrf_token %}
+                <div id="error_msgs"></div>
+                <div class="row">
+                    <div class="form-body">
+                        <div class="form-group">
+                            <label class="col-md-3 control-label">{{ form.tooltip.label }}</label>
+                            <div class="col-md-8">{{ form.tooltip|add_class:"form-control" }}</div>
+                        </div>
+                        <div class="form-group">
+                            <label class="col-md-3 control-label">{{ form.icon_name.label }}</label>
+                            <div class="col-md-1">
+                                <label class="checkbox-inline" style="padding-top: 0px;">
+                                {{ form.icon_name|attr:"required" }}
+                                <span class="iconBox" id="currIconBox"><i style="font-size:20pt" id="currIcon" class="fa "></i></span>
+                                </label>
+                            </div>
+                            <div class="col-md-offset-3">
+                                <div class="row">
+                                    <div class="col-md-9" style="padding-left: 30px;">
+                                        <div class="glyphicons-demo">
+                                            <ul class="list-unstyled1">
+                                            	<li class="liIcon" id="fa-arrow-up"><i class="fa fa-arrow-up"></i></li>
+                                            	<li class="liIcon" id="fa-arrow-circle-up"><i class="fa fa-arrow-circle-up"></i></li>
+                                            	<li class="liIcon" id="fa-certificate"><i class="fa fa-certificate"></i></li>
+                                                <li class="liIcon" id="fa-check"><i class="fa fa-check"></i></li>
+                                                <li class="liIcon" id="fa-check-square"><i class="fa fa-check-square"></i></li>
+                                            	<li class="liIcon" id="fa-square"><i class="fa fa-square"></i></li>
+                                                <li class="liIcon" id="fa-adjust"><i class="fa fa-adjust"></i></li>
+                                                <li class="liIcon" id="fa-asterisk"><i class="fa fa-asterisk"></i></li>
+                                                <li class="liIcon" id="fa-ban"><i class="fa fa-ban"></i></li>
+                                                <li class="liIcon" id="fa-bell-o"><i class="fa fa-bell-o"></i></li>
+                                                <li class="liIcon" id="fa-bolt"><i class="fa fa-bolt"></i></li>
+                                                <li class="liIcon" id="fa-book"><i class="fa fa-book"></i></li>
+                                                <li class="liIcon" id="fa-bookmark"><i class="fa fa-bookmark"></i></li>
+                                                <li class="liIcon" id="fa-bookmark-o"><i class="fa fa-bookmark-o"></i></li>
+                                                <li class="liIcon" id="fa-briefcase"><i class="fa fa-briefcase"></i></li>
+                                                <li class="liIcon" id="fa-bullhorn"><i class="fa fa-bullhorn"></i></li>
+                                                <!--li class="liIcon" id="fa-calendar"><i class="fa fa-calendar"></i></li>
+                                                <li class="liIcon" id="fa-arrow-right"><i class="fa fa-arrow-right"></i></li>
+                                            	<li class="liIcon" id="fa-arrow-left"><i class="fa fa-arrow-left"></i></li>
+                                            	<li class="liIcon" id="fa-arrow-down"><i class="fa fa-arrow-down"></i></li>
+                                                <li class="liIcon" id="fa-arrow-circle-right"><i class="fa fa-arrow-circle-right"></i></li>
+                                            	<li class="liIcon" id="fa-arrow-circle-left"><i class="fa fa-arrow-circle-left"></i></li>
+                                            	<li class="liIcon" id="fa-arrow-circle-down"><i class="fa fa-arrow-circle-down"></i></li>
+                                                <li class="liIcon" id="fa-cloud"><i class="fa fa-cloud"></i></li>
+                                                <li class="liIcon" id="fa-cog"><i class="fa fa-cog"></i></li>
+                                                <li class="liIcon" id="fa-cogs"><i class="fa fa-cogs"></i></li>
+                                                <li class="liIcon" id="fa-comment"><i class="fa fa-comment"></i></li>
+                                                <li class="liIcon" id="fa-comments"><i class="fa fa-comments"></i></li>
+                                                <li class="liIcon" id="fa-credit-card"><i class="fa fa-credit-card"></i></li>
+                                                <li class="liIcon" id="fa-download"><i class="fa fa-download"></i></li>
+                                                <li class="liIcon" id="fa-edit"><i class="fa fa-edit"></i></li>
+                                                <li class="liIcon" id="fa-envelope"><i class="fa fa-envelope"></i></li>
+                                                <li id="fa-exclamation" class="liIcon"><i class="fa fa-exclamation"></i></li>
+                                                <li id="fa-exclamation-circle" class="liIcon"><i class="fa fa-exclamation-circle"></i></li>
+                                                <li id="fa-exclamation-triangle" class="liIcon"><i class="fa fa-exclamation-triangle"></i></li>
+                                                <li id="fa-external-link" class="liIcon"><i class="fa fa-external-link"></i></li>
+                                                <li id="fa-eye" class="liIcon"><i class="fa fa-eye"></i></li>
+                                                <li id="fa-eye-slash" class="liIcon"><i class="fa fa-eye-slash"></i></li>
+                                                <li id="fa-filter" class="liIcon"><i class="fa fa-filter"></i></li>
+                                                <li id="fa-fire" class="liIcon"><i class="fa fa-fire"></i></li>
+                                                <li id="fa-flag" class="liIcon"><i class="fa fa-flag"></i></li>
+                                                <li id="fa-folder" class="liIcon"><i class="fa fa-folder"></i></li>
+                                                <li id="fa-folder-open" class="liIcon"><i class="fa fa-folder-open"></i></li>
+                                                <li id="fa-globe" class="liIcon"><i class="fa fa-globe"></i></li>
+                                                <li id="fa-group" class="liIcon"><i class="fa fa-group"></i></li>
+                                                <li id="fa-hdd-o" class="liIcon"><i class="fa fa-hdd-o"></i></li>
+                                                <li id="fa-heart" class="liIcon"><i class="fa fa-heart"></i></li>
+                                                <li id="fa-heart-o" class="liIcon"><i class="fa fa-heart-o"></i></li>
+                                                <li id="fa-home" class="liIcon"><i class="fa fa-home"></i></li>
+                                                <li id="fa-inbox" class="liIcon"><i class="fa fa-inbox"></i></li>
+                                                <li id="fa-info" class="liIcon"><i class="fa fa-info"></i></li>
+                                                <li id="fa-info-circle" class="liIcon"><i class="fa fa-info-circle"></i></li>
+                                                <li id="fa-key" class="liIcon"><i class="fa fa-key"></i></li>
+                                                <li id="fa-legal" class="liIcon"><i class="fa fa-legal"></i></li>
+                                                <li id="fa-lock" class="liIcon"><i class="fa fa-lock"></i></li>
+                                                <li id="fa-unlock" class="liIcon"><i class="fa fa-unlock"></i></li>
+                                                <li id="fa-magic" class="liIcon"><i class="fa fa-magic"></i></li>
+                                                <li id="fa-magnet" class="liIcon"><i class="fa fa-magnet"></i></li>
+                                                <li id="fa-map-marker" class="liIcon"><i class="fa fa-map-marker"></i></li>
+                                                <li id="fa-minus" class="liIcon"><i class="fa fa-minus"></i></li>
+                                                <li class="liIcon" id="fa-minus-circle"><i class="fa fa-minus-circle"></i></li>
+                                                <li id="fa-minus-square" class="liIcon"><i class="fa fa-minus-square"></i></li>
+                                                <li id="fa-minus-square-o" class="liIcon"><i class="fa fa-minus-square-o"></i></li>
+                                                
+                                                <li id="fa-music" class="liIcon"><i class="fa fa-music"></i></li>
+                                                <li id="fa-power-off" class="liIcon"><i class="fa fa-power-off"></i></li>
+                                                <li id="fa-pencil" class="liIcon"><i class="fa fa-pencil"></i></li>
+                                                <li id="fa-picture-o" class="liIcon"><i class="fa fa-picture-o"></i></li>
+                                                <li id="fa-plane" class="liIcon"><i class="fa fa-plane"></i></li>
+                                                <li id="fa-plus" class="liIcon"><i class="fa fa-plus"></i></li>
+                                                <li id="fa-plus-circle" class="liIcon"><i class="fa fa-plus-circle"></i></li>
+                                                <li id="fa-plus-square" class="liIcon"><i class="fa fa-plus-square"></i></li>
+                                                <li id="fa-print" class="liIcon"><i class="fa fa-print"></i></li>
+                                                <li id="fa-qrcode" class="liIcon"><i class="fa fa-qrcode"></i></li>
+                                                <li id="fa-question" class="liIcon"><i class="fa fa-question"></i></li>
+                                                <li id="fa-random" class="liIcon"><i class="fa fa-random"></i></li>
+                                                <li id="fa-refresh" class="liIcon"><i class="fa fa-refresh"></i></li>
+                                                <li id="fa-reply" class="liIcon"><i class="fa fa-reply"></i></li>
+                                                <li id="fa-reply-all" class="liIcon"><i class="fa fa-reply-all"></i></li>
+                                                <li id="fa-retweet" class="liIcon"><i class="fa fa-retweet"></i></li>
+                                                <li id="fa-road" class="liIcon"><i class="fa fa-road"></i></li>
+                                                <li id="fa-rss" class="liIcon"><i class="fa fa-rss"></i></li>
+                                                <li id="fa-search" class="liIcon"><i class="fa fa-search"></i></li>
+                                                <li id="fa-share" class="liIcon"><i class="fa fa-share"></i></li>
+                                                <li id="fa-shopping-cart" class="liIcon"><i class="fa fa-shopping-cart"></i></li>
+                                                <li id="fa-sitemap" class="liIcon"><i class="fa fa-sitemap"></i></li>
+                                                <li id="fa-sort" class="liIcon"><i class="fa fa-sort"></i></li>
+                                                <li id="fa-sort-down" class="liIcon"><i class="fa fa-sort-down"></i></li>
+                                                <li id="fa-sort-up" class="liIcon"><i class="fa fa-sort-up"></i></li>
+                                                <li id="fa-star" class="liIcon"><i class="fa fa-star"></i></li>
+                                                <li id="fa-star-o" class="liIcon"><i class="fa fa-star-o"></i></li>
+                                                <li id="fa-star-half" class="liIcon"><i class="fa fa-star-half"></i></li>
+                                                <li id="fa-tag" class="liIcon"><i class="fa fa-tag"></i></li>
+                                                <li id="fa-tags" class="liIcon"><i class="fa fa-tags"></i></li>
+                                                <li id="fa-tasks" class="liIcon"><i class="fa fa-tasks"></i></li>
+                                                <li id="fa-thumbs-down" class="liIcon"><i class="fa fa-thumbs-down"></i></li>
+                                                <li id="fa-thumbs-up" class="liIcon"><i class="fa fa-thumbs-up"></i></li>
+                                                <li id="fa-tint" class="liIcon"><i class="fa fa-tint"></i></li>
+                                                <li id="fa-trash-o" class="liIcon"><i class="fa fa-trash-o"></i></li>
+                                                <li id="fa-trophy" class="liIcon"><i class="fa fa-trophy"></i></li>
+                                                <li id="fa-upload" class="liIcon"><i class="fa fa-upload"></i></li>
+                                                <li id="fa-user" class="liIcon"><i class="fa fa-user"></i></li>
+                                                <li id="fa-user-md" class="liIcon"><i class="fa fa-user-md"></i></li>
+                                                <li id="fa-volume-off" class="liIcon"><i class="fa fa-volume-off"></i></li>
+                                                <li id="fa-volume-down" class="liIcon"><i class="fa fa-volume-down"></i></li>
+                                                <li id="fa-volume-up" class="liIcon"><i class="fa fa-volume-up"></i></li>
+                                                <li id="fa-warning" class="liIcon"><i class="fa fa-warning"></i></li>
+                                                <li id="fa-wrench" class="liIcon"><i class="fa fa-wrench"></i></li>
+                                                <li id="fa-search-plus" class="liIcon"><i class="fa  fa-search-plus"></i></li>
+                                                <li id="fa-search-minus" class="liIcon"><i class="fa  fa-search-minus"></i></li-->
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="col-md-3 control-label">{{ form.type.label }}</label>
+                            <div class="col-md-8">{{ form.type|add_class:"form-control" }}</div>
+                        </div>
+                        <div class="form-group typediv" id="floorplandiv" style="display:none;">
+                            <label class="col-md-3 control-label">{{ form.floorplan.label }}</label>
+                            <div class="col-md-8">{{ form.floorplan|add_class:"form-control"}}</div>
+                        </div>
+                        <div class="form-group typediv" id="devicetypediv" style="display:none;">
+                            <label class="col-md-3 control-label">{{ form.device_type.label }}</label>
+                            <div class="col-md-8">{{ form.device_type|add_class:"form-control"}}</div>
+                        </div>
+                        <div class="form-group typediv devicediv" id="readerdiv" style="display:none;">
+                            <label class="col-md-3 control-label">{{ form.reader.label }}</label>
+                            <div class="col-md-8">{{ form.reader|add_class:"form-control"}}</div>
+                        </div>
+                        <div class="form-group typediv devicediv" id="readerctrldiv" style="display:none;">
+                            <label class="col-md-3 control-label">{{ form.reader_ctrl.label }}</label>
+                            <div class="col-md-8">{{ form.reader_ctrl}}</div>
+                        </div>
+                        <div class="form-group typediv devicediv" id="inputdiv" style="display:none;">
+                            <label class="col-md-3 control-label">{{ form.input.label }}</label>
+                            <div class="col-md-8">{{ form.input|add_class:"form-control"}}</div>
+                        </div>
+                        <div class="form-group typediv devicediv" id="inputctrldiv" style="display:none;">
+                            <label class="col-md-3 control-label">{{ form.input_ctrl.label }}</label>
+                            <div class="col-md-8">{{ form.input_ctrl|add_class:"form-control"}}</div>
+                        </div>
+                        <div class="form-group typediv devicediv" id="outputdiv" style="display:none;">
+                            <label class="col-md-3 control-label">{{ form.output.label }}</label>
+                            <div class="col-md-8">{{ form.output|add_class:"form-control"}}</div>
+                        </div>
+                        <div class="form-group typediv devicediv" id="outputctrldiv" style="display:none;">
+                            <label class="col-md-3 control-label">{{ form.output_ctrl.label }}</label>
+                            <div class="col-md-8">{{ form.output_ctrl|add_class:"form-control"}}</div>
+                        </div>
+                        <div class="form-group typediv actiontypediv" style="margin-bottom: 0px; display:none;">
+                            <div>
+                                <label class="col-md-3 control-label">Action Type</label>
+                                <div class="radio-list"><label class="col-md-3"><input type="radio" name="action" id="eventaction" value="eventaction">&nbsp;&nbsp;Event Action</label></div>
+                                <div class="radio-list"><label class="col-md-3"><input type="radio" name="action" id="script" value="script">&nbsp;&nbsp;Script</label></div>
+                            </div><br><br>
+                        </div>
+                        <div class="form-group typediv actiondiv" id="eventactiondiv" style="display:none;">
+                            <label class="col-md-3 control-label">{{ form.eventaction.label }}</label>
+                            <div class="col-md-8">{{ form.eventaction|add_class:"form-control"}}</div>
+                        </div>
+                        <div class="form-group typediv actiondiv" id="scriptdiv" style="display:none;">
+                            <label class="col-md-3 control-label">{{ form.script.label }}</label>
+                            <div class="col-md-8">{{ form.script|add_class:"form-control"}}</div>
+                        </div>
+                    </div>
+                </div>
+                {% for hidden in form.hidden_fields %}{{ hidden }}{% endfor %}
+                <p>{{ form.errors|striptags }}</p>
+                <p>{{ form.non_field_errors|striptags }}</p>
+            </div>
+            <div class="modal-footer">
+                <input type="submit" id="save_command" class="btn btn-primary" value="Save" />
+                <input type="button" class="btn btn-default" data-dismiss="modal" value="Cancel" />
+            </div>
+        </form>
+    </div>
+</div>  

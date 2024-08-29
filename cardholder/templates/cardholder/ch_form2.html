@@ -1,0 +1,33 @@
+﻿{% load widget_tweaks %}
+
+<div class="modal-dialog">
+    <div class="modal-content">
+        <div class="modal-header">
+            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">×</button>
+            <h4 class="modal-title">{{ title }}</h4>
+        </div>
+        <div class="modal-body">
+            <div id="alert_msg"></div>
+            <form class="form-content form-horizontal" method="post" action="">
+                {% csrf_token %}
+                <div class="form-body">
+                {% for field in form.visible_fields %}
+                    <div class="form-group">
+                        <label class="col-md-3 control-label" for="{{ field.auto_id }}">{{ field.label }}</label>
+                        <div class="col-md-9">{{ field|add_class:"form-control"}}<p class="help-block">{{ field.help_text }}</p></div>
+                        {{ field.errors }}
+                    </div>
+                {% endfor %}
+                {% for hidden in form.hidden_fields %}{{ hidden }}{% endfor %}
+                <p>{{ form.non_field_errors }}</p>
+                <p>{{ form.hidden_fields.errors }}</p>
+                </div>
+            </form>
+        </div>
+        <div class="modal-footer">
+            <button id="save_ch_btn" type="submit" class="btn btn-primary" onclick="saveCardholder('{{action}}')">Save</button>
+            <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+            <button type="button" class="btn green-meadow new-card-btn" onclick="" disabled>New Card</button>
+        </div>
+    </div>
+</div>

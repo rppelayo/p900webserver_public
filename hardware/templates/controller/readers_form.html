@@ -1,0 +1,409 @@
+﻿<!DOCTYPE html>
+{% extends 'controller/index.html' %}
+
+{% load static %}
+
+{% block css %}
+    <link rel="stylesheet" href="{%static 'custom/dashboard/kendo.common.min.css' %}" />
+    <link rel="stylesheet" href="{%static 'custom/dashboard/kendo.default.min.css' %}" />
+    <link rel="stylesheet" href="{%static 'custom/dashboard/kendo.default.mobile.min.css' %}" />
+{% endblock %}
+
+{% block content %}
+<fieldset>
+	<form name="formSetup" >
+		<h4><strong>Reader No: {{ device_data.value2 }}</strong></h4>
+		<table border="0" width="60%" id="tableReader" >
+			<tr bgcolor="#f1f0ee" >
+				<td id="id1" width="15%">Description</td>
+				<td width="25%"><input type="text" name="Description" id="Description" value="{{ device_data.value1 }}" maxlength="16" size="20" class = "textbox"></input></td>
+			
+				<td id="id3" width="15%">Normal / Isolated</td>
+				<td width="25%"><input type="text" name="NormalIsolate" id="NormalIsolate" value="NA" maxlength="16" size="20" class = "textbox"></input></td>			
+			</tr>
+			<tr>
+    			<td> <br> </td>
+			</tr>
+			<tr bgcolor="#FFFFFF" >
+				<td id="id4" width="15%">Reader Function</td>
+				<td width="25%"><input type="text" name="ReaderFunction" id="ReaderFunction" value="Access" maxlength="16" size="20" class = "textbox" readonly></input></td>
+			
+				<td id="id5" width="15%">Entry / Exit Reader</td>
+				<td width="25%"><input type="text" name="EntryExit" id="EntryExit" value="NA" maxlength="16" size="20" class = "textbox"></input></td>			
+			</tr>
+			<tr>
+    			<td> <br> </td> 
+			</tr>
+			<tr bgcolor="#f1f0ee" >
+				<td id="id6" width="15%">Arm Mode</td>
+				<td width="25%"><input type="text" name="Armmode" id="Armmode" value="NA" maxlength="16" size="20" class = "textbox"></input></td>				
+				<td id="id7" width="15%">Disarm Schedule ID & Name</td>
+				<td><select size="1" name="DisarmSchID" id="DisarmSchID" class = "textbox">	
+					{% if device_data.value7 == 0 %}
+                		<option disabled selected value> -- select ID -- </option>
+						{% endif %}           	                 	            							
+                	{% for entry in items %}                  		   
+                		{% if entry.id == device_data.value7 %}
+                		<option value="" selected="selected">{{ entry.id }} & {{ entry.name }}</option>   
+                		{% endif %}                		            		
+                   	 	<option value="{{ entry.id }}">{{ entry.id }} & {{ entry.name }}</option>
+                	{% endfor %}        			
+        			</select>
+				</td>								
+			</tr>
+			<tr>
+    			<td> <br> </td>
+			</tr>
+			<tr bgcolor="#FFFFFF">
+				<td id="id8">Door Unlock Timer(sec)</td>
+				<td><select size="1" name="DoorUnlockimer" id="DoorUnlockimer" class = "textbox">
+					{% for no in timerange %}  
+            			{% if no == device_data.value8 %}
+            				<option value="" selected="selected">{{ no }}</option>   
+            			{% endif %}                		            		
+               	 		<option value="{{ no }}">{{ no }}</option>
+            		{% endfor %}
+        			</select>       			        			
+				</td>
+				<td id="id9">Pre Alarm Timer(sec)</td>
+				<td><select size="1" name="PreAlarmTimer" id="PreAlarmTimer" class = "textbox">
+					{% for no in timerange %}  
+            			{% if no == device_data.value9 %}
+            				<option value="" selected="selected">{{ no }}</option>   
+            			{% endif %}                		            		
+               	 		<option value="{{ no }}">{{ no }}</option>
+            		{% endfor %}
+        			</select>       			        			
+				</td>
+			</tr>
+			<tr bgcolor="#FFFFFF">
+				<td id="id10">DOTL Timer (sec)</td>
+				<td><select size="1" name="DOTLTimer" id="DOTLTimer" class = "textbox">
+					{% for no in timerange %}  
+            			{% if no == device_data.value10 %}
+            				<option value="" selected="selected">{{ no }}</option>   
+            			{% endif %}                		            		
+               	 		<option value="{{ no }}">{{ no }}</option>
+            		{% endfor %}
+        			</select>       			        			
+				</td>				
+			</tr>
+			<tr>
+    			<td> <br> </td> 
+			</tr>
+			<tr bgcolor="#f1f0ee" >				
+				<td id="id11" width="15%">Exit Button Input No & Name</td>
+				<td><select size="1" name="ExitButton" id="ExitButton" class = "textbox">	
+					<option value="" >0</option>  					     	                 	            							
+                	{% for input in inputs %}   
+                		{% if input.id == device_data.value11 %}               		                 		            		
+                   	 	<option value="{{ input.id }}" selected="selected">{{ input.id }} & {{ input.name }}</option>
+                   	 	{% else %}
+                   	 		<option value="{{ input.id }}" >{{ input.id }} & {{ input.name }}</option>
+                   	 	{% endif %}
+                	{% endfor %}        			
+        			</select>
+				</td>
+				<td id="id12" width="15%">Door Contact Input No & Name</td>
+				<td><select size="1" name="DoorContact" id="DoorContact" class = "textbox">	
+					<option value="" >0</option>            	                 	            							
+                	{% for input in inputs %}   
+                		{% if input.id == device_data.value12 %}               		                 		            		
+                   	 	<option value="{{ input.id }}" selected="selected">{{ input.id }} & {{ input.name }}</option>
+                   	 	{% else %}
+                   	 		<option value="{{ input.id }}" >{{ input.id }} & {{ input.name }}</option>
+                   	 	{% endif %}
+                	{% endfor %}        	       			
+        			</select>
+				</td>
+			</tr>
+			<tr bgcolor="#f1f0ee" >				
+				<td id="id13" width="15%">Door Lock Ouput No & Name</td>
+				<td><select size="1" name="DoorLock" id="DoorLock" class = "textbox">	
+					<option value="" >0</option>           	                 	            							
+                	{% for output in outputs %}   
+                		{% if output.id == device_data.value13 %}               		                 		            		
+                   	 	<option value="{{ output.id }}" selected="selected">{{ output.id }} & {{ output.name }}</option>
+                   	 	{% else %}
+                   	 		<option value="{{ output.id }}" >{{ output.id }} & {{ output.name }}</option>
+                   	 	{% endif %}
+                	{% endfor %}         			
+        			</select>
+				</td>											
+			</tr>
+			<tr>
+    			<td> <br> </td>
+			</tr>
+			<tr bgcolor="#FFFFFF">
+				<td id="id14" width="15%">Access Mode</td>
+				<td width="25%"><input type="text" name="AccessMode" id="AccessMode" value="NA" maxlength="16" size="20" class = "textbox"></input></td>
+			
+				<td id="id15" width="15%">Pin Schedule ID & Name</td>
+				<td><select size="1" name="PinSchID" id="PinSchID" class = "textbox">	
+					{% if device_data.value15 == 0 %}
+                		<option disabled selected value> -- select ID -- </option>
+						{% endif %}           	                 	            							
+                	{% for entry in items %}                  		   
+                		{% if entry.id == device_data.value15 %}
+                		<option value="" selected="selected">{{ entry.id }} & {{ entry.name }}</option>   
+                		{% endif %}                		            		
+                   	 	<option value="{{ entry.id }}">{{ entry.id }} & {{ entry.name }}</option>
+                	{% endfor %}        			
+        			</select>
+				</td>	
+			</tr>
+			<tr>
+    			<td> <br> </td>
+			</tr>
+			<tr bgcolor="#f1f0ee">
+				<td id="id16" width="15%">Antipassback Mode</td>
+				<td width="25%"><input type="text" name="AntipassbackMode" id="AntipassbackMode" value="NA" maxlength="16" size="20" class = "textbox"></input></td>
+			
+				<td id="id17" width="15%">APB Reset Timer</td>
+				<td width="25%"><input type="text" name="APBReset" id="APBReset" value="0" maxlength="16" size="20" class = "textbox"></input></td>			
+			</tr>
+			<tr>
+    			<td> <br> </td>
+			</tr>
+			<tr bgcolor="#FFFFFF">
+				<td id="id18" width="15%">Number of Cards</td>				
+				<td><select size="1" name="NoofCards" id="NoofCards" class = "textbox">
+					<option value="{{ device_data.value18 }}" selected="selected">{{ device_data.value18 }}</option>												  
+					<option value="" >1</option> 
+					<option value="" >2</option>  
+					<option value="" >3</option>
+					<option value="" >4</option>       	                 	            							               	        			
+        			</select>
+				</td>
+				<td id="id19" width="15%">Is Toggle Mode</td>
+				<td width="25%"><input type="text" name="IsToggleMode" id="IsToggleMode" value="NA" maxlength="16" size="20" class = "textbox"></input></td>			
+			</tr>
+			<tr>
+    			<td> <br> </td>
+			</tr>
+			<tr bgcolor="#f1f0ee">
+				<td id="id20" width="15%">Door Interlock Output No & Name</td>
+				<td><select size="1" name="DoorInterlock" id="DoorInterlock" class = "textbox">												  
+					<option value="" >0</option>        	                 	            							
+                	{% for output in outputs %}   
+                		{% if output.id == device_data.value20 %}               		                 		            		
+                   	 	<option value="{{ output.id }}" selected="selected">{{ output.id }} & {{ output.name }}</option>
+                   	 	{% else %}
+                   	 		<option value="{{ output.id }}" >{{ output.id }} & {{ output.name }}</option>
+                   	 	{% endif %}
+                	{% endfor %}           			
+        			</select>
+				</td>
+			</tr>
+			<tr>
+    			<td> <br> </td>
+			</tr>
+		</table>
+		<p>	
+			<button class="k-button k-primary" id="save" style="margin-top: 1em; float: left;">Save</button>
+		</p>
+	</form>
+</fieldset>
+{% endblock %}
+
+{% block scripts %}
+<script src="{%static 'custom/dashboard/kendo.all.min.js' %}"></script>
+{% endblock %}
+
+{% block pglvl_js %}
+<script type="text/javascript">
+$(document).ready(function() {
+	
+    var id3_data = [
+        { text: "Normal", value: 1 },
+        { text: "Isolate", value: 2 },    
+    ];
+
+	var id3_value = {{ device_data.value3 }}
+    // create DropDownList from input HTML element
+    $("#NormalIsolate").kendoDropDownList({
+        dataTextField: "text",
+        dataValueField: "value",
+        dataSource: id3_data,
+        index: 0,      
+        value: id3_value
+    });
+	var id5_data = [
+	 	   { text: "Ignored", value: 0 },
+	 	  { text: "Entry", value: 2 },
+	       { text: "Exit", value: 2 },    
+	];
+	var id5_value = {{ device_data.value5 }}
+	$("#EntryExit").kendoDropDownList({
+        dataTextField: "text",
+        dataValueField: "value",
+        dataSource: id5_data,
+        index: 0,      
+        value: id5_value
+    });
+	
+	var id6_data = [
+	     { text: "Arm", value: 1 },
+	     { text: "Unlock", value: 2 }, 
+	     { text: "Lock", value: 3 }, 
+	     { text: "DisarmBySchedule", value: 4 },
+	     { text: "Disarm", value: 5 }, 
+	];
+
+	var id6_value = {{ device_data.value6 }}
+	             // create DropDownList from input HTML element
+	     $("#Armmode").kendoDropDownList({
+	      dataTextField: "text",
+	     dataValueField: "value",
+	     dataSource: id6_data,
+	     index: 0,      
+	     value: id6_value
+	});
+	var logicmode = $("#Armmode").data("kendoDropDownList");
+	logicmode.bind("change", displayforlogicmode);
+	displayforlogicmode();	
+	function displayforlogicmode() {
+		var tmp_value = logicmode.value();
+		if(tmp_value == 4){	
+			$("#id7").show();
+			$("#DisarmSchID").show();
+		}else {
+			$("#id7").hide();
+			$("#DisarmSchID").hide();			
+		}
+	}   
+	var id14_data = [
+	    { text: "CardOnly", value: 1 },
+	    { text: "PinOnly", value: 2 }, 
+	    { text: "CardAndPin", value: 3 }, 
+	
+	];
+
+	var id14_value = {{ device_data.value14 }}
+	             
+	$("#AccessMode").kendoDropDownList({
+	     dataTextField: "text",
+	     dataValueField: "value",
+	     dataSource: id14_data,
+	     index: 0,      
+	     value: id14_value
+	});
+	var accessmode = $("#AccessMode").data("kendoDropDownList");
+	accessmode.bind("change", displayforaccessmode);
+	displayforaccessmode();	
+	function displayforaccessmode() {
+		var access_value = accessmode.value();
+		if(access_value == 3){	
+			$("#id15").show();
+			$("#PinSchID").show();
+		}else {
+			$("#id15").hide();
+			$("#PinSchID").hide();			
+		}
+	} 
+	
+	var id16_data = [
+			{ text: "APB_DISBALED", value: 0 },
+	        { text: "APB_SOFT", value: 1 },
+	        { text: "APB_HARD", value: 2 }, 
+	        { text: "APB_TIMERRESET", value: 3 },
+	];
+	var id16_value = {{ device_data.value16 }}
+	$("#AntipassbackMode").kendoDropDownList({
+        dataTextField: "text",
+        dataValueField: "value",
+        dataSource: id16_data,
+        index: 0,      
+        value: id16_value
+    });
+
+	var id19_data = [
+			{ text: "No", value: 0 },
+	        { text: "Yes", value: 1 },
+	       
+	];
+	var id19_value = {{ device_data.value19 }}
+	$("#IsToggleMode").kendoDropDownList({
+        dataTextField: "text",
+        dataValueField: "value",
+        dataSource: id19_data,
+        index: 0,      
+        value: id19_value
+    });
+	
+	$("#cancel").click(function() {
+		debugger
+		window.history.back();
+	});
+    $("#save").click(function() {
+    	debugger
+    	var dev_id = {{ device_data.value2 }}
+    	var rdr_function = 0
+    	var schid = {{ device_data.value7 }}
+    	if($("#DisarmSchID").val()){   		
+    		schid = $("#DisarmSchID").val()   		
+    	}
+    	  		
+    	var unlocktime = {{ device_data.value8 }}
+    	if($("#DoorUnlockimer").val()){   		
+    		unlocktime = $("#DoorUnlockimer").val()   		
+    	} 
+    	var prealarmtime = {{ device_data.value9 }}
+    	if($("#PreAlarmTimer").val()){   		
+    		prealarmtime = $("#PreAlarmTimer").val()   		
+    	}     	
+    	var dotltime = {{ device_data.value10 }}
+    	if($("#DOTLTimer").val()){   		
+    		dotltime = $("#DOTLTimer").val()   		
+    	} 
+    	
+    	var exitbutton = {{ device_data.value11 }}
+    	if($("#ExitButton").val()){   		
+    		exitbutton = $("#ExitButton").val()   		
+    	} 
+    	var doorcontact = {{ device_data.value12 }}
+    	if($("#DoorContact").val()){   		
+    		doorcontact = $("#DoorContact").val()   		
+    	} 
+    	var lockoutput = {{ device_data.value12 }}
+    	if($("#DoorLock").val()){   		
+    		lockoutput = $("#DoorLock").val()   		
+    	} 
+    	
+    	var pinschid = {{ device_data.value15 }}
+    	if($("#PinSchID").val()){   		
+    		pinschid = $("#PinSchID").val()   		
+    	}  
+    	
+    	apbReset_time = 0
+    	
+    	var interlock = {{ device_data.value20 }}
+    	if($("#DoorInterlock").val()){   		
+    		interlock = $("#DoorInterlock").val()   		
+    	}
+    	
+    	var update_list =[$("#Description").val(), dev_id, $("#NormalIsolate").val(), rdr_function, $("#EntryExit").val(), $("#Armmode").val(),schid,
+    	                  unlocktime, prealarmtime, dotltime, exitbutton, doorcontact, lockoutput,
+    	                  $("#AccessMode").val(), pinschid, $("#AntipassbackMode").val(), apbReset_time, $("#NoofCards").val(),
+    	                  $("#IsToggleMode").val(), interlock]
+    	debugger
+        $.ajax({
+            url: "/hardware/update_reader/",
+            type: "POST",
+            data : {
+                'update_list[]' : update_list,
+                 csrfmiddlewaretoken: '{{ csrf_token }}'
+              },
+            dataType: "json",
+            success: function (result) {
+            	location.reload();
+            },
+            error: function (xhr, ajaxOptions, thrownError) {
+            alert(xhr.status);
+            alert(thrownError);
+            }
+        });
+    });
+});
+</script>
+{% endblock %}

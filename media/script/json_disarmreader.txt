@@ -1,0 +1,11 @@
+[{
+    
+    "reader_id": "2",
+    "online_ctrl": "ARM"
+},
+{
+    
+    "reader_id": "2",
+    "online_ctrl": "ARM"
+},
+]

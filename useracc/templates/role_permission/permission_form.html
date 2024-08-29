@@ -1,0 +1,141 @@
+﻿<!DOCTYPE html>
+{% extends index_temp %}
+{% load widget_tweaks %}
+
+{% block form %}
+    <div class="portlet-body form">
+        <form class="form-horizontal" method="post" action="">
+            {% csrf_token %}
+            <div class="form-body">
+                <br/>
+                {% for set in fieldsets %}
+                <fieldset>
+                    <!--legend {% if set.cls %} class="{{ set.cls }}">{% endif %}{{ set.title }}</legend-->
+                    <legend {% if set.cls %} class="{{ set.cls }}">{% endif %}{{ set.title }}</legend>
+                    <div {% if set.cls %} class="table-responsive {{ set.cls }}" style="display:none;">{% endif %}
+				        <table class="table table-striped table-hover">
+					        <thead>
+					        <tr>
+                                <th>Features</th>
+						        <th><input type="checkbox" class="add_all" id="{{ set.cls }}_add" /> Add</th>
+                                <th><input type="checkbox" class="edit_all" id="{{ set.cls }}_edit" /> Edit</th>
+                                <th><input type="checkbox" class="delete_all" id="{{ set.cls }}_delete" /> Delete</th>
+                                <th><input type="checkbox" class="view_all" id="{{ set.cls }}_view" /> View</th>
+                            </tr>
+				            </thead>
+					        <tbody>
+                            {% for fields in set.fields %}    
+                            <tr>
+                                <td>{{ fields.add.label_tag }}</td>
+                                <td class="col-md-2 {{ set.cls }}_add">{{ fields.add }}</td>
+                                <td class="col-md-2 {{ set.cls }}_edit">{{ fields.change }}</td>
+                                <td class="col-md-2 {{ set.cls }}_delete">{{ fields.delete }}</td>
+                                <td class="col-md-2 {{ set.cls }}_view">{{ fields.view }}</td>
+				            </tr>
+                            {% endfor %}
+					        </tbody>
+					    </table>
+				    </div>
+                </fieldset>
+                {% endfor %}
+            </div>
+            <div class="form-actions">
+                <div class="col-md-offset-9">
+                    <button {% if not perms.useracc.change_role %} disabled {% endif %} type="submit" class="btn blue">Save</button>
+                    <button type="button" class="btn default" onclick="history.go(-1);">Cancel</button>
+                </div>
+            </div>
+        </form>
+    </div>
+{% endblock %}
+
+{% block pglvl_js %}
+<style>
+    ul {
+        list-style-type: none;
+    }
+    .control-label {
+        padding-top: 0 !important;
+        padding-left: 50px;
+    }
+</style>
+<script>
+    jQuery(document).ready(function () {
+        $('legend').click(function () {
+            var class_name = $(this).attr('class');
+            $('div.'+ class_name).toggle();
+            //alert(class_name);
+        })
+        var checked_act = ['add_all', 'delete_all', 'edit_all', 'view_all']
+        //$('.add_all').change(function (e) {
+        //    e.preventDefault();
+        //    var id_name = $(this).attr('id');
+        //    //alert(id_name);
+        //    //alert($(".table").find('.' + id_name).find(":checkbox").length);
+        //    //$(this).closest('table').find('input[type=checkbox]').prop('checked', this.checked);
+        //    $(".table").find('.' + id_name).find(":checkbox").prop('checked', this.checked);
+        //    if ($(this).attr("checked")) {
+        //        $(this).closest('table').find('.' + id_name).find('span').addClass('checked');
+        //    } else {
+        //        $(this).closest('table').find('.' + id_name).find('span').removeClass('checked');
+        //    }
+        //})
+        //$('.edit_all').change(function (e) {
+        //    e.preventDefault();
+        //    var id_name = $(this).attr('id');
+        //    $(".table").find('.' + id_name).find(":checkbox").prop('checked', this.checked);
+        //    if ($(this).attr("checked")) {
+        //        $(this).closest('table').find('.' + id_name).find('span').addClass('checked');
+        //    } else {
+        //        $(this).closest('table').find('.' + id_name).find('span').removeClass('checked');
+        //    }
+        //})
+        //$('.delete_all').change(function (e) {
+        //    e.preventDefault();
+        //    var id_name = $(this).attr('id');
+        //    $(".table").find('.' + id_name).find(":checkbox").prop('checked', this.checked);
+        //    if ($(this).attr("checked")) {
+        //        $(this).closest('table').find('.' + id_name).find('span').addClass('checked');
+        //    } else {
+        //        $(this).closest('table').find('.' + id_name).find('span').removeClass('checked');
+        //    }
+        //})
+        //$('.view_all').change(function (e) {
+        //    e.preventDefault();
+        //    var id_name = $(this).attr('id');
+        //    $(".table").find('.' + id_name).find(":checkbox").prop('checked', this.checked);
+        //    if ($(this).attr("checked")) {
+        //        $(this).closest('table').find('.' + id_name).find('span').addClass('checked');
+        //    } else {
+        //        $(this).closest('table').find('.' + id_name).find('span').removeClass('checked');
+        //    }
+        //})
+        $.each(checked_act, function () {
+            //alert(this);
+            $.each($('.' + this), function () { 
+                var id_name = $(this).attr('id');
+                var all_checkbox = $("." + id_name).find(":checkbox")
+                //alert($('.' + id_name).find(":checkbox").filter(":checked").length);
+                if (all_checkbox.filter(':checked').length == all_checkbox.length) {
+                    //alert(id_name + " all checked");
+                    $("#" + id_name).prop('checked', true);
+                    $('#uniform-' + id_name).find('span').addClass('checked');
+                }
+            })
+        })
+        $('th input').change(function (e) {
+            e.preventDefault();
+            var id_name = $(this).attr('id');
+            //alert(id_name);
+            //alert($(".table").find('.' + id_name).find(":checkbox").length);
+            //$(this).closest('table').find('input[type=checkbox]').prop('checked', this.checked);
+            $(".table").find('.' + id_name).find(":checkbox").prop('checked', this.checked);
+            if ($(this).attr("checked")) {
+                $(this).closest('table').find('.' + id_name).find('span').addClass('checked');
+            } else {
+                $(this).closest('table').find('.' + id_name).find('span').removeClass('checked');
+            }
+        })
+    });   
+</script>
+{% endblock %}

@@ -1,0 +1,260 @@
+﻿<!DOCTYPE html>
+{% extends "base.html" %}
+
+{% load static %}
+
+{% block css %}
+<link href="{% static 'custom/ListviewGrid.css' %}" rel="stylesheet" type="text/css"/>
+{% endblock %}
+
+{% block hardware %} active open {% endblock %}
+
+{% block title %}
+<h3 class="page-title">Date Time</h3>
+{% endblock %}
+
+{% block path %}
+<li>
+    <i class="fa fa-eye"></i>
+    <a href="#">Hardware</a>
+    <i class="fa fa-angle-right"></i>
+    <a href="#">Date Time</a>
+</li>
+{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-12">
+    	<fieldset><legend><span id="id0">Date and Time Setting</span></legend>
+	<p><font face="Arial" size="3">Current Time: <span id="cr_time" class="time-container"></span></font></p>
+	<form id="forminput" name="formDateTime" method="post" onsubmit="document.charset = 'ISO-8859-1'">	
+	{% csrf_token %}
+	<table class="table table-striped table-bordered">
+			<tr bgcolor="#f1f0ee">
+				<td id="id2" width="250" align=center>Select Date</td>
+				<td id="id3" width="250" align=center>Select Time</td>
+			</tr>
+			<tr bgcolor="#FFFFFF" align=center>
+				<td>			
+					<select class="textbox" name="setday" id="setday"  size="1">
+						<script language="javascript">
+							
+							for (var i=1;i<32;i++)
+							{
+								if(i==1) document.write("<option selected value="+i+">"+i+"</option>");
+								else document.write("<option value="+i+">"+i+"</option>");
+							}
+        				</script>
+        			</select>
+        			<select class="textbox" name="setmonth" id="setmonth" size="1">
+	    				<script language="javascript">
+	    			 	var monthArray=new Array("Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec")
+						for(var i=1;i<13;i++)
+						if(i==1) document.write("<option selected value="+i+">"+monthArray[i-1]+"</option>");
+						else  document.write("<option value="+i+">"+monthArray[i-1]+"</option>");
+	    				</script>
+        			</select>
+        			<select class="textbox" name="setyear" id="setyear" size="1">
+						<script language="javascript">
+							for (var i=2000;i<2050;i++)
+							{
+								if(i==2000) document.write("<option selected value="+i+">"+i+"</option>"); 
+								else document.write("<option value="+i+">"+i+"</option>");
+							}
+        				</script>
+        			</select>
+        		</td>
+        		<td>
+        			<select class="textbox" name="sethour" id="sethour" size="1">
+        				<script language="javascript">
+							for (var i=0;i<24;i++)
+							{
+								if(i==0) document.write("<option selected value="+i+">"+i+"</option>");
+								else document.write("<option value="+i+">"+i+"</option>");
+							}	
+        				</script>
+        			</select>
+        			<select class="textbox" name="setminute" id="setminute" size="1">
+	    				<script language="javascript">
+							for (var i=0;i<60;i++)
+							{
+								if(i==0) document.write("<option selected value="+i+">"+i+"</option>");
+								else document.write("<option value="+i+">"+i+"</option>");
+							}
+	    				</script>
+        			</select>
+        			<select class="textbox" name="setsecond" id="setsecond" size="1">
+						<script language="javascript">
+							for (var i=0;i<60;i++)
+							{
+								if(i==0) document.write("<option selected value="+i+">"+i+"</option>");
+								else document.write("<option value="+i+">"+i+"</option>");
+							}
+        				</script>
+        			</select>:00
+				</td>
+			</tr>						
+	</table>
+		<p>
+		<input id="datebutton" {% if not perms.hardware.change_systemmode %} disabled {% endif %} class="buttons" type="submit" value="Set Date Time" name="SetDateTime">
+		</p>	
+		
+</fieldset>
+<br />
+<br />
+<fieldset>
+			<legend><span id="id5">NTP Server</span></legend>
+			<p><input id="SyncFromOther" class="textbox" type="checkbox" name="SyncFromOther" onClick="SelectSyncFromOther()">
+				<label for="SyncFromOther"><font face="Arial" size="3"><span id="id6">Synchronize with NTP Server</span></font></label></p>
+			<p class="textbox"><span id="id7">NTP Server Address</span> &nbsp;&nbsp; <input class="textbox" name="TimeServer" id="TimeServer" type="text" size="20"></p>
+			<p class="textbox"><span id="id8">Time Zone</span> &nbsp;&nbsp;<select name="timeZone" select id="timeZone" class="textbox">
+  			<option value="0"> (GMT+08:00) Singapore, Taiwan, Malaysia,Russia </option>  			
+  			<option value="1"> (GMT-11:00) Midway Island, Samoa </option>
+  			<option value="2"> (GMT-10:00) Hawaii </option>
+  			<option value="3"> (GMT-09:00) Alaska </option>
+  			<option value="4"> (GMT-08:00) Pacific Time(USA &amp; Canada) </option>
+  			<option value="5"> (GMT-07:00) Arizona </option>
+  			<option value="6"> (GMT-07:00) Mountain Time(USA &amp; Canada) </option>
+  			<option value="7"> (GMT-06:00) Mexico </option>
+  			<option value="8"> (GMT-06:00) Central Time(USA &amp; Canada) </option>
+  			<option value="9"> (GMT-05:00) Indiana East, Colombia, Panama </option>
+  			<option value="10"> (GMT-05:00) Eastern Time(USA &amp; Canada) </option>
+  			<option value="11"> (GMT-04:00) Bolivia, Venezuela </option>
+  			<option value="12"> (GMT-04:00) Atlantic Time(Canada), Brazil West </option>
+  			<option value="13"> (GMT-03:00) Guyana </option>
+  			<option value="14"> (GMT-03:00) Brazil East, Greenland </option>
+  			<option value="15"> (GMT-02:00) Mid-Atlantic </option>
+  			<option value="16"> (GMT-01:00) Azores </option>
+  			<option value="17"> (GMT) Gambia, Liberia, Morocco </option>
+  			<option value="18"> (GMT) England </option>
+  			<option value="19"> (GMT+01:00) Tunisia </option>
+  			<option value="20"> (GMT+01:00) France, Germany, Italy </option>
+  			<option value="21"> (GMT+02:00) South Africa </option>
+  			<option value="22"> (GMT+02:00) Greece, Ukraine, Romania, Turkey </option>
+  			<option value="23"> (GMT+03:00) Iraq, Jordan, Kuwait </option>
+  			<option value="24"> (GMT+03:30) Iran </option>
+  			<option value="25"> (GMT+04:00) Armenia </option>
+  			<option value="26"> (GMT+05:00) Pakistan, Russia </option>
+  			<option value="27"> (GMT+05:30) India,Sri Lanka</option>
+  			<option value="28"> (GMT+06:00) Bangladesh, Russia </option>
+  			<option value="29"> (GMT+07:00) Thailand, Russia </option>
+  			<option value="30"> (GMT+08:00) China, Hong Kong, Australia Western </option>
+  			<option value="31"> (GMT-12:00) Kwajalein </option>
+  			<option value="32"> (GMT+08:00) Perth </option>
+  			<option value="33"> (GMT+09:00) Japan, Korea </option>
+  			<option value="34"> (GMT+09:30) Adelaide </option>
+  			<option value="35"> (GMT+10:00) Guam, Russia </option>
+  			<option value="36"> (GMT+10:00) Australia </option>
+  			<option value="37"> (GMT+10:00) Sydney, Melbourne, Canberra </option>
+  			<option value="38"> (GMT+11:00) Solomon Islands </option>
+  			<option value="39"> (GMT+12:00) Fiji </option>
+  			<option value="40"> (GMT+12:00) New Zealand </option>
+  			</select></p>
+			<p><input id="id9" {% if not perms.hardware.change_systemmode %} disabled {% endif %} class="buttons" type="submit" value="Save" name="ButtonSynchSave"></p>
+		</fieldset>
+		<br />
+		<br />
+		<p> 
+		<input id="synpctime" {% if not perms.hardware.change_systemmode %} disabled {% endif %} class="buttons" type="submit" value="Synchronize with Computer" name="ButtonSyncDateTime">		
+		</p>
+		</form>
+    </div>
+</div>
+{% endblock %}
+
+{% block pglvl_js %}
+<script type="text/javascript">
+   $(document).ready(function() {
+   			
+            $("#datebutton").click(function() {                        		 
+            	 var getURL = "/hardware/dateTime_json/";
+                 var datetime_list = [$("#setyear").val(),$("#setmonth").val(),$("#setday").val(),
+                 $("#sethour").val(),$("#setminute").val(),$("#setsecond").val()];
+                     
+                $.ajax({
+                     url : getURL, 
+                     type : "POST",
+                     dataType: "json", 
+                     data : {
+                        'datetime_value[]' : datetime_list,
+                         csrfmiddlewaretoken: '{{ csrf_token }}'
+                      },  
+                      success : function(json) { 
+                      	window.location.reload(true);                                                      	
+                      },
+                      error : function(xhr,errmsg,err) {
+                            alert(xhr.status + ": " + xhr.responseText);
+                      }                                             
+                });                   
+                return true;
+          });
+          
+          $("#synpctime").click(function() { 
+                                 		 
+            	 var getURL = "/hardware/dateTime_json/";
+            	 //var getURL = "/hardware/dateTime_json2/";
+            	 var d = new Date(); 
+            	 month =  d.getMonth()+1;     
+            	 day = d.getDay();   
+            	 console.log(d.getTimezoneOffset()); 	
+                 var datetime_list = [d.getFullYear(),month,d.getDate(), d.getHours(),d.getMinutes(),d.getSeconds()];
+                 //var datetime_list = [d.getFullYear(),month,d.getDate(), day, d.getHours(),d.getMinutes(),d.getSeconds()];
+                //console.log(d)
+                //console.log('day' + day);
+                $.ajax({
+                     url : getURL, 
+                     type : "POST",
+                     dataType: "json", 
+                     data : {
+                        'datetime_value[]' : datetime_list,
+                         csrfmiddlewaretoken: '{{ csrf_token }}'
+                      },  
+                      success : function(json) { 
+                      	window.location.reload(true);                                                      	
+                      },
+                      error : function(xhr,errmsg,err) {
+                            alert(xhr.status + ": " + xhr.responseText);
+                            console.log(xhr.status + ": " + xhr.responseText);
+                      }                                             
+                });                   
+                return true;
+          });
+          getTime('GMT', function(time){
+          	// This is where you do whatever you want with the time:
+	    	alert(time);
+	      });
+          setInterval(function(){ refreshTime() }, 1000);        	
+          	
+    });
+      
+	function refreshTime()
+	{
+		var req = $.ajax({
+		url: "/hardware/dateTime_update/",
+		type : "GET",
+		dataType: "json"
+		});
+		req.done(function(json_data) {
+			var result = json_data.Time;
+			str = "Current Time: "+result;
+			$("#cr_time").html(result);
+		});
+	}
+	
+	function getTime(zone, success) {
+	    var url = 'http://json-time.appspot.com/time.json?tz=' + zone,
+	        ud = 'json' + (+new Date());
+	    window[ud]= function(o){
+	        success && success(new Date(o.datetime));
+	    };
+	    document.getElementsByTagName('head')[0].appendChild((function(){
+	        var s = document.createElement('script');
+	        s.type = 'text/javascript';
+	        s.src = url + '&callback=' + ud;
+	        return s;
+	    })());
+	    
+	}
+	
+</script>
+{% endblock %}

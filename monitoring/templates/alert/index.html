@@ -1,0 +1,272 @@
+﻿<!DOCTYPE html>
+{% extends "base.html" %}
+{% load event_tags %}
+{% load static %}
+
+{% block css %}
+<link rel="stylesheet" type="text/css" href="{% static 'global/plugins/clockface/css/clockface.css' %}"/>
+<link rel="stylesheet" type="text/css" href="{% static 'global/plugins/bootstrap-datepicker/css/datepicker3.css' %}"/>
+<link rel="stylesheet" type="text/css" href="{% static 'global/plugins/bootstrap-timepicker/css/bootstrap-timepicker.min.css' %}"/>
+<link rel="stylesheet" type="text/css" href="{% static 'global/plugins/bootstrap-colorpicker/css/colorpicker.css' %}"/>
+<link rel="stylesheet" type="text/css" href="{% static 'global/plugins/bootstrap-daterangepicker/daterangepicker-bs3.css' %}"/>
+<link rel="stylesheet" type="text/css" href="{% static 'global/plugins/bootstrap-datetimepicker/css/datetimepicker.css' %}"/>
+{% endblock %}
+
+{% block views %} active open {% endblock %}
+
+{% block title %}
+<h3 class="page-title">Alert</h3>
+{% endblock %}
+
+{% block path %}
+<li>
+    <i class="fa fa-eye"></i>
+    <a href="#">Views</a>
+    <i class="fa fa-angle-right"></i>
+    <a href="#">Alert</a>
+</li>
+{% endblock %}
+
+{% block content %}
+<!-- <div class="row">
+    <div class="col-md-12">
+        <div class="portlet box blue-hoki">
+            <div class="portlet-title">
+                <div class="caption">Filters</div>
+                <div class="tools">
+                    <a href="javascript:;" class="collapse"></a>
+                </div>
+            </div>
+            <div class="portlet-body form">
+                <form action="#" class="form-horizontal form-bordered" style="margin-bottom:0px">
+                    <div class="form-body">
+                        <div class="form-group">
+				            <label class="control-label col-md-1">From:</label>
+				            <div class="col-md-4">
+					            <div class="input-group date form_datetime">
+						            <input type="text" size="16" readonly class="form-control">
+							        <span class="input-group-btn">
+							            <button class="btn default date-reset" type="button"><i class="fa fa-times"></i></button>
+							        </span>
+							        <span class="input-group-btn">
+							            <button class="btn default date-set" type="button"><i class="fa fa-calendar"></i></button>
+							        </span>
+					            </div>
+				            </div>
+                            <label class="control-label col-md-1">To:</label>
+				            <div class="col-md-4">
+					            <div class="input-group date form_datetime">
+						            <input type="text" size="16" readonly class="form-control">
+							        <span class="input-group-btn">
+							            <button class="btn default date-reset" type="button"><i class="fa fa-times"></i></button>
+							        </span>
+							        <span class="input-group-btn">
+							            <button class="btn default date-set" type="button"><i class="fa fa-calendar"></i></button>
+							        </span>
+					            </div>
+				            </div>
+                            <div class="col-md-1">
+                                <button class="btn btn-primary" type="button" id="btnSearch"><i class="fa fa-search"></i></button>
+                            </div>
+				        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div> -->
+<div class="row">
+    <div class="col-md-12">
+        <div class="portlet box blue-hoki">
+            <div class="portlet-title">
+                <div class="caption">Alarms</div>
+                <div class="actions">
+                    <input id="refresh_all_url" type="hidden" value="{% url 'monitoring:alert_view' %}"/>
+                    <input id="acknowledge_all_url" type="hidden" value="{% url 'monitoring:acknowledge_all' %}"/>
+                    <input id="reset_all_url" type="hidden" value="{% url 'monitoring:reset_all' %}"/>
+                    <button {% if not perms.monitoring.change_alarm %} disabled {% endif %} class="btn btn-default tooltips" id="btnRefreshAll" data-placement="bottom" data-original-title="Refresh"> <i class="fa fa-refresh"></i></button>
+                    <button {% if not perms.monitoring.change_alarm %} disabled {% endif %} class="btn btn-default tooltips" id="btnAcknowledgeAll" data-placement="bottom" data-original-title="Acknowledge all alerts"> <i class="fa fa-check-square-o"></i></button>
+                    <button {% if not perms.monitoring.change_alarm %} disabled {% endif %} class="btn btn-default tooltips" id="btnResetAll" data-placement="bottom" data-original-title="Reset all alerts"> <i class="fa fa-rotate-left"></i></button>
+                </div>
+            </div>
+            <div class="portlet-body">
+                {% csrf_token %}
+                <input id="acknowledge_alert_url" type="hidden" value="{% url 'monitoring:acknowledge_alert' %}"/>
+                <input id="reset_alert_url" type="hidden" value="{% url 'monitoring:reset_alert' %}"/>
+                <div class="table-responsive">
+				    <table class="table table-striped table-hover alert-table">
+					<thead>
+					<tr>
+                        
+                        <th></th>
+						<th><i class="fa fa-calendar"></i>&nbsp;Date</th>
+                        <th><i class="fa fa-sitemap"></i>&nbsp;Device</th>
+                        <th><i class="fa fa-rss"></i>&nbsp;Event Message</th>
+                        <th></th>
+                    </tr>
+				    </thead>
+					<tbody>
+                    {% for a in alerts %}
+					<tr>
+                        <!--td style="display:none;" id="code_{{ a.event_code }}_{{ a.devicetag }}"></td-->
+                        <td style="display:none;" id="code_{{ a.devicetag }}"></td>
+                        <td style="width:30px;">
+                            <span id="icon_{{ a.id }}" class="iconBox" style="background-color:{{ a.backcolor }}{#{% event_backcolor a.devicetype a.event_code %}#}; color:{{ a.color }}{#{% event_iconcolor a.devicetype a.event_code %}#}"><i class="fa {{ a.icon }}{#{% event_iconname a.devicetype a.event_code %}#}"></i></span>
+                            <input id="acknowledge_{{ a.id }}" class="ack_val" type="hidden" value="{{ a.ack }}"/>
+                        </td>
+                        <td style="width:200px;">{{ a.datevalue }}</td>
+                        <td style="width:200px;">{{ a.device }}{#{% device_tag a.deviceid a.devicetype %}#}</td>
+                        <td style="width:200px;">{{ a.event_msg }}{#{% event_message a.devicetype a.event_code a.deviceid %}#}</td>
+                        <td id="event_{{ a.id }}" onmouseover="ShowButton({{ a.id }}, {{ a.ack|ack_event }})" onmouseout="HideButton({{ a.id }})">
+                            {% if perms.monitoring.change_alarm %}<div class="btn-group pull-right" id="moreBtn_{{ a.id }}"></div>{% endif %}
+                        </td>
+				    </tr>
+                    {% endfor %}
+					</tbody>
+					</table>
+				</div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script type="text/javascript" src="{% static 'global/plugins/bootstrap-datepicker/js/bootstrap-datepicker.js' %}"></script>
+<script type="text/javascript" src="{% static 'global/plugins/bootstrap-timepicker/js/bootstrap-timepicker.min.js' %}"></script>
+<script type="text/javascript" src="{% static 'global/plugins/clockface/js/clockface.js' %}"></script>
+<script type="text/javascript" src="{% static 'global/plugins/bootstrap-daterangepicker/moment.min.js' %}"></script>
+<script type="text/javascript" src="{% static 'global/plugins/bootstrap-daterangepicker/daterangepicker.js' %}"></script>
+<script type="text/javascript" src="{% static 'global/plugins/bootstrap-colorpicker/js/bootstrap-colorpicker.js' %}"></script>
+<script type="text/javascript" src="{% static 'global/plugins/bootstrap-datetimepicker/js/bootstrap-datetimepicker.min.js' %}"></script>
+<script src="{% static 'global/plugins/jquery.pulsate.min.js' %}"></script>
+<script src="{% static 'admin/pages/scripts/components-pickers.js' %}"></script>
+<script src="{% static 'scripts/alert.js' %}"></script>
+{% endblock %}
+
+{% block pglvl_js %}
+<style>
+    .iconBox {
+        width: 25px;
+        height: 25px;
+        /*border: 1px solid grey;*/
+        -moz-border-radius: 20px;
+        -webkit-border-radius: 20px;
+        border-radius: 50px;
+        margin-left: auto;
+        margin-right: auto;
+        vertical-align: middle;
+        text-align: center;
+        padding-top: 2px;
+        padding-left: 2px;
+        padding-right: 2px;
+        padding-bottom:2px;
+        font-size: medium;
+        display: block;
+    }
+</style>
+<script type="text/javascript">
+
+    jQuery(document).ready(function () {
+        // initiate layout and plugins
+        //Metronic.init(); // init metronic core components
+        //Layout.init(); // init current layout
+        ComponentsPickers.init();
+        setInterval(alertupdate, 3000);
+
+        $('.alert-table').find('tbody > tr').each(function () {
+            if ($(this).find('.ack_val').val() != 'True') {
+                $(this).find('.iconBox').pulsate({
+                    color: "#ff0000"
+                });
+            } 
+            //else {
+            //    $(this).find('.iconBox').css('opacity', 0.2);
+            //}
+        });
+
+        $('#btnRefreshAll').live('click', function () {
+            $.ajax({
+                type: 'POST',
+                url: $('#refresh_all_url').val(),
+                data: { csrfmiddlewaretoken: $('input[name=csrfmiddlewaretoken]').val(), is_refresh: true },
+                success: function (data, textStatus, xhr) {
+                    $('.alert-table tbody > tr').remove();
+                    $.each(data, function (k, v) {
+                        var status = (v.ack == true) ? "'Reset'" : "'Acknowledge'";
+                        $('.alert-table tbody').prepend('<tr><td style="width:30px;"><span id="icon_' + v.id + '" class="iconBox" style="background-color:' + v.backcolor + '; color:' + v.color + '"><i class="fa ' + v.icon + '"></i></span><input id="acknowledge_' + v.id + '" class="ack_val" type="hidden" value="' + v.ack + '"/></td>' +
+                            '<td style="width:200px;">' + v.datevalue + '</td>' +
+                            '<td style="width:200px;">' + v.device + '</td>' +
+                            '<td style="width:200px;">' + v.event_msg + '</td>' +
+                            '<td id="event_' + v.id + '" onmouseover="ShowButton(' + v.id + ', ' + status + ')" onmouseout="HideButton(' + v.id + ')"><div class="btn-group pull-right" id="moreBtn_' + v.id + '"></div></td></tr>')
+                        if (v.ack == false) {
+                            $('#icon_' + v.id).pulsate({
+                                color: "#ff0000"
+                            });
+                        } else {
+                            $('#icon_' + v.id).css('opacity', 0.2);
+                        }
+                    })
+                },
+                error: function (xhr) {
+                    console.log(xhr.status)
+                }
+            });
+        });
+
+        $('#btnAcknowledgeAll').live('click', function () {
+            $.ajax({
+                type: 'POST',
+                url: $('#acknowledge_all_url').val(),
+                data: { csrfmiddlewaretoken: $('input[name=csrfmiddlewaretoken]').val() },
+                success: function (data, textStatus, xhr) {
+                    $.each(data, function (index, id) {
+                        $('#action_' + id).html("<a href='javascript:;' onclick='Resetalert(" + id + ")' class='btn default btn-xs blue'><i class='fa fa-rotate-left'></i>  Reset</a>");
+                        $('#icon_' + id).pulsate('destroy');
+                        $('#icon_' + id).css('opacity', 0.2);
+                    })
+                },
+                error: function (xhr) {
+                    console.log(xhr.status)
+                }
+            });
+        });
+
+        $('#btnResetAll').live('click', function () {
+            $.ajax({
+                type: 'GET',
+                url: $('#reset_all_url').val(),
+                data: { csrfmiddlewaretoken: $('input[name=csrfmiddlewaretoken]').val() },
+                //dataType: 'json',
+                success: function (data, textStatus, xhr) {
+                    console.log(data)
+                    $.each(data, function (index, id) {
+                        $('#event_' + id).closest('tr').remove();
+                    })
+                    if ($('.alert-table tbody > tr').length > 0) {
+                        Metronic.alert({
+                            type: "danger",  // alert's type
+                            message: " Cannot reset all alerts!",  // alert's message
+                            reset: ":checked", // close all previouse alerts first
+                            closeInSeconds: 5, // auto close after defined seconds
+                            icon: "warning" // put icon before the message
+                        });
+                    } else {
+                        Metronic.alert({
+                            type: "success",  // alert's type
+                            message: " All alerts are reset!",  // alert's message
+                            reset: ":checked", // close all previouse alerts first
+                            closeInSeconds: 5, // auto close after defined seconds
+                            icon: "check" // put icon before the message
+                        });
+                    }
+                },
+                error: function (xhr) {
+                    console.log(xhr.status)
+                }
+            });
+        });
+    });
+
+</script>
+{% endblock %}

@@ -1,0 +1,59 @@
+﻿<!DOCTYPE html>
+{% extends "base.html" %}
+
+{% load static %}
+
+{% block css %}
+<link href="{% static 'custom/ListviewGrid.css' %}" rel="stylesheet" type="text/css"/>
+{% endblock %}
+
+{% block hardware %} active open {% endblock %}
+
+{% block title %}
+<h3 class="page-title">Icon Definition</h3>
+{% endblock %}
+
+{% block path %}
+<li>
+    <i class="fa fa-wrench"></i>
+    <a href="#">Hardware</a>
+    <i class="fa fa-angle-right"></i>
+    <a href="#">Icon Definition</a>
+</li>
+{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-12">
+        <div class="portlet box blue-hoki">
+            <div class="portlet-title">
+                <div class="caption">Icon Definition</div>
+                <div class="actions">
+                    <button class="btn btn-default" data-placement="bottom" data-original-title="Icon list" onclick=""><i class="fa fa-eye-open"></i>&nbsp;Thumbnail</button>
+                    <button class="btn btn-default" data-placement="bottom" data-original-title="Add new icon" onclick="" {% if not perms.hardware.add_icondefinition %} disabled {% endif %}><i class="fa fa-plus"></i>&nbsp;New</button>
+                </div>
+            </div>
+            <div class="portlet-body">
+                <div class="row listview-block">
+                    <div class="col-md-2">
+                        <img src="{% static 'images\reader.png' %}" alt="" class="photo" width="60"/>
+                    </div>
+                    <div class="col-md-3 text-info">
+                        <h3>Icon Name</h3>
+                    </div>
+                    <div class="col-md-4 text-info">
+                        <h4 style="margin-bottom: 3px"><b>Icon Description</b></h4>
+			            <p>Icon Type</p>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="pull-right" style="margin-top: 10px">
+			                <button class="btn blue-hoki tooltips" data-placement="bottom" data-original-title="Edit icon" onclick="" {% if not perms.hardware.change_icondefinition %} disabled {% endif %}><i class="fa fa-edit"></i></button>
+                            <button class="btn red" data-placement="bottom" data-original-title="Delete icon" onclick="" {% if not perms.hardware.delete_icondefinition %} disabled {% endif %}><i class="fa fa-trash-o"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

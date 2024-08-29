@@ -1,0 +1,424 @@
+﻿<!DOCTYPE html>
+{% extends "base.html" %}
+{% load static %}
+
+{% block css %}   
+    <link rel="stylesheet" href="{%static 'custom/dashboard/kendo.common.min.css' %}" />
+    <link rel="stylesheet" href="{%static 'custom/dashboard/kendo.default.min.css' %}" />
+    <link rel="stylesheet" href="{%static 'custom/dashboard/kendo.default.mobile.min.css' %}" />
+    <link rel="stylesheet" href="{%static 'custom/dashboard/kendo.common1.css' %}" />
+{% endblock %}
+
+{% block hardware %} active open {% endblock %}
+
+{% block title %}
+<h3 class="page-title">Communication</h3>
+{% endblock %}
+
+{% block path %}
+<li>
+    <i class="fa fa-eye"></i>
+    <a href="#">Hardware</a>
+    <i class="fa fa-angle-right"></i>
+    <a href="#">Communication</a>
+</li>
+{% endblock %}
+
+{% block content %}
+
+<div id="k" >
+<fieldset>
+	<h1 style="color:black; font-family: verdana; font-size: 200%;">Protocol Selection</h1>
+   	<div class="demo-section k-content" style="float:left;">
+  		<form id="protocolForm" data-role="validator" novalidate="novalidate">
+            <ul id="fieldlist">                      	                    
+   				<li>
+   					<label for="rs485">RS485(DEV): </label>
+   				</li>
+   				<li>
+        			<label style="padding-left: 10px" for="protocol_1">ADNET &nbsp;<input type="radio" name="protocol" id="protocol_1" value="1" {% if protocol == 1 %} checked {% endif %}></label>
+    			</li>                	                   
+            	<li>
+                	<label style="padding-left: 10px" for="protocol_2">Clex &nbsp;&nbsp;&nbsp;&nbsp;<input type="radio" name="protocol" id="protocol_2" value="2" {% if protocol == 2 %} checked {% endif %}></label>
+            	</li>
+            	<li>
+                	<label style="padding-left: 10px" for="protocol_3">OSDP &nbsp;&nbsp;&nbsp;<input type="radio" name="protocol" id="protocol_3" value="3" {% if protocol == 3 %} checked {% endif %}></label>                			
+            	</li>
+                <li class="actions">
+                     <button type="button" data-role="button" data-sprite-css-class="k-icon k-i-tick" onclick="setProtocol()" {% if not perms.hardware.change_communication %} disabled {% endif %}>Set Protocol</button><br><br>
+                     <button type="button" style="background-color: #FFF; color: grey;" data-role="button" data-sprite-css-class="k-icon k-i-tick" onclick='systemReboot()' {% if not perms.hardware.change_communication %} disabled {% endif %}>Reboot</button>
+                     &nbsp;&nbsp;&nbsp; <span style="font-size: 12px;">* Reboot is required for changes to take effect.</span>
+                </li>
+            </ul>
+        </form>
+        <div class="demo-section k-content" id="rebootDiv" hidden>
+        	<i class="fa fa-warning"></i> Controller will restart in <span id="reboot_msg" style="font-weight: bold"></span> seconds.
+        	<!--div id="progressBar" style="display: block; width: 100%; margin-bottom: 10px;"></div-->
+        </div>
+    </div>
+</fieldset>
+<fieldset>
+	<h1 style="color:black; font-family: verdana; font-size: 200%;">Ethernet Configuration</h1>
+   	<div class="demo-section k-content" style="float:left;">
+   	<!--h1 style="color:black; font-family: verdana; font-size: 200%;">Eth0 Configuration</h1-->
+          	<form id="eth0value" data-role="validator" novalidate="novalidate">
+                    <ul id="fieldlist">                      	                    
+               			 <li>
+               			 	<label for="lan1">LAN1: </label>
+               			 	<!--label for="FirstName">Login Name:&emsp;{{ eth0data.logname }}</label-->
+                    		<label for="hosteth0_name" style="text-transform: none;">Host Name:</label>
+                    		<input id="hosteth0_name" value={{ eth0data.hostname }} />
+                		</li>                	                   
+                        <li>
+                            <label for="eth0addr" style="text-transform: none;">IP Address:</label>
+                            <input type="text" class="k-textbox" name="eth0addr" id="eth0addr" size="50" value={{ eth0data.addr }} />
+                        </li>
+                        <li>
+                            <label for="eth0gw" style="text-transform: none;">Gateway:</label>
+                            <input type="text" class="k-textbox" name="eth0gw" id="eth0gw" size="50" value={{ eth0data.gw }} />
+                        </li>
+                        <li>
+                            <label for="eth0mask" style="text-transform: none;">Netmask:</label>
+                            <input type="text" class="k-textbox" name="eth0mask" id="eth0mask" size="50" value={{ eth0data.mask }} />
+                        </li>
+                      	<li>
+                    		<label for="eth0mac" style="text-transform: none;">MAC Address:</label>
+                    		<input id="eth0mac" value={{ eth0data.mac }} disabled="disabled" />
+               			</li>
+                        <li class="actions">
+                             <button type="button" data-role="button" data-sprite-css-class="k-icon k-i-tick" data-click='save_eth0' {% if not perms.hardware.change_communication %} disabled {% endif %}>Save</button>
+                        </li>
+                    </ul>
+                </form>
+            </div>
+            
+            <div class="demo-section k-content" style="float:left;">
+   				<!--h1 style="color:black; font-family: verdana; font-size: 200%;">Eth1 Configuration</h1--->
+                <form id="eth1value" data-role="validator" novalidate="novalidate" >
+                     <ul id="fieldlist">                     	                   
+               			 <li>
+               			 	<label for="lan2">LAN2:</label>
+               			 	<!--label for="FirstName">LoginName:&emsp;{{ eth1data.logname }}</label-->  
+                    		<label for="hosteth1_name" style="text-transform: none;">Host Name:</label>
+                    		<input id="hosteth1_name" value={{ eth1data.hostname }} />
+                		</li>                	                   
+                        <li>
+                            <label for="eth1addr" style="text-transform: none;">IP Address:</label>
+                            <input type="text" class="k-textbox" name="eth1addr" id="eth1addr" size="50" value={{ eth1data.addr }} />
+                        </li>
+                        <li>
+                            <label for="eth1gw" style="text-transform: none;">Gateway:</label>
+                            <input type="text" class="k-textbox" name="eth1gw" id="eth1gw" size="50" value={{ eth1data.gw }} />
+                        </li>
+                        <li>
+                            <label for="eth1mask" style="text-transform: none;">Netmask:</label>
+                            <input type="text" class="k-textbox" name="eth1mask" id="eth1mask" size="50" value={{ eth1data.mask }} />
+                        </li>
+                      	<li>
+                    		<label for="eth1mac" style="text-transform: none;">MAC Address:</label>
+                    		<input id="eth1mac" value={{ eth1data.mac }} disabled="disabled" />
+               			</li>
+                        <li class="actions">
+                             <button type="button" data-role="button" data-sprite-css-class="k-icon k-i-tick" data-click='save_eth1' {% if not perms.hardware.change_communication %} disabled {% endif %}>Save</button>
+                        </li>
+                    </ul>
+                </form>
+            </div>
+	</fieldset>
+    <i class="fa fa-exclamation-circle"></i>&nbsp;Please note that system will reboot itself automatically when IP address is changed.
+<fieldset>
+	<h1 style="color:black; font-family: verdana; font-size: 200%;">Python Script</h1>
+   	<div class="demo-section k-content" style="float:left;">
+  		<form id="scriptForm" data-role="validator" novalidate="novalidate">
+            <ul id="fieldlist">
+   				<li>
+        			<input id="pythonScript" class="textbox" type="checkbox" name="pythonScript" {% if python_script == 1 %} checked {% endif %}>&nbsp;&nbsp;<b>Enable Python Script</b> (Experimental Feature)
+    			</li>
+                <li class="actions">
+                	<button type="button" data-role="button" data-sprite-css-class="k-icon k-i-tick" onclick="setScriptSetting()" {% if not perms.hardware.change_communication %} disabled {% endif %}>Set</button>
+                	&nbsp;&nbsp;<span style="font-size: 12px;"><i class="fa fa-exclamation-circle"></i>Please note that this feature is experimental, and may result in instabilities and unexpected behavior. Please proceed with caution!</span>
+                	<br><br><br>
+                </li>
+            </ul>
+        </form>
+    </div>
+</fieldset>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+    <script src="{%static 'custom/dashboard/kendo.all.min.js' %}"></script>
+{% endblock %}
+
+{% block pglvl_js %}
+<script type="text/javascript">
+
+$(document).ready(function() {
+    $("#hosteth0_name").kendoMaskedTextBox({
+        mask: "AAAAAAAAAAAAAAAAAAAA",
+        promptChar: " "
+    });
+    $("#hosteth1_name").kendoMaskedTextBox({
+        mask: "AAAAAAAAAAAAAAAAAAAA",
+        promptChar: " "
+    });
+    $("#eth0mac").kendoMaskedTextBox({
+        mask: "AA:AA:AA:AA:AA:AA",
+    });
+    $("#eth1mac").kendoMaskedTextBox({
+        mask: "AA:AA:AA:AA:AA:AA",
+    });
+
+});    
+
+$(function () {
+    var eth0container = $("#eth0value");
+    kendo.init(eth0container);
+    var eth0container = $("#eth1value");
+    kendo.init(eth0container);
+    /*
+    container.kendoValidator({
+        rules: {
+            validmask: function (input) {
+                console.log(input);
+                if (input.is("[data-validmask-msg]") && input.val() != "") {
+                    var maskedtextbox = input.data("kendoMaskedTextBox");
+                    return maskedtextbox.value().indexOf(maskedtextbox.options.promptChar) === -1;
+                }
+
+                return true;
+            }
+        }
+    });
+    */
+});
+
+function savehost(e) {	
+    // var validator = $("#employeeForm").data("kendoValidator");
+    var maskedtextbox = $("#host_name").data("kendoMaskedTextBox");
+    var value = maskedtextbox.value();
+    value =value.replace(/\s/g, "") 
+    debugger
+    /*
+    if (validator.validate()) {
+        alert("Employee Saved");
+    }
+    */
+}
+
+function save_eth0(e) {
+    // var validator = $("#employeeForm").data("kendoValidator");
+    //var maskedtextbox = $("#eth0addr").data("kendoMaskedTextBox");    
+    var hostname = $("#hosteth0_name").val();
+    hostname =hostname.replace(/\s/g, "")
+    var addr = $("#eth0addr").val();
+    var valid_flag = ValidateIPaddress(addr ,"IP")  
+    if(valid_flag == false)
+    	return;
+   
+    var gateway = $("#eth0gw").val();
+    valid_flag = ValidateIPaddress(gateway ,"Gateway")
+    if(valid_flag == false)
+    	return;
+    
+    var mask = $("#eth0mask").val(); 
+    valid_flag = ValidateIPaddress(mask ,"NetMask")
+    if(valid_flag == false)
+    	return;
+    
+    var eth0value = [hostname,addr,mask,gateway];
+    $.ajax({
+        url : "/hardware/eth0setting/", 
+        type : "POST",
+        dataType: "json", 
+        data : {
+           'eth0value[]' : eth0value,
+            csrfmiddlewaretoken: '{{ csrf_token }}'
+         },  
+         success : function() {         	 
+         	window.location.reload(true);                                                      	
+         },
+         error : function(xhr,errmsg,err) {        	 
+               alert(xhr.status + ": " + xhr.responseText);
+         }                                             
+   });                      
+    /*
+    if (validator.validate()) {
+        alert("Employee Saved");
+    }
+    */
+}
+
+function save_eth1(e) {
+    // var validator = $("#employeeForm").data("kendoValidator");
+    //var maskedtextbox = $("#eth0addr").data("kendoMaskedTextBox");
+    var hostname = $("#hosteth1_name").val();
+    hostname =hostname.replace(/\s/g, "")
+    var addr = $("#eth1addr").val();
+    var gateway = $("#eth1gw").val();
+    var mask = $("#eth1mask").val();       
+    var eth0value = [hostname,addr,mask,gateway];
+    $.ajax({
+        url : "/hardware/eth1setting/", 
+        type : "POST",
+        dataType: "json", 
+        data : {
+           'eth1value[]' : eth0value,
+            csrfmiddlewaretoken: '{{ csrf_token }}'
+         },  
+         success : function() {         	 
+         	window.location.reload(true);                                                      	
+         },
+         error : function(xhr,errmsg,err) {        	 
+               alert(xhr.status + ": " + xhr.responseText);
+         }                                             
+   });                      
+    /*
+    if (validator.validate()) {
+        alert("Employee Saved");
+    }
+    */
+}
+
+function ValidateIPaddress(ipaddress, message)   
+{  
+ if (/^(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)$/.test(ipaddress))  
+  {  
+    return (true)  
+  }  
+
+alert("You have entered an invalid "+message+" address!")  
+return (false)  
+} 
+
+function updateProtocol(reboot) {
+	var protocolValue = $("input[name='protocol']:checked"). val();
+	
+	if (reboot == 1) {
+		reboot_start();
+	}
+	$.ajax({
+        url : "/hardware/protocol/", 
+        type : "POST",
+        dataType: "json", 
+        data : {
+           'reboot': reboot,
+           'protocol': protocolValue,
+            csrfmiddlewaretoken: '{{ csrf_token }}'
+         },  
+         success : function() {         	 
+         	window.location.reload(true);                                                      	
+         },
+         error : function(xhr,errmsg,err) {        	 
+               //alert(xhr.status + ": " + xhr.responseText);
+         }                                             
+	}); 
+}
+
+function setProtocol() {
+    var reboot = 0;
+    bootbox.confirm({
+	    message: "Setting only take effect after controller reboot. Do you want to reboot controller?",
+	    buttons: {
+	        confirm: {
+	            label: 'Yes',
+	            className: 'btn-success'
+	        },
+	        cancel: {
+	            label: 'No',
+	            className: 'btn-danger'
+	        }
+	    },
+	    callback: function (result) {
+	    	if (result == true) {
+	    		updateProtocol(1);        
+	    	} else {
+	    		updateProtocol(0);
+	    	}
+	        console.log('This was logged in the callback: ' + result);
+	    }	
+		    
+	});
+
+    /*if(confirm("Setting only take effect after controller reboot. Do you want to reboot controller?")) {
+		reboot = 1;    
+    } else {
+    	reboot = 0;
+    }*/
+    
+	 //updateProtocol(reboot);                  
+} 
+
+function setScriptSetting() {
+	var settingValue = $("input[name='pythonScript']:checked").length;
+	
+	$.ajax({
+        url : "/hardware/pythonscript/", 
+        type : "POST",
+        dataType: "json", 
+        data : {
+           'setting': settingValue,
+            csrfmiddlewaretoken: '{{ csrf_token }}'
+         },  
+         success : function() {         	 
+         	window.location.reload(true);                                                      	
+         },
+         error : function(xhr,errmsg,err) {        	 
+               //alert(xhr.status + ": " + xhr.responseText);
+         }                                             
+	}); 
+}
+
+function systemReboot() {
+    var reboot = 0;
+    
+    bootbox.confirm({
+	    message: "Are you sure you want to reboot the controller? All readers/inputs/outputs will be disarmed/deactivated during rebooting.",
+	    buttons: {
+	        confirm: {
+	            label: 'Yes',
+	            className: 'btn-success'
+	        },
+	        cancel: {
+	            label: 'No',
+	            className: 'btn-danger'
+	        }
+	    },
+	    callback: function (result) {
+	    	if (result == true) {
+	    		updateProtocol(1);        
+	    	}
+	        console.log('This was logged in the callback: ' + result);
+	    }	
+		    
+	});
+    /*if(confirm("Are you sure you want to reboot the controller? All readers/inputs/outputs will be disarmed/deactivated during rebooting.")) {
+		reboot = 1;    
+    } else {
+    	reboot = 0;
+    }*/
+    
+	 //updateProtocol(reboot)                  
+} 
+
+function reboot_start() {
+    start_no = 60;
+    var interval = setInterval(function () {
+        if (start_no <= 60 && start_no >= 0) {
+        	$('#rebootDiv').attr('hidden', false);
+        	$('#reboot_msg').text(start_no);
+        	start_no = start_no - 1;
+        } else {
+            clearInterval(interval);
+            $("#rebootDiv").attr('hidden', true);
+        }
+        
+    }, 1000);
+    //setTimeout("location.reload(true);",60000);
+}
+
+
+
+</script>
+{% endblock %}

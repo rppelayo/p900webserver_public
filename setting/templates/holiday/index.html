@@ -1,0 +1,293 @@
+﻿<!DOCTYPE html>
+{% extends "base.html" %}
+
+{% load static %}
+
+{% block css %}
+<link href="{% static 'global/plugins/fullcalendar/fullcalendar/fullcalendar.css' %}" rel="stylesheet"/>
+<link rel="stylesheet" href="{% static 'global/plugins/data-tables/DT_bootstrap.css' %}"/>
+<link rel="stylesheet" href="{%static 'custom/dashboard/kendo.common.min.css' %}" />
+<link rel="stylesheet" href="{%static 'custom/dashboard/kendo.default.min.css' %}" />
+<link rel="stylesheet" href="{%static 'custom/dashboard/kendo.default.mobile.min.css' %}" />
+<link rel="stylesheet" href="{%static 'custom/dashboard/kendo.common1.css' %}" />
+{% endblock %}
+
+{% block settings %} active open {% endblock %}
+
+{% block title %}
+<h3 class="page-title">Holiday</h3>
+{% endblock %}
+
+{% block path %}
+<li>
+    <i class="fa fa-cogs"></i>
+    <a href="#">Settings</a>
+    <i class="fa fa-angle-right"></i>
+    <a href="#">Holiday</a>
+</li>
+{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-12">
+    	<div class="k-content" id="progressDiv" style="display: none;">
+	        <div id="progressBar" style="width: 100%;"></div>
+	    </div><br>
+        <div class="portlet box blue-hoki">
+            <div class="portlet-title">
+                <div class="caption">Holiday</div>
+                <div class="actions">
+                	<button {% if not perms.setting.change_holiday %} disabled {% endif %} class="btn btn-default tooltips import_config" data-placement="bottom" data-original-title="Import Holiday Configuration" data-url="{% url 'setting:import_config' 'holiday' %}"><i class="fa fa-upload"></i>&nbsp;Import</button>
+                	<button {% if not perms.setting.change_holiday %} disabled {% endif %} class="btn btn-default tooltips export_config" data-placement="bottom" data-original-title="Export Holiday Configuration" data-url="{% url 'setting:export_holiday_config' %}"><i class="fa fa-download"></i>&nbsp;Export</button>
+                    <button class="btn btn-default tooltips sum-btn" data-placement="bottom" data-original-title="Holiday Summary" data-url="{% url 'setting:holiday_sum' %}"><i class="fa fa-list"></i>&nbsp;Summary</button>
+                </div>
+            </div>
+            <div class="portlet-body calendar">
+                <div class="modal fade" id="holiday-sum" tabindex="-1" aria-hidden="true">{% include 'holiday/holiday_sum.html' %}</div>
+                <div class="modal fade" id="holiday-form" tabindex="-1" aria-hidden="true">{% include 'holiday/holiday_form.html' %}</div>
+                <div class="modal fade" id="edit-holiday" tabindex="-1" aria-hidden="true">{% include 'holiday/edit_holiday.html' %}</div>
+                <div id="calendar" class="has-toolbar"></div>
+                <span class="hide" id="event_id" value=""></span>
+            </div>
+            <input type="hidden" id="holiday_dt"/>
+            <div class="modal fade" id="import-configuration-form" tabindex="-1" aria-hidden="true">{% include 'import/setting_configuration_form.html' %}</div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{% static 'global/plugins/fullcalendar/fullcalendar/fullcalendar.min.js' %}"></script>
+<script src="{% static 'global/plugins/bootbox/bootbox.min.js' %}" type="text/javascript"></script>
+<script src="{% static 'global/scripts/metronic.js' %}" type="text/javascript"></script>
+<script src="{% static 'admin/layout/scripts/layout.js' %}" type="text/javascript"></script>
+<script src="{% static 'admin/pages/scripts/calendar.js' %}"></script>
+<script type="text/javascript" src="{%static 'custom/dashboard/kendo.all.min.js' %}"></script>
+{% endblock %}
+
+{% block pglvl_js %}
+<style>
+	#calendar {
+		width: 70%;
+        margin: 30px auto;
+		}
+</style>
+<script type="text/javascript">
+    //jQuery(document).ready(function () {
+        // initiate layout and plugins
+    //});
+
+    $(document).ready(function() {
+        $('#calendar').fullCalendar({
+            events: '/setting/holiday_json',
+            header: {
+                left: 'prev,next today',
+                center: 'title',
+                right:'',
+            },
+            selectable: true,
+            selectHelper: true,
+            dayClick: function (date) {
+                var url = '/setting/holiday/new'
+                var newDate = $.fullCalendar.formatDate(date, 'yyyy-MM-dd')
+                //console.log(url);
+                //alert(newDate);
+                $("#holiday-form").load(url, function () {
+                    $(this).modal('show');
+                    $(".modal-title").text('New Holiday on ' + newDate);
+                });
+                $('.form-content').live('submit', function () {
+                    var title = $('#id_description').val()
+                    $('#id_holiday_datetime').val(newDate);
+                    var date1 = $('#id_holiday_datetime').val()
+                    $.ajax({
+                        type: 'POST',
+                        url: this.action,
+                        data: {
+                            csrfmiddlewaretoken: $('input[name=csrfmiddlewaretoken]').val(),
+                            title: title,
+                            date: date1,
+                        },
+                        context: this,
+                        success: function (data, status) {
+                            $('#holiday-form').modal('hide');
+                            //var eventData;
+                            //if (title) {
+                            //    eventData = {
+                            //        title: title,
+                            //        date: date1,
+                            //    };
+                                //$('#calendar').fullCalendar('renderEvent', eventData);
+                            $('#calendar').fullCalendar('refetchEvents');
+                        },
+                        // TO-DO: Internal server error when project run in P900
+                        error: function (response) {
+                            $('#holiday-form').modal('hide');
+                            $('#calendar').fullCalendar('refetchEvents');
+                            console.log("Server error!");
+                        }
+                    });
+                });
+            },
+            editable: false,
+            eventLimit: true, // allow "more" link when too many events
+            eventClick: function (event, delta, element) {
+                var url = '/setting/holiday/edit/' + event.id
+                $("#edit-holiday").load(url, function () {
+                    $(this).modal('show');
+                    //var date = $(this).find('input[name=holiday_datetime]').val()
+                    //var date = $('#id_holiday_datetime').val()
+                    var date = $.fullCalendar.formatDate(event.start, 'yyyy-MM-dd')
+                    $('#holiday_dt').val(date)
+                    $(".modal-title").text('Edit Holiday on ' + date);
+                });
+                event_id = $("#event_id").val(event.id);
+                //alert(event_id.val());
+                $('.edit-content').live('submit', function () {
+                    validNavigation = true;
+                    console.log('calendar trigger');
+                    $('.edit-content').attr('action', url);
+                    var title = $('#id_description').val()
+                    $.ajax({
+                        type: 'POST',
+                        url: this.action,
+                        data: {
+                            csrfmiddlewaretoken: $('input[name=csrfmiddlewaretoken]').val(),
+                            title: title,
+                        },
+                        context: this,
+                        success: function (response) {
+                            $('#edit-holiday').modal('hide');
+                            //if (title) {
+                            //    event.title = title;
+                            $('#calendar').fullCalendar('refetchEvents');
+                            //}
+                            //alert(title);
+                        },
+                        // TO-DO: Internal server error when project run in P900
+                        error: function (response) {
+                            $('#edit-holiday').modal('hide');
+                            $('#calendar').fullCalendar('refetchEvents');
+                            console.log("Server error!");
+                        }
+                    });
+                });
+            },
+        });
+        $('.sum-btn').on('click', function (e) {
+            e.preventDefault();
+            var url = $(this).data("url");
+            $("#holiday-sum").load(url, function () {
+                $(this).modal('show');
+            });
+            return false;
+        });
+        
+        $('.import_config').on('click', function (e) {
+	        e.preventDefault();
+	        var url = $(this).data("url");
+	       	$("#import-configuration-form").load(url, function () {
+                $(this).modal('show');
+                $(".form-content").prop("action", url);
+            });
+	    });
+        
+        $('.export_config').on('click', function (e) {
+	        e.preventDefault();
+	        var pb = $("#progressBar").kendoProgressBar({
+	            min: 0,
+	            max: 100,
+	            type: "value",
+	            animation: {
+	                duration: 400
+	            }
+	        }).data("kendoProgressBar");
+	        
+	        $("#progressDiv").show();
+	        pb.value(false);
+	        
+	        var url = $(this).data("url");
+            $.ajax({
+            	data: { 
+            		csrfmiddlewaretoken: $('input[name=csrfmiddlewaretoken]').val(), 
+            	}, 
+                type: "POST",
+                url: url,
+                success: function (data) {
+                    console.log(data);
+					var link = document.createElement("a");
+            		link.download = 'holiday_configuration.json';
+            		link.href = '/media/export_configuration/holiday_configuration.json';
+            		document.body.appendChild(link);
+            		link.click();
+            		document.body.removeChild(link);
+            		delete link;
+            		$("#progressDiv").hide();
+                },
+                error: function (response) {
+                    console.log("Error export configuration");
+                },
+                //async: false
+            })
+	    });
+	    
+	    /*$('.btn-import').on('click', function (e) {
+	        e.preventDefault();
+	        bootbox.dialog({
+	            message: "Are you sure you want to restore holiday configuration?",
+	            buttons: {
+	                confirm: {
+	                    label: "Yes",
+	                    className: "red",
+	                    callback: function () {
+					       	$('form#import_configuration').submit();
+	                    }
+	                },
+	                cancel: {label: "No", className: "btn-default"}
+	            }
+	        });     
+	    });*/
+    });
+    function confirmAction() {
+        $("#edit-holiday").modal('hide');
+        var title = $('#id_description').val()
+        var date = $('#holiday_dt').val()
+        var event_id = $('#event_id').val()
+        //alert(event_id)
+        bootbox.dialog({
+            message: "Are you sure to delete " + title + " on " + date + "?",
+            //callback: function (result) {
+            //    return result;
+            //},
+            buttons: {
+                confirm: {
+                    label: "Remove",
+                    className: "red",
+                    callback: function () {
+                        $.ajax({
+                            data: { csrfmiddlewaretoken: $('input[name=csrfmiddlewaretoken]').val(), id: event_id },
+                            //data: { csrfmiddlewaretoken: csrf_token, id: id, },
+                            type: 'POST',
+                            url: '/setting/holiday/delete/' + event_id,
+                            success: function (response) {
+                                $('#edit-holiday').modal('hide');
+                                $('#calendar').fullCalendar('refetchEvents');
+                            },
+                            // TO-DO: Internal server error when project run in P900
+                            error: function (response) {
+                                $('#edit-holiday').modal('hide');
+                                $('#calendar').fullCalendar('refetchEvents');
+                                console.log("Server error!");
+                            }
+                        });
+                    }
+                },
+                cancel: {
+                    label: "Cancel",
+                    className: "btn-default",
+                }
+            }
+        });
+    }
+</script>
+{% endblock %}

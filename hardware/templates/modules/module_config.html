@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+{% extends "base.html" %}
+{% load static %}
+{% load modules_tags %}
+
+{% block css %}
+<link rel="stylesheet" href="{%static 'custom/dashboard/kendo.common.min.css' %}" />
+<link rel="stylesheet" href="{%static 'custom/dashboard/kendo.default.min.css' %}" />
+<link rel="stylesheet" href="{%static 'custom/dashboard/kendo.default.mobile.min.css' %}" />
+<link rel="stylesheet" href="{%static 'custom/dashboard/kendo.common1.css' %}" />
+{% endblock %}
+
+{% block hardware %} active open {% endblock %}
+
+{% block title %}
+<h3 class="page-title">Modules</h3>
+{% endblock %}
+
+{% block path %}
+<li>
+    <i class="fa fa-wrench"></i>
+    <a href="#">Hardware</a>
+    <i class="fa fa-angle-right"></i>
+    <a href="#">Modules Configuration</a>
+</li>
+{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-12">
+    	<div class="k-content" id="progressDiv" style="display: none;">
+	        <div id="progressBar" style="width: 100%;"></div>
+	    </div><br>
+        <div class="portlet box blue-hoki">
+            <div class="portlet-title">
+	            <div class="caption">Modules Configuration</div>
+	            <div class="actions">
+                	<button {% if not perms.hardware.change_moduleconfig %} disabled {% endif %} class="btn btn-default tooltips import_config" data-placement="bottom" data-original-title="Import Module Configuration" data-url="{% url 'hardware:import_config' 'module' %}"><i class="fa fa-upload"></i>&nbsp;Import</button>
+                	<button {% if not perms.hardware.change_moduleconfig %} disabled {% endif %} class="btn btn-default tooltips export_config" data-placement="bottom" data-original-title="Export Module Configuration" data-url="{% url 'hardware:export_module_config' %}"><i class="fa fa-download"></i>&nbsp;Export</button>
+                </div>
+            </div>
+            {% block form %}
+			<div class="portlet-body">
+                <div><button id="scanModule" type="button" class="btn blue">Scan</button></div>
+                <br />
+                <input id="online_status_url" type="hidden" value="{% url 'hardware:module_status' %}"/>
+                <input id="mfg_details_url" type="hidden" value="{% url 'hardware:module_details' %}"/>
+                <input id="module_update_url" type="hidden" value="{% url 'hardware:update_module' %}"/>
+                <input id="scan_module_url" type="hidden" value="{% url 'hardware:scan_module' %}"/>
+                <input id="delete_module_url" type="hidden" value="{% url 'hardware:delete_module' %}"/>
+                {% csrf_token %}
+                <div class="modal fade" id="mfg_details" tabindex="-1" aria-hidden="true">{% include 'modules/module_details.html' %}</div>
+                <div class="tabbable-custom nav-justified">
+				    <ul class="nav nav-tabs">
+					    <li class="active"><a href="#tab_p918" data-toggle="tab">Reader Modules</a></li>
+						<li><a href="#tab_p920" data-toggle="tab">IO Modules</a></li>
+						<!--<li><a href="#tab_p930" data-toggle="tab">P930</a></li>
+                        <li><a href="#tab_p940" data-toggle="tab">P940</a></li>-->
+					</ul>
+					<div class="tab-content">
+					    <div class="tab-pane active" id="tab_p918">
+                            <div class="table-responsive">
+                                <table class="table modules_table table-striped table-hover">
+					                <thead>
+					                    <tr>
+						                    <th>Module No.</th>
+                                            <th>Model</th>
+						                    <th>Online</th>
+						                    <th>Module ID</th>
+                                            <th>Description</th>
+                                            <th>Isolate</th>
+                                            <th>Test</th>
+                                            <th>Manufacturing Details</th>
+                                            <th>&nbsp;</th>
+                                            
+                                        </tr>
+				                    </thead>
+					                <tbody>
+                                        {% for a in module1 %}
+                                        <tr>
+                                            <td><input class="module_no" type="hidden" value="{{ a.address }}"/>{{ a.id }}</td>
+                                            <td id="model_{{ a.id }}" class="model_no">{{ a.model_no }}</td>
+                                            <td><span id="online_status_{{ a.id }}" class="online_status" style="width:20px;height:20px;background-color:{% online_status a.status %};display:inline-block;"></span>{#{{ a.status }}#}</td>
+                                            <td class="rd_module_option">{#{% int_to_hex a.module_id %}#} <input type="hidden" value="{{ a.module_id }}"/>
+                                                <select class="form-control"  id="module_option_{{ a.id }}">
+                                                    <option value="None">None</option>
+                                                    {% for opt in all_model1 %}<option value="{{ opt.module_id }}">{{ opt.module_id }}</option>{% endfor %}
+                                                </select>
+                                            </td>
+                                            <td><input class="module_desc" type="text" value="{{ a.description }}"/> </td>
+                                            <td><input id="isolate_{{ a.id }}" class="is_isolate" type="checkbox" value="{{ a.is_isolate }}"/>{#{{ a.is_isolate }}#}</td>
+                                            <td><button class="btn blue-madison tooltips" data-placement="bottom" data-original-title="Test" onclick="statusCheck({{ a.id }})">Test</button></td>
+                                            <td><button class="btn blue-madison tooltips" data-placement="bottom" data-original-title="Manufacturing Details" onclick="moduleDetails({{ a.id }})">Details</button></td>
+                                            <td>{% csrf_token %}<button {% if not perms.hardware.delete_moduleconfig %} disabled {% endif %} class="btn red tooltips dltbtn" data-placement="bottom" data-original-title="Delete Module" id="{{ a.id }}" ><i class="fa fa-trash-o"></i></button></td>
+                                        </tr>
+                                        {% endfor %}
+					                </tbody>
+					            </table>
+                            </div>
+                            <br />
+                            <div class="row" id="unregister_rdmodules">
+                                <div class="col-md-12"><b>Unregistered Devices</b></div>
+                                <div class="modules_list col-md-12">
+                                    {% for a in unregister_module1 %}
+                                    <div class="row">
+                                        <div class="col-md-6">{{ a.module_id }}</div>
+                                        <div class="col-md-3"><button class="btn blue-madison tooltips" data-placement="bottom" data-original-title="Test" onclick="statusCheck({{ a.id }})">Test</button></div>
+                                    </div>
+                                    {% endfor %}
+                                </div>
+                            </div>
+                            <br /><br /><br /><br /><br />
+                            <div class="row" style="background-color: #f5f5f5; border-top: 1px solid #e5e5e5; *zoom: 1; margin: 0px">
+                                <!--div class="col-md-1" style="float: left; margin: 20px 0px;"-->
+                                <div align="center" style="margin: 20px 0px;">
+                                    <button {% if not perms.hardware.change_moduleconfig %} disabled {% endif %} type="button" class="btn blue" onclick="saveChanges('p918')">Save</button>
+                                </div>
+                            </div>
+						</div>
+						<div class="tab-pane" id="tab_p920">
+                            <div class="table-responsive">
+                                <table class="table modules_table table-striped table-hover">
+					                <thead>
+					                    <tr>
+						                    <th>Module No.</th>
+                                            <th>Model</th>
+						                    <th>Online</th>
+						                    <th>Module ID</th>
+                                            <th>Description</th>
+                                            <th>Isolate</th>
+                                            <th>Test</th>
+                                            <th>Manufacturing Details</th>
+                                            <th>&nbsp;</th>
+                                        </tr>
+				                    </thead>
+					                <tbody>
+                                        {% for b in module2 %}
+                                        <tr>
+                                            <td><input class="module_no" type="hidden" value="{{ b.address }}"/>{{ b.id }}</td>
+                                            <td id="model_{{ b.id }}" class="model_no">{{ b.model_no }}</td>
+                                            <td><span id="online_status_{{ b.id }}" class="online_status" style="width:20px;height:20px;background-color:{% online_status b.status %};display:inline-block;"></span></td>
+                                            <td class="io_module_option"><input type="hidden" value="{{ b.module_id }}"/>
+                                                <select class="form-control" id="module_option_{{ b.id }}">
+                                                    <option value="None">None</option>
+                                                    {% for opt in all_model2 %}<option value="{{ opt.module_id }}">{{ opt.module_id }}</option>{% endfor %}
+                                                </select>
+                                            </td>
+                                            <td><input class="module_desc" type="text" value="{{ b.description }}"/></td>
+                                            <td><input id="isolate_{{ b.id }}" class="is_isolate" type="checkbox" value="{{ b.is_isolate }}"/></td>
+                                            <td><button class="btn blue-madison tooltips" data-placement="bottom" data-original-title="Test" onclick="statusCheck({{ b.id }})">Test</button></td>
+                                            <td><button class="btn blue-madison tooltips" data-placement="bottom" data-original-title="Manufacturing Details" onclick="moduleDetails({{ b.id }})">Details</button></td>
+                                            <td>{% csrf_token %}<button {% if not perms.hardware.delete_moduleconfig %} disabled {% endif %} class="btn red tooltips dltbtn" data-placement="bottom" data-original-title="Delete Module" id="{{ b.id }}" ><i class="fa fa-trash-o"></i></button></td>
+                                        </tr>
+                                        {% endfor %}
+					                </tbody>
+					            </table>
+                            </div>
+                            <br />
+                            <div class="row" id="unregister_iomodules">
+                                <div class="col-md-12"><b>Unregistered Devices</b></div>
+                                <div class="modules_list col-md-12">
+                                    {% for a in unregister_module2 %}
+                                    <div class="row">
+                                        <div class="col-md-6">{{ a.module_id }}</div>
+                                        <div class="col-md-3"><button class="btn blue-madison tooltips" data-placement="bottom" data-original-title="Test" onclick="statusCheck({{ a.id }})">Test</button></div>
+                                    </div>
+                                    {% endfor %}
+                                </div>
+                            </div>
+                            <br /><br /><br /><br /><br />
+                            <div class="row" style="background-color: #f5f5f5; border-top: 1px solid #e5e5e5; *zoom: 1; margin: 0px">
+                                <!--div class="col-md-1"-->
+                                <div align="center" style="margin: 20px 0px;">
+                                    <button {% if not perms.hardware.change_moduleconfig %} disabled {% endif %} type="button" class="btn blue" onclick="saveChanges('p920')">Save</button>
+                                </div>
+                            </div>
+						</div>
+				    </div>
+				 </div>
+			</div>
+            {% endblock %}
+            <div class="modal fade" id="import-configuration-form" tabindex="-1" aria-hidden="true">{% include 'import/hardware_configuration_form.html' %}</div>
+		</div>
+        <span id="modules_info"></span>
+    </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script type="text/javascript" src="{% static 'custom/dashboard/kendo.all.min.js' %}"></script>
+{% endblock %}
+{% block pglvl_js %}
+<script type="text/javascript">
+    jQuery(document).ready(function () {
+        
+        $('.table').find('tbody > tr').each(function () {
+            if ($(this).find('.is_isolate').val() == 1) {
+                $(this).find('.is_isolate').prop('checked', true)
+                $(this).find('.is_isolate').parent().addClass('checked')
+            }
+        })
+
+        $('.is_isolate').closest('td').on('change', function () {
+            var isolate_input = $(this).find(':input')
+            if (isolate_input.is(':checked')) {
+                isolate_input.val(1);
+            } else {
+                isolate_input.val(0);
+            }
+        })
+
+        $('#scanModule').on('click', function () {
+            //window.location = window.location + ' .portlet-body'
+            //window.location.reload();
+            var url = $('#scan_module_url').val();
+            $.ajax({
+                url: url,
+                type: 'GET',
+                dataType: 'json',
+                success: function (data, textStatus, xhr) {
+                    //$('#modules_info').text(JSON.stringify(data))
+                    loadModule(data);
+                },
+            })
+        })
+        
+        $('.dltbtn').on('click', function () {
+            var id = $(this).attr('id')
+            var url = $('#delete_module_url').val() + id;
+            var $tr = $(this).closest('tr');
+			
+			//clear all data in the row:  			         
+           	$tr.find('.module_no').val('');
+            $tr.find('.model_no').text('');
+            $tr.find('.online_status').css('background-color', 'red');
+            $tr.find('.module_desc').val('');
+           	$tr.find('.is_isolate').val(0);
+           	//$tr.find('.is_isolate').prop('checked', false);
+           	$tr.find('.is_isolate').closest('span').attr("class", "");    
+         	$tr.find('select').val("None");
+        	
+        	$.ajax({
+	            url: url,
+	            type: 'GET',
+	            success: function (data) {
+	            	/*$tr.find('td').fadeOut(1000,function(){ 
+                        $tr.remove();                    
+                    });*/ 
+	            }
+	        })
+            
+		
+        })
+
+        //$("select").change(function () {
+        //    var selectedText = $(this).val();
+        //    var v = [];
+        //    $("select").each(function () {
+        //        if ($(this).val()) {
+        //            v.push($(this).val());
+        //        }
+        //    })
+        //    vs = (new Set(v)).size
+        //    console.log('size' + vs)
+        //});
+        $('.rd_module_option').each(function () {
+            $(this).find('input').val() ? $(this).find('select').val($(this).find('input').val()) : $(this).find('select').val('None');
+        })
+        $('.io_module_option').each(function () {
+            $(this).find('input').val() ? $(this).find('select').val($(this).find('input').val()) : $(this).find('select').val('None');
+        });
+        
+        $('.import_config').on('click', function (e) {
+	        e.preventDefault();
+	        var url = $(this).data("url");
+	       	$("#import-configuration-form").load(url, function () {
+                $(this).modal('show');
+                $(".form-content").prop("action", url);
+            });
+	    });
+        
+        $('.export_config').on('click', function (e) {
+	        e.preventDefault();
+	        var pb = $("#progressBar").kendoProgressBar({
+	            min: 0,
+	            max: 100,
+	            type: "value",
+	            animation: {
+	                duration: 400
+	            }
+	        }).data("kendoProgressBar");
+	        
+	        $("#progressDiv").show();
+	        pb.value(false);
+	        
+	        var url = $(this).data("url");
+            $.ajax({
+            	data: { 
+            		csrfmiddlewaretoken: $('input[name=csrfmiddlewaretoken]').val(), 
+            	}, 
+                type: "POST",
+                url: url,
+                success: function (data) {
+                    console.log(data);
+					var link = document.createElement("a");
+            		link.download = 'module_configuration.json';
+            		link.href = '/media/export_configuration/module_configuration.json';
+            		document.body.appendChild(link);
+            		link.click();
+            		document.body.removeChild(link);
+            		delete link;
+            		$("#progressDiv").hide();
+                },
+                error: function (response) {
+                    console.log("Error export configuration");
+                },
+                //async: false
+            })
+	    });
+    });
+
+    function loadModule(data) {
+        $('.model_no').text('');
+        $('.online_status').css('background-color', 'red');
+        $('.rd_module_option').find('select option:gt(0)').remove();
+        $('.io_module_option').find('select option:gt(0)').remove();
+        $('.is_isolate').prop('checked', false);
+        $('.modules_list').html('');
+        $.each(data, function (index, value) {
+            if (value.model_no == 'P918' || value.model_no == 'P914') {
+                $('.rd_module_option').find('select').append($('<option></option>').attr('value', value.module_id).text(value.module_id));
+            } else {
+                $('.io_module_option').find('select').append($('<option></option>').attr('value', value.module_id).text(value.module_id));
+            }
+            var online_color = (value.status == 1) ? "green" : "red"
+            var unregister_module = '<div class="row"><div class="col-md-6">' + value.module_id + '</div>' +
+                                    '<div class="col-md-3"><button class="btn blue-madison tooltips" data-placement="bottom" data-original-title="Test" onclick="statusCheck(' + value.id + ')">Test</button></div></div>'
+            if (value.address) {
+                $('#model_' + value.id).text(value.model_no);
+                $('#online_status_' + value.id).css('background-color', online_color);
+                $('#module_option_' + value.id).val(value.module_id);
+                value.is_isolate == 1 ? $('#isolate_' + value.id).prop('checked', true).val(value.is_isolate) : $('#isolate_' + value.id).prop('checked', false).val(value.is_isolate)
+            } else if (value.model_no == 'P918' || value.model_no == 'P914') {
+                $('#unregister_rdmodules').find('.modules_list').html(unregister_module)
+            } else if (value.model_no == 'P920' || value.model_no == 'P930') {
+                $('#unregister_iomodules').find('.modules_list').html(unregister_module)
+            }
+        })
+        $.uniform.update();
+    }
+
+    function statusCheck(id) {
+        var url = $('#online_status_url').val() + id;
+        $.ajax({
+            url: url,
+            type: 'GET',
+            success: function (data) {
+                if (data == 1) {
+                    var color = 'green';
+                    var message = "This module is online!";
+                    
+                } else if (data == 0) {
+                    var color = 'red';
+                    var message = "This module is offline!";
+                } else {
+                    var color = 'red';
+                    var message = "There is no registered module!";
+                }
+                bootbox.alert({
+                    message: message,
+                    onEscape: true,
+                    backdrop: true
+                })
+                $('.online_status_' + id).css('background-color', color);
+            }
+        })
+    };
+
+    function moduleDetails(id) {
+        var register_module_id = $('.online_status_' + id).parent().next().find('input').val()
+        if (register_module_id != 'None') {
+            var url = $('#mfg_details_url').val() + id;
+            $("#mfg_details").load(url, function () {
+                $(this).modal('show');
+            });
+        } else {
+            bootbox.alert({
+                message: 'There is no registered module!',
+                onEscape: true
+            })
+        }
+    };	
+	
+    function saveChanges(model) {
+        //var model = model;
+        var modules = []
+        $('.modules_table').find('tbody > tr').each(function () {
+            obj = {}
+            var module_id = $(this).find('select :selected').val();
+            if (module_id != 'None') {
+                obj['id'] = parseInt($(this).find('.module_no').parent().text());
+                obj['address'] = parseInt($(this).find('.module_no').val());
+                obj['description'] = $(this).find('.module_desc').val();
+                obj['is_isolate'] = parseInt($(this).find('.is_isolate').val());
+                obj['module_id'] = module_id;
+                //obj['module_id'] = ($(this).find('select :selected').val()!="None") ? $(this).find('select :selected').val() : ""
+                modules.push(obj);
+            }
+        })
+        //alert(modules)
+        $.ajax({
+            url: $('#module_update_url').val(),
+            type: 'POST',
+            data: { csrfmiddlewaretoken: $('input[name=csrfmiddlewaretoken]').val(), modules: JSON.stringify(modules) },
+            success: function (data, status, xhr) {
+                
+                console.log(xhr.status)
+                if (data) {
+                    Metronic.alert({
+                        type: "success",  // alert's type
+                        message: " Changes are saved successfully!",  // alert's message
+                        reset: ":checked", // close all previouse alerts first
+                        closeInSeconds: 5, // auto close after defined seconds
+                        icon: "check" // put icon before the message
+                    });
+                    loadModule(data);
+                } else {
+                    Metronic.alert({
+                        type: "danger",  // alert's type
+                        message: " Cannot choose the same module ID!",  // alert's message
+                        reset: ":checked", // close all previouse alerts first
+                        closeInSeconds: 5, // auto close after defined seconds
+                        icon: "warning" // put icon before the message
+                    });
+                }
+            }
+        })
+    };
+</script>
+{% endblock %}

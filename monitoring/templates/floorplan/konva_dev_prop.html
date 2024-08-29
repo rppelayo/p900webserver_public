@@ -1,0 +1,97 @@
+﻿{% load widget_tweaks %}
+{% load event_tags %}
+{% load floorplan_tags %}
+
+<div class="modal-dialog">
+    <div class="modal-content">
+        <input id="device_id" type="hidden" value="{{ device.id }}">
+        <input id="device_type" type="hidden" value="{{ type }}">
+        <input id="status" type="hidden" value="{{ dev_status }}">
+        <div class="modal-body">
+            <div class="row">
+                <div class="col-md-3">
+                    <img class="device_icon" src="{{ img_path }}" width="100" height="100"/>
+                </div>
+                <div class="col-md-9">
+                	<h3><b>P900-{{ device.name }}</b></h3>
+                    <table style="border: 0px; font-size:15px">
+                        <tbody>
+                            <tr><td width="70%">&nbsp;Device Zone:</td><td>&nbsp;&nbsp;{{ device.device_zone }}</td></tr>
+                            <tr><td>&nbsp;Status:</td><td>&nbsp;&nbsp;{% status_tag type status %}</td></tr>
+                            <tr>
+                            	<td>&nbsp;{% if type == 'Output' %}Active Method: {% else %}Arm Mode: {% endif %}</td>
+                            	<td>&nbsp;&nbsp;{% mode_tag type mode %}</td>
+                            </tr>
+                        </tbody>
+		            </table>
+                </div>
+            </div>
+            <br />
+            <table class="table table-striped table-hover display" id="event_table">
+			    <thead>
+				<tr class="bg-blue-hoki">
+					<th style="text-align:center;">Date</th>
+                    <th style="text-align:center;">Last Event Message</th>
+                    <th style="text-align:center;">Cardholder</th>
+                </tr>
+				</thead>
+				<tbody>
+                {% if event %}
+                <tr {% if alarm_id >= 0 %} style="color:red" {% endif %}>
+                    <td style="text-align:center;">{{ event.event_time|date:"Y-m-d " }}{{ event.event_time|date:"H:i:s" }}</td>
+                    <td style="text-align:center;">{% event_message event.devicetype event.eventid event.deviceid %}</td>
+                    <td style="text-align:center;">{{ event.cardid|cardholder_name }}</td>
+				</tr>
+                {% endif %}
+				</tbody>
+		    </table>
+		    {% if perms.monitoring.change_floorplans or perms.monitoring.add_floorplans or perms.monitoring.delete_floorplans %}
+		    {% if type == "Reader" or type == "Input" %}
+		    <div class="row">
+                <div class="col-md-6"><button class="btn btn-default online-control acknowledge" id="Acknowledge" alarm_id="{{ alarm_id }}" {% if acknowledge_enable == False %} disabled {% endif %}><i class="fa fa-check-square-o" style="color:green"></i>&nbsp;&nbsp;Acknowledge Alarm</button></div>
+		        <div class="col-md-6"><button class="btn btn-default online-control reset" id="Reset" alarm_id="{{ alarm_id }}" {% if reset_enable == False %} disabled {% endif %}><i class="fa fa-undo" style="color:green"></i>&nbsp;&nbsp;Reset Alarm</button></div>
+            </div>
+		    {% endif %}
+            {% if type == "Reader" %}
+            <input id="online_ctrl_url" type="hidden" value="rdrarm/">            
+            <div class="row">
+                <div class="col-md-4"><button class="btn btn-default online-control action" id="Access Granted"><i class="fa fa-check" style="color:green"></i>&nbsp;&nbsp;Grant Access</button></div>
+                <div class="col-md-4"><button class="btn btn-default online-control action" id="ARM"><i class="fa fa-eye" style="color:red"></i>&nbsp;&nbsp;Arm</button></div>
+		        <div class="col-md-4"><button class="btn btn-default online-control action" id="DISARM"><i class="fa fa-eye-slash" style="color:green"></i>&nbsp;&nbsp;Disarm</button></div>
+            </div>
+            <div class="row">
+		        <div class="col-md-6"><button class="btn btn-default online-control action" id="LOCK"><i class="fa fa-lock" style="color:red"></i>&nbsp;&nbsp;Always Lock</button></div>
+                <div class="col-md-6"><button class="btn btn-default online-control action" id="UNLOCK"><i class="fa fa-unlock" style="color:green"></i>&nbsp;&nbsp;Always Unlock</button></div>
+            </div>
+            <div class="row">   
+            </div>
+            {% elif type == "Input" %}
+            <input id="online_ctrl_url" type="hidden" value="inputarm/">
+            <div class="row">
+                <div class="col-md-6"><button class="btn btn-default online-control action" id="ARM"><i class="fa fa-eye" style="color:red"></i>&nbsp;&nbsp;Arm</button></div>
+		        <div class="col-md-6"><button class="btn btn-default online-control action" id="DISARM"><i class="fa fa-eye-slash" style="color:green"></i>&nbsp;&nbsp;Disarm</button></div>
+            </div>
+            {% elif type == "Output" %}
+            <input id="online_ctrl_url" type="hidden" value="outputarm/">
+            <div class="row">
+                <div class="col-md-6"><button class="btn btn-default online-control action" id="Activated"><i class="fa fa-lightbulb-o" style="color:red"></i>&nbsp;&nbsp;Activate</button></div>
+		        <div class="col-md-6"><button class="btn btn-default online-control action" id="Deactivated"><i class="fa fa-lightbulb-o"></i>&nbsp;&nbsp;Deactivate</button></div>
+            </div>
+            {% endif %}
+            {% endif %}
+        </div>
+        <!-- <div class="modal-footer">
+            <input type="button" class="btn btn-primary" data-dismiss="modal" value="OK" />
+        </div> -->
+    </div>
+</div>
+
+<style>
+    .device_icon {
+        margin: 20%;
+    }
+    .online-control {
+        width: 100%;
+        margin-bottom: 10px;
+    }
+</style>

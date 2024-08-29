@@ -1,0 +1,132 @@
+﻿<!DOCTYPE html>
+{% extends "base.html" %}
+{% load event_tags %}
+{% load static %}
+
+{% block views %} active open {% endblock %}
+
+{% block title %}
+<h3 class="page-title">Event</h3>
+{% endblock %}
+
+{% block path %}
+<li>
+    <i class="fa fa-eye"></i>
+    <a href="#">Views</a>
+    <i class="fa fa-angle-right"></i>
+    <a href="#">Event</a>
+</li>
+{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-12">
+        <div class="portlet box blue-hoki">
+            <div class="portlet-title">
+                <div class="caption">Events</div>
+            </div>
+            <div class="portlet-body">
+                <div class="table-responsive">
+				    <table class="table table-striped table-hover display" id="event_table">
+					    <thead>
+					    <tr>
+                            <th style="display:none;">&nbsp;No.</th>
+                            <th></th>
+						    <th><i class="fa fa-calendar"></i>&nbsp;Date</th>
+                            <th><i class="fa fa-sitemap"></i>&nbsp;Device</th>
+                            <th><i class="fa fa-rss"></i>&nbsp;Event Message</th>
+                            <th><i class="fa fa-drivers-license"></i>&nbsp;Cardholder</th>
+                        </tr>
+				        </thead>
+					    <tbody>
+					    {% for a in event %}
+                        <tr>
+                            <td style="display:none;">{{ a.id }}</td>
+                            <td><span class="iconBox" id="iconbox_1" style="background-color:{% event_backcolor a.devicetype a.eventid %}; color:{% event_iconcolor a.devicetype a.eventid %}"><i id="icon_1" style="font-size:20pt" class="fa {% event_iconname a.devicetype a.eventid %}"></i></span></td>
+                            <!--td>{{ a.event_time|date:"Y-m-d " }}{{ a.event_time|date:"H:i:s" }}</td-->
+                            <td>{{ a.event_time }}</td>
+                            <td>{% device_tag a.deviceid a.devicetype %}</td>
+                            <td>{% event_message a.devicetype a.eventid a.deviceid %}</td>
+                            <td>{{ a.cardid|cardholder_name }}</td>
+				        </tr>
+                        {% endfor %}
+					    </tbody>
+					</table>
+				</div>
+                <div class="pagination">
+                    <span class="step-links">
+                        {% if has_previous %}
+                            <a href="?page={{ previous_page_number }}">previous</a>
+                        {% endif %}
+
+                        <span class="current">
+                            Page {{ number }} of {{ paginator.num_pages }}
+                        </span>
+
+                        {% if has_next %}
+                            <a href="?page={{ next_page_number }}">next</a>
+                        {% endif %}
+                    </span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block pglvl_js %}
+<style>
+    .iconBox {
+        width: 51px;
+        height: 40px;
+        border: 1px solid grey;
+        -moz-border-radius: 20px;
+        -webkit-border-radius: 20px;
+        border-radius: 50px;
+        margin-left: auto;
+        margin-right: auto;
+        vertical-align: middle;
+        text-align: center;
+        padding-top: 5px;
+        padding-left: 5px;
+        padding-right: 5px;
+        /*padding-bottom:4px;*/
+        font-size: x-large;
+        display: inline-block;
+    }
+</style>
+<script type="text/javascript">
+    jQuery(document).ready(function () {
+        setInterval(function () { eventupdate() }, 1000);
+    });
+    
+    function eventupdate()
+	{
+    	var eventdataFunc = null;
+    	debugger
+    	getURL = "/monitoring/event_update/";
+    	eventdataFunc =
+              $.ajax({
+                  url: getURL,
+                  type: 'GET',
+                  dataType: 'json'
+        });      
+    	eventdataFunc.then(function (data, textStatus, jqXHR)
+    	{    		
+    		if(jqXHR.status !== 200) {
+    			return;
+    		}   			
+			var $tableBody = $('#event_table').find("tbody"),
+        	$trLast = $tableBody.find("tr:first"),
+        	$trNew = $trLast.clone();
+			$trNew.find('td:eq(1)').html('<span class="iconBox" id="iconbox_1" style="background-color:' + data.backcolor + '; color:' + data.color + '"><i id="icon_1" style="font-size:20pt" class="fa ' + data.icon + '"></i></span>');
+			$trNew.find('td:eq(2)').html(data.datevalue);
+			$trNew.find('td:eq(3)').html(data.device_tag); 
+			$trNew.find('td:eq(4)').html(data.event_message); 
+			$trNew.find('td:eq(5)').html(data.cardid); 			
+			$tableBody.find('tr:gt(0):last').remove();
+    		$trLast.before($trNew);
+    	});
+	}
+</script>
+{% endblock %}

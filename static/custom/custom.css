@@ -1,0 +1,192 @@
+﻿
+/*Style build-in commands*/
+
+.k-textbox.xsmall
+{
+    width: 50px !important;
+}
+.k-textbox.small
+{
+    width: 120px !important;
+}
+.k-textbox.medium
+{
+    width: 240px !important;
+}
+.k-textbox.large
+{
+    width: 320px !important;
+}
+
+.control-xsmall
+{
+    width: 50px !important;
+}
+
+.control-small
+{
+    width: 120px !important;
+}
+
+.control-medium
+{
+    width: 240px !important;
+}
+
+.control-large
+{
+    width: 320px !important;
+}
+
+
+.abutton, div.k-grid .k-grid-edit, div.k-grid .k-grid-delete, div.k-grid .k-grid-cancel, div.k-grid .k-grid-update
+{
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    text-align: center;
+    text-indent: -444px;
+    min-width: 0;
+    border: 0;
+    
+}
+
+div.k-grid .k-grid-edit
+{
+    background: url('./icons/edit.png');
+}
+
+div.k-grid .k-grid-delete
+{
+    background: url('./icons/cancel.png');
+}
+
+div.k-grid .k-grid-cancel
+{
+    background: url('./icons/cancel.png');
+}
+
+div.k-grid .k-grid-update
+{
+    background: url('./icons/ok.png');
+}
+
+
+.abutton.delete
+{
+    background: url('./icons/cancel.png');
+}
+
+.abutton.edit
+{
+    background: url('./icons/edit.png');
+}
+
+.abutton.update
+{
+    background: url('./icons/ok.png');
+}
+
+.abutton.cancel
+{
+    background: url('./icons/cancel.png');
+}
+
+.abutton.create
+{
+    background: url('./icons/add.png');
+}
+
+
+.k-listview  *
+{
+    -webkit-box-sizing: border-box;
+    -moz-box-sizing: border-box;
+    box-sizing: border-box;
+}
+
+.k-chart.small-chart {
+    display: inline-block;
+    width: 380px;
+    height: 300px;
+    /*border: 1px solid rgba(20,53,80,0.14);*/
+    margin-left: 5px;
+}
+
+.k-chart.progress-image {
+    content:url('Images/ProgressBalls.gif');
+}
+.k-chart.small-barchart {
+    display: inline-block;
+    width: 380px;
+    height: 300px;
+    margin-left: 10px;
+}
+
+.history {
+    border-collapse: collapse;
+    width: 10%;
+    margin: 0 auto;
+}
+
+.history .k-chart {
+    height: 65px;
+}
+
+.history td.item {
+    line-height: 65px;
+    width: 20px;
+    text-align: right;
+    padding-bottom: 22px;
+}
+
+.demo-section ul {
+           margin: 0;
+           padding: 0;
+           list-style-type: none;
+       }
+       .demo-section ul li {
+           margin: 0;
+           padding: 10px 10px 10px 20px;
+           min-height: 28px;
+           line-height: 28px;
+           vertical-align: middle;
+           border-top: 1px solid rgba(128,128,128,.5);
+       }
+       .demo-section {
+         display: inline-block;
+         width: 300px;
+         height: 300px;
+         border: 1px solid rgba(20,53,80,0.14);
+         margin-left: 15px;
+       }
+       .demo-section ul li .km-switch {
+           float: right;
+       }
+       .settings-head {
+           height: 40px;
+           background: url('../images/opmode.png') no-repeat 50px 50% #FFFFFF;
+       }
+
+       #fieldlist {
+                    margin: 0 0 0;
+                    padding: 0;
+                }
+
+                #fieldlist li {
+                    list-style: none;
+                    padding-bottom: 1em;
+                }
+
+                #fieldlist label {
+                    display: block;
+                    padding-bottom: 0.5em;
+                    font-weight: bold;
+                    text-transform: uppercase;
+                    font-size: 12px;
+                    color: #444;
+                }
+
+                #fieldlist input {
+                    width: 100%;
+                }

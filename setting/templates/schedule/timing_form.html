@@ -1,0 +1,422 @@
+﻿<!DOCTYPE html>
+{% extends 'schedule/index.html' %}
+{% load widget_tweaks %}
+{% load static %}
+
+<!-- {% block css %}
+<link href="{% static 'kendo/css/2014.2.903/kendo.common.min.css' %}" rel="stylesheet" type="text/css"/>
+<link href="{% static 'kendo/css/2014.2.903/kendo.default.min.css' %}" rel="stylesheet" type="text/css"/>
+<link href="{% static 'kendo/css/2014.2.903/kendo.default.mobile.min.css' %}" rel="stylesheet" type="text/css"/>
+{% endblock %} -->
+
+{% block form %}
+<div class="portlet-title">
+    <div class="caption">{{ title }}</div>
+</div>
+<div class="portlet-body form">
+    <div id="alert_container"></div>
+    <form class="form-horizontal" method="post" action="">
+        {% csrf_token %}
+        <input type="hidden" name="schedule_name" value="{{ name }}"/>
+        <div class="form-body">
+            <h3 class="form-section">{{ name }}</h3>
+            <div class="row">
+                <div class="col-md-12">
+                <table class="table table-responsive">
+					<thead>
+					<tr>
+                        <th>Days</th>
+						<th>Start 1</th>
+						<th>End 1</th>
+                        <th>Start 2</th>
+						<th>End 2</th>
+                        <th>Start 3</th>
+						<th>End 3</th>
+                        <th>Start 4</th>
+						<th>End 4</th>
+                    </tr>
+				    </thead>
+					<tbody>
+                    {{ formset.management_form }}
+                    {% for form in formset %}
+                    <tr>
+                        <td>{{ form.day_of_week|attr:"style:width:100%"|attr:"disabled"|add_class:"form-control" }}</td>
+                        <td>{{ form.start_hr1|attr:"style:width:50%" }}{{ form.start_min1|attr:"style:width:50%" }}</td>
+                        <td>{{ form.end_hr1|attr:"style:width:50%" }}{{ form.end_min1|attr:"style:width:50%" }}</td>
+                        <td>{{ form.start_hr2|attr:"style:width:50%"|add_class:"timing_check" }}{{ form.start_min2|attr:"style:width:50%"|add_class:"timing_check" }}</td>
+                        <td>{{ form.end_hr2|attr:"style:width:50%"|add_class:"timing_check" }}{{ form.end_min2|attr:"style:width:50%"|add_class:"timing_check" }}</td>
+                        <td>{{ form.start_hr3|attr:"style:width:50%"|add_class:"timing_check" }}{{ form.start_min3|attr:"style:width:50%"|add_class:"timing_check" }}</td>
+                        <td>{{ form.end_hr3|attr:"style:width:50%"|add_class:"timing_check" }}{{ form.end_min3|attr:"style:width:50%"|add_class:"timing_check" }}</td>
+                        <td>{{ form.start_hr4|attr:"style:width:50%"|add_class:"timing_check" }}{{ form.start_min4|attr:"style:width:50%"|add_class:"timing_check" }}</td>
+                        <td>{{ form.end_hr4|attr:"style:width:50%"|add_class:"timing_check" }}{{ form.end_min4|attr:"style:width:50%"|add_class:"timing_check" }}</td>
+                    </tr>
+                    {% for hidden in form.hidden_fields %}{{ hidden }}{% endfor %}
+                    {% endfor %}
+                    </tbody>
+                </table>
+                    {% for form in formset %}
+                    {{ form.non_field_errors }}
+                    {% endfor %}
+                </div>
+			</div>
+        </div>
+        <div class="form-actions">
+            <div class="col-md-offset-10">
+                <button {% if new_schedule != 1 and not perms.setting.change_accessschedulestimings %} disabled {% endif %} type="submit" name="submit" class="btn blue">Save</button>&nbsp;
+                {% if new_schedule == 1 %}
+                <!--button class="btn del-schedule">Cancel</button-->
+                <button class="btn cancelbtn tooltips" id="{{ schedule.id }}" data-placement="bottom" data-url="{% url 'setting:cancel_schedule' schedule.id %}">Cancel</button> {% csrf_token %}
+                {% else %}
+                <button type="button" class="btn default" onclick="history.go(-1);">Cancel</button>
+                {% endif %}
+            </div>
+        </div>
+    </form>
+
+    <!--<div id="scheduler"></div>
+    <div class="col-md-12" style="text-align: right">
+        <button class="btn green-seagreen" onclick="location.href='{% url 'setting:schedule_index' %}'">OK</button>
+    </div>
+    {% csrf_token %}
+    <input id="ScheduleIdTiming" type="hidden" value={{ schedule_id }} />
+    <input id="timing_url" type="hidden" value="{% url 'setting:timing_json' schedule_id %}" />
+    <input id="del_timing" type="hidden" value="{% url 'setting:del_timing' %}" /> -->
+</div>
+{% endblock %}
+
+{#{% block scripts %}
+<script src="{% static 'kendo/scripts/2014.2.903/kendo.all.min.js' %}" type="text/javascript"></script>
+<script src="{% static 'kendo/scripts/2014.2.903/kendo.timezones.min.js' %}" type="text/javascript"></script>
+<script src="{% static 'global/plugins/bootbox/bootbox.min.js' %}" type="text/javascript"></script>
+{% endblock %}#}
+
+{% block pglvl_js %}
+<!-- <style>
+    .k-scheduler-toolbar {
+        display: none;
+    }
+
+    .invalid-slot {
+        background: red !important;
+        cursor: no-drop;
+    }
+</style> -->
+<script type="text/javascript">
+    jQuery(document).ready(function () {
+    	
+        $('.timing_check').on('change', function () {
+            var timing_id = $(this).attr('id');
+            var form_id = '#' + timing_id.slice(0, 10);    //get first 10 words from form_id
+            var timing_val = timing_id.slice(-1);    // get last value of timing_id
+            var d = new Date(2000, 1, 1);
+            var last_hr = $(form_id + 'end_hr' + (timing_val-1).toString() + ' option:selected').val();
+            var last_min = $(form_id + 'end_min' + (timing_val-1).toString() + ' option:selected').val();
+            var start_hr = $(form_id + 'start_hr' + timing_val.toString() + ' option:selected').val();
+            var start_min = $(form_id + 'start_min' + timing_val.toString() + ' option:selected').val();
+            var end_hr = $(form_id + 'end_hr' + timing_val.toString() + ' option:selected').val();
+            var end_min = $(form_id + 'end_min' + timing_val.toString() + ' option:selected').val();
+            var last_time = new Date(d.setHours(last_hr, last_min));
+            var start_time = new Date(d.setHours(start_hr, start_min));
+            var end_time = new Date(d.setHours(end_hr, end_min));
+
+            if (start_time <= last_time || start_time.toTimeString() == new Date(2000, 1, 1, 23, 59).toTimeString()) {
+                var new_start_time = new Date(last_time.getTime() + 60000)
+                console.log(new_start_time);
+                invalidTiming(" Invalid schedule is selected!");
+                $(form_id + 'start_hr' + timing_val + ' option[value=' + new_start_time.getHours() + ']').attr('selected', true);
+                $(form_id + 'start_min' + timing_val + ' option[value=' + new_start_time.getMinutes() + ']').attr('selected', true);
+            }
+
+            else if (end_time <= start_time) {
+                var new_end_time = new Date(start_time.getTime() + 60000)
+                console.log(new_end_time)
+                //invalidTiming();
+                $(form_id + 'end_hr' + timing_val + ' option[value=' + new_end_time.getHours() + ']').attr('selected', true);
+                $(form_id + 'end_min' + timing_val + ' option[value=' + new_end_time.getMinutes() + ']').attr('selected', true);
+            }
+
+            for (var i = 1; i < timing_val; i++) {
+                if ($(form_id + 'end_hr' + i.toString() + ' option:selected').val() == 23 && $(form_id + 'end_min' + i.toString() + ' option:selected').val() == 59 || last_time.toTimeString() == new Date(2000, 1, 1, 0, 0).toTimeString()) {
+                    invalidTiming(" This schedule time cannot be selected as last end time is 0000 or 2359!");
+                    $(form_id + 'start_hr' + timing_val + ' option[value=' + 0 + ']').attr('selected', true);
+                    $(form_id + 'start_min' + timing_val + ' option[value=' + 0 + ']').attr('selected', true);
+                    $(form_id + 'end_hr' + timing_val + ' option[value=' + 0 + ']').attr('selected', true);
+                    $(form_id + 'end_min' + timing_val + ' option[value=' + 0 + ']').attr('selected', true);
+                }
+            }
+
+        })
+        function invalidTiming(message) {
+            Metronic.alert({
+                container: $('#alert_container').val(),
+                type: "danger",
+                message: message,
+                reset: ":checked",
+                closeInSeconds: 3,
+                icon: "warning"
+            });
+        }
+        $('form').bind('submit', function () {
+            $(this).find(':input').prop('disabled', false);
+        });
+        
+        $('.cancelbtn').click(function(){
+		    var id = this.id;
+		    var url = $(this).data("url");
+		    bootbox.dialog({
+		        title: "Cancel",
+		        message: "Are you sure you want to cancel this?",
+		        onEscape: true,
+		        buttons: {
+		            danger: {
+		                label: "Yes",
+		                className: "red",
+		                callback: function () {
+		                    $.ajax({
+		                        data: { csrfmiddlewaretoken: $('input[name=csrfmiddlewaretoken]').val(), id: id },
+		                        type: 'POST',
+		                        url: url,
+		                        success: function (response) {
+		                            $('.table').load(window.location + ' .table');
+		                            table.fnDraw();
+		                        },
+		                        // TO-DO: Internal server error when project run in P900
+		                        error: function (response) {
+		                            $('.table').load(window.location + ' .table');
+		                            console.log("Server error!");
+		                        }
+		                    });
+		                }
+		            },
+		            main: {
+		                label: "No",
+		                className: "btn-default",
+		            }
+		        }
+		    });
+        	
+    	});
+        
+    });
+
+    //$(document).ready(function() {
+    //    Metronic.init(); // init metronic core components
+    //    Layout.init(); // init current layout
+    //    var scheduleid = $("#ScheduleIdTiming").val();
+    //    //alert(scheduleid)
+    //    var dataSource = new kendo.data.SchedulerDataSource({
+    //        batch: true,
+    //        transport: {
+    //            read: {
+    //                url: $('#timing_url').val(),
+    //                dataType: "json"
+    //            },
+    //            update: {
+    //                url: $('#edit_timing').val(),
+    //                type: "POST", dataType: "json"
+    //            },
+    //            create: {
+    //                url: $('#new_timing').val(),
+    //                type: "POST", dataType: "json"
+    //            },
+    //            destroy: {
+    //                url: $('#del_timing').val(),
+    //                type: "POST", dataType: "json"
+    //            },
+    //            parameterMap: function (options, operation) {
+    //                if (operation !== "read" && options.models) {
+    //                    var scheduler = $("#scheduler").data("kendoScheduler");
+    //                    var total = scheduler.dataSource.total();
+    //                    if (total != 0) {
+    //                        scheduler.dataSource.filter(
+    //                        {
+    //                            operator: "eq",
+    //                            field: "DayofWeek",
+    //                            value: options.models[0]["DayofWeek"],
+    //                        });
+    //                        total = scheduler.dataSource.total();
+    //                        scheduler.dataSource.filter({});
+    //                    }
+    //                    return {
+    //                        models: kendo.stringify(options.models),
+    //                        csrfmiddlewaretoken: $('input[name=csrfmiddlewaretoken]').val(),
+    //                        total: total,
+    //                    };
+    //                }
+    //            }
+    //        },
+    //        schema: {
+    //            model: {
+    //                id: "Id",
+    //                fields: {
+    //                    Id: { type: "number" },
+    //                    title: { defaultValue: "Schedule" },
+    //                    start: { type: "date", from: "start" },
+    //                    end: { type: "date", from: "end" },
+    //                    DayofWeek: { type: "number" },
+    //                    ScheduleId: { type: "number", defaultValue: scheduleid }
+    //                }
+    //            }
+    //        }
+    //    });
+
+    //    $("#scheduler").kendoScheduler({
+    //        date: new Date("2000/1/1"),
+    //        allDaySlot: false,
+    //        editable: {
+    //            template: kendo.template($("#schedulerTemplate").html())
+    //        },
+    //        footer: false,
+    //        majorTimeHeaderTemplate: kendo.template("<strong>#=kendo.toString(date, 'HH')# <sup>00</sup></strong>"),
+    //        views: [
+    //            {
+    //                type: "day",
+    //                minorTickCount: 1,
+    //                dateHeaderTemplate: kendo.template("&nbsp;"),
+    //            },
+    //        ],
+    //        dataSource: dataSource,
+    //        group: {
+    //            resources: ["ScheduleDay"]
+    //        },
+    //        resources: [
+    //            {
+    //                field: "DayofWeek",
+    //                name: "ScheduleDay",
+    //                dataSource: [
+    //                    { text: "Monday", value: 1, color: "#ff6666" },
+    //                    { text: "Tuesday", value: 2, color: "#0066cc" },
+    //                    { text: "Wednesday", value: 3, color: "#33cc33" },
+    //                    { text: "Thusrday", value: 4, color: "#cc3366" },
+    //                    { text: "Friday", value: 5, color: "#852b99" },
+    //                    { text: "Saturday", value: 6, color: "#46b8da" },
+    //                    { text: "Sunday", value: 7, color: "#ffb848" },
+    //                    { text: "Public Holiday", value: 8, color: "#28b779" }
+    //                ],
+    //                title: "ScheduleDay"
+    //            }
+    //        ],
+    //        resize: function (e) {
+    //            if (roomIsOccupied(e.start, e.end, e.event, e.resources)) {
+    //                this.wrapper.find(".k-marquee-color").addClass("invalid-slot");
+    //                e.preventDefault();
+    //            }
+    //        },
+    //        resizeEnd: function (e) {
+    //            if (!checkAvailability(e.start, e.end, e.events)) {
+    //                e.preventDefault();
+    //            }
+    //        },
+    //        move: function (e) {
+    //            if (roomIsOccupied(e.start, e.end, e.event, e.resources)) {
+    //                this.wrapper.find(".k-event-drag-hint").addClass("invalid-slot");
+    //            }
+    //        },
+    //        moveEnd: function (e) {
+    //            if (!checkAvailability(e.start, e.end, e.event, e.resources)) {
+    //                e.preventDefault();
+    //            }
+    //        },
+    //        add: function (e) {
+    //            if (!checkAvailability(e.event.start, e.event.end, e.event)) {
+    //                e.preventDefault();
+    //            }
+    //            else if (!scheduleIsAvailable(e.event)) {
+    //                e.preventDefault();
+    //            }
+    //        },
+    //        save: function (e) {
+    //            if (!checkAvailability(e.event.start, e.event.end, e.event)) {
+    //                e.preventDefault();
+    //            }
+    //            else if (!checkDateDiff(e.event.start, e.event.end)) {
+    //                e.preventDefault();
+    //            }
+    //            else {
+    //                setTimeout(function () {
+    //                    $("#scheduler").data("kendoScheduler").dataSource.read();
+    //                }, 500);
+    //            }
+    //        }
+    //    });
+
+    //    function checkDateDiff(start, end) {
+    //        var diff = end - start;
+    //        if (diff == 0) {
+    //            bootbox.alert("Please make sure that end time is after start time.");
+    //            return false;
+    //        }
+    //        return true;
+    //    }
+
+    //    function occurrencesInRangeByResource(start, end, resourceFieldName, event, resources) {
+    //        var scheduler = $("#scheduler").getKendoScheduler();
+    //        var occurrences = scheduler.occurrencesInRange(start, end);
+    //        var idx = occurrences.indexOf(event);
+    //        if (idx > -1) {
+    //            occurrences.splice(idx, 1);
+    //        }
+    //        event = $.extend({}, event, resources);
+    //        return filterByResource(occurrences, resourceFieldName, event[resourceFieldName]);
+    //    }
+
+    //    function filterByResource(occurrences, resourceFieldName, value) {
+    //        var result = [];
+    //        var occurrence;
+    //        for (var idx = 0, length = occurrences.length; idx < length; idx++) {
+    //            occurrence = occurrences[idx];
+    //            if (occurrence[resourceFieldName] === value) {
+    //                result.push(occurrence);
+    //            }
+    //        }
+    //        return result;
+    //    }
+
+    //    function roomIsOccupied(start, end, event, resources) {
+    //        var occurrences = occurrencesInRangeByResource(start, end, "DayofWeek", event, resources);
+    //        if (occurrences.length > 0) {
+    //            return true;
+    //        }
+    //        return false;
+    //    }
+
+    //    function checkAvailability(start, end, event, resources) {
+    //        if (roomIsOccupied(start, end, event, resources)) {
+    //            setTimeout(function () {
+    //                alert("This day is not available in this time period.");
+    //            }, 0);
+    //            return false;
+    //        }
+    //        return true;
+    //    }
+
+    //    function scheduleIsAvailable(event) {
+    //        var scheduler = $("#scheduler").data("kendoScheduler");
+    //        var total = scheduler.dataSource.total();
+    //        if (total != 0) {
+    //            scheduler.dataSource.filter(
+    //            {
+    //                operator: "eq",
+    //                field: "DayofWeek",
+    //                value: event["DayofWeek"]
+    //            });
+    //            total = scheduler.dataSource.total();
+    //            scheduler.dataSource.filter({});
+    //            if (total >= 4) {
+    //                bootbox.alert("Event for current day of week is exceeded.");
+    //                return false;
+    //            }
+    //        }
+    //        return true;
+    //    }
+    //});
+</script>
+<!-- <script type="text/x-kendo-template" id="schedulerTemplate">
+    <div style="text-align:center">
+        From <input data-role="timepicker" name="start"/>&nbsp;&nbsp;&nbsp;
+        To <input data-role="timepicker" name="end" />
+        <input name="DayofWeek" type="hidden" required data-type="number" data-role="text" data-bind="value: DayofWeek" />
+        <input name="ScheduleId" type="hidden" required data-type="number" data-role="text" data-bind="value: ScheduleId" />
+    </div>
+</script> -->
+{% endblock %}

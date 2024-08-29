@@ -1,0 +1,32 @@
+﻿<!DOCTYPE html>
+{% extends "base.html" %}
+
+{% block reports %} active open {% endblock %}
+
+{% block title %}
+<h3 class="page-title">{{ title }}</h3>
+{% endblock %}
+
+{% block path %}
+<li>
+    <i class="fa fa-file-text"></i>
+    <a href="#">Reports</a>
+    <i class="fa fa-angle-right"></i>
+    <a href="#">{{ title }}</a>
+</li>
+{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-12">
+        <div class="portlet box blue-hoki">
+            <div class="portlet-title">
+	            <div class="caption">{{ title }}</div>
+            </div>
+			<div class="portlet-body">
+
+			</div>
+		</div>
+    </div>
+</div>
+{% endblock %}

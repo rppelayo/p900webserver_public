@@ -1,0 +1,62 @@
+from django.core.urlresolvers import reverse
+from django.contrib.auth.models import AbstractBaseUser, UserManager
+from django.contrib.auth.models import Permission, PermissionsMixin
+from django.db import models
+from django.contrib.auth.models import Group
+
+import uuid
+
+#Group.add_to_class('description', models.CharField(max_length = 180, null = True, blank=True))
+
+# Create your models here.
+class Role(models.Model):
+    id = models.AutoField(primary_key = True)
+    name = models.CharField(max_length = 20)
+    description = models.CharField(max_length = 40, blank = True)
+    permissions = models.ManyToManyField(Permission, blank = True)
+
+    def __str__(self):
+        return self.name
+
+    def get_absolute_url(self):
+        return reverse('edit_role', kwargs = {'pk': self.pk})
+
+
+class Users(AbstractBaseUser, PermissionsMixin):
+    """
+    Custom user class.
+    """
+    id = models.UUIDField(primary_key = True, default = uuid.uuid4)
+    login_id = models.CharField(max_length = 30, unique = True)
+    name = models.CharField(max_length = 40, blank = True)
+    pw_changedon = models.DateTimeField(auto_now = True, null = True)
+    role = models.ForeignKey(Role, blank = True, null = True)
+    date_format = models.CharField(max_length = 30, blank = True)
+    language = models.CharField(max_length = 30, blank = True)
+    idletime_logout = models.IntegerField(default = 5)
+    locked = models.BooleanField(default = False)
+    login_retry = models.SmallIntegerField(null = True)
+    created_on = models.DateTimeField(auto_now_add = True, null = True)
+
+    USERNAME_FIELD = "login_id"
+    objects = UserManager()
+
+    def __str__(self):
+        return self.login_id
+
+    def get_absolute_url(self):
+        return reverse('edit_user', kwargs = {'pk': self.pk})
+
+
+class LoginUsers(models.Model):
+    ip_address = models.GenericIPAddressField('IP Address')
+    login_id = models.CharField('Login ID', max_length = 30)
+    session = models.CharField('Session Key', max_length = 40)
+    
+    def __str__(self):
+        return self.ip_address
+        
+
+class GroupProfile(models.Model):
+    group = models.OneToOneField('auth.Group', unique=True)
+    description = models.CharField(max_length=100)
