@@ -1,65 +1,70 @@
-﻿{% load static i18n %}
+﻿
+{% load static i18n %}
 {% load report_tags %}
 <html>
-<head>
-    <title></title>
-    <link href="{% static 'global/plugins/bootstrap/css/bootstrap.min.css' %}" rel="stylesheet" type="text/css"/>
-    <link href="{% static 'global/css/components.css' %}" rel="stylesheet" type="text/css"/>
-</head>
-
-<body>
-    <div class="table-responsive" style="overflow: visible">
-		<table class="table">
-		<thead>
-		<tr>
-            <th>Event Datetime</th>
-            <th>Device</th>
-            <th>Event Message</th>
-            <th>Cardholder Name</th>
-            <th>Card ID</th>
-		</tr>
-		</thead>
-		<tbody>{% for a in event %}
-		<tr>
-			<td>{{ a|key:"Event Datetime" }}</td>
-            <td>{{ a.Device }}</td>
-            <td>{{ a|key:"Event Message" }}</td>
-            <td>{{ a|key:"Cardholder Name" }}</td>
-            <td>{{ a|key:"Card ID" }}</td>
-		</tr>{% endfor %}
-		</tbody>
-		</table>
-	</div>
-    <br />
-    <br />
-    <br />
-    <div>
-        <p style="text-decoration:underline;">Filtering Criteria</p>
-        <table class="table">
-		<tr>
-			<td style="width:5%;padding:0;">Start Date:</td>
-			<td style="width:45%;padding:0;">{{ from_date|default_if_none:"" }}</td>
-		</tr>
-        <tr>
-			<td style="width:5%;padding:0;">End Date:</td>
-			<td style="width:45%;padding:0;">{{ to_date|default_if_none:"" }}</td>
-		</tr>
-        <tr>
-			<td style="width:5%;padding:0;">Reader:</td>
-			<td style="width:45%;padding:0;">{{ rd|default_if_none:"" }}</td>
-		</tr>
-        <tr>
-			<td style="width:5%;padding:0;">Input:</td>
-			<td style="width:45%;padding:0;">{{ input|default_if_none:"" }}</td>
-		</tr>
-            <tr>
-			<td style="width:5%;padding:0;">Output:</td>
-			<td style="width:45%;padding:0;">{{ output|default_if_none:"" }}</td>
-		</tr>
-		</table>
-    </div>
-
-    <style>
+    <head>
+        <title></title>
+        <link href="{% static 'global/plugins/bootstrap/css/bootstrap.min.css' %}"
+              rel="stylesheet"
+              type="text/css" />
+        <link href="{% static 'global/css/components.css' %}"
+              rel="stylesheet"
+              type="text/css" />
+    </head>
+    <body>
+        <div class="table-responsive" style="overflow: visible">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Event Datetime</th>
+                        <th>Device</th>
+                        <th>Event Message</th>
+                        <th>Cardholder Name</th>
+                        <th>Card ID</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for a in event %}
+                        <tr>
+                            <td>{{ a|key:"Event Datetime" }}</td>
+                            <td>{{ a.Device }}</td>
+                            <td>{{ a|key:"Event Message" }}</td>
+                            <td>{{ a|key:"Cardholder Name" }}</td>
+                            <td>{{ a|key:"Card ID" }}</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        <br />
+        <br />
+        <br />
+        <div>
+            <p style="text-decoration:underline;">Filtering Criteria</p>
+            <table class="table">
+                <tr>
+                    <td style="width:5%;padding:0;">Start Date:</td>
+                    <td style="width:45%;padding:0;">{{ from_date|default_if_none:"" }}</td>
+                </tr>
+                <tr>
+                    <td style="width:5%;padding:0;">End Date:</td>
+                    <td style="width:45%;padding:0;">{{ to_date|default_if_none:"" }}</td>
+                </tr>
+                <tr>
+                    <td style="width:5%;padding:0;">Reader:</td>
+                    <td style="width:45%;padding:0;">{{ rd|default_if_none:"" }}</td>
+                </tr>
+                <tr>
+                    <td style="width:5%;padding:0;">Input:</td>
+                    <td style="width:45%;padding:0;">{{ input|default_if_none:"" }}</td>
+                </tr>
+                <tr>
+                    <td style="width:5%;padding:0;">Output:</td>
+                    <td style="width:45%;padding:0;">{{ output|default_if_none:"" }}</td>
+                </tr>
+            </table>
+        </div>
+        <style>
         thead {
             display: table-header-group; 
         }
@@ -81,6 +86,6 @@
             font-weight: lighter !important;
             border: 1px solid white;
         }
-    </style>
-</body>
+        </style>
+    </body>
 </html>

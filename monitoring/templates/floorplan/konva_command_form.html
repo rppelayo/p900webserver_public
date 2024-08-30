@@ -1,13 +1,25 @@
-﻿{% load widget_tweaks %}
+﻿
+{% load widget_tweaks %}
 <div class="modal-dialog">
     <div class="modal-content">
-    	<input type="hidden" id="cmd_status" value="new" cmdx="0" cmdy="0" scalex="1" scaley="1" btnx="0" btny="0">
-        <form class="command-button-form form-horizontal" method='post' action="{% url 'monitoring:konva_add_command' %}">
+        <input type="hidden"
+               id="cmd_status"
+               value="new"
+               cmdx="0"
+               cmdy="0"
+               scalex="1"
+               scaley="1"
+               btnx="0"
+               btny="0">
+        <form class="command-button-form form-horizontal"
+              method='post'
+              action="{% url 'monitoring:konva_add_command' %}">
             <div class="modal-header">
                 <button type="button" class="close" data-dismiss="modal" aria-hidden="true">×</button>
                 <h4 class="modal-title">{{ title }}</h4>
             </div>
-            <div class="modal-body">{% csrf_token %}
+            <div class="modal-body">
+                {% csrf_token %}
                 <div id="error_msgs"></div>
                 <div class="row">
                     <div class="form-body">
@@ -19,8 +31,8 @@
                             <label class="col-md-3 control-label">{{ form.icon_name.label }}</label>
                             <div class="col-md-1">
                                 <label class="checkbox-inline" style="padding-top: 0px;">
-                                {{ form.icon_name|attr:"required" }}
-                                <span class="iconBox" id="currIconBox"><i style="font-size:20pt" id="currIcon" class="fa "></i></span>
+                                    {{ form.icon_name|attr:"required" }}
+                                    <span class="iconBox" id="currIconBox"><i style="font-size:20pt" id="currIcon" class="fa "></i></span>
                                 </label>
                             </div>
                             <div class="col-md-offset-3">
@@ -28,22 +40,54 @@
                                     <div class="col-md-9" style="padding-left: 30px;">
                                         <div class="glyphicons-demo">
                                             <ul class="list-unstyled1">
-                                            	<li class="liIcon" id="fa-arrow-up"><i class="fa fa-arrow-up"></i></li>
-                                            	<li class="liIcon" id="fa-arrow-circle-up"><i class="fa fa-arrow-circle-up"></i></li>
-                                            	<li class="liIcon" id="fa-certificate"><i class="fa fa-certificate"></i></li>
-                                                <li class="liIcon" id="fa-check"><i class="fa fa-check"></i></li>
-                                                <li class="liIcon" id="fa-check-square"><i class="fa fa-check-square"></i></li>
-                                            	<li class="liIcon" id="fa-square"><i class="fa fa-square"></i></li>
-                                                <li class="liIcon" id="fa-adjust"><i class="fa fa-adjust"></i></li>
-                                                <li class="liIcon" id="fa-asterisk"><i class="fa fa-asterisk"></i></li>
-                                                <li class="liIcon" id="fa-ban"><i class="fa fa-ban"></i></li>
-                                                <li class="liIcon" id="fa-bell-o"><i class="fa fa-bell-o"></i></li>
-                                                <li class="liIcon" id="fa-bolt"><i class="fa fa-bolt"></i></li>
-                                                <li class="liIcon" id="fa-book"><i class="fa fa-book"></i></li>
-                                                <li class="liIcon" id="fa-bookmark"><i class="fa fa-bookmark"></i></li>
-                                                <li class="liIcon" id="fa-bookmark-o"><i class="fa fa-bookmark-o"></i></li>
-                                                <li class="liIcon" id="fa-briefcase"><i class="fa fa-briefcase"></i></li>
-                                                <li class="liIcon" id="fa-bullhorn"><i class="fa fa-bullhorn"></i></li>
+                                                <li class="liIcon" id="fa-arrow-up">
+                                                    <i class="fa fa-arrow-up"></i>
+                                                </li>
+                                                <li class="liIcon" id="fa-arrow-circle-up">
+                                                    <i class="fa fa-arrow-circle-up"></i>
+                                                </li>
+                                                <li class="liIcon" id="fa-certificate">
+                                                    <i class="fa fa-certificate"></i>
+                                                </li>
+                                                <li class="liIcon" id="fa-check">
+                                                    <i class="fa fa-check"></i>
+                                                </li>
+                                                <li class="liIcon" id="fa-check-square">
+                                                    <i class="fa fa-check-square"></i>
+                                                </li>
+                                                <li class="liIcon" id="fa-square">
+                                                    <i class="fa fa-square"></i>
+                                                </li>
+                                                <li class="liIcon" id="fa-adjust">
+                                                    <i class="fa fa-adjust"></i>
+                                                </li>
+                                                <li class="liIcon" id="fa-asterisk">
+                                                    <i class="fa fa-asterisk"></i>
+                                                </li>
+                                                <li class="liIcon" id="fa-ban">
+                                                    <i class="fa fa-ban"></i>
+                                                </li>
+                                                <li class="liIcon" id="fa-bell-o">
+                                                    <i class="fa fa-bell-o"></i>
+                                                </li>
+                                                <li class="liIcon" id="fa-bolt">
+                                                    <i class="fa fa-bolt"></i>
+                                                </li>
+                                                <li class="liIcon" id="fa-book">
+                                                    <i class="fa fa-book"></i>
+                                                </li>
+                                                <li class="liIcon" id="fa-bookmark">
+                                                    <i class="fa fa-bookmark"></i>
+                                                </li>
+                                                <li class="liIcon" id="fa-bookmark-o">
+                                                    <i class="fa fa-bookmark-o"></i>
+                                                </li>
+                                                <li class="liIcon" id="fa-briefcase">
+                                                    <i class="fa fa-briefcase"></i>
+                                                </li>
+                                                <li class="liIcon" id="fa-bullhorn">
+                                                    <i class="fa fa-bullhorn"></i>
+                                                </li>
                                                 <!--li class="liIcon" id="fa-calendar"><i class="fa fa-calendar"></i></li>
                                                 <li class="liIcon" id="fa-arrow-right"><i class="fa fa-arrow-right"></i></li>
                                             	<li class="liIcon" id="fa-arrow-left"><i class="fa fa-arrow-left"></i></li>
@@ -137,7 +181,7 @@
                                                 <li id="fa-warning" class="liIcon"><i class="fa fa-warning"></i></li>
                                                 <li id="fa-wrench" class="liIcon"><i class="fa fa-wrench"></i></li>
                                                 <li id="fa-search-plus" class="liIcon"><i class="fa  fa-search-plus"></i></li>
-                                                <li id="fa-search-minus" class="liIcon"><i class="fa  fa-search-minus"></i></li-->
+                                                <li id="fa-search-minus" class="liIcon"><i class="fa  fa-search-minus"></i></li -->
                                             </ul>
                                         </div>
                                     </div>
@@ -150,50 +194,80 @@
                         </div>
                         <div class="form-group typediv" id="floorplandiv" style="display:none;">
                             <label class="col-md-3 control-label">{{ form.floorplan.label }}</label>
-                            <div class="col-md-8">{{ form.floorplan|add_class:"form-control"}}</div>
+                            <div class="col-md-8">{{ form.floorplan|add_class:"form-control" }}</div>
                         </div>
                         <div class="form-group typediv" id="devicetypediv" style="display:none;">
                             <label class="col-md-3 control-label">{{ form.device_type.label }}</label>
-                            <div class="col-md-8">{{ form.device_type|add_class:"form-control"}}</div>
+                            <div class="col-md-8">{{ form.device_type|add_class:"form-control" }}</div>
                         </div>
-                        <div class="form-group typediv devicediv" id="readerdiv" style="display:none;">
+                        <div class="form-group typediv devicediv"
+                             id="readerdiv"
+                             style="display:none">
                             <label class="col-md-3 control-label">{{ form.reader.label }}</label>
-                            <div class="col-md-8">{{ form.reader|add_class:"form-control"}}</div>
+                            <div class="col-md-8">{{ form.reader|add_class:"form-control" }}</div>
                         </div>
-                        <div class="form-group typediv devicediv" id="readerctrldiv" style="display:none;">
+                        <div class="form-group typediv devicediv"
+                             id="readerctrldiv"
+                             style="display:none">
                             <label class="col-md-3 control-label">{{ form.reader_ctrl.label }}</label>
-                            <div class="col-md-8">{{ form.reader_ctrl}}</div>
+                            <div class="col-md-8">{{ form.reader_ctrl }}</div>
                         </div>
-                        <div class="form-group typediv devicediv" id="inputdiv" style="display:none;">
+                        <div class="form-group typediv devicediv"
+                             id="inputdiv"
+                             style="display:none">
                             <label class="col-md-3 control-label">{{ form.input.label }}</label>
-                            <div class="col-md-8">{{ form.input|add_class:"form-control"}}</div>
+                            <div class="col-md-8">{{ form.input|add_class:"form-control" }}</div>
                         </div>
-                        <div class="form-group typediv devicediv" id="inputctrldiv" style="display:none;">
+                        <div class="form-group typediv devicediv"
+                             id="inputctrldiv"
+                             style="display:none">
                             <label class="col-md-3 control-label">{{ form.input_ctrl.label }}</label>
-                            <div class="col-md-8">{{ form.input_ctrl|add_class:"form-control"}}</div>
+                            <div class="col-md-8">{{ form.input_ctrl|add_class:"form-control" }}</div>
                         </div>
-                        <div class="form-group typediv devicediv" id="outputdiv" style="display:none;">
+                        <div class="form-group typediv devicediv"
+                             id="outputdiv"
+                             style="display:none">
                             <label class="col-md-3 control-label">{{ form.output.label }}</label>
-                            <div class="col-md-8">{{ form.output|add_class:"form-control"}}</div>
+                            <div class="col-md-8">{{ form.output|add_class:"form-control" }}</div>
                         </div>
-                        <div class="form-group typediv devicediv" id="outputctrldiv" style="display:none;">
+                        <div class="form-group typediv devicediv"
+                             id="outputctrldiv"
+                             style="display:none">
                             <label class="col-md-3 control-label">{{ form.output_ctrl.label }}</label>
-                            <div class="col-md-8">{{ form.output_ctrl|add_class:"form-control"}}</div>
+                            <div class="col-md-8">{{ form.output_ctrl|add_class:"form-control" }}</div>
                         </div>
-                        <div class="form-group typediv actiontypediv" style="margin-bottom: 0px; display:none;">
+                        <div class="form-group typediv actiontypediv"
+                             style="margin-bottom: 0px;
+                                    display:none">
                             <div>
                                 <label class="col-md-3 control-label">Action Type</label>
-                                <div class="radio-list"><label class="col-md-3"><input type="radio" name="action" id="eventaction" value="eventaction">&nbsp;&nbsp;Event Action</label></div>
-                                <div class="radio-list"><label class="col-md-3"><input type="radio" name="action" id="script" value="script">&nbsp;&nbsp;Script</label></div>
-                            </div><br><br>
+                                <div class="radio-list">
+                                    <label class="col-md-3">
+                                        <input type="radio" name="action" id="eventaction" value="eventaction">
+                                        &nbsp;&nbsp;Event Action
+                                    </label>
+                                </div>
+                                <div class="radio-list">
+                                    <label class="col-md-3">
+                                        <input type="radio" name="action" id="script" value="script">
+                                        &nbsp;&nbsp;Script
+                                    </label>
+                                </div>
+                            </div>
+                            <br>
+                            <br>
                         </div>
-                        <div class="form-group typediv actiondiv" id="eventactiondiv" style="display:none;">
+                        <div class="form-group typediv actiondiv"
+                             id="eventactiondiv"
+                             style="display:none">
                             <label class="col-md-3 control-label">{{ form.eventaction.label }}</label>
-                            <div class="col-md-8">{{ form.eventaction|add_class:"form-control"}}</div>
+                            <div class="col-md-8">{{ form.eventaction|add_class:"form-control" }}</div>
                         </div>
-                        <div class="form-group typediv actiondiv" id="scriptdiv" style="display:none;">
+                        <div class="form-group typediv actiondiv"
+                             id="scriptdiv"
+                             style="display:none">
                             <label class="col-md-3 control-label">{{ form.script.label }}</label>
-                            <div class="col-md-8">{{ form.script|add_class:"form-control"}}</div>
+                            <div class="col-md-8">{{ form.script|add_class:"form-control" }}</div>
                         </div>
                     </div>
                 </div>
@@ -203,8 +277,11 @@
             </div>
             <div class="modal-footer">
                 <input type="submit" id="save_command" class="btn btn-primary" value="Save" />
-                <input type="button" class="btn btn-default" data-dismiss="modal" value="Cancel" />
+                <input type="button"
+                       class="btn btn-default"
+                       data-dismiss="modal"
+                       value="Cancel" />
             </div>
         </form>
     </div>
-</div>  
+</div>

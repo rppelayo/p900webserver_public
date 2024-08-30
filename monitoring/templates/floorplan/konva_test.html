@@ -3,37 +3,35 @@
 {% load widget_tweaks %}
 {% load static %}
 {% block css %}
-<link href="{% static 'global/plugins/bootstrap-colorpicker/css/colorpicker.css' %}" rel="stylesheet"/>
+    <link href="{% static 'global/plugins/bootstrap-colorpicker/css/colorpicker.css' %}"
+          rel="stylesheet" />
 {% endblock %}
-{% block title %}
-<h3 class="page-title">KONVA</h3>
-{% endblock %}
-
+{% block title %}<h3 class="page-title">KONVA</h3>{% endblock %}
 {% block content %}
-
-<div id="container"></div>
-<div class="col-md-2">
-    <div class="col-md-12" style="padding-left:0px;"><label class="control-label">COLOR:</label></div>
-	<!--div id="bcolor_picker" class="col-md-12 input-group color colorpicker-default" data-color="#ffffff" data-color-format="rgba">
+    <div id="container"></div>
+    <div class="col-md-2">
+        <div class="col-md-12" style="padding-left:0px;">
+            <label class="control-label">COLOR:</label>
+        </div>
+        <!--div id="bcolor_picker" class="col-md-12 input-group color colorpicker-default" data-color="#ffffff" data-color-format="rgba">
 		<span class="input-group-btn"><button class="btn btn-default" type="button" style="width:100%;"><i style="background-color: #000000; width:90%"></i>&nbsp;</button></span>
-	</div-->
-</div>
+	</div -->
+    </div>
 {% endblock %}
-
 {% block scripts %}
-<script type="text/javascript" src="{% static 'global/plugins/konva.js' %}"></script>
-<script src="{% static 'global/plugins/bootstrap-colorpicker/js/bootstrap-colorpicker.js' %}" type="text/javascript"></script>
+    <script type="text/javascript" src="{% static 'global/plugins/konva.js' %}"></script>
+    <script src="{% static 'global/plugins/bootstrap-colorpicker/js/bootstrap-colorpicker.js' %}"
+            type="text/javascript"></script>
 {% endblock %}
 {% block pglvl_js %}
-<style>
+    <style>
 	#desc {
 	  //position : absolute;
 	  top: 5px;
 	  left: 5px;
 	}
-</style>
-<script>
-	
+    </style>
+    <script>
 	var width = window.innerWidth;
 	var height = window.innerHeight;
 
@@ -303,5 +301,5 @@
     
     
 
-</script>
+    </script>
 {% endblock %}

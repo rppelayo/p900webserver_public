@@ -1,46 +1,52 @@
-﻿{% load static i18n %}
+﻿
+{% load static i18n %}
 {% load report_tags %}
 <html>
-<head>
-    <title></title>
-    <link href="{% static 'global/plugins/bootstrap/css/bootstrap.min.css' %}" rel="stylesheet" type="text/css"/>
-    <link href="{% static 'global/css/components.css' %}" rel="stylesheet" type="text/css"/>
-</head>
-
-<body>
-    <div class="table-responsive" style="overflow: visible">
-		<table class="table">
-		<thead>
-		<tr>
-            <th>Name</th>
-			<th>Card ID</th>
-			<th>Cardholder No.</th>
-            <th>Exp. Datetime</th>
-            <th>UAG1</th>
-            <th>UAG2</th>
-            <th>UAG3</th>
-            <th>UAG4</th>
-            <th>Isolate</th>
-		</tr>
-		</thead>
-		<tbody>{% for a in cardholder %}
-		<tr>
-            <td>{{ a.Name }}</td>
-			<td>{{ a|key:"Card ID" }}</td>
-            <td>{{ a|key:"Exp. Datetime" }}</td>
-            <td>{{ a.UAG1 }}</td>
-            <td>{{ a.UAG2 }}</td>
-            <td>{{ a.UAG3 }}</td>
-            <td>{{ a.UAG4 }}</td>
-            <td>{{ a.Isolate }}</td>
-		</tr>{% endfor %}
-		</tbody>
-		</table>
-	</div>
-    <br />
-    <br />
-    <br />
-    <!-- <div>
+    <head>
+        <title></title>
+        <link href="{% static 'global/plugins/bootstrap/css/bootstrap.min.css' %}"
+              rel="stylesheet"
+              type="text/css" />
+        <link href="{% static 'global/css/components.css' %}"
+              rel="stylesheet"
+              type="text/css" />
+    </head>
+    <body>
+        <div class="table-responsive" style="overflow: visible">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Card ID</th>
+                        <th>Cardholder No.</th>
+                        <th>Exp. Datetime</th>
+                        <th>UAG1</th>
+                        <th>UAG2</th>
+                        <th>UAG3</th>
+                        <th>UAG4</th>
+                        <th>Isolate</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for a in cardholder %}
+                        <tr>
+                            <td>{{ a.Name }}</td>
+                            <td>{{ a|key:"Card ID" }}</td>
+                            <td>{{ a|key:"Exp. Datetime" }}</td>
+                            <td>{{ a.UAG1 }}</td>
+                            <td>{{ a.UAG2 }}</td>
+                            <td>{{ a.UAG3 }}</td>
+                            <td>{{ a.UAG4 }}</td>
+                            <td>{{ a.Isolate }}</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        <br />
+        <br />
+        <br />
+        <!-- <div>
         <p style="text-decoration:underline;">Filtering Criteria</p>
         <table class="table">
 		<tr>
@@ -52,9 +58,8 @@
 			<td style="width:45%;padding:0;">None</td>
 		</tr>
 		</table>
-    </div> -->
-
-    <style>
+</div> -->
+        <style>
         thead {
             display: table-header-group; 
         }
@@ -76,6 +81,6 @@
             font-weight: lighter !important;
             border: 1px solid white;
         }
-    </style>
-</body>
+        </style>
+    </body>
 </html>

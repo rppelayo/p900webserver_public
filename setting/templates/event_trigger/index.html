@@ -1,57 +1,68 @@
 ﻿<!DOCTYPE html>
 {% extends "base.html" %}
-
-{% block settings %} active open {% endblock %}
-
-{% block title %}
-<h3 class="page-title">Event Trigger</h3>
-{% endblock %}
-
+{% block settings %}active open{% endblock %}
+{% block title %}<h3 class="page-title">Event Trigger</h3>{% endblock %}
 {% block path %}
-<li>
-    <i class="fa fa-cogs"></i>
-    <a href="#">Settings</a>
-    <i class="fa fa-angle-right"></i>
-    <a href="#">Event Trigger</a>
-</li>
+    <li>
+        <i class="fa fa-cogs"></i>
+        <a href="#">Settings</a>
+        <i class="fa fa-angle-right"></i>
+        <a href="#">Event Trigger</a>
+    </li>
 {% endblock %}
-
 {% block content %}
-<div class="row">
-    <div class="col-md-12">
-        <div class="portlet box blue-hoki">
-            <div class="portlet-title">
-                <div class="caption">Event Triggers</div>
-                <div class="actions">
-                    <button class="btn btn-default" data-placement="bottom" data-original-title="Add new event trigger" {% if not perms.setting.add_eventtrigger %} disabled {% endif %} onclick=""><i class="fa fa-plus"></i>&nbsp;New</button>
+    <div class="row">
+        <div class="col-md-12">
+            <div class="portlet box blue-hoki">
+                <div class="portlet-title">
+                    <div class="caption">Event Triggers</div>
+                    <div class="actions">
+                        <button class="btn btn-default"
+                                data-placement="bottom"
+                                data-original-title="Add new event trigger"
+                                {% if not perms.setting.add_eventtrigger %}disabled{% endif %}
+                                onclick="">
+                            <i class="fa fa-plus"></i>&nbsp;New
+                        </button>
+                    </div>
+                </div>
+                <div class="portlet-body">
+                    <div class="table-responsive">
+                        <table class="table table-striped table-hover">
+                            <thead>
+                                <tr>
+                                    <th>Object</th>
+                                    <th>Object ID</th>
+                                    <th>Event Type</th>
+                                    <th>Action Sequence</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Reader</td>
+                                    <td>192.168.168.92-R1</td>
+                                    <td>Alarm</td>
+                                    <td>1</td>
+                                    <td>
+                                        <button class="btn red pull-right"
+                                                data-placement="bottom"
+                                                data-original-title="Delete Department"
+                                                {% if not perms.setting.delete_eventtrigger %}disabled{% endif %}>
+                                            <i class="fa fa-trash-o"></i>
+                                        </button>
+                                        <button class="k-edit-button btn blue-madison pull-right"
+                                                data-placement="bottom"
+                                                data-original-title="Edit Department"
+                                                {% if not perms.setting.change_eventtrigger %}disabled{% endif %}>
+                                            <i class="fa fa-pencil"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
                 </div>
             </div>
-            <div class="portlet-body">
-                <div class="table-responsive">
-				    <table class="table table-striped table-hover">
-					<thead>
-					<tr>
-						<th>Object</th>
-						<th>Object ID</th>
-						<th>Event Type</th>
-                        <th>Action Sequence</th>
-                    </tr>
-				    </thead>
-					<tbody>
-					<tr>
-					    <td>Reader</td>
-						<td>192.168.168.92-R1</td>
-						<td>Alarm</td>
-                        <td>1</td>
-                        <td>
-                            <button class="btn red pull-right" data-placement="bottom" data-original-title="Delete Department" {% if not perms.setting.delete_eventtrigger %} disabled {% endif %}><i class="fa fa-trash-o"></i></button> 
-				            <button class="k-edit-button btn blue-madison pull-right" data-placement="bottom" data-original-title="Edit Department" {% if not perms.setting.change_eventtrigger %} disabled {% endif %}><i class="fa fa-pencil"></i></button>
-                        </td>
-				    </tr>
-					</tbody>
-					</table>
-				</div>            </div>
         </div>
     </div>
-</div>
 {% endblock %}

@@ -1,9 +1,8 @@
 ﻿<!DOCTYPE html>
 {% extends index_temp %}
 {% load widget_tweaks %}
-
 {% block form %}
-<!--<div class="modal-dialog modal-full">
+    <!--<div class="modal-dialog modal-full">
     <div class="modal-content">-->
     <div class="portlet-body form">
         <form class="form-horizontal" method="post" action="">
@@ -13,26 +12,26 @@
             </div>
             <div class="modal-body">-->
             {% csrf_token %}
-                <div class="form-body">
-                    <div class="form-group">
-                        <label class="col-md-3 control-label">{{ form.group_id.label }}</label>
-                        <div class="col-md-4">{{ form.group_id|add_class:"form-control"|attr:"readonly" }}</div>
-                        {{ form.group_id.errors|striptags }}
-                    </div>
-                    <div class="form-group">
-                        <label class="col-md-3 control-label">{{ form.name.label }}</label>
-                        <div class="col-md-4">{{ form.name|add_class:"form-control"|attr:"required" }}</div>
-                        {{ form.name.errors|striptags }}
-                    </div>
-                    {% if special_group_check == False %}
+            <div class="form-body">
+                <div class="form-group">
+                    <label class="col-md-3 control-label">{{ form.group_id.label }}</label>
+                    <div class="col-md-4">{{ form.group_id|add_class:"form-control"|attr:"readonly" }}</div>
+                    {{ form.group_id.errors|striptags }}
+                </div>
+                <div class="form-group">
+                    <label class="col-md-3 control-label">{{ form.name.label }}</label>
+                    <div class="col-md-4">{{ form.name|add_class:"form-control"|attr:"required" }}</div>
+                    {{ form.name.errors|striptags }}
+                </div>
+                {% if special_group_check == False %}
                     <div class="form-group">
                         <label class="col-md-3 control-label">{{ form.reader_id.label }}</label>
                         <div class="col-md-8">
                             {% for reader in form.reader_id %}
-                            <div class="col-md-3">
-                            {{ reader.tag }}
-                            <label class="control-label" for="{{ reader.id_for_label }}">{{ reader.choice_label }}</label>
-                            </div>
+                                <div class="col-md-3">
+                                    {{ reader.tag }}
+                                    <label class="control-label" for="{{ reader.id_for_label }}">{{ reader.choice_label }}</label>
+                                </div>
                             {% endfor %}
                         </div>
                         {{ form.reader_id.errors|striptags }}
@@ -41,78 +40,79 @@
                         <label class="col-md-3 control-label">{{ form.input_id.label }}</label>
                         <div class="col-md-8">
                             {% for input in form.input_id %}
-                            <div class="col-md-3">
-                            {{ input.tag }}
-                            <label class="control-label" for="{{ input.id_for_label }}">{{ input.choice_label }}</label>
-                            </div>
+                                <div class="col-md-3">
+                                    {{ input.tag }}
+                                    <label class="control-label" for="{{ input.id_for_label }}">{{ input.choice_label }}</label>
+                                </div>
                             {% endfor %}
                         </div>
                         {{ form.input_id.errors|striptags }}
                     </div>
-                    {% endif %}
-                    <div class="form-group">
-                        <label class="col-md-3 control-label">{{ form.output_id.label }}</label>
-                        <div class="col-md-8">
-                            {% for output in form.output_id %}
+                {% endif %}
+                <div class="form-group">
+                    <label class="col-md-3 control-label">{{ form.output_id.label }}</label>
+                    <div class="col-md-8">
+                        {% for output in form.output_id %}
                             <div class="col-md-3">
-                            {{ output.tag }}
-                            <label class="control-label" for="{{ output.id_for_label }}">{{ output.choice_label }}</label>
+                                {{ output.tag }}
+                                <label class="control-label" for="{{ output.id_for_label }}">{{ output.choice_label }}</label>
                             </div>
-                            {% endfor %}
-                        </div>
-                        {{ form.output_id.errors|striptags }}
+                        {% endfor %}
                     </div>
-                    {% if special_group_check and fire_group %}
+                    {{ form.output_id.errors|striptags }}
+                </div>
+                {% if special_group_check and fire_group %}
                     {% if form.output_module1 %}
-                    <div class="form-group">
-                        <label class="col-md-3 control-label">{{ form.output_module1.label }}</label>
-                        <div class="col-md-8">
-                            {% for output in form.output_module1 %}
-                            <div class="col-md-3">
-                            {{ output.tag }}
-                            <label class="control-label" for="{{ output.id_for_label }}">{{ output.choice_label }}</label>
+                        <div class="form-group">
+                            <label class="col-md-3 control-label">{{ form.output_module1.label }}</label>
+                            <div class="col-md-8">
+                                {% for output in form.output_module1 %}
+                                    <div class="col-md-3">
+                                        {{ output.tag }}
+                                        <label class="control-label" for="{{ output.id_for_label }}">{{ output.choice_label }}</label>
+                                    </div>
+                                {% endfor %}
                             </div>
-                            {% endfor %}
+                            {{ form.output_id.errors|striptags }}
                         </div>
-                        {{ form.output_id.errors|striptags }}
-                    </div>
                     {% endif %}
                     {% if form.output_module2 %}
-                    <div class="form-group">
-                        <label class="col-md-3 control-label">{{ form.output_module2.label }}</label>
-                        <div class="col-md-8">
-                            {% for output in form.output_module2 %}
-                            <div class="col-md-3">
-                            {{ output.tag }}
-                            <label class="control-label" for="{{ output.id_for_label }}">{{ output.choice_label }}</label>
+                        <div class="form-group">
+                            <label class="col-md-3 control-label">{{ form.output_module2.label }}</label>
+                            <div class="col-md-8">
+                                {% for output in form.output_module2 %}
+                                    <div class="col-md-3">
+                                        {{ output.tag }}
+                                        <label class="control-label" for="{{ output.id_for_label }}">{{ output.choice_label }}</label>
+                                    </div>
+                                {% endfor %}
                             </div>
-                            {% endfor %}
+                            {{ form.output_id.errors|striptags }}
                         </div>
-                        {{ form.output_id.errors|striptags }}
-                    </div>
                     {% endif %}
                     {% if form.output_module3 %}
-                    <div class="form-group">
-                        <label class="col-md-3 control-label">{{ form.output_module3.label }}</label>
-                        <div class="col-md-8">
-                            {% for output in form.output_module3 %}
-                            <div class="col-md-3">
-                            {{ output.tag }}
-                            <label class="control-label" for="{{ output.id_for_label }}">{{ output.choice_label }}</label>
+                        <div class="form-group">
+                            <label class="col-md-3 control-label">{{ form.output_module3.label }}</label>
+                            <div class="col-md-8">
+                                {% for output in form.output_module3 %}
+                                    <div class="col-md-3">
+                                        {{ output.tag }}
+                                        <label class="control-label" for="{{ output.id_for_label }}">{{ output.choice_label }}</label>
+                                    </div>
+                                {% endfor %}
                             </div>
-                            {% endfor %}
+                            {{ form.output_id.errors|striptags }}
                         </div>
-                        {{ form.output_id.errors|striptags }}
-                    </div>
                     {% endif %}
-                    {% endif %}
+                {% endif %}
                 {% for hidden in form.hidden_fields %}{{ hidden }}{% endfor %}
                 <p>{{ form.non_field_errors|striptags }}</p>
-                </div>
-                
+            </div>
             <div class="form-actions">
                 <div class="col-md-offset-3 col-md-9">
-                    <button {% if not perms.hardware.change_controllergroups %} disabled {% endif %} type="submit" class="btn blue">Save</button>
+                    <button {% if not perms.hardware.change_controllergroups %}disabled{% endif %}
+                            type="submit"
+                            class="btn blue">Save</button>
                     <button type="button" class="btn default" onclick="history.go(-1);">Cancel</button>
                 </div>
             </div>

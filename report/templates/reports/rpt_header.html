@@ -1,26 +1,27 @@
 ﻿<!DOCTYPE html>
 {% load static %}
 <html lang="en" xmlns="http://www.w3.org/1999/xhtml">
-<head>
-    <meta charset="utf-8" />
-    <title></title>
-    <link href="{% static 'global/plugins/bootstrap/css/bootstrap.min.css' %}" rel="stylesheet" type="text/css"/>
-</head>
-<body>
-    <h1>{{ rpt_title }}</h1>
-    <br />
-    <div>
-		<table class="table">
-		
-		<tr>
-			<td style="width:10%">Printed Time:</td>
-			<td style="width:40%">{{ cur_dt }}</td>
-			<td style="width:10%">Printed by:</td>
-			<td style="width:40%">{{ user }}</td>
-		</tr>
-		</table>
-	</div>
-    <style>
+    <head>
+        <meta charset="utf-8" />
+        <title></title>
+        <link href="{% static 'global/plugins/bootstrap/css/bootstrap.min.css' %}"
+              rel="stylesheet"
+              type="text/css" />
+    </head>
+    <body>
+        <h1>{{ rpt_title }}</h1>
+        <br />
+        <div>
+            <table class="table">
+                <tr>
+                    <td style="width:10%">Printed Time:</td>
+                    <td style="width:40%">{{ cur_dt }}</td>
+                    <td style="width:10%">Printed by:</td>
+                    <td style="width:40%">{{ user }}</td>
+                </tr>
+            </table>
+        </div>
+        <style>
         h1 {
             text-align:center;
             text-decoration:underline;
@@ -34,6 +35,6 @@
             font-size: 16px;
             color: black;
         }
-    </style>
-</body>
+        </style>
+    </body>
 </html>

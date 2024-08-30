@@ -1,139 +1,185 @@
 ﻿<!DOCTYPE html>
 {% extends "base.html" %}
-
 {% load static %}
-
 {% block css %}
-<link href="{% static 'custom/ListviewGrid.css' %}" rel="stylesheet" type="text/css"/>
+    <link href="{% static 'custom/ListviewGrid.css' %}"
+          rel="stylesheet"
+          type="text/css" />
 {% endblock %}
-
-{% block hardware %} active open {% endblock %}
-
-{% block title %}
-<h3 class="page-title">{{ title }}</h3>
-{% endblock %}
-
+{% block hardware %}active open{% endblock %}
+{% block title %}<h3 class="page-title">{{ title }}</h3>{% endblock %}
 {% block path %}
-<li>
-    <i class="fa fa-wrench"></i>
-    <a href="#">Hardware</a>
-    <i class="fa fa-angle-right"></i>
-    <a href="#">{{ title }}</a>
-</li>
+    <li>
+        <i class="fa fa-wrench"></i>
+        <a href="#">Hardware</a>
+        <i class="fa fa-angle-right"></i>
+        <a href="#">{{ title }}</a>
+    </li>
 {% endblock %}
-
 {% block content %}
-<div class="row">
-    <div class="col-md-12">
-        <div class="portlet box blue-hoki">
-            <div class="portlet-title">
-	            <div class="caption">{{ title }}</div>
-            </div>
-            {% block form %}
-			<div class="portlet-body">
-                <div class="tabbable-custom nav-justified">
-				    <ul class="nav nav-tabs">
-					    <li class="active"><a href="#tab_1_1_1" data-toggle="tab">Groups</a></li>
-						<li><a href="#tab_1_1_2" data-toggle="tab">Event Action</a></li>
-					</ul>
-					<div class="tab-content">
-                        <div class="tab-pane active" id="tab_1_1_1">
-                            <br />
+    <div class="row">
+        <div class="col-md-12">
+            <div class="portlet box blue-hoki">
+                <div class="portlet-title">
+                    <div class="caption">{{ title }}</div>
+                </div>
+                {% block form %}
+                    <div class="portlet-body">
+                        <div class="tabbable-custom nav-justified">
                             <ul class="nav nav-tabs">
-								<li class="active">
-									<a href="#tab_1_1" data-toggle="tab" title="group-tab" class="grp">Groups</a>
-								</li>
-								<li class="">
-									<a href="#tab_1_2" data-toggle="tab" class="spclgrp">Special Groups</a>
-								</li>
-                                <li class="pull-right">
-                                    <button {% if not perms.hardware.add_controllergroups %} disabled {% endif %} class="btn blue btnaddnew" data-placement="bottom" data-original-title="Add new group" onclick="location.href='{% url 'hardware:new_group' %}'"><i class="fa fa-plus"></i>&nbsp;New</button>
+                                <li class="active">
+                                    <a href="#tab_1_1_1" data-toggle="tab">Groups</a>
                                 </li>
-							</ul>
+                                <li>
+                                    <a href="#tab_1_1_2" data-toggle="tab">Event Action</a>
+                                </li>
+                            </ul>
                             <div class="tab-content">
-					            <div class="tab-pane active" id="tab_1_1">
-                                    <table class="table table-striped table-bordered group_table" id="group_table">
-					                <thead>
-					                <tr>
-						                <th class="col-md-1">Group List</th>
-						                <th class="col-md-8">Name</th>
-						                <th class="col-md-2">Action</th>
-                                    </tr>
-				                    </thead>
-					                <tbody>
-                                    {% for d in groups %}
-					                <tr>
-					                    <td>{{ d.group_id }}</td>
-                                        <td>{{ d.name }}</td>
-                                        <td>
-                                            <button {% if not perms.hardware.change_controllergroups %} disabled {% endif %} class="k-edit-button btn blue-madison tooltips" data-placement="bottom" data-original-title="Edit Group" onclick="location.href='{% url 'hardware:edit_group' d.id %}'"><i class="fa fa-pencil"></i></button>
-                                            {% csrf_token %}<button {% if not perms.hardware.delete_controllergroups %} disabled {% endif %} class="btn red tooltips dltbtn" data-placement="bottom" data-original-title="Delete Group" id="{{ d.id }}" data-url="{% url 'hardware:delete_group' d.id %}"><i class="fa fa-trash-o"></i></button>
-                                        </td>
-				                    </tr>
-                                    {% endfor %}
-					                </tbody>
-					                </table>
+                                <div class="tab-pane active" id="tab_1_1_1">
+                                    <br />
+                                    <ul class="nav nav-tabs">
+                                        <li class="active">
+                                            <a href="#tab_1_1" data-toggle="tab" title="group-tab" class="grp">Groups</a>
+                                        </li>
+                                        <li class="">
+                                            <a href="#tab_1_2" data-toggle="tab" class="spclgrp">Special Groups</a>
+                                        </li>
+                                        <li class="pull-right">
+                                            <button {% if not perms.hardware.add_controllergroups %}disabled{% endif %}
+                                                    class="btn blue btnaddnew"
+                                                    data-placement="bottom"
+                                                    data-original-title="Add new group"
+                                                    onclick="location.href='{% url 'hardware:new_group' %}'">
+                                                <i class="fa fa-plus"></i>&nbsp;New
+                                            </button>
+                                        </li>
+                                    </ul>
+                                    <div class="tab-content">
+                                        <div class="tab-pane active" id="tab_1_1">
+                                            <table class="table table-striped table-bordered group_table"
+                                                   id="group_table">
+                                                <thead>
+                                                    <tr>
+                                                        <th class="col-md-1">Group List</th>
+                                                        <th class="col-md-8">Name</th>
+                                                        <th class="col-md-2">Action</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    {% for d in groups %}
+                                                        <tr>
+                                                            <td>{{ d.group_id }}</td>
+                                                            <td>{{ d.name }}</td>
+                                                            <td>
+                                                                <button {% if not perms.hardware.change_controllergroups %}disabled{% endif %}
+                                                                        class="k-edit-button btn blue-madison tooltips"
+                                                                        data-placement="bottom"
+                                                                        data-original-title="Edit Group"
+                                                                        onclick="location.href='{% url 'hardware:edit_group' d.id %}'">
+                                                                    <i class="fa fa-pencil"></i>
+                                                                </button>
+                                                                {% csrf_token %}
+                                                                <button {% if not perms.hardware.delete_controllergroups %}disabled{% endif %}
+                                                                        class="btn red tooltips dltbtn"
+                                                                        data-placement="bottom"
+                                                                        data-original-title="Delete Group"
+                                                                        id="{{ d.id }}"
+                                                                        data-url="{% url 'hardware:delete_group' d.id %}">
+                                                                    <i class="fa fa-trash-o"></i>
+                                                                </button>
+                                                            </td>
+                                                        </tr>
+                                                    {% endfor %}
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                        <div class="tab-pane" id="tab_1_2">
+                                            <table class="table table-striped table-bordered">
+                                                <thead>
+                                                    <tr>
+                                                        <th class="col-md-1">Group List</th>
+                                                        <th class="col-md-8">Name</th>
+                                                        <th class="col-md-1">Action</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    {% for e in special_group %}
+                                                        <tr>
+                                                            <td>{{ e.group_id }}</td>
+                                                            <td>{{ e.name }}</td>
+                                                            <td>
+                                                                <button {% if not perms.hardware.change_controllergroups %}disabled{% endif %}
+                                                                        class="k-edit-button btn blue-madison tooltips"
+                                                                        data-placement="bottom"
+                                                                        data-original-title="Edit Special Group"
+                                                                        onclick="location.href='{% url 'hardware:edit_group' e.id %}'">
+                                                                    <i class="fa fa-pencil"></i>
+                                                                </button>
+                                                            </td>
+                                                        </tr>
+                                                    {% endfor %}
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
                                 </div>
-                                <div class="tab-pane" id="tab_1_2">
-                                    <table class="table table-striped table-bordered">
-					                <thead>
-					                <tr>
-						                <th class="col-md-1">Group List</th>
-						                <th class="col-md-8">Name</th>
-						                <th class="col-md-1">Action</th>
-                                    </tr>
-				                    </thead>
-					                <tbody>
-                                    {% for e in special_group %}
-					                <tr>
-					                    <td>{{ e.group_id }}</td>
-                                        <td>{{ e.name }}</td>
-                                        <td><button {% if not perms.hardware.change_controllergroups %} disabled {% endif %} class="k-edit-button btn blue-madison tooltips" data-placement="bottom" data-original-title="Edit Special Group" onclick="location.href='{% url 'hardware:edit_group' e.id %}'"><i class="fa fa-pencil"></i></button></td>
-				                    </tr>
-                                    {% endfor %}
-					                </tbody>
-					                </table>
+                                <div class="tab-pane" id="tab_1_1_2">
+                                    <br />
+                                    <div>
+                                        <button {% if not perms.hardware.add_eventaction %}disabled{% endif %}
+                                                class="btn blue pull-right"
+                                                data-placement="bottom"
+                                                data-original-title="Add new event action"
+                                                onclick="location.href='{% url 'hardware:new_eventact' %}'">
+                                            <i class="fa fa-plus"></i>&nbsp;New
+                                        </button>
+                                    </div>
+                                    <table class="table table-striped table-bordered" id="event-act-table">
+                                        <thead>
+                                            <tr>
+                                                <th class="col-md-1">ID</th>
+                                                <th class="col-md-7">Name</th>
+                                                <th class="col-md-2">Action</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            {% for g in event_action %}
+                                                <tr>
+                                                    <td>{{ g.event_action_id }}</td>
+                                                    <td>{{ g.name }}</td>
+                                                    <td>
+                                                        <button {% if not perms.hardware.change_eventaction %}disabled{% endif %}
+                                                                class="k-edit-button btn blue-madison tooltips"
+                                                                data-placement="bottom"
+                                                                data-original-title="Edit Event Action"
+                                                                onclick="location.href='{% url 'hardware:edit_eventact' g.id %}'">
+                                                            <i class="fa fa-pencil"></i>
+                                                        </button>
+                                                        {% csrf_token %}
+                                                        <button {% if not perms.hardware.delete_eventaction %}disabled{% endif %}
+                                                                class="btn red tooltips dltbtn"
+                                                                data-placement="bottom"
+                                                                data-original-title="Delete Event Action"
+                                                                id="{{ g.id }}"
+                                                                data-url="{% url 'hardware:del_eventact' g.id %}">
+                                                            <i class="fa fa-trash-o"></i>
+                                                        </button>
+                                                    </td>
+                                                </tr>
+                                            {% endfor %}
+                                        </tbody>
+                                    </table>
                                 </div>
                             </div>
                         </div>
-                        <div class="tab-pane" id="tab_1_1_2">
-                            <br />
-                            <div>
-                                <button {% if not perms.hardware.add_eventaction %} disabled {% endif %} class="btn blue pull-right" data-placement="bottom" data-original-title="Add new event action" onclick="location.href='{% url 'hardware:new_eventact' %}'"><i class="fa fa-plus"></i>&nbsp;New</button>
-                            </div>
-                            <table class="table table-striped table-bordered" id="event-act-table">
-					            <thead>
-					            <tr>
-						            <th class="col-md-1">ID</th>
-						            <th class="col-md-7">Name</th>
-						            <th class="col-md-2">Action</th>
-                                </tr>
-				                </thead>
-					            <tbody>
-                                {% for g in event_action %}
-					            <tr>
-					                <td>{{ g.event_action_id }}</td>
-                                    <td>{{ g.name }}</td>
-                                    <td>
-                                        <button {% if not perms.hardware.change_eventaction %} disabled {% endif %} class="k-edit-button btn blue-madison tooltips" data-placement="bottom" data-original-title="Edit Event Action" onclick="location.href='{% url 'hardware:edit_eventact' g.id %}'"><i class="fa fa-pencil"></i></button>
-                                        {% csrf_token %}<button {% if not perms.hardware.delete_eventaction %} disabled {% endif %} class="btn red tooltips dltbtn" data-placement="bottom" data-original-title="Delete Event Action" id="{{ g.id }}" data-url="{% url 'hardware:del_eventact' g.id %}"><i class="fa fa-trash-o"></i></button>
-                                    </td>
-				                </tr>
-                                {% endfor %}
-					            </tbody>
-					        </table>
-                        </div>
-				    </div>
-				 </div>
-			</div>
-            {% endblock %}
-		</div>
+                    </div>
+                {% endblock %}
+            </div>
+        </div>
     </div>
-</div>
 {% endblock %}
-
 {% block pglvl_js %}
-<script type="text/javascript">
+    <script type="text/javascript">
     jQuery(document).ready(function () {
         $("#txtReaderZone").on("keyup", function () {
             var id = $(this).val();
@@ -237,5 +283,5 @@
             
         });
     });
-</script>
+    </script>
 {% endblock %}

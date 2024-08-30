@@ -2,41 +2,43 @@
 {% extends "script/index.html" %}
 {% load widget_tweaks %}
 {% load static %}
-
 {% block form %}
-<div class="portlet-body form">
-    <form class="form-horizontal" method="post" enctype = "multipart/form-data" action="">
-        {% csrf_token %}
+    <div class="portlet-body form">
+        <form class="form-horizontal"
+              method="post"
+              enctype="multipart/form-data"
+              action="">
+            {% csrf_token %}
             <div class="form-body">
                 <div class="form-group">
-                    <label class="col-md-3 control-label">{{ form.name.label }} </label>
-                    <div class="col-md-4">{{ form.name|add_class:"form-control"}}</div>
+                    <label class="col-md-3 control-label">{{ form.name.label }}</label>
+                    <div class="col-md-4">{{ form.name|add_class:"form-control" }}</div>
                 </div>
                 <div class="form-group">
                     <label class="col-md-3 control-label">Select a file</label>
-                    <div class="col-md-4">{{ form.script_path|add_class:"form-control"}}</div>
+                    <div class="col-md-4">{{ form.script_path|add_class:"form-control" }}</div>
                 </div>
-
                 {% for hidden in form.hidden_fields %}{{ hidden }}{% endfor %}
                 <p>{{ form.errors }}</p>
                 <p>{{ form.non_field_errors }}</p>
                 <p>{{ form.hidden_fields.errors }}</p>
             </div>
-
             <div class="form-actions">
                 <div class="col-md-offset-3 col-md-9">
                     <button type="submit" class="btn blue">Save</button>
                     <button type="button" class="btn default" onclick="history.go(-1);">Cancel</button>
                 </div>
             </div>
-    </form>
-
-    <form action="{% url 'script:execute' %}" method="POST">
-        {% csrf_token %}
-        <div class="col-md-6">
-        <h4>Source</h4>
-            <!-- <textarea style="height: 27em;" placeholder="print('hello world')" id="code" name="code"> -->
-                        <!--
+        </form>
+        <form action="{% url 'script:execute' %}" method="POST">
+            {% csrf_token %}
+            <div class="col-md-6">
+                <h4>Source</h4>
+                <!-- <textarea style="height: 27em"
+           placeholder="print('hello world')"
+           id="code"
+           name="code"> -->
+                <!--
 import sys
 
 def execute_script():
@@ -44,38 +46,33 @@ def execute_script():
     for p in sys.path:
         print(p)
         -->
-        <textarea id="editor">
+                <textarea id="editor">
 {{script_content}}
-        </textarea>
-
-        </div>
-
-        <div class="col-md-6">
-            <h4>Console</h4>
-            <div id="result">Result goes here (Formatted)</div>
-        </div>
-
-        <div class="col-md-offset-3 col-md-9">
-            <br>
-            <input id="btnExecute" class="btn blue" type="button" value="Run">
-        </div>
-    </form>
-</div>
+</textarea>
+            </div>
+            <div class="col-md-6">
+                <h4>Console</h4>
+                <div id="result">Result goes here (Formatted)</div>
+            </div>
+            <div class="col-md-offset-3 col-md-9">
+                <br>
+                <input id="btnExecute" class="btn blue" type="button" value="Run">
+            </div>
+        </form>
+    </div>
 {% endblock %}
-
 {% block pglvl_js %}
-<style>
+    <style>
     .input-group {
         width: 100%
     }
-</style>
+    </style>
 {% endblock %}
-
 {% block scripts %}
-<script src="{% static 'global/scripts/codemirror.js' %}" type="text/javascript"></script>
-<script src="{% static 'global/scripts/python.js' %}" type="text/javascript"></script>
-<script>
-
+    <script src="{% static 'global/scripts/codemirror.js' %}"
+            type="text/javascript"></script>
+    <script src="{% static 'global/scripts/python.js' %}" type="text/javascript"></script>
+    <script>
   var editor = CodeMirror.fromTextArea(document.getElementById('editor'),
   {
     mode: "python",
@@ -120,5 +117,5 @@ def execute_script():
     console.log("execute");
   }
 
-</script>
+    </script>
 {% endblock %}

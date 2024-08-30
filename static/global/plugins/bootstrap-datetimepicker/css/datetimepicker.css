@@ -17,7 +17,6 @@
   /*.dow {
 		border-top: 1px solid #ddd !important;
 	}*/
-
 }
 .datetimepicker-inline {
   width: 220px;
@@ -28,12 +27,13 @@
 .datetimepicker.datetimepicker-rtl table tr td span {
   float: right;
 }
-.datetimepicker-dropdown, .datetimepicker-dropdown-left {
+.datetimepicker-dropdown,
+.datetimepicker-dropdown-left {
   top: 0;
   left: 0;
 }
 [class*=" datetimepicker-dropdown"]:before {
-  content: '';
+  content: "";
   display: inline-block;
   border-left: 7px solid transparent;
   border-right: 7px solid transparent;
@@ -42,7 +42,7 @@
   position: absolute;
 }
 [class*=" datetimepicker-dropdown"]:after {
-  content: '';
+  content: "";
   display: inline-block;
   border-left: 6px solid transparent;
   border-right: 6px solid transparent;
@@ -50,7 +50,7 @@
   position: absolute;
 }
 [class*=" datetimepicker-dropdown-top"]:before {
-  content: '';
+  content: "";
   display: inline-block;
   border-left: 7px solid transparent;
   border-right: 7px solid transparent;
@@ -59,7 +59,7 @@
   border-bottom: 0;
 }
 [class*=" datetimepicker-dropdown-top"]:after {
-  content: '';
+  content: "";
   display: inline-block;
   border-left: 6px solid transparent;
   border-right: 6px solid transparent;
@@ -102,13 +102,13 @@
   display: none;
 }
 .datetimepicker.minutes div.datetimepicker-minutes {
-    display: block;
+  display: block;
 }
 .datetimepicker.hours div.datetimepicker-hours {
-    display: block;
+  display: block;
 }
 .datetimepicker.days div.datetimepicker-days {
-    display: block;
+  display: block;
 }
 .datetimepicker.months div.datetimepicker-months {
   display: block;
@@ -119,7 +119,7 @@
 .datetimepicker table {
   margin: 0;
 }
-.datetimepicker  td,
+.datetimepicker td,
 .datetimepicker th {
   text-align: center;
   width: 20px;
@@ -134,16 +134,16 @@
   background-color: transparent;
 }
 .datetimepicker table tr td.minute:hover {
-    background: #eeeeee;
-    cursor: pointer;
+  background: #eeeeee;
+  cursor: pointer;
 }
 .datetimepicker table tr td.hour:hover {
-    background: #eeeeee;
-    cursor: pointer;
+  background: #eeeeee;
+  cursor: pointer;
 }
 .datetimepicker table tr td.day:hover {
-    background: #eeeeee;
-    cursor: pointer;
+  background: #eeeeee;
+  cursor: pointer;
 }
 .datetimepicker table tr td.old,
 .datetimepicker table tr td.new {
@@ -162,7 +162,13 @@
   background-color: #fde19a;
   background-image: -moz-linear-gradient(top, #fdd49a, #fdf59a);
   background-image: -ms-linear-gradient(top, #fdd49a, #fdf59a);
-  background-image: -webkit-gradient(linear, 0 0, 0 100%, from(#fdd49a), to(#fdf59a));
+  background-image: -webkit-gradient(
+    linear,
+    0 0,
+    0 100%,
+    from(#fdd49a),
+    to(#fdf59a)
+  );
   background-image: -webkit-linear-gradient(top, #fdd49a, #fdf59a);
   background-image: -o-linear-gradient(top, #fdd49a, #fdf59a);
   background-image: linear-gradient(top, #fdd49a, #fdf59a);
@@ -211,7 +217,13 @@
   background-color: #006dcc;
   background-image: -moz-linear-gradient(top, #0088cc, #0044cc);
   background-image: -ms-linear-gradient(top, #0088cc, #0044cc);
-  background-image: -webkit-gradient(linear, 0 0, 0 100%, from(#0088cc), to(#0044cc));
+  background-image: -webkit-gradient(
+    linear,
+    0 0,
+    0 100%,
+    from(#0088cc),
+    to(#0044cc)
+  );
   background-image: -webkit-linear-gradient(top, #0088cc, #0044cc);
   background-image: -o-linear-gradient(top, #0088cc, #0044cc);
   background-image: linear-gradient(top, #0088cc, #0044cc);
@@ -300,7 +312,13 @@
   background-color: #006dcc;
   background-image: -moz-linear-gradient(top, #0088cc, #0044cc);
   background-image: -ms-linear-gradient(top, #0088cc, #0044cc);
-  background-image: -webkit-gradient(linear, 0 0, 0 100%, from(#0088cc), to(#0044cc));
+  background-image: -webkit-gradient(
+    linear,
+    0 0,
+    0 100%,
+    from(#0088cc),
+    to(#0044cc)
+  );
   background-image: -webkit-linear-gradient(top, #0088cc, #0044cc);
   background-image: -o-linear-gradient(top, #0088cc, #0044cc);
   background-image: linear-gradient(top, #0088cc, #0044cc);

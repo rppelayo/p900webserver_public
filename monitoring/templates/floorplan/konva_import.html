@@ -1,91 +1,209 @@
 ﻿<!DOCTYPE html>
 {% extends "floorplan/konva_index.html" %}
 {% load static %}
-
 {% block css %}
-<link href="{% static 'global/plugins/bootstrap-colorpicker/css/colorpicker.css' %}" rel="stylesheet"/>
+    <link href="{% static 'global/plugins/bootstrap-colorpicker/css/colorpicker.css' %}"
+          rel="stylesheet" />
 {% endblock %}
-
 {% load floorplan_tags %}
-
 {% block content %}
-<div class="row">
-    <div class="col-md-12">
-        <div class="portlet box blue-hoki">
-            <div class="portlet-title">
-                <div class="caption">{{ title }}</div>
-                <div class="actions">
-                    {% if perms.monitoring.add_floorplans %}
-                    <button class="btn btn-default tooltips new-floorplan" data-placement="bottom" data-original-title="Add Floor Plan" id="new_user" data-url="{% url 'monitoring:new_konva' %}"><i class="fa fa-plus"></i>&nbsp;New</button>
-                    {% endif %}
-                    <button class="btn btn-default tooltips" data-placement="bottom" data-original-title="Exit Edit Mode" onclick="location.href='{% url 'monitoring:konva_view' %}'"><i class="fa fa-times"></i>&nbsp;Exit</button> 
+    <div class="row">
+        <div class="col-md-12">
+            <div class="portlet box blue-hoki">
+                <div class="portlet-title">
+                    <div class="caption">{{ title }}</div>
+                    <div class="actions">
+                        {% if perms.monitoring.add_floorplans %}
+                            <button class="btn btn-default tooltips new-floorplan"
+                                    data-placement="bottom"
+                                    data-original-title="Add Floor Plan"
+                                    id="new_user"
+                                    data-url="{% url 'monitoring:new_konva' %}">
+                                <i class="fa fa-plus"></i>&nbsp;New
+                            </button>
+                        {% endif %}
+                        <button class="btn btn-default tooltips"
+                                data-placement="bottom"
+                                data-original-title="Exit Edit Mode"
+                                onclick="location.href='{% url 'monitoring:konva_view' %}'">
+                            <i class="fa fa-times"></i>&nbsp;Exit
+                        </button>
+                    </div>
                 </div>
-            </div>
-            <div class="portlet-body">
-            	<input id="floorplan_name" type="hidden" value="{{ floorplan.name }}">
-                <input id="floorplan_id" type="hidden" value="{{ floorplan.id }}">
-                <input id="total_floorplan" type="hidden" value="{{ floorplan_id|length }}">
-                <input id="floorplan_img_path" type="hidden" value="{{ floorplan.img_path.url }}">
-                <input id="floorplan_coordinates" type="hidden" value="{{ floorplan.coordinates|double_quote }}">
-                <input id="floorplan_design_url" type="hidden" value="{% url 'monitoring:konva_import' %}" />
-                <input id="device_prop_url" type="hidden" value="{% url 'monitoring:konva_dev_prop' %}">
-                <input id="floorplan_main" type="hidden" value="{{ floorplan.id }}">
-                <input id="floorplan_label" type="hidden" value="{{ floorplan.label_coordinates|double_quote }}">
-                <div class="row">
-                    {% if floorplan.id %}
-                    <div class="col-md-2" data-url=""><h4>{{ floorplan.name }}</h4></a></div>
+                <div class="portlet-body">
+                    <input id="floorplan_name" type="hidden" value="{{ floorplan.name }}">
+                    <input id="floorplan_id" type="hidden" value="{{ floorplan.id }}">
+                    <input id="total_floorplan" type="hidden" value="{{ floorplan_id|length }}">
+                    <input id="floorplan_img_path"
+                           type="hidden"
+                           value="{{ floorplan.img_path.url }}">
+                    <input id="floorplan_coordinates"
+                           type="hidden"
+                           value="{{ floorplan.coordinates|double_quote }}">
+                    <input id="floorplan_design_url"
+                           type="hidden"
+                           value="{% url 'monitoring:konva_import' %}" />
+                    <input id="device_prop_url"
+                           type="hidden"
+                           value="{% url 'monitoring:konva_dev_prop' %}">
+                    <input id="floorplan_main" type="hidden" value="{{ floorplan.id }}">
+                    <input id="floorplan_label"
+                           type="hidden"
+                           value="{{ floorplan.label_coordinates|double_quote }}">
+                    <div class="row">
+                        {% if floorplan.id %}
+                            <div class="col-md-2" data-url="">
+                                <h4>{{ floorplan.name }}</h4>
+                            </a>
+                        </div>
                     {% endif %}
                     <div class="col-md-10">
                         <div class="pull-right">
                             {% if floorplan.id %}
-                            <!--button class="btn blue-madison tooltips floorplan-device" data-placement="bottom" data-original-title="Add device" data-url="{% url 'monitoring:new_konva_dev' %}"><i class="fa fa-sitemap"></i></button>
+                                <!--button class="btn blue-madison tooltips floorplan-device" data-placement="bottom" data-original-title="Add device" data-url="{% url 'monitoring:new_konva_dev' %}"><i class="fa fa-sitemap"></i></button>
                             <button class="btn blue-madison tooltips edit-floorplan" data-placement="bottom" data-original-title="Replace floor plan" data-url="{% url 'monitoring:konva_edit_floorplan' floorplan.id %}"><i class="fa fa-exchange"></i></button>
                             <button id="SaveButton" class="btn blue-madison tooltips" data-placement="bottom" data-original-title="Save changes" data-url="{% url 'monitoring:update_konva' floorplan.id %}" disabled><i class="fa fa-save"></i></button>
-                            <button id="delFloorplan" class="btn red tooltips" data-placement="bottom" data-original-title="Delete Floor Plan" data-url="{% url 'monitoring:konva_del_floorplan' floorplan.id %}"><i class="fa fa-trash-o"></i></button-->
-							
-							<button class="btn blue-madison tooltips add-command" data-placement="bottom" data-original-title="Add command button" style="width: 32px; height: 32px; text-align: center;padding: 10px 0;"><i class="fa fa-toggle-right" style="font-size: 20px; vertical-align: .125em"></i></button>
-							<button class="btn red tooltips stop-overlay" data-placement="bottom" data-original-title="Stop create sector" style="display: none; width: 32px; height: 32px; text-align: center;padding: 10px 0;"><i class="fa fa-object-ungroup" style="font-size: 20px; vertical-align: .125em"></i></button>
-							<button class="btn blue-madison tooltips add-overlay" data-placement="bottom" data-original-title="Create sector" style="width: 32px; height: 32px; text-align: center;padding: 10px 0;"><i class="fa fa-object-ungroup" style="font-size: 20px; vertical-align: .125em"></i></button>
-							<button class="btn blue-madison tooltips add-text" data-placement="bottom" data-original-title="Add text" style="width: 32px; height: 32px; text-align: center;padding: 10px 0;"><i class="fa fa-font" style="font-size: 20px; vertical-align: .125em"></i></button>
-							{% if perms.monitoring.add_floorplans %}
-							<a href="#" class="floorplan-device" data-url="{% url 'monitoring:new_konva_dev' %}"><img src="/media/icons/PNG-Add device.png" alt="logo" class="logo-default tooltips" width="32" height="32" data-placement="bottom" data-original-title="Add device"/></a>
-							{% endif %}
-							{% if perms.monitoring.change_floorplans %}
-							<a href="#" class="edit-floorplan" data-url="{% url 'monitoring:konva_edit_floorplan' floorplan.id %}"><img src="/media/icons/PNG-Replace floorplan.png" alt="logo" class="logo-default tooltips" width="32" height="32" data-placement="bottom" data-original-title="Replace floor plan"/></a>
-							{% endif %}
-							<a href="#" id="SaveButton" data-url="{% url 'monitoring:update_konva' floorplan.id %}"><img src="/media/icons/PNG-save floorplan.png" alt="logo" class="logo-default tooltips" width="32" height="32" data-placement="bottom" data-original-title="Save changes"/></a>
-							{% if perms.monitoring.delete_floorplans %}
-							<a href="#" id="delFloorplan" data-url="{% url 'monitoring:konva_del_floorplan' floorplan.id %}"><img src="/media/icons/PNG-delete floorplan.png" alt="logo" class="logo-default tooltips" width="32" height="32" data-placement="bottom" data-original-title="Delete floor plan"/></a>
-							{% endif %}
-							{% endif %}
+<button id="delFloorplan" class="btn red tooltips" data-placement="bottom" data-original-title="Delete Floor Plan" data-url="{% url 'monitoring:konva_del_floorplan' floorplan.id %}"><i class="fa fa-trash-o"></i></button -->
+                                <button class="btn blue-madison tooltips add-command"
+                                        data-placement="bottom"
+                                        data-original-title="Add command button"
+                                        style="width: 32px;
+                                               height: 32px;
+                                               text-align: center;
+                                               padding: 10px 0">
+                                    <i class="fa fa-toggle-right"
+                                       style="font-size: 20px;
+                                              vertical-align: .125em"></i>
+                                </button>
+                                <button class="btn red tooltips stop-overlay"
+                                        data-placement="bottom"
+                                        data-original-title="Stop create sector"
+                                        style="display: none;
+                                               width: 32px;
+                                               height: 32px;
+                                               text-align: center;
+                                               padding: 10px 0">
+                                    <i class="fa fa-object-ungroup"
+                                       style="font-size: 20px;
+                                              vertical-align: .125em"></i>
+                                </button>
+                                <button class="btn blue-madison tooltips add-overlay"
+                                        data-placement="bottom"
+                                        data-original-title="Create sector"
+                                        style="width: 32px;
+                                               height: 32px;
+                                               text-align: center;
+                                               padding: 10px 0">
+                                    <i class="fa fa-object-ungroup"
+                                       style="font-size: 20px;
+                                              vertical-align: .125em"></i>
+                                </button>
+                                <button class="btn blue-madison tooltips add-text"
+                                        data-placement="bottom"
+                                        data-original-title="Add text"
+                                        style="width: 32px;
+                                               height: 32px;
+                                               text-align: center;
+                                               padding: 10px 0">
+                                    <i class="fa fa-font" style="font-size: 20px; vertical-align: .125em"></i>
+                                </button>
+                                {% if perms.monitoring.add_floorplans %}
+                                    <a href="#"
+                                       class="floorplan-device"
+                                       data-url="{% url 'monitoring:new_konva_dev' %}">
+                                        <img src="/media/icons/PNG-Add device.png"
+                                             alt="logo"
+                                             class="logo-default tooltips"
+                                             width="32"
+                                             height="32"
+                                             data-placement="bottom"
+                                             data-original-title="Add device" />
+                                    </a>
+                                {% endif %}
+                                {% if perms.monitoring.change_floorplans %}
+                                    <a href="#"
+                                       class="edit-floorplan"
+                                       data-url="{% url 'monitoring:konva_edit_floorplan' floorplan.id %}">
+                                        <img src="/media/icons/PNG-Replace floorplan.png"
+                                             alt="logo"
+                                             class="logo-default tooltips"
+                                             width="32"
+                                             height="32"
+                                             data-placement="bottom"
+                                             data-original-title="Replace floor plan" />
+                                    </a>
+                                {% endif %}
+                                <a href="#"
+                                   id="SaveButton"
+                                   data-url="{% url 'monitoring:update_konva' floorplan.id %}">
+                                    <img src="/media/icons/PNG-save floorplan.png"
+                                         alt="logo"
+                                         class="logo-default tooltips"
+                                         width="32"
+                                         height="32"
+                                         data-placement="bottom"
+                                         data-original-title="Save changes" />
+                                </a>
+                                {% if perms.monitoring.delete_floorplans %}
+                                    <a href="#"
+                                       id="delFloorplan"
+                                       data-url="{% url 'monitoring:konva_del_floorplan' floorplan.id %}">
+                                        <img src="/media/icons/PNG-delete floorplan.png"
+                                             alt="logo"
+                                             class="logo-default tooltips"
+                                             width="32"
+                                             height="32"
+                                             data-placement="bottom"
+                                             data-original-title="Delete floor plan" />
+                                    </a>
+                                {% endif %}
+                            {% endif %}
                         </div>
                     </div>
                 </div>
                 <br />
-                <div id="floorplan_img_div" style="border: solid 1px transparent; height: 100%; min-height: 625px"></div>
-                <div><ul class="pagination">
-                    {% for id in floorplan_id %}
-                    <li id="floorplan_{{id}}"><a href="{% url 'monitoring:konva_import' id %}"></a></li>
-                    {% endfor %}
-                </ul></div>
-                <div class="modal fade" id="new-floorplan-form" tabindex="-1" aria-hidden="true">{% include 'floorplan/floorplan_form.html' %}</div>
-                <div class="modal fade" id="floorplan-device-form" tabindex="-1" aria-hidden="true">{% include 'floorplan/floorplan_dev_form.html' %}</div>
-                <div class="modal fade" id="edit-sector-form" tabindex="-1" aria-hidden="true">{% include 'floorplan/konva_sector_form.html' %}</div>
-                <div class="modal fade" id="add-command-form" tabindex="-1" aria-hidden="true">{% include 'floorplan/konva_command_form.html' %}</div>
+                <div id="floorplan_img_div"
+                     style="border: solid 1px transparent;
+                            height: 100%;
+                            min-height: 625px"></div>
+                <div>
+                    <ul class="pagination">
+                        {% for id in floorplan_id %}
+                            <li id="floorplan_{{ id }}">
+                                <a href="{% url 'monitoring:konva_import' id %}"></a>
+                            </li>
+                        {% endfor %}
+                    </ul>
+                </div>
+                <div class="modal fade"
+                     id="new-floorplan-form"
+                     tabindex="-1"
+                     aria-hidden="true">{% include 'floorplan/floorplan_form.html' %}</div>
+                <div class="modal fade"
+                     id="floorplan-device-form"
+                     tabindex="-1"
+                     aria-hidden="true">{% include 'floorplan/floorplan_dev_form.html' %}</div>
+                <div class="modal fade"
+                     id="edit-sector-form"
+                     tabindex="-1"
+                     aria-hidden="true">{% include 'floorplan/konva_sector_form.html' %}</div>
+                <div class="modal fade"
+                     id="add-command-form"
+                     tabindex="-1"
+                     aria-hidden="true">{% include 'floorplan/konva_command_form.html' %}</div>
             </div>
         </div>
     </div>
 </div>
 {% endblock %}
-
 {% block scripts %}
-<script src="{% static 'global/plugins/bootstrap-colorpicker/js/bootstrap-colorpicker.js' %}" type="text/javascript"></script>
-<script type="text/javascript" src="{% static 'global/plugins/konva.js' %}"></script>
-<script src="{% static 'scripts/konva_edit.js' %}" type="text/javascript"></script>
+    <script src="{% static 'global/plugins/bootstrap-colorpicker/js/bootstrap-colorpicker.js' %}"
+            type="text/javascript"></script>
+    <script type="text/javascript" src="{% static 'global/plugins/konva.js' %}"></script>
+    <script src="{% static 'scripts/konva_edit.js' %}" type="text/javascript"></script>
 {% endblock %}
-
 {% block pglvl_js %}
-<style>
+    <style>
     ul.pagination li a.active {
         background-color: #428bca;
         color: white;
@@ -118,8 +236,8 @@
         height: auto;
         cursor: pointer;
     }
-</style>
-<script type="text/javascript">
+    </style>
+    <script type="text/javascript">
     $(document).ready(function() {  
         FloorplanEdit.init();
     });
@@ -129,5 +247,5 @@
         $('#id_icon_name').val(jQuery(this).prop('id'));
         $('#currIcon').removeClass(oldicon).addClass('fa ' + $('#id_icon_name').val());
     });
-</script>
+    </script>
 {% endblock %}

@@ -2,107 +2,138 @@
 {% extends "base.html" %}
 {% load static %}
 {% load floorplan_tags %}
-
 {% block css %}
-<link rel="stylesheet" href="{% static 'global/plugins/data-tables/DT_bootstrap.css' %}"/>
+    <link rel="stylesheet"
+          href="{% static 'global/plugins/data-tables/DT_bootstrap.css' %}" />
 {% endblock %}
-
-{% block views %} active open {% endblock %}
-
-{% block title %}
-<h3 class="page-title">Floor Plan</h3>
-{% endblock %}
-
+{% block views %}active open{% endblock %}
+{% block title %}<h3 class="page-title">Floor Plan</h3>{% endblock %}
 {% block path %}
-<li>
-    <i class="fa fa-eye"></i>
-    <a href="#">Views</a>
-    <i class="fa fa-angle-right"></i>
-    <a href="#">Floor Plan</a>
-</li>
+    <li>
+        <i class="fa fa-eye"></i>
+        <a href="#">Views</a>
+        <i class="fa fa-angle-right"></i>
+        <a href="#">Floor Plan</a>
+    </li>
 {% endblock %}
-
 {% block content %}
-<div class="row">
-    <div class="col-md-12">
-        <input id="floorplan_id" type="hidden" value="{{ floorplan.id }}">
-        <input id="floorplan_img_path" type="hidden" value="{{ floorplan.img_path.url }}">
-        <input id="floorplan_coordinates" type="hidden" value="{{ floorplan.coordinates|double_quote }}">
-        <input id="device_prop_url" type="hidden" value="{% url 'monitoring:konva_dev_info' %}">
-        <input id="floorplan_main" type="hidden" value="{{ floorplan.id }}">
-        <input id="device_url" type="hidden" value="{% url 'monitoring:konva_dev_prop' %}">
-        <input id="acknowledge_alert_url" type="hidden" value="{% url 'monitoring:acknowledge_alert' %}"/>
-        <input id="reset_alert_url" type="hidden" value="{% url 'monitoring:reset_alert' %}"/>
-        <input id="floorplan_label" type="hidden" value="{{ floorplan.label_coordinates|double_quote }}">
-        {% csrf_token %}
-        <div class="portlet box blue-hoki">
-            <div class="portlet-title">
-                <div class="caption">{{ floorplan.name }}</div>
-                <div class="actions">
-                	{% if perms.monitoring.change_floorplans or perms.monitoring.add_floorplans or perms.monitoring.delete_floorplans %}
-                    <button class="btn btn-default tooltips edit-floorplan" data-placement="bottom" data-original-title="Floor Plan edit mode" onclick="location.href='{% url 'monitoring:konva_import' %}'"><i class="fa fa-edit"></i>&nbsp;Edit</button>
-                    {% endif %} 
+    <div class="row">
+        <div class="col-md-12">
+            <input id="floorplan_id" type="hidden" value="{{ floorplan.id }}">
+            <input id="floorplan_img_path"
+                   type="hidden"
+                   value="{{ floorplan.img_path.url }}">
+            <input id="floorplan_coordinates"
+                   type="hidden"
+                   value="{{ floorplan.coordinates|double_quote }}">
+            <input id="device_prop_url"
+                   type="hidden"
+                   value="{% url 'monitoring:konva_dev_info' %}">
+            <input id="floorplan_main" type="hidden" value="{{ floorplan.id }}">
+            <input id="device_url"
+                   type="hidden"
+                   value="{% url 'monitoring:konva_dev_prop' %}">
+            <input id="acknowledge_alert_url"
+                   type="hidden"
+                   value="{% url 'monitoring:acknowledge_alert' %}" />
+            <input id="reset_alert_url"
+                   type="hidden"
+                   value="{% url 'monitoring:reset_alert' %}" />
+            <input id="floorplan_label"
+                   type="hidden"
+                   value="{{ floorplan.label_coordinates|double_quote }}">
+            {% csrf_token %}
+            <div class="portlet box blue-hoki">
+                <div class="portlet-title">
+                    <div class="caption">{{ floorplan.name }}</div>
+                    <div class="actions">
+                        {% if perms.monitoring.change_floorplans or perms.monitoring.add_floorplans or perms.monitoring.delete_floorplans %}
+                            <button class="btn btn-default tooltips edit-floorplan"
+                                    data-placement="bottom"
+                                    data-original-title="Floor Plan edit mode"
+                                    onclick="location.href='{% url 'monitoring:konva_import' %}'">
+                                <i class="fa fa-edit"></i>&nbsp;Edit
+                            </button>
+                        {% endif %}
+                    </div>
                 </div>
-            </div>
-            <div class="portlet-body">
-                <div class="full-height-content-body">
-                    <div class="row">
-                        <div class="col-md-12">
-                            <div class="pull-left controls">
-                        		<div style="float: left; padding: 0px" class="">
-						            <ul class="nav navbar-nav">
-			                            <li>
-			                                <input type="text" class="form-control input-medium" placeholder="Search" id="txtSearch">
-			                            </li>
-			                            <li>
-			                                <button class="btn blue-madison" type="button" id="btnSearch"><i class="fa fa-search"></i></button>
-			                            </li>
-			                        </ul>
-						        </div>
-						        <div style="float: left; padding: 10px" class="zoomdiv">
-						        </div>
-						        <div class="table-container" style="width: 240px;">
-						        	<table id="deviceTable" style="border: 1px solid #e5e5e5; width: 240px; margin: 0px;" class="table table-striped table-bordered table-hover display" hidden>
-						        	</table>	
-						        </div>
-                        	</div>
-                            <div class="pull-right">
+                <div class="portlet-body">
+                    <div class="full-height-content-body">
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="pull-left controls">
+                                    <div style="float: left; padding: 0px" class="">
+                                        <ul class="nav navbar-nav">
+                                            <li>
+                                                <input type="text"
+                                                       class="form-control input-medium"
+                                                       placeholder="Search"
+                                                       id="txtSearch">
+                                            </li>
+                                            <li>
+                                                <button class="btn blue-madison" type="button" id="btnSearch">
+                                                    <i class="fa fa-search"></i>
+                                                </button>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                    <div style="float: left; padding: 10px" class="zoomdiv"></div>
+                                    <div class="table-container" style="width: 240px;">
+                                        <table id="deviceTable"
+                                               style="border: 1px solid #e5e5e5;
+                                                      width: 240px;
+                                                      margin: 0px"
+                                               class="table table-striped table-bordered table-hover display"
+                                               hidden>
+                                        </table>
+                                    </div>
+                                </div>
+                                <div class="pull-right"></div>
                             </div>
                         </div>
+                        <br />
+                        <div id="floorplan-img"
+                             style="border: solid 1px transparent;
+                                    height: 100%;
+                                    min-height: 625px"></div>
+                        <ul class="pagination">
+                            {% for id in floorplan_id %}
+                                <li id="floorplan_{{ id }}">
+                                    <a href="{% url 'monitoring:konva_view' id %}"></a>
+                                </li>
+                            {% endfor %}
+                        </ul>
+                        <div class="modal fade"
+                             id="device_prop_modal"
+                             tabindex="-1"
+                             aria-hidden="true">{% include 'floorplan/konva_dev_prop.html' %}</div>
+                        <div id="diagramEventsMsg"></div>
                     </div>
-                    <br />
-                    <div id="floorplan-img" style="border: solid 1px transparent; height: 100%; min-height: 625px; "></div>
-                    <ul class="pagination">
-                        {% for id in floorplan_id %}
-                        <li id="floorplan_{{id}}"><a href="{% url 'monitoring:konva_view' id %}"></a></li>
-                        {% endfor %}
-                    </ul>
-                    <div class="modal fade" id="device_prop_modal" tabindex="-1" aria-hidden="true">{% include 'floorplan/konva_dev_prop.html' %}</div>
-                    <div id="diagramEventsMsg"></div>
                 </div>
             </div>
         </div>
     </div>
-</div>
 {% endblock %}
-
 {% block scripts %}
-<script type="text/javascript" src="{% static 'global/plugins/konva.js' %}"></script>
-<script type="text/javascript" src="{% static 'global/plugins/data-tables/jquery.dataTables.min.js' %}"></script>
-<script type="text/javascript" src="{% static 'global/plugins/data-tables/tabletools/js/dataTables.tableTools.min.js' %}"></script>
-<script type="text/javascript" src="{% static 'global/plugins/data-tables/DT_bootstrap.js' %}"></script>
-<script src="{% static 'scripts/konva_floorplan.js' %}" type="text/javascript"></script>
+    <script type="text/javascript" src="{% static 'global/plugins/konva.js' %}"></script>
+    <script type="text/javascript"
+            src="{% static 'global/plugins/data-tables/jquery.dataTables.min.js' %}"></script>
+    <script type="text/javascript"
+            src="{% static 'global/plugins/data-tables/tabletools/js/dataTables.tableTools.min.js' %}"></script>
+    <script type="text/javascript"
+            src="{% static 'global/plugins/data-tables/DT_bootstrap.js' %}"></script>
+    <script src="{% static 'scripts/konva_floorplan.js' %}"
+            type="text/javascript"></script>
 {% endblock %}
-
 {% block pglvl_js %}
-<style>
+    <style>
     ul.pagination li a.active {
         background-color: #428bca;
         color: white;
         border-radius: 5px;
     }
-</style>
-<script type="text/javascript">
+    </style>
+    <script type="text/javascript">
     $(document).ready(function() {
         Floorplan.init();
 
@@ -185,5 +216,5 @@
         });
     });
     
-</script>
+    </script>
 {% endblock %}

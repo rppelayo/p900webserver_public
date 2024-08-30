@@ -1,20 +1,25 @@
 from django.conf.urls import url, include
 from useracc import views
-#from .models import Users
+
+# from .models import Users
 
 urlpatterns = [
-    url(r'^$', views.user_index, name = 'user_index'),
-    url(r'^permissions/$', views.permission_index, name = 'permission_index'),
-    url(r'^new_user/$', views.new_user, name = 'new_user'),
-    #url(r'^edit_user/(?P<pk>\d+)$', views.edit_user, name = 'edit_user'),
-    url(r'^edit_user/(?P<pk>[^/]+)$', views.edit_user, name = 'edit_user'),
-    url(r'^edit_password/(?P<pk>[^/]+)$', views.edit_pw, name = 'edit_pw'),
-    url(r'^delete_user/(?P<pk>[^/]+)$', views.delete_user, name = 'delete_user'),
-    url(r'^login$', views.login, name = 'login'),
-    url(r'^logout/$', views.logout, name = 'logout'),
-    url(r'^new_role/$', views.new_role, name = 'new_role'),
-    url(r'^edit_role/(?P<pk>\d+)$', views.edit_role, name = 'edit_role'),
-    url(r'^edit_role/permissions/(?P<pk>\d+)$', views.role_permissions, name = 'role_permissions'),
-    url(r'^delete_role/(?P<pk>\d+)$', views.delete_role, name = 'delete_role'),
-    url(r'^api-auth/', include('rest_framework.urls', namespace = 'rest_framework')),
+    url(r"^$", views.user_index, name="user_index"),
+    url(r"^permissions/$", views.permission_index, name="permission_index"),
+    url(r"^new_user/$", views.new_user, name="new_user"),
+    # url(r'^edit_user/(?P<pk>\d+)$', views.edit_user, name = 'edit_user'),
+    url(r"^edit_user/(?P<pk>[^/]+)$", views.edit_user, name="edit_user"),
+    url(r"^edit_password/(?P<pk>[^/]+)$", views.edit_pw, name="edit_pw"),
+    url(r"^delete_user/(?P<pk>[^/]+)$", views.delete_user, name="delete_user"),
+    url(r"^login$", views.login, name="login"),
+    url(r"^logout/$", views.logout, name="logout"),
+    url(r"^new_role/$", views.new_role, name="new_role"),
+    url(r"^edit_role/(?P<pk>\d+)$", views.edit_role, name="edit_role"),
+    url(
+        r"^edit_role/permissions/(?P<pk>\d+)$",
+        views.role_permissions,
+        name="role_permissions",
+    ),
+    url(r"^delete_role/(?P<pk>\d+)$", views.delete_role, name="delete_role"),
+    url(r"^api-auth/", include("rest_framework.urls", namespace="rest_framework")),
 ]

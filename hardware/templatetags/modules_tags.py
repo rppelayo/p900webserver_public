@@ -4,8 +4,8 @@ from django import template
 register = template.Library()
 
 
-#@register.simple_tag
-#def int_to_hex(value):
+# @register.simple_tag
+# def int_to_hex(value):
 #    a = []
 #    for i in range(len(value)):
 #        hex = format(value[i], 'x')
@@ -20,23 +20,23 @@ register = template.Library()
 #    else:
 #        return b
 
+
 @register.simple_tag
 def int_to_hex(value):
     if value:
-        a = ''
+        a = ""
         for i in value:
-            hex = format(i, 'x') 
-            b = '0'+hex if len(hex) < 2 else hex
+            hex = format(i, "x")
+            b = "0" + hex if len(hex) < 2 else hex
             a += b
         return a.upper()
     else:
-        return ''
+        return ""
 
 
 @register.simple_tag
 def online_status(value):
     if value == 1:
-        return 'green'
+        return "green"
     else:
-        return 'red'
-
+        return "red"

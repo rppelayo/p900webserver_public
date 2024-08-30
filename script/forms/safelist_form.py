@@ -1,11 +1,13 @@
 from django import forms
 from script.models import Safelist
 
+
 class SafelistForm(forms.ModelForm):
-    ip_addr = forms.CharField(widget = forms.widgets.TextInput, label = "IP Address")
+    ip_addr = forms.CharField(widget=forms.widgets.TextInput, label="IP Address")
+
     class Meta:
         model = Safelist
-        fields = '__all__'
+        fields = "__all__"
 
     # def clean_name(self):  # Validates the IP Name Field
     #     ip_name = self.cleaned_data.get('name')
@@ -25,13 +27,10 @@ class SafelistForm(forms.ModelForm):
     #
     #     return ip_address
 
+    def save(self, commit=True):
+        safelist = super(SafelistForm, self).save(commit=False)
+        safelist.ip_addr = self.cleaned_data["ip_addr"]
 
-    def save(self, commit = True):
-        safelist = super(SafelistForm, self).save(commit = False)
-        safelist.ip_addr = self.cleaned_data['ip_addr']
-        
         if commit:
             safelist.save()
         return safelist
-    
-    

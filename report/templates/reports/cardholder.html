@@ -1,91 +1,115 @@
 ﻿<!DOCTYPE html>
 {% extends "base.html" %}
-
 {% load staticfiles %}
 {% load widget_tweaks %}
-
 {% block css %}
-<link rel="stylesheet" type="text/css" href="{% static 'global/plugins/select2/select2.css' %}"/>
-<link rel="stylesheet" type="text/css" href="{% static 'global/plugins/bootstrap-switch/css/bootstrap-switch.min.css' %}"/>
-<link rel="stylesheet" type="text/css" href="{% static 'global/plugins/bootstrap-datepicker/css/datepicker3.css' %}"/>
+    <link rel="stylesheet"
+          type="text/css"
+          href="{% static 'global/plugins/select2/select2.css' %}" />
+    <link rel="stylesheet"
+          type="text/css"
+          href="{% static 'global/plugins/bootstrap-switch/css/bootstrap-switch.min.css' %}" />
+    <link rel="stylesheet"
+          type="text/css"
+          href="{% static 'global/plugins/bootstrap-datepicker/css/datepicker3.css' %}" />
 {% endblock %}
-
-{% block reports %} active open {% endblock %}
-
-{% block title %}
-<h3 class="page-title">{{ title }}</h3>
-{% endblock %}
-
+{% block reports %}active open{% endblock %}
+{% block title %}<h3 class="page-title">{{ title }}</h3>{% endblock %}
 {% block path %}
-<li>
-    <i class="fa fa-file-text"></i>
-    <a href="#">Reports</a>
-    <i class="fa fa-angle-right"></i>
-    <a href="#">{{ title }}</a>
-</li>
+    <li>
+        <i class="fa fa-file-text"></i>
+        <a href="#">Reports</a>
+        <i class="fa fa-angle-right"></i>
+        <a href="#">{{ title }}</a>
+    </li>
 {% endblock %}
-
 {% block content %}
-<div class="row">
-    <div class="col-md-12">
-        <div class="portlet box blue-hoki">
-            <div class="portlet-title">
-	            <div class="caption">{{ title }}</div>
-            </div>
-			<div class="portlet-body">
-                <br />
-                {% if form.non_field_errors %}
-                <div id="prefix_783368654206" class="Metronic-alerts alert alert-danger fade in">
-                    <button type="button" class="close" data-dismiss="alert" aria-hidden="true"></button>{{ form.non_field_errors }}
+    <div class="row">
+        <div class="col-md-12">
+            <div class="portlet box blue-hoki">
+                <div class="portlet-title">
+                    <div class="caption">{{ title }}</div>
                 </div>
-                {% endif %}
-                <form action="" class="form-horizontal" method="post">{% csrf_token %}
-                    <div class="form-body">
-                        {% for hidden in form.hidden_fields %}{{ hidden }}{% endfor %}
-                        <div class="row">
-                            <div class="form-group">
-                                <div class="radio-list"><label class="col-md-4" style="width:26%;padding-top:4px;"><input type="radio" name="optionsRadios" value="department">{{ form.ch_department.label }}</label></div>
-								<div class="col-md-4">{{ form.ch_department|add_class:"form-control"}}</div>
-							</div>
-                            <div class="form-group">
-                                <div class="radio-list"><label class="col-md-4" style="width:26%;padding-top:4px;"><input type="radio" name="optionsRadios" value="csn">{{ form.csn_value.label }}</label></div>
-								<div class="col-md-4">{{ form.csn_value|add_class:"form-control"}}<p class="help-block">{{ form.csn_value.help_text }}</p></div>
-							</div>
-                            {#{{ form.errors }}#}
-                            <br />
-                            <br />
-                            <br />
-                            <div class="form-actions">
-                                <div class="col-md-offset-9">
-                                    <button type="submit" name="CSV" data-loading-text="Loading..." class="btn green-seagreen" onclick="">CSV Report</button>&nbsp;&nbsp;&nbsp;
-                                    <button type="submit" name="PDF" data-loading-text="Loading..." class="btn green-seagreen" onclick="">PDF Report</button>
+                <div class="portlet-body">
+                    <br />
+                    {% if form.non_field_errors %}
+                        <div id="prefix_783368654206"
+                             class="Metronic-alerts alert alert-danger fade in">
+                            <button type="button" class="close" data-dismiss="alert" aria-hidden="true"></button>
+                            {{ form.non_field_errors }}
+                        </div>
+                    {% endif %}
+                    <form action="" class="form-horizontal" method="post">
+                        {% csrf_token %}
+                        <div class="form-body">
+                            {% for hidden in form.hidden_fields %}{{ hidden }}{% endfor %}
+                            <div class="row">
+                                <div class="form-group">
+                                    <div class="radio-list">
+                                        <label class="col-md-4" style="width:26%;padding-top:4px;">
+                                            <input type="radio" name="optionsRadios" value="department">
+                                            {{ form.ch_department.label }}
+                                        </label>
+                                    </div>
+                                    <div class="col-md-4">{{ form.ch_department|add_class:"form-control" }}</div>
+                                </div>
+                                <div class="form-group">
+                                    <div class="radio-list">
+                                        <label class="col-md-4" style="width:26%;padding-top:4px;">
+                                            <input type="radio" name="optionsRadios" value="csn">
+                                            {{ form.csn_value.label }}
+                                        </label>
+                                    </div>
+                                    <div class="col-md-4">
+                                        {{ form.csn_value|add_class:"form-control" }}
+                                        <p class="help-block">{{ form.csn_value.help_text }}</p>
+                                    </div>
+                                </div>
+                                {#{{ form.errors }}#}
+                                <br />
+                                <br />
+                                <br />
+                                <div class="form-actions">
+                                    <div class="col-md-offset-9">
+                                        <button type="submit"
+                                                name="CSV"
+                                                data-loading-text="Loading..."
+                                                class="btn green-seagreen"
+                                                onclick="">CSV Report</button>
+                                        &nbsp;&nbsp;&nbsp;
+                                        <button type="submit"
+                                                name="PDF"
+                                                data-loading-text="Loading..."
+                                                class="btn green-seagreen"
+                                                onclick="">PDF Report</button>
+                                    </div>
                                 </div>
                             </div>
                         </div>
-                    </div>
-                </form>
-			</div>
-		</div>
+                    </form>
+                </div>
+            </div>
+        </div>
     </div>
-</div>
 {% endblock %}
-
 {% block scripts %}
-<script type="text/javascript" src="{% static 'global/plugins/select2/select2.min.js' %}"></script>
-<script src="{% static 'global/plugins/bootstrap-switch/js/bootstrap-switch.min.js' %}" type="text/javascript"></script>
-<script type="text/javascript" src="{% static 'global/plugins/bootstrap-datepicker/js/bootstrap-datepicker.js' %}"></script>
+    <script type="text/javascript"
+            src="{% static 'global/plugins/select2/select2.min.js' %}"></script>
+    <script src="{% static 'global/plugins/bootstrap-switch/js/bootstrap-switch.min.js' %}"
+            type="text/javascript"></script>
+    <script type="text/javascript"
+            src="{% static 'global/plugins/bootstrap-datepicker/js/bootstrap-datepicker.js' %}"></script>
 {% endblock %}
-
 {% block pglvl_js %}
-<style>
+    <style>
     .radio-list label {
         padding-left: 15%;
     }
     .radio-list div {
         padding-right:25px;
     }
-</style>
-<script type="text/javascript">
+    </style>
+    <script type="text/javascript">
     jQuery(document).ready(function () {
         //$(".radio-list").on("click", function () {
         //    alert($("input[name=optionsRadios]:checked").val());
@@ -98,5 +122,5 @@
             $("#id_filter_criteria").val(select_option);
         })
     });
-</script>
+    </script>
 {% endblock %}

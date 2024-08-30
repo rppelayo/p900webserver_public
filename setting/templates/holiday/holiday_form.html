@@ -1,28 +1,37 @@
-﻿{% load widget_tweaks %}
-
+﻿
+{% load widget_tweaks %}
 <div class="modal-dialog">
     <div class="modal-content">
-        <form class="form-content form-horizontal" method='post' action="{% url 'setting:new_holiday' %}">
+        <form class="form-content form-horizontal"
+              method='post'
+              action="{% url 'setting:new_holiday' %}">
             <div class="modal-header">
                 <button type="button" class="close" data-dismiss="modal" aria-hidden="true">×</button>
                 <h4 class="modal-title"></h4>
             </div>
-            <div class="modal-body">{% csrf_token %}
+            <div class="modal-body">
+                {% csrf_token %}
                 <div class="row">
                     <div class="form-body col-md-12">
                         {% for field in form %}
-                        <div class="form-group col-md-12">
-                            {{ field|add_class:"form-control" }}
-                            {#<input id="{{ field.auto_id }}" name="{{ field.html_name }}" type="{{ field|widget_type }}" value=""/>#}
-                        </div>
-                        {{ field.errors|striptags }}
+                            <div class="form-group col-md-12">
+                                {{ field|add_class:"form-control" }}
+                                {#<input id="{{ field.auto_id }}"
+       name="{{ field.html_name }}"
+       type="{{ field|widget_type }}"
+       value=""/>#}
+                            </div>
+                            {{ field.errors|striptags }}
                         {% endfor %}
                     </div>
                 </div>
             </div>
             <div class="modal-footer">
                 <input type="submit" class="btn btn-primary" value="Save" />
-                <input type="button" class="btn btn-default" data-dismiss="modal" value="Cancel" />
+                <input type="button"
+                       class="btn btn-default"
+                       data-dismiss="modal"
+                       value="Cancel" />
             </div>
         </form>
     </div>

@@ -2,8 +2,8 @@
 
 Markdown editing meet Bootstrap.
 
-| Version | Compatibility with Bootstrap |
-| :---: | :---: |
+|         Version         |      Compatibility with Bootstrap      |
+| :---------------------: | :------------------------------------: |
 | Bootstrap Markdown v2.x | **only** compatible with Bootstrap 3.x |
 | Bootstrap Markdown v1.x | **only** compatible with Bootstrap 2.x |
 
@@ -12,7 +12,7 @@ Demo and documentation on [http://toopay.github.com/bootstrap-markdown/](http://
 ### LICENSE
 
 > Copyright 2013 Taufan Aditya
-> 
+>
 > Licensed under the Apache License, Version 2.0 (the "License");
 > you may not use this file except in compliance with the License.
 > You may obtain a copy of the License at

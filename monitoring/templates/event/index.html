@@ -2,79 +2,79 @@
 {% extends "base.html" %}
 {% load event_tags %}
 {% load static %}
-
-{% block views %} active open {% endblock %}
-
-{% block title %}
-<h3 class="page-title">Event</h3>
-{% endblock %}
-
+{% block views %}active open{% endblock %}
+{% block title %}<h3 class="page-title">Event</h3>{% endblock %}
 {% block path %}
-<li>
-    <i class="fa fa-eye"></i>
-    <a href="#">Views</a>
-    <i class="fa fa-angle-right"></i>
-    <a href="#">Event</a>
-</li>
+    <li>
+        <i class="fa fa-eye"></i>
+        <a href="#">Views</a>
+        <i class="fa fa-angle-right"></i>
+        <a href="#">Event</a>
+    </li>
 {% endblock %}
-
 {% block content %}
-<div class="row">
-    <div class="col-md-12">
-        <div class="portlet box blue-hoki">
-            <div class="portlet-title">
-                <div class="caption">Events</div>
-            </div>
-            <div class="portlet-body">
-                <div class="table-responsive">
-				    <table class="table table-striped table-hover display" id="event_table">
-					    <thead>
-					    <tr>
-                            <th style="display:none;">&nbsp;No.</th>
-                            <th></th>
-						    <th><i class="fa fa-calendar"></i>&nbsp;Date</th>
-                            <th><i class="fa fa-sitemap"></i>&nbsp;Device</th>
-                            <th><i class="fa fa-rss"></i>&nbsp;Event Message</th>
-                            <th><i class="fa fa-drivers-license"></i>&nbsp;Cardholder</th>
-                        </tr>
-				        </thead>
-					    <tbody>
-					    {% for a in event %}
-                        <tr>
-                            <td style="display:none;">{{ a.id }}</td>
-                            <td><span class="iconBox" id="iconbox_1" style="background-color:{% event_backcolor a.devicetype a.eventid a.deviceid %}; color:{% event_iconcolor a.devicetype a.eventid a.deviceid %}"><i id="icon_1" style="font-size:20pt" class="fa {% event_iconname a.devicetype a.eventid a.deviceid %}"></i></span></td>
-                            <td>{{ a.event_time }}</td>
-                            <td>{% device_tag a.deviceid a.devicetype %}</td>
-                            <td>{% event_message a.devicetype a.eventid a.deviceid %}</td>
-                            <td>{{ a.cardid|cardholder_name }}</td>
-				        </tr>
-                        {% endfor %}
-					    </tbody>
-					</table>
-				</div>
-                <div class="pagination">
-                    <span class="step-links">
-                        {% if has_previous %}
-                            <a href="?page={{ previous_page_number }}">previous</a>
-                        {% endif %}
-
-                        <span class="current">
-                            Page {{ number }} of {{ paginator.num_pages }}
+    <div class="row">
+        <div class="col-md-12">
+            <div class="portlet box blue-hoki">
+                <div class="portlet-title">
+                    <div class="caption">Events</div>
+                </div>
+                <div class="portlet-body">
+                    <div class="table-responsive">
+                        <table class="table table-striped table-hover display" id="event_table">
+                            <thead>
+                                <tr>
+                                    <th style="display:none;">&nbsp;No.</th>
+                                    <th></th>
+                                    <th>
+                                        <i class="fa fa-calendar"></i>&nbsp;Date
+                                    </th>
+                                    <th>
+                                        <i class="fa fa-sitemap"></i>&nbsp;Device
+                                    </th>
+                                    <th>
+                                        <i class="fa fa-rss"></i>&nbsp;Event Message
+                                    </th>
+                                    <th>
+                                        <i class="fa fa-drivers-license"></i>&nbsp;Cardholder
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for a in event %}
+                                    <tr>
+                                        <td style="display:none;">{{ a.id }}</td>
+                                        <td>
+                                            <span class="iconBox"
+                                                  id="iconbox_1"
+                                                  style="background-color:{% event_backcolor a.devicetype a.eventid a.deviceid %};
+                                                         color:{% event_iconcolor a.devicetype a.eventid a.deviceid %}"><i id="icon_1"
+   style="font-size:20pt"
+   class="fa {% event_iconname a.devicetype a.eventid a.deviceid %}"></i></span>
+                                        </td>
+                                        <td>{{ a.event_time }}</td>
+                                        <td>{% device_tag a.deviceid a.devicetype %}</td>
+                                        <td>{% event_message a.devicetype a.eventid a.deviceid %}</td>
+                                        <td>{{ a.cardid|cardholder_name }}</td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="pagination">
+                        <span class="step-links">
+                            {% if has_previous %}<a href="?page={{ previous_page_number }}">previous</a>{% endif %}
+                            <span class="current">Page {{ number }} of {{ paginator.num_pages }}</span>
+                            {% if has_next %}<a href="?page={{ next_page_number }}">next</a>{% endif %}
                         </span>
-
-                        {% if has_next %}
-                            <a href="?page={{ next_page_number }}">next</a>
-                        {% endif %}
-                    </span>
+                    </div>
                 </div>
             </div>
         </div>
     </div>
-</div>
 {% endblock %}
-
 {% block pglvl_js %}
-<style>
+    <style>
     .iconBox {
         width: 51px;
         height: 40px;
@@ -93,8 +93,8 @@
         font-size: x-large;
         display: inline-block;
     }
-</style>
-<script type="text/javascript">
+    </style>
+    <script type="text/javascript">
     jQuery(document).ready(function () {
         var updateInterval = 10000;
         var maxInterval = 10000;
@@ -148,6 +148,5 @@
 
         var intervalId = setInterval(eventupdate, updateInterval);
     });
-</script>
-
+    </script>
 {% endblock %}

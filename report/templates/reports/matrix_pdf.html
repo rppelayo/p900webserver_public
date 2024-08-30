@@ -1,38 +1,39 @@
-﻿{% load static %}
+﻿
+{% load static %}
 {% load report_tags %}
 <html>
-<head>
-    <title></title>
-    <link href="{% static 'global/plugins/bootstrap/css/bootstrap.min.css' %}" rel="stylesheet" type="text/css"/>
-    <link href="{% static 'global/css/components.css' %}" rel="stylesheet" type="text/css"/>
-</head>
-
-<body>
-    <div class="table-responsive" style="overflow: visible">
-		<table class="table">
-		<thead>
-		<tr>
-            <th>Device</th>
-            {% for h in rpt_header %}
-            <th>{{ h }}</th>
-            {% endfor %}
-		</tr>
-		</thead>
-		<tbody>{% for a in devices %}
-		<tr>
-            <td>{{ a.Device }}</td>
-            {% for b in rpt_header %}
-            <td>{{ a|key:b }}</td>
-            {% endfor %}
-		</tr>{% endfor %}
-		</tbody>
-		</table>
-	</div>
-    <br />
-    <br />
-    <br />
-
-    <style>
+    <head>
+        <title></title>
+        <link href="{% static 'global/plugins/bootstrap/css/bootstrap.min.css' %}"
+              rel="stylesheet"
+              type="text/css" />
+        <link href="{% static 'global/css/components.css' %}"
+              rel="stylesheet"
+              type="text/css" />
+    </head>
+    <body>
+        <div class="table-responsive" style="overflow: visible">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Device</th>
+                        {% for h in rpt_header %}<th>{{ h }}</th>{% endfor %}
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for a in devices %}
+                        <tr>
+                            <td>{{ a.Device }}</td>
+                            {% for b in rpt_header %}<td>{{ a|key:b }}</td>{% endfor %}
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        <br />
+        <br />
+        <br />
+        <style>
         thead {
             display: table-header-group; 
         }
@@ -54,6 +55,6 @@
             font-weight: lighter !important;
             border: 1px solid white;
         }
-    </style>
-</body>
+        </style>
+    </body>
 </html>

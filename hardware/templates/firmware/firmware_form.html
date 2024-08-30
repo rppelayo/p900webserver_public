@@ -2,65 +2,97 @@
 {% extends "base.html" %}
 {% load widget_tweaks %}
 {% load static %}
-
-{% block hardware %} active open {% endblock %}
-
-{% block title %}
-<h3 class="page-title">{{ title }}</h3>
-{% endblock %}
-
+{% block hardware %}active open{% endblock %}
+{% block title %}<h3 class="page-title">{{ title }}</h3>{% endblock %}
 {% block path %}
-<li>
-    <i class="fa fa-file-text"></i>
-    <a href="#">Firmware</a>
-    <i class="fa fa-angle-right"></i>
-    <a href="#">{{ title }}</a>
-</li>
+    <li>
+        <i class="fa fa-file-text"></i>
+        <a href="#">Firmware</a>
+        <i class="fa fa-angle-right"></i>
+        <a href="#">{{ title }}</a>
+    </li>
 {% endblock %}
-
 {% block content %}
-<div class="row">
-    <div class="col-md-12">
-    	<div class="portlet box blue-hoki">
-    		<div class="portlet-title">
-	            <div class="caption">{{ title }}</div>
+    <div class="row">
+        <div class="col-md-12">
+            <div class="portlet box blue-hoki">
+                <div class="portlet-title">
+                    <div class="caption">{{ title }}</div>
+                </div>
+                {% block form %}
+                    <div class="portlet-body form">
+                        <form class="form-horizontal"
+                              id="upgradeForm"
+                              method="post"
+                              enctype="multipart/form-data"
+                              action="">
+                            {% csrf_token %}
+                            {{ formset.management_form }}
+                            <input type="hidden"
+                                   id="upgrade_url"
+                                   value="{% url 'hardware:firmware_upgrade' %}" />
+                            <div class="form-body">
+                                <div class="form-group">
+                                    <label class="col-md-3 control-label">Firmware</label>
+                                    <div class="col-md-3">
+                                        <input class="form-control"
+                                               id="id_form-0-path"
+                                               name="form-0-path"
+                                               type="file">
+                                        <p style="color:grey">p900master.zip</p>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <input class="form-control"
+                                               id="id_form-1-path"
+                                               name="form-1-path"
+                                               type="file">
+                                        <p style="color:grey">p900master.zip.md5</p>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="col-md-3 control-label">Web server</label>
+                                    <div class="col-md-3">
+                                        <input class="form-control"
+                                               id="id_form-2-path"
+                                               name="form-2-path"
+                                               type="file">
+                                        <p style="color:grey">p900webserver.zip</p>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <input class="form-control"
+                                               id="id_form-3-path"
+                                               name="form-3-path"
+                                               type="file">
+                                        <p style="color:grey">p900webserver.zip.md5</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-actions">
+                                <div class="col-md-offset-3 col-md-9">
+                                    <button type="button"
+                                            class="btn upgradebtn blue"
+                                            style="float:left;
+                                                   margin-right:10px">Upgrade</button>
+                                    &nbsp;&nbsp;
+                                    <!--button type="submit" class="btn blue">Upgrade</button -->
+                                    <button type="button"
+                                            class="btn default"
+                                            onclick="history.go(-1);"
+                                            style="float:left;
+                                                   margin-right:10px">Cancel</button>
+                                    &nbsp;&nbsp;
+                                    <p style="float:left;" id="alertMsg"></p>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                {% endblock %}
             </div>
-            {% block form %}
-			<div class="portlet-body form">
-			    <form class="form-horizontal" id="upgradeForm" method="post" enctype = "multipart/form-data" action="">
-			        {% csrf_token %}
-			    	{{ formset.management_form }}
-			    	<input type="hidden" id="upgrade_url" value="{% url 'hardware:firmware_upgrade' %}"/>
-			            <div class="form-body">
-			                <div class="form-group">
-			                    <label class="col-md-3 control-label">Firmware</label>
-			                    <div class="col-md-3"><input class="form-control" id="id_form-0-path" name="form-0-path" type="file"><p style="color:grey">p900master.zip</p></div>
-			                    <div class="col-md-3"><input class="form-control" id="id_form-1-path" name="form-1-path" type="file"><p style="color:grey">p900master.zip.md5</p></div>
-			                </div>
-			                <div class="form-group">
-			                    <label class="col-md-3 control-label">Web server</label>
-			                    <div class="col-md-3"><input class="form-control" id="id_form-2-path" name="form-2-path" type="file"><p style="color:grey">p900webserver.zip</p></div>
-			                    <div class="col-md-3"><input class="form-control" id="id_form-3-path" name="form-3-path" type="file"><p style="color:grey">p900webserver.zip.md5</p></div>
-			                </div>
-			            </div>
-			        <div class="form-actions">
-			            <div class="col-md-offset-3 col-md-9">
-			                <button type="button" class="btn upgradebtn blue" style="float:left; margin-right:10px;">Upgrade</button>&nbsp;&nbsp;
-			                <!--button type="submit" class="btn blue">Upgrade</button-->
-			                <button type="button" class="btn default" onclick="history.go(-1);"  style="float:left; margin-right:10px;">Cancel</button>&nbsp;&nbsp;
-			                <p style="float:left;" id="alertMsg"></p>
-			            </div>
-			        </div>
-			    </form>
-			</div>
-			{% endblock %}
-    	</div>
-   	</div>
-{% endblock %}
-{% block pglvl_js %}
-<style>
-</style>
-<script type="text/javascript">
+        </div>
+    {% endblock %}
+    {% block pglvl_js %}
+        <style></style>
+        <script type="text/javascript">
 var upgrade_msg = '{{ upgrade_msg }}';
 var upgrade_error = '{{ upgrade_error }}';
 	jQuery(document).ready(function () {
@@ -124,5 +156,5 @@ var upgrade_error = '{{ upgrade_error }}';
 			}
 		}	
 	});
-</script>
-{% endblock %}
+        </script>
+    {% endblock %}

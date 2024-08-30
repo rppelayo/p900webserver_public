@@ -1,65 +1,70 @@
-﻿{% load static %}
+﻿
+{% load static %}
 {% load report_tags %}
 <html>
-<head>
-    <title></title>
-    <link href="{% static 'global/plugins/bootstrap/css/bootstrap.min.css' %}" rel="stylesheet" type="text/css"/>
-    <link href="{% static 'global/css/components.css' %}" rel="stylesheet" type="text/css"/>
-</head>
-
-<body>
-    <div class="table-responsive" style="overflow: visible">
-		<table class="table">
-		<thead>
-		<tr>
-            <th>Audit Date</th>
-			<th>User</th>
-			<th>IP Address</th>
-            <th>Device</th>
-            <th>Type</th>
-            <th>Active Form</th>
-            <th>Audit Message</th>
-		</tr>
-		</thead>
-		<tbody>{% for a in audit %}
-		<tr>
-            <td>{{ a|key:"Audit Date" }}</td>
-            <td>{{ a.User }}</td>
-            <td>{{ a|key:"IP Address" }}</td>
-			<td>{{ a.Device }}</td>
-            <td>{{ a.Type }}</td>
-            <td>{{ a|key:"Active Form" }}</td>
-            <td>{{ a|key:"Audit Message" }}</td>
-		</tr>{% endfor %}
-		</tbody>
-		</table>
-	</div>
-    <br />
-    <br />
-    <br />
-    <div>
-        <p style="text-decoration:underline;">Filtering Criteria</p>
-        <table class="table">
-		<tr>
-			<td style="width:5%;padding:0;">Start Date:</td>
-			<td style="width:45%;padding:0;">{{ from_date|default_if_none:"" }}</td>
-		</tr>
-        <tr>
-			<td style="width:5%;padding:0;">End Date:</td>
-			<td style="width:45%;padding:0;">{{ to_date|default_if_none:"" }}</td>
-		</tr>
-        <tr>
-			<td style="width:5%;padding:0;">User:</td>
-			<td style="width:45%;padding:0;">{{ user|default_if_none:"" }}</td>
-		</tr>
-        <tr>
-			<td style="width:5%;padding:0;">Activity:</td>
-			<td style="width:45%;padding:0;">{{ activity|default_if_none:"" }}</td>
-		</tr>
-		</table>
-    </div>
-
-    <style>
+    <head>
+        <title></title>
+        <link href="{% static 'global/plugins/bootstrap/css/bootstrap.min.css' %}"
+              rel="stylesheet"
+              type="text/css" />
+        <link href="{% static 'global/css/components.css' %}"
+              rel="stylesheet"
+              type="text/css" />
+    </head>
+    <body>
+        <div class="table-responsive" style="overflow: visible">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Audit Date</th>
+                        <th>User</th>
+                        <th>IP Address</th>
+                        <th>Device</th>
+                        <th>Type</th>
+                        <th>Active Form</th>
+                        <th>Audit Message</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for a in audit %}
+                        <tr>
+                            <td>{{ a|key:"Audit Date" }}</td>
+                            <td>{{ a.User }}</td>
+                            <td>{{ a|key:"IP Address" }}</td>
+                            <td>{{ a.Device }}</td>
+                            <td>{{ a.Type }}</td>
+                            <td>{{ a|key:"Active Form" }}</td>
+                            <td>{{ a|key:"Audit Message" }}</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        <br />
+        <br />
+        <br />
+        <div>
+            <p style="text-decoration:underline;">Filtering Criteria</p>
+            <table class="table">
+                <tr>
+                    <td style="width:5%;padding:0;">Start Date:</td>
+                    <td style="width:45%;padding:0;">{{ from_date|default_if_none:"" }}</td>
+                </tr>
+                <tr>
+                    <td style="width:5%;padding:0;">End Date:</td>
+                    <td style="width:45%;padding:0;">{{ to_date|default_if_none:"" }}</td>
+                </tr>
+                <tr>
+                    <td style="width:5%;padding:0;">User:</td>
+                    <td style="width:45%;padding:0;">{{ user|default_if_none:"" }}</td>
+                </tr>
+                <tr>
+                    <td style="width:5%;padding:0;">Activity:</td>
+                    <td style="width:45%;padding:0;">{{ activity|default_if_none:"" }}</td>
+                </tr>
+            </table>
+        </div>
+        <style>
         thead {
             display: table-header-group; 
         }
@@ -81,6 +86,6 @@
             font-weight: lighter !important;
             border: 1px solid white;
         }
-    </style>
-</body>
+        </style>
+    </body>
 </html>

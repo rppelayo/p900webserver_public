@@ -1,56 +1,73 @@
 ﻿<!DOCTYPE html>
 {% extends index_temp %}
 {% load widget_tweaks %}
-
 {% block form %}
     <div class="portlet-body form">
         <form class="form-horizontal" method="post" action="">
             {% csrf_token %}
             <div class="form-body">
-                <br/>
+                <br />
                 {% for set in fieldsets %}
-                <fieldset>
-                    <!--legend {% if set.cls %} class="{{ set.cls }}">{% endif %}{{ set.title }}</legend-->
-                    <legend {% if set.cls %} class="{{ set.cls }}">{% endif %}{{ set.title }}</legend>
-                    <div {% if set.cls %} class="table-responsive {{ set.cls }}" style="display:none;">{% endif %}
-				        <table class="table table-striped table-hover">
-					        <thead>
-					        <tr>
-                                <th>Features</th>
-						        <th><input type="checkbox" class="add_all" id="{{ set.cls }}_add" /> Add</th>
-                                <th><input type="checkbox" class="edit_all" id="{{ set.cls }}_edit" /> Edit</th>
-                                <th><input type="checkbox" class="delete_all" id="{{ set.cls }}_delete" /> Delete</th>
-                                <th><input type="checkbox" class="view_all" id="{{ set.cls }}_view" /> View</th>
-                            </tr>
-				            </thead>
-					        <tbody>
-                            {% for fields in set.fields %}    
+                    <fieldset>
+                        <!--legend {% if set.cls %} class="{{ set.cls }}">{% endif %}{{ set.title }}</legend -->
+                        <legend {% if set.cls %}class="{{ set.cls }}">{% endif %}
+                        {{ set.title }}
+                    </legend>
+                    <div {% if set.cls %}
+                         class="table-responsive {{ set.cls }}"
+                         style="display:none">
+                    {% endif %}
+                    <table class="table table-striped table-hover">
+                        <thead>
                             <tr>
-                                <td>{{ fields.add.label_tag }}</td>
-                                <td class="col-md-2 {{ set.cls }}_add">{{ fields.add }}</td>
-                                <td class="col-md-2 {{ set.cls }}_edit">{{ fields.change }}</td>
-                                <td class="col-md-2 {{ set.cls }}_delete">{{ fields.delete }}</td>
-                                <td class="col-md-2 {{ set.cls }}_view">{{ fields.view }}</td>
-				            </tr>
+                                <th>Features</th>
+                                <th>
+                                    <input type="checkbox" class="add_all" id="{{ set.cls }}_add" />
+                                    Add
+                                </th>
+                                <th>
+                                    <input type="checkbox" class="edit_all" id="{{ set.cls }}_edit" />
+                                    Edit
+                                </th>
+                                <th>
+                                    <input type="checkbox" class="delete_all" id="{{ set.cls }}_delete" />
+                                    Delete
+                                </th>
+                                <th>
+                                    <input type="checkbox" class="view_all" id="{{ set.cls }}_view" />
+                                    View
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for fields in set.fields %}
+                                <tr>
+                                    <td>{{ fields.add.label_tag }}</td>
+                                    <td class="col-md-2 {{ set.cls }}_add">{{ fields.add }}</td>
+                                    <td class="col-md-2 {{ set.cls }}_edit">{{ fields.change }}</td>
+                                    <td class="col-md-2 {{ set.cls }}_delete">{{ fields.delete }}</td>
+                                    <td class="col-md-2 {{ set.cls }}_view">{{ fields.view }}</td>
+                                </tr>
                             {% endfor %}
-					        </tbody>
-					    </table>
-				    </div>
-                </fieldset>
-                {% endfor %}
-            </div>
-            <div class="form-actions">
-                <div class="col-md-offset-9">
-                    <button {% if not perms.useracc.change_role %} disabled {% endif %} type="submit" class="btn blue">Save</button>
-                    <button type="button" class="btn default" onclick="history.go(-1);">Cancel</button>
+                        </tbody>
+                    </table>
                 </div>
-            </div>
-        </form>
+            </fieldset>
+        {% endfor %}
     </div>
+    <div class="form-actions">
+        <div class="col-md-offset-9">
+            <button {% if not perms.useracc.change_role %}disabled{% endif %}
+                    type="submit"
+                    class="btn blue">Save</button>
+            <button type="button" class="btn default" onclick="history.go(-1);">Cancel</button>
+        </div>
+    </div>
+</form>
+</div>
 {% endblock %}
-
 {% block pglvl_js %}
-<style>
+    <style>
     ul {
         list-style-type: none;
     }
@@ -58,8 +75,8 @@
         padding-top: 0 !important;
         padding-left: 50px;
     }
-</style>
-<script>
+    </style>
+    <script>
     jQuery(document).ready(function () {
         $('legend').click(function () {
             var class_name = $(this).attr('class');
@@ -137,5 +154,5 @@
             }
         })
     });   
-</script>
+    </script>
 {% endblock %}

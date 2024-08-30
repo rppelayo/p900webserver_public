@@ -2,194 +2,341 @@
 {% extends "base.html" %}
 {% load static %}
 {% load modules_tags %}
-
 {% block css %}
-<link rel="stylesheet" href="{%static 'custom/dashboard/kendo.common.min.css' %}" />
-<link rel="stylesheet" href="{%static 'custom/dashboard/kendo.default.min.css' %}" />
-<link rel="stylesheet" href="{%static 'custom/dashboard/kendo.default.mobile.min.css' %}" />
-<link rel="stylesheet" href="{%static 'custom/dashboard/kendo.common1.css' %}" />
+    <link rel="stylesheet"
+          href="{% static 'custom/dashboard/kendo.common.min.css' %}" />
+    <link rel="stylesheet"
+          href="{% static 'custom/dashboard/kendo.default.min.css' %}" />
+    <link rel="stylesheet"
+          href="{% static 'custom/dashboard/kendo.default.mobile.min.css' %}" />
+    <link rel="stylesheet"
+          href="{% static 'custom/dashboard/kendo.common1.css' %}" />
 {% endblock %}
-
-{% block hardware %} active open {% endblock %}
-
-{% block title %}
-<h3 class="page-title">Modules</h3>
-{% endblock %}
-
+{% block hardware %}active open{% endblock %}
+{% block title %}<h3 class="page-title">Modules</h3>{% endblock %}
 {% block path %}
-<li>
-    <i class="fa fa-wrench"></i>
-    <a href="#">Hardware</a>
-    <i class="fa fa-angle-right"></i>
-    <a href="#">Modules Configuration</a>
-</li>
+    <li>
+        <i class="fa fa-wrench"></i>
+        <a href="#">Hardware</a>
+        <i class="fa fa-angle-right"></i>
+        <a href="#">Modules Configuration</a>
+    </li>
 {% endblock %}
-
 {% block content %}
-<div class="row">
-    <div class="col-md-12">
-    	<div class="k-content" id="progressDiv" style="display: none;">
-	        <div id="progressBar" style="width: 100%;"></div>
-	    </div><br>
-        <div class="portlet box blue-hoki">
-            <div class="portlet-title">
-	            <div class="caption">Modules Configuration</div>
-	            <div class="actions">
-                	<button {% if not perms.hardware.change_moduleconfig %} disabled {% endif %} class="btn btn-default tooltips import_config" data-placement="bottom" data-original-title="Import Module Configuration" data-url="{% url 'hardware:import_config' 'module' %}"><i class="fa fa-upload"></i>&nbsp;Import</button>
-                	<button {% if not perms.hardware.change_moduleconfig %} disabled {% endif %} class="btn btn-default tooltips export_config" data-placement="bottom" data-original-title="Export Module Configuration" data-url="{% url 'hardware:export_module_config' %}"><i class="fa fa-download"></i>&nbsp;Export</button>
-                </div>
+    <div class="row">
+        <div class="col-md-12">
+            <div class="k-content" id="progressDiv" style="display: none;">
+                <div id="progressBar" style="width: 100%;"></div>
             </div>
-            {% block form %}
-			<div class="portlet-body">
-                <div><button id="scanModule" type="button" class="btn blue">Scan</button></div>
-                <br />
-                <input id="online_status_url" type="hidden" value="{% url 'hardware:module_status' %}"/>
-                <input id="mfg_details_url" type="hidden" value="{% url 'hardware:module_details' %}"/>
-                <input id="module_update_url" type="hidden" value="{% url 'hardware:update_module' %}"/>
-                <input id="scan_module_url" type="hidden" value="{% url 'hardware:scan_module' %}"/>
-                <input id="delete_module_url" type="hidden" value="{% url 'hardware:delete_module' %}"/>
-                {% csrf_token %}
-                <div class="modal fade" id="mfg_details" tabindex="-1" aria-hidden="true">{% include 'modules/module_details.html' %}</div>
-                <div class="tabbable-custom nav-justified">
-				    <ul class="nav nav-tabs">
-					    <li class="active"><a href="#tab_p918" data-toggle="tab">Reader Modules</a></li>
-						<li><a href="#tab_p920" data-toggle="tab">IO Modules</a></li>
-						<!--<li><a href="#tab_p930" data-toggle="tab">P930</a></li>
+            <br>
+            <div class="portlet box blue-hoki">
+                <div class="portlet-title">
+                    <div class="caption">Modules Configuration</div>
+                    <div class="actions">
+                        <button {% if not perms.hardware.change_moduleconfig %}disabled{% endif %}
+                                class="btn btn-default tooltips import_config"
+                                data-placement="bottom"
+                                data-original-title="Import Module Configuration"
+                                data-url="{% url 'hardware:import_config' 'module' %}">
+                            <i class="fa fa-upload"></i>&nbsp;Import
+                        </button>
+                        <button {% if not perms.hardware.change_moduleconfig %}disabled{% endif %}
+                                class="btn btn-default tooltips export_config"
+                                data-placement="bottom"
+                                data-original-title="Export Module Configuration"
+                                data-url="{% url 'hardware:export_module_config' %}">
+                            <i class="fa fa-download"></i>&nbsp;Export
+                        </button>
+                    </div>
+                </div>
+                {% block form %}
+                    <div class="portlet-body">
+                        <div>
+                            <button id="scanModule" type="button" class="btn blue">Scan</button>
+                        </div>
+                        <br />
+                        <input id="online_status_url"
+                               type="hidden"
+                               value="{% url 'hardware:module_status' %}" />
+                        <input id="mfg_details_url"
+                               type="hidden"
+                               value="{% url 'hardware:module_details' %}" />
+                        <input id="module_update_url"
+                               type="hidden"
+                               value="{% url 'hardware:update_module' %}" />
+                        <input id="scan_module_url"
+                               type="hidden"
+                               value="{% url 'hardware:scan_module' %}" />
+                        <input id="delete_module_url"
+                               type="hidden"
+                               value="{% url 'hardware:delete_module' %}" />
+                        {% csrf_token %}
+                        <div class="modal fade" id="mfg_details" tabindex="-1" aria-hidden="true">
+                            {% include 'modules/module_details.html' %}
+                        </div>
+                        <div class="tabbable-custom nav-justified">
+                            <ul class="nav nav-tabs">
+                                <li class="active">
+                                    <a href="#tab_p918" data-toggle="tab">Reader Modules</a>
+                                </li>
+                                <li>
+                                    <a href="#tab_p920" data-toggle="tab">IO Modules</a>
+                                </li>
+                                <!--<li><a href="#tab_p930" data-toggle="tab">P930</a></li>
                         <li><a href="#tab_p940" data-toggle="tab">P940</a></li>-->
-					</ul>
-					<div class="tab-content">
-					    <div class="tab-pane active" id="tab_p918">
-                            <div class="table-responsive">
-                                <table class="table modules_table table-striped table-hover">
-					                <thead>
-					                    <tr>
-						                    <th>Module No.</th>
-                                            <th>Model</th>
-						                    <th>Online</th>
-						                    <th>Module ID</th>
-                                            <th>Description</th>
-                                            <th>Isolate</th>
-                                            <th>Test</th>
-                                            <th>Manufacturing Details</th>
-                                            <th>&nbsp;</th>
-                                            
-                                        </tr>
-				                    </thead>
-					                <tbody>
-                                        {% for a in module1 %}
-                                        <tr>
-                                            <td><input class="module_no" type="hidden" value="{{ a.address }}"/>{{ a.id }}</td>
-                                            <td id="model_{{ a.id }}" class="model_no">{{ a.model_no }}</td>
-                                            <td><span id="online_status_{{ a.id }}" class="online_status" style="width:20px;height:20px;background-color:{% online_status a.status %};display:inline-block;"></span>{#{{ a.status }}#}</td>
-                                            <td class="rd_module_option">{#{% int_to_hex a.module_id %}#} <input type="hidden" value="{{ a.module_id }}"/>
-                                                <select class="form-control"  id="module_option_{{ a.id }}">
-                                                    <option value="None">None</option>
-                                                    {% for opt in all_model1 %}<option value="{{ opt.module_id }}">{{ opt.module_id }}</option>{% endfor %}
-                                                </select>
-                                            </td>
-                                            <td><input class="module_desc" type="text" value="{{ a.description }}"/> </td>
-                                            <td><input id="isolate_{{ a.id }}" class="is_isolate" type="checkbox" value="{{ a.is_isolate }}"/>{#{{ a.is_isolate }}#}</td>
-                                            <td><button class="btn blue-madison tooltips" data-placement="bottom" data-original-title="Test" onclick="statusCheck({{ a.id }})">Test</button></td>
-                                            <td><button class="btn blue-madison tooltips" data-placement="bottom" data-original-title="Manufacturing Details" onclick="moduleDetails({{ a.id }})">Details</button></td>
-                                            <td>{% csrf_token %}<button {% if not perms.hardware.delete_moduleconfig %} disabled {% endif %} class="btn red tooltips dltbtn" data-placement="bottom" data-original-title="Delete Module" id="{{ a.id }}" ><i class="fa fa-trash-o"></i></button></td>
-                                        </tr>
-                                        {% endfor %}
-					                </tbody>
-					            </table>
-                            </div>
-                            <br />
-                            <div class="row" id="unregister_rdmodules">
-                                <div class="col-md-12"><b>Unregistered Devices</b></div>
-                                <div class="modules_list col-md-12">
-                                    {% for a in unregister_module1 %}
-                                    <div class="row">
-                                        <div class="col-md-6">{{ a.module_id }}</div>
-                                        <div class="col-md-3"><button class="btn blue-madison tooltips" data-placement="bottom" data-original-title="Test" onclick="statusCheck({{ a.id }})">Test</button></div>
+                            </ul>
+                            <div class="tab-content">
+                                <div class="tab-pane active" id="tab_p918">
+                                    <div class="table-responsive">
+                                        <table class="table modules_table table-striped table-hover">
+                                            <thead>
+                                                <tr>
+                                                    <th>Module No.</th>
+                                                    <th>Model</th>
+                                                    <th>Online</th>
+                                                    <th>Module ID</th>
+                                                    <th>Description</th>
+                                                    <th>Isolate</th>
+                                                    <th>Test</th>
+                                                    <th>Manufacturing Details</th>
+                                                    <th>&nbsp;</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                {% for a in module1 %}
+                                                    <tr>
+                                                        <td>
+                                                            <input class="module_no" type="hidden" value="{{ a.address }}" />
+                                                            {{ a.id }}
+                                                        </td>
+                                                        <td id="model_{{ a.id }}" class="model_no">{{ a.model_no }}</td>
+                                                        <td>
+                                                            <span id="online_status_{{ a.id }}"
+                                                                  class="online_status"
+                                                                  style="width:20px;
+                                                                         height:20px;
+                                                                         background-color:{% online_status a.status %};
+                                                                         display:inline-block"></span>{#{{ a.status }}#}
+                                                        </td>
+                                                        <td class="rd_module_option">
+                                                            {#{% int_to_hex a.module_id %}#}
+                                                            <input type="hidden" value="{{ a.module_id }}" />
+                                                            <select class="form-control"  id="module_option_{{ a.id }}">
+                                                                <option value="None">None</option>
+                                                                {% for opt in all_model1 %}<option value="{{ opt.module_id }}">{{ opt.module_id }}</option>{% endfor %}
+                                                            </select>
+                                                        </td>
+                                                        <td>
+                                                            <input class="module_desc" type="text" value="{{ a.description }}" />
+                                                        </td>
+                                                        <td>
+                                                            <input id="isolate_{{ a.id }}"
+                                                                   class="is_isolate"
+                                                                   type="checkbox"
+                                                                   value="{{ a.is_isolate }}" />
+                                                            {#{{ a.is_isolate }}#}
+                                                        </td>
+                                                        <td>
+                                                            <button class="btn blue-madison tooltips"
+                                                                    data-placement="bottom"
+                                                                    data-original-title="Test"
+                                                                    onclick="statusCheck({{ a.id }})">Test</button>
+                                                        </td>
+                                                        <td>
+                                                            <button class="btn blue-madison tooltips"
+                                                                    data-placement="bottom"
+                                                                    data-original-title="Manufacturing Details"
+                                                                    onclick="moduleDetails({{ a.id }})">
+                                                                Details
+                                                            </button>
+                                                        </td>
+                                                        <td>
+                                                            {% csrf_token %}
+                                                            <button {% if not perms.hardware.delete_moduleconfig %}disabled{% endif %}
+                                                                    class="btn red tooltips dltbtn"
+                                                                    data-placement="bottom"
+                                                                    data-original-title="Delete Module"
+                                                                    id="{{ a.id }}">
+                                                                <i class="fa fa-trash-o"></i>
+                                                            </button>
+                                                        </td>
+                                                    </tr>
+                                                {% endfor %}
+                                            </tbody>
+                                        </table>
                                     </div>
-                                    {% endfor %}
-                                </div>
-                            </div>
-                            <br /><br /><br /><br /><br />
-                            <div class="row" style="background-color: #f5f5f5; border-top: 1px solid #e5e5e5; *zoom: 1; margin: 0px">
-                                <!--div class="col-md-1" style="float: left; margin: 20px 0px;"-->
-                                <div align="center" style="margin: 20px 0px;">
-                                    <button {% if not perms.hardware.change_moduleconfig %} disabled {% endif %} type="button" class="btn blue" onclick="saveChanges('p918')">Save</button>
-                                </div>
-                            </div>
-						</div>
-						<div class="tab-pane" id="tab_p920">
-                            <div class="table-responsive">
-                                <table class="table modules_table table-striped table-hover">
-					                <thead>
-					                    <tr>
-						                    <th>Module No.</th>
-                                            <th>Model</th>
-						                    <th>Online</th>
-						                    <th>Module ID</th>
-                                            <th>Description</th>
-                                            <th>Isolate</th>
-                                            <th>Test</th>
-                                            <th>Manufacturing Details</th>
-                                            <th>&nbsp;</th>
-                                        </tr>
-				                    </thead>
-					                <tbody>
-                                        {% for b in module2 %}
-                                        <tr>
-                                            <td><input class="module_no" type="hidden" value="{{ b.address }}"/>{{ b.id }}</td>
-                                            <td id="model_{{ b.id }}" class="model_no">{{ b.model_no }}</td>
-                                            <td><span id="online_status_{{ b.id }}" class="online_status" style="width:20px;height:20px;background-color:{% online_status b.status %};display:inline-block;"></span></td>
-                                            <td class="io_module_option"><input type="hidden" value="{{ b.module_id }}"/>
-                                                <select class="form-control" id="module_option_{{ b.id }}">
-                                                    <option value="None">None</option>
-                                                    {% for opt in all_model2 %}<option value="{{ opt.module_id }}">{{ opt.module_id }}</option>{% endfor %}
-                                                </select>
-                                            </td>
-                                            <td><input class="module_desc" type="text" value="{{ b.description }}"/></td>
-                                            <td><input id="isolate_{{ b.id }}" class="is_isolate" type="checkbox" value="{{ b.is_isolate }}"/></td>
-                                            <td><button class="btn blue-madison tooltips" data-placement="bottom" data-original-title="Test" onclick="statusCheck({{ b.id }})">Test</button></td>
-                                            <td><button class="btn blue-madison tooltips" data-placement="bottom" data-original-title="Manufacturing Details" onclick="moduleDetails({{ b.id }})">Details</button></td>
-                                            <td>{% csrf_token %}<button {% if not perms.hardware.delete_moduleconfig %} disabled {% endif %} class="btn red tooltips dltbtn" data-placement="bottom" data-original-title="Delete Module" id="{{ b.id }}" ><i class="fa fa-trash-o"></i></button></td>
-                                        </tr>
-                                        {% endfor %}
-					                </tbody>
-					            </table>
-                            </div>
-                            <br />
-                            <div class="row" id="unregister_iomodules">
-                                <div class="col-md-12"><b>Unregistered Devices</b></div>
-                                <div class="modules_list col-md-12">
-                                    {% for a in unregister_module2 %}
-                                    <div class="row">
-                                        <div class="col-md-6">{{ a.module_id }}</div>
-                                        <div class="col-md-3"><button class="btn blue-madison tooltips" data-placement="bottom" data-original-title="Test" onclick="statusCheck({{ a.id }})">Test</button></div>
+                                    <br />
+                                    <div class="row" id="unregister_rdmodules">
+                                        <div class="col-md-12">
+                                            <b>Unregistered Devices</b>
+                                        </div>
+                                        <div class="modules_list col-md-12">
+                                            {% for a in unregister_module1 %}
+                                                <div class="row">
+                                                    <div class="col-md-6">{{ a.module_id }}</div>
+                                                    <div class="col-md-3">
+                                                        <button class="btn blue-madison tooltips"
+                                                                data-placement="bottom"
+                                                                data-original-title="Test"
+                                                                onclick="statusCheck({{ a.id }})">Test</button>
+                                                    </div>
+                                                </div>
+                                            {% endfor %}
+                                        </div>
                                     </div>
-                                    {% endfor %}
+                                    <br />
+                                    <br />
+                                    <br />
+                                    <br />
+                                    <br />
+                                    <div class="row"
+                                         style="background-color: #f5f5f5;
+                                                border-top: 1px solid #e5e5e5;
+                                                *zoom: 1;
+                                                margin: 0px">
+                                        <!--div class="col-md-1" style="float: left; margin: 20px 0px;"-->
+                                        <div align="center" style="margin: 20px 0px;">
+                                            <button {% if not perms.hardware.change_moduleconfig %}disabled{% endif %}
+                                                    type="button"
+                                                    class="btn blue"
+                                                    onclick="saveChanges('p918')">Save</button>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="tab-pane" id="tab_p920">
+                                    <div class="table-responsive">
+                                        <table class="table modules_table table-striped table-hover">
+                                            <thead>
+                                                <tr>
+                                                    <th>Module No.</th>
+                                                    <th>Model</th>
+                                                    <th>Online</th>
+                                                    <th>Module ID</th>
+                                                    <th>Description</th>
+                                                    <th>Isolate</th>
+                                                    <th>Test</th>
+                                                    <th>Manufacturing Details</th>
+                                                    <th>&nbsp;</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                {% for b in module2 %}
+                                                    <tr>
+                                                        <td>
+                                                            <input class="module_no" type="hidden" value="{{ b.address }}" />
+                                                            {{ b.id }}
+                                                        </td>
+                                                        <td id="model_{{ b.id }}" class="model_no">{{ b.model_no }}</td>
+                                                        <td>
+                                                            <span id="online_status_{{ b.id }}"
+                                                                  class="online_status"
+                                                                  style="width:20px;
+                                                                         height:20px;
+                                                                         background-color:{% online_status b.status %};
+                                                                         display:inline-block"></span>
+                                                        </td>
+                                                        <td class="io_module_option">
+                                                            <input type="hidden" value="{{ b.module_id }}" />
+                                                            <select class="form-control" id="module_option_{{ b.id }}">
+                                                                <option value="None">None</option>
+                                                                {% for opt in all_model2 %}<option value="{{ opt.module_id }}">{{ opt.module_id }}</option>{% endfor %}
+                                                            </select>
+                                                        </td>
+                                                        <td>
+                                                            <input class="module_desc" type="text" value="{{ b.description }}" />
+                                                        </td>
+                                                        <td>
+                                                            <input id="isolate_{{ b.id }}"
+                                                                   class="is_isolate"
+                                                                   type="checkbox"
+                                                                   value="{{ b.is_isolate }}" />
+                                                        </td>
+                                                        <td>
+                                                            <button class="btn blue-madison tooltips"
+                                                                    data-placement="bottom"
+                                                                    data-original-title="Test"
+                                                                    onclick="statusCheck({{ b.id }})">Test</button>
+                                                        </td>
+                                                        <td>
+                                                            <button class="btn blue-madison tooltips"
+                                                                    data-placement="bottom"
+                                                                    data-original-title="Manufacturing Details"
+                                                                    onclick="moduleDetails({{ b.id }})">
+                                                                Details
+                                                            </button>
+                                                        </td>
+                                                        <td>
+                                                            {% csrf_token %}
+                                                            <button {% if not perms.hardware.delete_moduleconfig %}disabled{% endif %}
+                                                                    class="btn red tooltips dltbtn"
+                                                                    data-placement="bottom"
+                                                                    data-original-title="Delete Module"
+                                                                    id="{{ b.id }}">
+                                                                <i class="fa fa-trash-o"></i>
+                                                            </button>
+                                                        </td>
+                                                    </tr>
+                                                {% endfor %}
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                    <br />
+                                    <div class="row" id="unregister_iomodules">
+                                        <div class="col-md-12">
+                                            <b>Unregistered Devices</b>
+                                        </div>
+                                        <div class="modules_list col-md-12">
+                                            {% for a in unregister_module2 %}
+                                                <div class="row">
+                                                    <div class="col-md-6">{{ a.module_id }}</div>
+                                                    <div class="col-md-3">
+                                                        <button class="btn blue-madison tooltips"
+                                                                data-placement="bottom"
+                                                                data-original-title="Test"
+                                                                onclick="statusCheck({{ a.id }})">Test</button>
+                                                    </div>
+                                                </div>
+                                            {% endfor %}
+                                        </div>
+                                    </div>
+                                    <br />
+                                    <br />
+                                    <br />
+                                    <br />
+                                    <br />
+                                    <div class="row"
+                                         style="background-color: #f5f5f5;
+                                                border-top: 1px solid #e5e5e5;
+                                                *zoom: 1;
+                                                margin: 0px">
+                                        <!--div class="col-md-1"-->
+                                        <div align="center" style="margin: 20px 0px;">
+                                            <button {% if not perms.hardware.change_moduleconfig %}disabled{% endif %}
+                                                    type="button"
+                                                    class="btn blue"
+                                                    onclick="saveChanges('p920')">Save</button>
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
-                            <br /><br /><br /><br /><br />
-                            <div class="row" style="background-color: #f5f5f5; border-top: 1px solid #e5e5e5; *zoom: 1; margin: 0px">
-                                <!--div class="col-md-1"-->
-                                <div align="center" style="margin: 20px 0px;">
-                                    <button {% if not perms.hardware.change_moduleconfig %} disabled {% endif %} type="button" class="btn blue" onclick="saveChanges('p920')">Save</button>
-                                </div>
-                            </div>
-						</div>
-				    </div>
-				 </div>
-			</div>
-            {% endblock %}
-            <div class="modal fade" id="import-configuration-form" tabindex="-1" aria-hidden="true">{% include 'import/hardware_configuration_form.html' %}</div>
-		</div>
-        <span id="modules_info"></span>
+                        </div>
+                    </div>
+                {% endblock %}
+                <div class="modal fade"
+                     id="import-configuration-form"
+                     tabindex="-1"
+                     aria-hidden="true">{% include 'import/hardware_configuration_form.html' %}</div>
+            </div>
+            <span id="modules_info"></span>
+        </div>
     </div>
-</div>
 {% endblock %}
 {% block scripts %}
-<script type="text/javascript" src="{% static 'custom/dashboard/kendo.all.min.js' %}"></script>
+    <script type="text/javascript"
+            src="{% static 'custom/dashboard/kendo.all.min.js' %}"></script>
 {% endblock %}
 {% block pglvl_js %}
-<script type="text/javascript">
+    <script type="text/javascript">
     jQuery(document).ready(function () {
         
         $('.table').find('tbody > tr').each(function () {
@@ -435,5 +582,5 @@
             }
         })
     };
-</script>
+    </script>
 {% endblock %}

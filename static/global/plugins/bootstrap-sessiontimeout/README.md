@@ -4,19 +4,21 @@ Derived from jquery-sessionTimeout
 
 See https://github.com/travishorn/jquery-sessionTimeout for more info.
 
-
 ## Description
+
 After a set amount of time, a dialog is shown to the user with the option to either log out now, or stay connected. If log out now is selected, the page is redirected to a logout URL. If stay connected is selected, a keep-alive URL is requested through AJAX. If no options is selected after another set amount of time, the page is automatically redirected to a timeout URL.
 
 This version uses modals provided by Twitter Bootstrap 3.
 
 ## Usage
+
 1. Include jQuery
 2. Include bootstrap.js (for dialog)
 3. Include jquery.sessionTimeout.js
 4. Call `$.sessionTimeout();` after document ready
 
 ## Options
+
 **message**<br>
 Text shown to user in dialog after warning period.
 Default: 'Your session is about to expire.'

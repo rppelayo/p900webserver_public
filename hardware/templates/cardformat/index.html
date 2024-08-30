@@ -2,83 +2,104 @@
 {% extends "base.html" %}
 {% load static %}
 {% block css %}
-<link rel="stylesheet" href="{%static 'custom/dashboard/kendo.common.min.css' %}" />
-<link rel="stylesheet" href="{%static 'custom/dashboard/kendo.default.min.css' %}" />
-<link rel="stylesheet" href="{%static 'custom/dashboard/kendo.default.mobile.min.css' %}" />
-<link rel="stylesheet" href="{%static 'custom/dashboard/kendo.common1.css' %}" />
+    <link rel="stylesheet"
+          href="{% static 'custom/dashboard/kendo.common.min.css' %}" />
+    <link rel="stylesheet"
+          href="{% static 'custom/dashboard/kendo.default.min.css' %}" />
+    <link rel="stylesheet"
+          href="{% static 'custom/dashboard/kendo.default.mobile.min.css' %}" />
+    <link rel="stylesheet"
+          href="{% static 'custom/dashboard/kendo.common1.css' %}" />
 {% endblock %}
-
-{% block hardware %} active open {% endblock %}
-
-{% block title %}
-<h3 class="page-title">Card Format</h3>
-{% endblock %}
-
+{% block hardware %}active open{% endblock %}
+{% block title %}<h3 class="page-title">Card Format</h3>{% endblock %}
 {% block path %}
-<li>
-    <i class="fa fa-wrench"></i>
-    <a href="#">Hardware</a>
-    <i class="fa fa-angle-right"></i>
-    <a href="#">Card Format</a>
-</li>
+    <li>
+        <i class="fa fa-wrench"></i>
+        <a href="#">Hardware</a>
+        <i class="fa fa-angle-right"></i>
+        <a href="#">Card Format</a>
+    </li>
 {% endblock %}
-
 {% block content %}
-<div class="row">
-    <div class="col-md-12">
-    	<div class="k-content" id="progressDiv" style="display: none;">
-	        <div id="progressBar" style="width: 100%;"></div>
-	    </div><br>
-        <div class="portlet box blue-hoki">
-            <div class="portlet-title">
-                <div class="caption">Card Format</div>
-                <div class="actions">
-                	<button {% if not perms.hardware.change_cardformat %} disabled {% endif %} class="btn btn-default tooltips import_config" data-placement="bottom" data-original-title="Import Card Format Configuration" data-url="{% url 'hardware:import_config' 'cardformat' %}"><i class="fa fa-upload"></i>&nbsp;Import</button>
-                	<button {% if not perms.hardware.change_cardformat %} disabled {% endif %} class="btn btn-default tooltips export_config" data-placement="bottom" data-original-title="Export Card Format Configuration" data-url="{% url 'hardware:export_cardformat_config' %}"><i class="fa fa-download"></i>&nbsp;Export</button>
-                </div>
+    <div class="row">
+        <div class="col-md-12">
+            <div class="k-content" id="progressDiv" style="display: none;">
+                <div id="progressBar" style="width: 100%;"></div>
             </div>
-            {% block form %}
-            <div class="portlet-body">
-                {% for a in cardformat %}
-                <div class="row">
-                    <div class="col-md-3">
-                        <span class="badge badge-info">{{ a.description }}</span>
-                        <p>ID Data Length : {{ a.id_data_length }}</p>
-                    </div>
-                    <div class="col-md-2">
-                        <span class="text-info">Start Parity : {{ a.start_parity }}</span>
-                        <p>End Parity : {{ a.end_parity }}</p>
-                    </div>
-                    <div class="col-md-2">
-                        <span class="text-info">Site Code Start : {{ a.site_code_start }}</span> 
-                        <p>Site Code Length : {{ a.site_code_length }}</p>
-                    </div>
-                    <div class="col-md-2">
-                        <span class="text-info">Card ID Start : {{ a.card_id_start }}</span>
-                        <p>Card ID Length : {{ a.card_id_length }}</p>
-                    </div>
-                    <div class="col-md-1 select-cardformat">
-                        <input type='checkbox' value="{{ a.card_format_id }}" {{ a.is_selected|yesno:"checked," }}/>{% csrf_token %}
-                    </div>
-                    <div class="col-md-2">
-                        <div class='pull-right'>
-                            {% if a.card_format_id == 5 %}<button {% if not perms.hardware.change_cardformat %} disabled {% endif %} class="btn blue-hoki tooltips" onclick="location.href='{% url 'hardware:edit_cardformat' a.card_format_id %}'"><i class="fa fa-edit"></i></button>{% endif %}
-                        </div>
+            <br>
+            <div class="portlet box blue-hoki">
+                <div class="portlet-title">
+                    <div class="caption">Card Format</div>
+                    <div class="actions">
+                        <button {% if not perms.hardware.change_cardformat %}disabled{% endif %}
+                                class="btn btn-default tooltips import_config"
+                                data-placement="bottom"
+                                data-original-title="Import Card Format Configuration"
+                                data-url="{% url 'hardware:import_config' 'cardformat' %}">
+                            <i class="fa fa-upload"></i>&nbsp;Import
+                        </button>
+                        <button {% if not perms.hardware.change_cardformat %}disabled{% endif %}
+                                class="btn btn-default tooltips export_config"
+                                data-placement="bottom"
+                                data-original-title="Export Card Format Configuration"
+                                data-url="{% url 'hardware:export_cardformat_config' %}">
+                            <i class="fa fa-download"></i>&nbsp;Export
+                        </button>
                     </div>
                 </div>
-                {% endfor %}
+                {% block form %}
+                    <div class="portlet-body">
+                        {% for a in cardformat %}
+                            <div class="row">
+                                <div class="col-md-3">
+                                    <span class="badge badge-info">{{ a.description }}</span>
+                                    <p>ID Data Length : {{ a.id_data_length }}</p>
+                                </div>
+                                <div class="col-md-2">
+                                    <span class="text-info">Start Parity : {{ a.start_parity }}</span>
+                                    <p>End Parity : {{ a.end_parity }}</p>
+                                </div>
+                                <div class="col-md-2">
+                                    <span class="text-info">Site Code Start : {{ a.site_code_start }}</span>
+                                    <p>Site Code Length : {{ a.site_code_length }}</p>
+                                </div>
+                                <div class="col-md-2">
+                                    <span class="text-info">Card ID Start : {{ a.card_id_start }}</span>
+                                    <p>Card ID Length : {{ a.card_id_length }}</p>
+                                </div>
+                                <div class="col-md-1 select-cardformat">
+                                    <input type='checkbox' value="{{ a.card_format_id }}" {{ a.is_selected|yesno:"checked," }} />{% csrf_token %}
+                                </div>
+                                <div class="col-md-2">
+                                    <div class='pull-right'>
+                                        {% if a.card_format_id == 5 %}
+                                            <button {% if not perms.hardware.change_cardformat %}disabled{% endif %}
+                                                    class="btn blue-hoki tooltips"
+                                                    onclick="location.href='{% url 'hardware:edit_cardformat' a.card_format_id %}'">
+                                                <i class="fa fa-edit"></i>
+                                            </button>
+                                        {% endif %}
+                                    </div>
+                                </div>
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% endblock %}
+                <div class="modal fade"
+                     id="import-configuration-form"
+                     tabindex="-1"
+                     aria-hidden="true">{% include 'import/hardware_configuration_form.html' %}</div>
             </div>
-            {% endblock %}
-            <div class="modal fade" id="import-configuration-form" tabindex="-1" aria-hidden="true">{% include 'import/hardware_configuration_form.html' %}</div>
         </div>
     </div>
-</div>
 {% endblock %}
 {% block scripts %}
-<script type="text/javascript" src="{% static 'custom/dashboard/kendo.all.min.js' %}"></script>
+    <script type="text/javascript"
+            src="{% static 'custom/dashboard/kendo.all.min.js' %}"></script>
 {% endblock %}
 {% block pglvl_js %}
-<script type="text/javascript">
+    <script type="text/javascript">
     jQuery(document).ready(function () {
         $(".select-cardformat").on("change", function () {
             var selected_format = $(this).find(':input').val();
@@ -148,5 +169,5 @@
             })
 	    });
     });
-</script>
+    </script>
 {% endblock %}

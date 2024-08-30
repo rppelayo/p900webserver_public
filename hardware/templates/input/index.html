@@ -1,131 +1,171 @@
 ﻿<!DOCTYPE html>
 {% extends "base.html" %}
-
 {% load static %}
-
 {% block css %}
-<link href="{% static 'custom/ListviewGrid.css' %}" rel="stylesheet" type="text/css"/>
-<link rel="stylesheet" href="{%static 'custom/dashboard/kendo.common.min.css' %}" />
-<link rel="stylesheet" href="{%static 'custom/dashboard/kendo.default.min.css' %}" />
-<link rel="stylesheet" href="{%static 'custom/dashboard/kendo.default.mobile.min.css' %}" />
-<link rel="stylesheet" href="{%static 'custom/dashboard/kendo.common1.css' %}" />
+    <link href="{% static 'custom/ListviewGrid.css' %}"
+          rel="stylesheet"
+          type="text/css" />
+    <link rel="stylesheet"
+          href="{% static 'custom/dashboard/kendo.common.min.css' %}" />
+    <link rel="stylesheet"
+          href="{% static 'custom/dashboard/kendo.default.min.css' %}" />
+    <link rel="stylesheet"
+          href="{% static 'custom/dashboard/kendo.default.mobile.min.css' %}" />
+    <link rel="stylesheet"
+          href="{% static 'custom/dashboard/kendo.common1.css' %}" />
 {% endblock %}
-
-{% block hardware %} active open {% endblock %}
-
-{% block title %}
-<h3 class="page-title">Input</h3>
-{% endblock %}
-
+{% block hardware %}active open{% endblock %}
+{% block title %}<h3 class="page-title">Input</h3>{% endblock %}
 {% block path %}
-<li>
-    <i class="fa fa-wrench"></i>
-    <a href="#">Hardware</a>
-    <i class="fa fa-angle-right"></i>
-    <a href="#">Input</a>
-</li>
+    <li>
+        <i class="fa fa-wrench"></i>
+        <a href="#">Hardware</a>
+        <i class="fa fa-angle-right"></i>
+        <a href="#">Input</a>
+    </li>
 {% endblock %}
-
 {% block content %}
-<div class="row">
-    <div class="col-md-12">
-        <div class="k-content" id="progressDiv" style="display: none;">
-	        <div id="progressBar" style="width: 100%;"></div>
-	    </div><br>
-        <div class="portlet box blue-hoki">
-            <div class="portlet-title">
-	            <div class="caption">Input</div>
-	            <div class="actions">
-                	<button {% if not perms.hardware.change_deviceinputs %} disabled {% endif %} class="btn btn-default tooltips import_config" data-placement="bottom" data-original-title="Import Input Configuration" data-url="{% url 'hardware:import_config' 'input' %}"><i class="fa fa-upload"></i>&nbsp;Import</button>
-                	<button {% if not perms.hardware.change_deviceinputs %} disabled {% endif %} class="btn btn-default tooltips export_config" data-placement="bottom" data-original-title="Export Input Configuration" data-url="{% url 'hardware:export_input_config' %}"><i class="fa fa-download"></i>&nbsp;Export</button>
-                </div>
+    <div class="row">
+        <div class="col-md-12">
+            <div class="k-content" id="progressDiv" style="display: none;">
+                <div id="progressBar" style="width: 100%;"></div>
             </div>
-            {% block form %}
-			<div class="portlet-body">
-				    	<div class="tab-pane active" id="tab_1_1_2">	
-				    		<br />		
+            <br>
+            <div class="portlet box blue-hoki">
+                <div class="portlet-title">
+                    <div class="caption">Input</div>
+                    <div class="actions">
+                        <button {% if not perms.hardware.change_deviceinputs %}disabled{% endif %}
+                                class="btn btn-default tooltips import_config"
+                                data-placement="bottom"
+                                data-original-title="Import Input Configuration"
+                                data-url="{% url 'hardware:import_config' 'input' %}">
+                            <i class="fa fa-upload"></i>&nbsp;Import
+                        </button>
+                        <button {% if not perms.hardware.change_deviceinputs %}disabled{% endif %}
+                                class="btn btn-default tooltips export_config"
+                                data-placement="bottom"
+                                data-original-title="Export Input Configuration"
+                                data-url="{% url 'hardware:export_input_config' %}">
+                            <i class="fa fa-download"></i>&nbsp;Export
+                        </button>
+                    </div>
+                </div>
+                {% block form %}
+                    <div class="portlet-body">
+                        <div class="tab-pane active" id="tab_1_1_2">
+                            <br />
                             <div class="row">
                                 <div class="col-md-4">
                                     <div class="input-group">
-                                        <input type="text" value="" placeholder="Search Input..." id="txtInputZone" class="form-control">
+                                        <input type="text"
+                                               value=""
+                                               placeholder="Search Input..."
+                                               id="txtInputZone"
+                                               class="form-control">
                                         <div class="input-group-btn">
-                                            <!--a href="#" class="btn btn-primary" id="info_reader" onclick=""><i class="fa fa-refresh"></i></a-->&nbsp;&nbsp;
+                                            <!--a href="#" class="btn btn-primary" id="info_reader" onclick=""><i class="fa fa-refresh"></i></a -->&nbsp;&nbsp;
                                         </div>
                                     </div>
                                 </div>
-						    </div>
+                            </div>
                             {% csrf_token %}
                             <br />
                             {% for b in inputs %}
-                            <div class="row listview-block">
-                                <div class="col-md-2 listview-btn">
-                                    <span class="label label-success">{{ b.input_isolate }}</span>
-                                </div>
-                                <div class="col-md-3 listview-text">
-                                    <h4><b>{{ b.name }}</b></h4>			                       
-                                </div>
-                                <div class="col-md-3">
-                                    <div class="listview-info" id="device_status_{{ b.device_zone }}">
-                                        <h5><b>Zone & Mode</b></h5>
-			                            <span style="text-align: center">{{ b.device_zone }} & {{ b.input_mode }}</span>
+                                <div class="row listview-block">
+                                    <div class="col-md-2 listview-btn">
+                                        <span class="label label-success">{{ b.input_isolate }}</span>
+                                    </div>
+                                    <div class="col-md-3 listview-text">
+                                        <h4>
+                                            <b>{{ b.name }}</b>
+                                        </h4>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div class="listview-info" id="device_status_{{ b.device_zone }}">
+                                            <h5>
+                                                <b>Zone & Mode</b>
+                                            </h5>
+                                            <span style="text-align: center">{{ b.device_zone }} & {{ b.input_mode }}</span>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-2" style="text-align: center">
+                                        <div class="listview-info" id="device_currstatus_{{ b.device_zone }}">
+                                            <h5>
+                                                <b>Status</b>
+                                            </h5>
+                                            {% if b.input_status == 2 %}
+                                                <div id="osr_3" class="stat">
+                                                    <span><i class="fa fa-check-circle" style="color:green"></i></span>
+                                                    <p style="padding-top:5px">{{ b.input_mode }} Activated</p>
+                                                </div>
+                                            {% elif b.input_status == 1 %}
+                                                <div id="osr_2" class="stat">
+                                                    <span><i class="fa fa-times-circle" style="color:red"></i></span>
+                                                    <p style="padding-top:5px">{{ b.input_mode }} Deactivated</p>
+                                                </div>
+                                            {% elif b.input_status == 3 %}
+                                                <div id="osr_2" class="stat">
+                                                    <span><i class="fa fa-eye-slash"></i></span>
+                                                    <p style="padding-top:5px">Open</p>
+                                                </div>
+                                            {% elif b.input_status == 4 %}
+                                                <div id="osr_2" class="stat">
+                                                    <span><i class="fa fa-eye-slash"></i></span>
+                                                    <p style="padding-top:5px">Short</p>
+                                                </div>
+                                            {% else %}
+                                                <div id="osr_1" class="stat">
+                                                    <span><i class="fa fa-exclamation-circle"></i></span>
+                                                </div>
+                                            {% endif %}
+                                        </div>
+                                    </div>
+                                    <div class="col-md-2">
+                                        <div class="btn-group pull-right">
+                                            <button class="btn blue-hoki"
+                                                    data-placement="bottom"
+                                                    data-original-title="Edit Input"
+                                                    onclick="location.href='{% url 'hardware:edit_input' b.id %}'">
+                                                <i class="fa fa-edit"></i>
+                                            </button>
+                                            <button {% if not perms.hardware.change_deviceinputs %}disabled{% endif %}
+                                                    class="btn blue-hoki dropdown-toggle"
+                                                    data-toggle="dropdown">
+                                                <i class="fa fa-magic"></i>&nbsp; <i class="fa fa-angle-down"></i>
+                                            </button>
+                                            <ul class="dropdown-menu"
+                                                id="input-ctrl"
+                                                data-url="{% url 'hardware:arm_input' b.device_zone %}"
+                                                data-inputstatus="{{ b.input_status }}">
+                                                <li>
+                                                    <a class="online-control" id="ARM"><i class="fa fa-shield" style="color:green"></i>Arm</a>
+                                                </li>
+                                                <li>
+                                                    <a class="online-control" id="DISARM"><i class="fa fa-shield" style="color:red"></i>Disarm</a>
+                                                </li>
+                                            </ul>
+                                        </div>
                                     </div>
                                 </div>
-                                <div class="col-md-2" style="text-align: center">
-                                    <div class="listview-info" id="device_currstatus_{{ b.device_zone }}" >
-                                        <h5><b>Status</b></h5>
-                                        {% if b.input_status == 2 %}
-
-                                        	<div id="osr_3" class="stat">
-                                         	 	<span><i class="fa fa-check-circle" style="color:green"></i></span>
-                                         	 	<p style="padding-top:5px">{{ b.input_mode }} Activated</p>
-                                         	 </div>
-                                       	{% elif b.input_status == 1 %}
-                                        	<div id="osr_2" class="stat">
-                                         	 	<span><i class="fa fa-times-circle" style="color:red"></i></span>
-                                         	 	<p style="padding-top:5px">{{ b.input_mode }} Deactivated</p>
-                                         	 </div>
-                                         {% elif b.input_status == 3 %}
-                                        	<div id="osr_2" class="stat">
-                                         	 	<span><i class="fa fa-eye-slash"></i></span>
-                                         	 	<p style="padding-top:5px">Open</p>
-                                         	 </div>
-                                         {% elif b.input_status == 4 %}
-                                        	<div id="osr_2" class="stat">
-                                         	 	<span><i class="fa fa-eye-slash"></i></span>
-                                         	 	<p style="padding-top:5px">Short</p>
-                                         	 </div>
-                                         {% else %}
-                                        	<div id="osr_1" class="stat">
-			                                	<span><i class="fa fa-exclamation-circle"></i></span>
-                                        	</div>
-                                        {% endif %}
-                                    </div>
-                                </div>
-                                <div class="col-md-2">
-                                    <div class="btn-group pull-right">
-			                            <button class="btn blue-hoki" data-placement="bottom" data-original-title="Edit Input" onclick="location.href='{% url 'hardware:edit_input' b.id%}'"><i class="fa fa-edit"></i></button>
-                                        <button {% if not perms.hardware.change_deviceinputs %} disabled {% endif %} class="btn blue-hoki dropdown-toggle" data-toggle="dropdown"><i class="fa fa-magic"></i>&nbsp; <i class="fa fa-angle-down"></i></button>
-                                        <ul class="dropdown-menu" id="input-ctrl" data-url="{% url 'hardware:arm_input' b.device_zone %}" data-inputstatus="{{ b.input_status }}">
-		                                    <li><a class="online-control" id="ARM"><i class="fa fa-shield" style="color:green"></i>Arm</a></li>
-		                                    <li><a class="online-control" id="DISARM"><i class="fa fa-shield" style="color:red"></i>Disarm</a></li>
-	                                    </ul>
-                                    </div>
-                                </div>
-                            </div>
                             {% endfor %}
-						</div>		
-			</div>
-            {% endblock %}
-            <div class="modal fade" id="import-configuration-form" tabindex="-1" aria-hidden="true">{% include 'import/hardware_configuration_form.html' %}</div>
-		</div>
+                        </div>
+                    </div>
+                {% endblock %}
+                <div class="modal fade"
+                     id="import-configuration-form"
+                     tabindex="-1"
+                     aria-hidden="true">{% include 'import/hardware_configuration_form.html' %}</div>
+            </div>
+        </div>
     </div>
-</div>
 {% endblock %}
 {% block scripts %}
-<script type="text/javascript" src="{% static 'custom/dashboard/kendo.all.min.js' %}"></script>
+    <script type="text/javascript"
+            src="{% static 'custom/dashboard/kendo.all.min.js' %}"></script>
 {% endblock %}
 {% block pglvl_js %}
-<script type="text/javascript">
+    <script type="text/javascript">
     jQuery(document).ready(function () {
        
         $("#txtInputZone").on("keyup", function () {
@@ -237,5 +277,5 @@
             })
 	    });
     });
-</script>
+    </script>
 {% endblock %}

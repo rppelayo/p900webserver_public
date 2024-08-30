@@ -1,35 +1,32 @@
 ﻿<!DOCTYPE html>
 {% extends index_temp %}
 {% load widget_tweaks %}
-
 {% block form %}
     <div class="portlet-body form">
         <form class="form-horizontal" method="post" action="">
             {% csrf_token %}
-                <div class="form-body">
-                    <div class="form-group">
-                        <label class="col-md-3 control-label">{{ form.reader_id.label }}</label>
-                        <div class="col-md-4">{{ form.reader_id|add_class:"form-control" }}</div>
-                        {{ form.reader_id.errors|striptags }}
-                    </div>
-                    <div class="form-group">
-                        <label class="col-md-3 control-label">{{ form.output_list.label }}</label>
-                        <div class="col-md-8">
-                            {% for output in form.output_list %}
+            <div class="form-body">
+                <div class="form-group">
+                    <label class="col-md-3 control-label">{{ form.reader_id.label }}</label>
+                    <div class="col-md-4">{{ form.reader_id|add_class:"form-control" }}</div>
+                    {{ form.reader_id.errors|striptags }}
+                </div>
+                <div class="form-group">
+                    <label class="col-md-3 control-label">{{ form.output_list.label }}</label>
+                    <div class="col-md-8">
+                        {% for output in form.output_list %}
                             <div class="col-md-3">
                                 {{ output.tag }}
-                              
-                            <label class="control-label" id="" for="{{ output.id_for_label }}">{{ output.choice_label }}</label>
+                                <label class="control-label" id="" for="{{ output.id_for_label }}">{{ output.choice_label }}</label>
                             </div>
-                            {% endfor %}
-                        </div>
-                        {{ form.output_id.errors|striptags }}
+                        {% endfor %}
                     </div>
+                    {{ form.output_id.errors|striptags }}
+                </div>
                 {% for hidden in form.hidden_fields %}{{ hidden }}{% endfor %}
                 <p>{{ form.non_field_errors }}</p>
                 <p>{{ form.output_list.errors }}</p>
-                </div>
-                
+            </div>
             <div class="form-actions">
                 <div class="col-md-offset-3 col-md-9">
                     <button type="submit" class="btn blue">Save</button>
@@ -40,7 +37,7 @@
     </div>
 {% endblock %}
 {% block pglvl_js %}
-<script type="text/javascript">
+    <script type="text/javascript">
     exists_output = {{ existing_output }};
      
     jQuery(document).ready(function() {  
@@ -67,5 +64,5 @@
         });
    
     });
-</script>
+    </script>
 {% endblock %}

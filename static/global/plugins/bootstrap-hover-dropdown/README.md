@@ -1,13 +1,12 @@
-Bootstrap Hover Dropdown Plugin
-===============================
+# Bootstrap Hover Dropdown Plugin
 
 ![Current Version](http://img.shields.io/github/tag/cwspear/bootstrap-hover-dropdown.svg?style=flat)
 
 #### Name Change
 
-*Twitter Bootstrap* is now just *Bootstrap*, and I've renamed this repo, **renamed the files** and change all references from *Twitter Bootstrap* to just *Bootstrap* in the docs/example to reflect that.
+_Twitter Bootstrap_ is now just _Bootstrap_, and I've renamed this repo, **renamed the files** and change all references from _Twitter Bootstrap_ to just _Bootstrap_ in the docs/example to reflect that.
 
-No actual code changed, so I am keeping the current version (`2.0.1` at the time of this writing), but be aware of the lack of *twitter-* from the beginning of the JS files and how that might affect you.
+No actual code changed, so I am keeping the current version (`2.0.1` at the time of this writing), but be aware of the lack of _twitter-_ from the beginning of the JS files and how that might affect you.
 
 Sorry for any inconvenience!
 
@@ -33,7 +32,7 @@ bower install bootstrap-hover-dropdown
 
 which will also automatically install Bootstrap and jQuery if needed.
 
-Once you have the files downloaded, link to the files in your code *after* you include the main Bootstrap JS file(s):
+Once you have the files downloaded, link to the files in your code _after_ you include the main Bootstrap JS file(s):
 
 ```html
 <!-- script order matters! -->
@@ -52,32 +51,39 @@ You can set options via data-attributes, too, via `data-delay` and `data-close-o
 
 ```html
 <li class="dropdown">
-    <a href="#" class="dropdown-toggle" data-toggle="dropdown" data-hover="dropdown" data-delay="1000" data-close-others="false">
-        Account <b class="caret"></b>
-    </a>
-    <ul class="dropdown-menu">
-        <li><a tabindex="-1" href="#">My Account</a></li>
-        <li class="divider"></li>
-        <li><a tabindex="-1" href="#">Change Email</a></li>
-        <li><a tabindex="-1" href="#">Change Password</a></li>
-        <li class="divider"></li>
-        <li><a tabindex="-1" href="#">Logout</a></li>
-    </ul>
+  <a
+    href="#"
+    class="dropdown-toggle"
+    data-toggle="dropdown"
+    data-hover="dropdown"
+    data-delay="1000"
+    data-close-others="false"
+  >
+    Account <b class="caret"></b>
+  </a>
+  <ul class="dropdown-menu">
+    <li><a tabindex="-1" href="#">My Account</a></li>
+    <li class="divider"></li>
+    <li><a tabindex="-1" href="#">Change Email</a></li>
+    <li><a tabindex="-1" href="#">Change Password</a></li>
+    <li class="divider"></li>
+    <li><a tabindex="-1" href="#">Logout</a></li>
+  </ul>
 </li>
 ```
 
 Alternatively, you can initialize via JavaScript:
 
 ```javascript
-$('.dropdown-toggle').dropdownHover(options);
+$(".dropdown-toggle").dropdownHover(options);
 ```
 
 This also works with submenus without any other configuring since Bootstrap already supports this feature. Just use the markup like you were using before. Only the top level anchor tag needs any special markup for my plugin to work (see demo for proper markup).
 
 ## Options
 
-* **delay**: *(optional)* The delay in miliseconds. This is the time to wait before closing a dropdown when the mouse is no longer over the dropdown or the button/nav item that activated it. Defaults to `500`.
-* **instantlyCloseOthers**: *(optional)* A boolean value that when true, will instantly close all other dropdowns matched by the selector used when you activate a new navigation. This is nice for when you have dropdowns close together that may overlap. Default is `true`.
+- **delay**: _(optional)_ The delay in miliseconds. This is the time to wait before closing a dropdown when the mouse is no longer over the dropdown or the button/nav item that activated it. Defaults to `500`.
+- **instantlyCloseOthers**: _(optional)_ A boolean value that when true, will instantly close all other dropdowns matched by the selector used when you activate a new navigation. This is nice for when you have dropdowns close together that may overlap. Default is `true`.
 
 ## Demo
 
@@ -93,17 +99,17 @@ This plugin purposedly lets you choose a selector (as opposed to apply this to e
 
 I'm a slacker and only started keeping track of changes/bug fixes starting in March of 2013.
 
-* **2014-01-27** Fixed an issue where chaining could break on mobile and cleaned up the the way the plugin triggered events. Also cleaned up the demo (fixed navbar appearance).
-* **2013-12-05** Change all references of *Twitter Bootstrap* to *Bootstrap* to reflect Bootstrap's name change.
-* **2013-11-09** Disable this plugin for devices that support touch. The plugin was causing issues with some mobile devices, and it's not necessary for them.
-* **2013-08-02** Add support for Bootstrap 3. For Bootstrap 2.x.x, use the `bootstrap-2.x.x` branch.
-* **2013-06-10** Always instantly close submenu siblings when opening a new one. Issue #19.
-* **2013-06-10** A fix for my last fix that would sometimes cause the correct item to not trigger when it should. Issue #18.
-* **2013-05-08** Fix issue where a sibling could open a drop down that wasn't theirs. Issue #18.
-* **2013-04-29** Added support for submenus: Submenus should now honor the delay option and way before closing. They do not abide by the `instantlyCloseOthers` option, as it's not really relevant.
-* **2013-04-19** Fixed an issue where the conditional rule to disable hover on mobile wasn't working if you included the script in the header.
-* **2013-04-03** Made it so if you're using the responsive CSS and in tablet/mobile view, disable the hover.
-* **2013-03-16** Fixed an issue where the options you passed in via the method call were completely ignored.
+- **2014-01-27** Fixed an issue where chaining could break on mobile and cleaned up the the way the plugin triggered events. Also cleaned up the demo (fixed navbar appearance).
+- **2013-12-05** Change all references of _Twitter Bootstrap_ to _Bootstrap_ to reflect Bootstrap's name change.
+- **2013-11-09** Disable this plugin for devices that support touch. The plugin was causing issues with some mobile devices, and it's not necessary for them.
+- **2013-08-02** Add support for Bootstrap 3. For Bootstrap 2.x.x, use the `bootstrap-2.x.x` branch.
+- **2013-06-10** Always instantly close submenu siblings when opening a new one. Issue #19.
+- **2013-06-10** A fix for my last fix that would sometimes cause the correct item to not trigger when it should. Issue #18.
+- **2013-05-08** Fix issue where a sibling could open a drop down that wasn't theirs. Issue #18.
+- **2013-04-29** Added support for submenus: Submenus should now honor the delay option and way before closing. They do not abide by the `instantlyCloseOthers` option, as it's not really relevant.
+- **2013-04-19** Fixed an issue where the conditional rule to disable hover on mobile wasn't working if you included the script in the header.
+- **2013-04-03** Made it so if you're using the responsive CSS and in tablet/mobile view, disable the hover.
+- **2013-03-16** Fixed an issue where the options you passed in via the method call were completely ignored.
 
 ## Contributions
 

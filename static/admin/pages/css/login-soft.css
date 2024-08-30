@@ -3,29 +3,24 @@ Login page
 ***/
 /* logo page */
 .login {
-  //background-color: #666 !important;
-  background-color: #f7f7f7 !important; //new
+  background-color: #f7f7f7 !important;
 }
 
 .login .logo {
   margin: 0 auto;
-  //margin-top: 60px;
-  margin-top: 150px; //new 158
+  margin-top: 150px;
   padding: 15px;
   text-align: center;
 }
 
 .login .content {
-  //background: url(../img/bg-white-lock.png) repeat;
   background: url(../img/bg-oxfordblue-lock.png) repeat;
   width: 360px;
   margin: 0 auto;
   margin-bottom: 0px;
   padding: 30px;
-  //padding-top: 20px;
-  padding-top: 5px; //new
-  //padding-bottom: 15px;
-  padding-bottom: 0px; // new
+  padding-top: 5px;
+  padding-bottom: 0px;
 }
 
 .login .content h3 {
