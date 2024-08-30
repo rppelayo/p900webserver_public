@@ -6,9 +6,7 @@ from django.contrib.auth.models import Group
 
 import uuid
 
-# Group.add_to_class('description', models.CharField(max_length = 180, null = True, blank=True))
 
-# Create your models here.
 class Role(models.Model):
     id = models.AutoField(primary_key=True)
     name = models.CharField(max_length=20)
@@ -23,9 +21,6 @@ class Role(models.Model):
 
 
 class Users(AbstractBaseUser, PermissionsMixin):
-    """
-    Custom user class.
-    """
 
     id = models.UUIDField(primary_key=True, default=uuid.uuid4)
     login_id = models.CharField(max_length=30, unique=True)
