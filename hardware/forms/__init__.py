@@ -1,4 +1,4 @@
-#from hardware.forms.output_form import OutputsForm, ArmOutputForm
+# from hardware.forms.output_form import OutputsForm, ArmOutputForm
 from hardware.forms.input_form import InputEventActionForm, InputScriptForm
 from hardware.forms.reader_form import ReaderEventActionForm, ReaderScriptForm
 from hardware.forms.groups_form import GroupsForm, FireGroupsForm

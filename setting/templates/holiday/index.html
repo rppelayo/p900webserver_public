@@ -1,78 +1,105 @@
 ﻿<!DOCTYPE html>
 {% extends "base.html" %}
-
 {% load static %}
-
 {% block css %}
-<link href="{% static 'global/plugins/fullcalendar/fullcalendar/fullcalendar.css' %}" rel="stylesheet"/>
-<link rel="stylesheet" href="{% static 'global/plugins/data-tables/DT_bootstrap.css' %}"/>
-<link rel="stylesheet" href="{%static 'custom/dashboard/kendo.common.min.css' %}" />
-<link rel="stylesheet" href="{%static 'custom/dashboard/kendo.default.min.css' %}" />
-<link rel="stylesheet" href="{%static 'custom/dashboard/kendo.default.mobile.min.css' %}" />
-<link rel="stylesheet" href="{%static 'custom/dashboard/kendo.common1.css' %}" />
+    <link href="{% static 'global/plugins/fullcalendar/fullcalendar/fullcalendar.css' %}"
+          rel="stylesheet" />
+    <link rel="stylesheet"
+          href="{% static 'global/plugins/data-tables/DT_bootstrap.css' %}" />
+    <link rel="stylesheet"
+          href="{% static 'custom/dashboard/kendo.common.min.css' %}" />
+    <link rel="stylesheet"
+          href="{% static 'custom/dashboard/kendo.default.min.css' %}" />
+    <link rel="stylesheet"
+          href="{% static 'custom/dashboard/kendo.default.mobile.min.css' %}" />
+    <link rel="stylesheet"
+          href="{% static 'custom/dashboard/kendo.common1.css' %}" />
 {% endblock %}
-
-{% block settings %} active open {% endblock %}
-
-{% block title %}
-<h3 class="page-title">Holiday</h3>
-{% endblock %}
-
+{% block settings %}active open{% endblock %}
+{% block title %}<h3 class="page-title">Holiday</h3>{% endblock %}
 {% block path %}
-<li>
-    <i class="fa fa-cogs"></i>
-    <a href="#">Settings</a>
-    <i class="fa fa-angle-right"></i>
-    <a href="#">Holiday</a>
-</li>
+    <li>
+        <i class="fa fa-cogs"></i>
+        <a href="#">Settings</a>
+        <i class="fa fa-angle-right"></i>
+        <a href="#">Holiday</a>
+    </li>
 {% endblock %}
-
 {% block content %}
-<div class="row">
-    <div class="col-md-12">
-    	<div class="k-content" id="progressDiv" style="display: none;">
-	        <div id="progressBar" style="width: 100%;"></div>
-	    </div><br>
-        <div class="portlet box blue-hoki">
-            <div class="portlet-title">
-                <div class="caption">Holiday</div>
-                <div class="actions">
-                	<button {% if not perms.setting.change_holiday %} disabled {% endif %} class="btn btn-default tooltips import_config" data-placement="bottom" data-original-title="Import Holiday Configuration" data-url="{% url 'setting:import_config' 'holiday' %}"><i class="fa fa-upload"></i>&nbsp;Import</button>
-                	<button {% if not perms.setting.change_holiday %} disabled {% endif %} class="btn btn-default tooltips export_config" data-placement="bottom" data-original-title="Export Holiday Configuration" data-url="{% url 'setting:export_holiday_config' %}"><i class="fa fa-download"></i>&nbsp;Export</button>
-                    <button class="btn btn-default tooltips sum-btn" data-placement="bottom" data-original-title="Holiday Summary" data-url="{% url 'setting:holiday_sum' %}"><i class="fa fa-list"></i>&nbsp;Summary</button>
+    <div class="row">
+        <div class="col-md-12">
+            <div class="k-content" id="progressDiv" style="display: none;">
+                <div id="progressBar" style="width: 100%;"></div>
+            </div>
+            <br>
+            <div class="portlet box blue-hoki">
+                <div class="portlet-title">
+                    <div class="caption">Holiday</div>
+                    <div class="actions">
+                        <button {% if not perms.setting.change_holiday %}disabled{% endif %}
+                                class="btn btn-default tooltips import_config"
+                                data-placement="bottom"
+                                data-original-title="Import Holiday Configuration"
+                                data-url="{% url 'setting:import_config' 'holiday' %}">
+                            <i class="fa fa-upload"></i>&nbsp;Import
+                        </button>
+                        <button {% if not perms.setting.change_holiday %}disabled{% endif %}
+                                class="btn btn-default tooltips export_config"
+                                data-placement="bottom"
+                                data-original-title="Export Holiday Configuration"
+                                data-url="{% url 'setting:export_holiday_config' %}">
+                            <i class="fa fa-download"></i>&nbsp;Export
+                        </button>
+                        <button class="btn btn-default tooltips sum-btn"
+                                data-placement="bottom"
+                                data-original-title="Holiday Summary"
+                                data-url="{% url 'setting:holiday_sum' %}">
+                            <i class="fa fa-list"></i>&nbsp;Summary
+                        </button>
+                    </div>
                 </div>
+                <div class="portlet-body calendar">
+                    <div class="modal fade" id="holiday-sum" tabindex="-1" aria-hidden="true">
+                        {% include 'holiday/holiday_sum.html' %}
+                    </div>
+                    <div class="modal fade" id="holiday-form" tabindex="-1" aria-hidden="true">
+                        {% include 'holiday/holiday_form.html' %}
+                    </div>
+                    <div class="modal fade" id="edit-holiday" tabindex="-1" aria-hidden="true">
+                        {% include 'holiday/edit_holiday.html' %}
+                    </div>
+                    <div id="calendar" class="has-toolbar"></div>
+                    <span class="hide" id="event_id" value=""></span>
+                </div>
+                <input type="hidden" id="holiday_dt" />
+                <div class="modal fade"
+                     id="import-configuration-form"
+                     tabindex="-1"
+                     aria-hidden="true">{% include 'import/setting_configuration_form.html' %}</div>
             </div>
-            <div class="portlet-body calendar">
-                <div class="modal fade" id="holiday-sum" tabindex="-1" aria-hidden="true">{% include 'holiday/holiday_sum.html' %}</div>
-                <div class="modal fade" id="holiday-form" tabindex="-1" aria-hidden="true">{% include 'holiday/holiday_form.html' %}</div>
-                <div class="modal fade" id="edit-holiday" tabindex="-1" aria-hidden="true">{% include 'holiday/edit_holiday.html' %}</div>
-                <div id="calendar" class="has-toolbar"></div>
-                <span class="hide" id="event_id" value=""></span>
-            </div>
-            <input type="hidden" id="holiday_dt"/>
-            <div class="modal fade" id="import-configuration-form" tabindex="-1" aria-hidden="true">{% include 'import/setting_configuration_form.html' %}</div>
         </div>
     </div>
-</div>
 {% endblock %}
-
 {% block scripts %}
-<script src="{% static 'global/plugins/fullcalendar/fullcalendar/fullcalendar.min.js' %}"></script>
-<script src="{% static 'global/plugins/bootbox/bootbox.min.js' %}" type="text/javascript"></script>
-<script src="{% static 'global/scripts/metronic.js' %}" type="text/javascript"></script>
-<script src="{% static 'admin/layout/scripts/layout.js' %}" type="text/javascript"></script>
-<script src="{% static 'admin/pages/scripts/calendar.js' %}"></script>
-<script type="text/javascript" src="{%static 'custom/dashboard/kendo.all.min.js' %}"></script>
+    <script src="{% static 'global/plugins/fullcalendar/fullcalendar/fullcalendar.min.js' %}"></script>
+    <script src="{% static 'global/plugins/bootbox/bootbox.min.js' %}"
+            type="text/javascript"></script>
+    <script src="{% static 'global/scripts/metronic.js' %}"
+            type="text/javascript"></script>
+    <script src="{% static 'admin/layout/scripts/layout.js' %}"
+            type="text/javascript"></script>
+    <script src="{% static 'admin/pages/scripts/calendar.js' %}"></script>
+    <script type="text/javascript"
+            src="{%static 'custom/dashboard/kendo.all.min.js' %}"></script>
 {% endblock %}
-
 {% block pglvl_js %}
-<style>
+    <style>
 	#calendar {
 		width: 70%;
         margin: 30px auto;
 		}
-</style>
-<script type="text/javascript">
+    </style>
+    <script type="text/javascript">
     //jQuery(document).ready(function () {
         // initiate layout and plugins
     //});
@@ -289,5 +316,5 @@
             }
         });
     }
-</script>
+    </script>
 {% endblock %}

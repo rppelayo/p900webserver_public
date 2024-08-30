@@ -1,34 +1,40 @@
-﻿{% load static %}
+﻿
+{% load static %}
 <html>
-<head>
-    <title></title>
-    <link href="{% static 'global/plugins/bootstrap/css/bootstrap.min.css' %}" rel="stylesheet" type="text/css"/>
-    <link href="{% static 'global/css/components.css' %}" rel="stylesheet" type="text/css"/>
-</head>
-
-<body>
-    <div class="table-responsive" style="overflow: visible">
-		<table class="table">
-		<thead>
-		<tr>
-            <th>UAG</th>
-			<th>Device</th>
-			<th>Schedule</th>
-		</tr>
-		</thead>
-		<tbody>{% for a in uags %}
-		<tr>
-            <td>{{ a.UAG }}</td>
-			<td>{{ a.Device }}</td>
-            <td>{{ a.Schedule }}</td>
-		</tr>{% endfor %}
-		</tbody>
-		</table>
-	</div>
-    <br />
-    <br />
-    <br />
-    <!-- <div>
+    <head>
+        <title></title>
+        <link href="{% static 'global/plugins/bootstrap/css/bootstrap.min.css' %}"
+              rel="stylesheet"
+              type="text/css" />
+        <link href="{% static 'global/css/components.css' %}"
+              rel="stylesheet"
+              type="text/css" />
+    </head>
+    <body>
+        <div class="table-responsive" style="overflow: visible">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>UAG</th>
+                        <th>Device</th>
+                        <th>Schedule</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for a in uags %}
+                        <tr>
+                            <td>{{ a.UAG }}</td>
+                            <td>{{ a.Device }}</td>
+                            <td>{{ a.Schedule }}</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        <br />
+        <br />
+        <br />
+        <!-- <div>
         <p style="text-decoration:underline;">Filtering Criteria</p>
         <table class="table">
 		<tr>
@@ -40,9 +46,8 @@
 			<td style="width:45%;padding:0;">None</td>
 		</tr>
 		</table>
-    </div> -->
-
-    <style>
+</div> -->
+        <style>
         thead {
             display: table-header-group; 
         }
@@ -64,6 +69,6 @@
             font-weight: lighter !important;
             border: 1px solid white;
         }
-    </style>
-</body>
+        </style>
+    </body>
 </html>

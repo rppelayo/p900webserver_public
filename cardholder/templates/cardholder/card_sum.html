@@ -1,7 +1,7 @@
-﻿{% load widget_tweaks %}
+﻿
+{% load widget_tweaks %}
 {% load cardholder_tags %}
 {% load event_tags %}
-
 <div class="modal-dialog" style="width:auto">
     <div class="modal-content">
         <div class="modal-header">
@@ -11,34 +11,52 @@
         <div class="modal-body">
             <table class="table table-striped table-hover table-bordered">
                 <thead>
-				    <tr>
-					    <th>Card ID</th>
-					    <th>Status</th>
+                    <tr>
+                        <th>Card ID</th>
+                        <th>Status</th>
                         <th>UAG</th>
                         <th>Start Date</th>
                         <th>Expiry Date</th>
                         <th></th>
                     </tr>
-				</thead>
-			    <tbody>
+                </thead>
+                <tbody>
                     {% for a in cards %}
-			        <tr>
-				        <td>{{ a.csn }}</td>
-                        <td>{{ a.get_status_display|default:"" }}</td>
-                        <td>{{ a.uag1|uags }}&nbsp;{{ a.uag2|uags }}&nbsp;{{ a.uag3|uags }}&nbsp;{{ a.uag4|uags }}</td>
-                        <td>{% card_date a.start_day a.start_month a.start_year a.start_hour a.start_minute %}</td>
-                        <td>{% card_date a.exp_day a.exp_month a.exp_year a.exp_hour a.exp_minute %}</td>
-				        <td>
-				            <button {% if not perms.cardholder.change_cardholdercard %} disabled {% endif %} class="k-edit-button btn blue-madison tooltips" data-placement="bottom" data-original-title="Edit Card" onclick="location.href='{% url 'cardholder:edit_card' a.id %}'"><i class="fa fa-pencil"></i></button>
-                            {% csrf_token %}<button {% if not perms.cardholder.delete_cardholdercard %} disabled {% endif %} class="btn red tooltips dltbtn" data-placement="bottom" data-original-title="Delete Card" id="{{ a.id }}" data-url="{% url 'cardholder:del_card' a.id %}"><i class="fa fa-trash-o"></i></button>
-                        </td>
-		            </tr>
+                        <tr>
+                            <td>{{ a.csn }}</td>
+                            <td>{{ a.get_status_display|default:"" }}</td>
+                            <td>{{ a.uag1|uags }}&nbsp;{{ a.uag2|uags }}&nbsp;{{ a.uag3|uags }}&nbsp;{{ a.uag4|uags }}</td>
+                            <td>{% card_date a.start_day a.start_month a.start_year a.start_hour a.start_minute %}</td>
+                            <td>{% card_date a.exp_day a.exp_month a.exp_year a.exp_hour a.exp_minute %}</td>
+                            <td>
+                                <button {% if not perms.cardholder.change_cardholdercard %}disabled{% endif %}
+                                        class="k-edit-button btn blue-madison tooltips"
+                                        data-placement="bottom"
+                                        data-original-title="Edit Card"
+                                        onclick="location.href='{% url 'cardholder:edit_card' a.id %}'">
+                                    <i class="fa fa-pencil"></i>
+                                </button>
+                                {% csrf_token %}
+                                <button {% if not perms.cardholder.delete_cardholdercard %}disabled{% endif %}
+                                        class="btn red tooltips dltbtn"
+                                        data-placement="bottom"
+                                        data-original-title="Delete Card"
+                                        id="{{ a.id }}"
+                                        data-url="{% url 'cardholder:del_card' a.id %}">
+                                    <i class="fa fa-trash-o"></i>
+                                </button>
+                            </td>
+                        </tr>
                     {% endfor %}
-			    </tbody>
-	        </table>
+                </tbody>
+            </table>
         </div>
         <div class="modal-footer">
-            <button type="button" name="add_card" class="btn green-meadow new-card-btn" {% if not perms.cardholder.add_cardholdercard %} disabled {% endif %} onclick="">New Card</button>
+            <button type="button"
+                    name="add_card"
+                    class="btn green-meadow new-card-btn"
+                    {% if not perms.cardholder.add_cardholdercard %}disabled{% endif %}
+                    onclick="">New Card</button>
             <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
         </div>
     </div>

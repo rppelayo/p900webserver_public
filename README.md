@@ -5,7 +5,7 @@
 
 ## Version v1.0.23
 
-1. Fixed "reboot" button 
+1. Fixed "reboot" button
 
 ## Version v1.0.22
 
@@ -17,12 +17,10 @@
 6. Changed to use uwsgi for web server
 
 ## v1.0.0016.20
-================ Fixed issues/ improvement:
 
-Added global counter to support access grant limit
-Added script editor
-added script/api report
-fixed bug in add_event api
-p.s. Please add the following into systemConfig.ini file:
+Fixed issues/ improvement:
 
-[SCRIPT] pythonscript = ENABLE
+1. Added global counter to support access grant limit
+2. Added script editor
+3. added script/api report
+4. fixed bug in add_event api

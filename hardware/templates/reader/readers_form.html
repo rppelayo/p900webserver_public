@@ -2,731 +2,1669 @@
 {% extends 'reader/index.html' %}
 {% load static %}
 {% load widget_tweaks %}
-
 {% block css %}
-    <link rel="stylesheet" href="{%static 'custom/dashboard/kendo.common.min.css' %}" />
-    <link rel="stylesheet" href="{%static 'custom/dashboard/kendo.default.min.css' %}" />
-    <link rel="stylesheet" href="{%static 'custom/dashboard/kendo.default.mobile.min.css' %}" />
+    <link rel="stylesheet"
+          href="{% static 'custom/dashboard/kendo.common.min.css' %}" />
+    <link rel="stylesheet"
+          href="{% static 'custom/dashboard/kendo.default.min.css' %}" />
+    <link rel="stylesheet"
+          href="{% static 'custom/dashboard/kendo.default.mobile.min.css' %}" />
 {% endblock %}
-
 {% block content %}
-
-<h4><strong>Reader No: {{ device_data.value2 }}</strong></h4>
-
-  <div class="tabbable-custom nav-justified" id="tabs">
-	<ul class="nav nav-tabs">
-		<li class="active"><a href="#tab_1_1_1" data-toggle="tab">Basic</a></li>		
-		<li><a href="#tab_1_1_2" data-toggle="tab">R385 Reader</a></li>
-		<li><a href="#tab_1_1_3" data-toggle="tab">Event Action/Script</a></li>
-	</ul>
-	<div class="tab-content">
-  	<div class="tab-pane active" id="tab_1_1_1">
-
-		<table border="0" width="60%" id="tableReader" >
-			<tr bgcolor="#f1f0ee" >
-				<td id="id1" width="15%">Description</td>
-				<td width="25%"><input type="text" name="Description" id="Description" value="{{ device_data.value1 }}" maxlength="16" size="20" class = "textbox"></input></td>
-
-				<td id="id3" width="15%">Normal / Isolated</td>
-				<td width="25%"><input type="text" name="NormalIsolate" id="NormalIsolate" value="NA" maxlength="16" size="20" class = "textbox"></input></td>
-			</tr>
-			<tr>
-    			<td> <br> </td>
-			</tr>
-			<tr bgcolor="#FFFFFF" >
-				<td id="id4" width="15%">Reader Function</td>
-				<td width="25%"><input type="text" name="ReaderFunction" id="ReaderFunction" value="Access" maxlength="16" size="20" class = "textbox" readonly></input></td>
-
-				<td id="id5" width="15%">Entry / Exit Reader</td>
-				<td width="25%"><input type="text" name="EntryExit" id="EntryExit" value="NA" maxlength="16" size="20" class = "textbox"></input></td>
-			</tr>
-			<tr>
-    			<td> <br> </td>
-			</tr>
-			<tr bgcolor="#f1f0ee" >
-				<td id="id6" width="15%">Arm Mode</td>
-				<td width="25%"><input type="text" name="Armmode" id="Armmode" value="NA" maxlength="16" size="20" class = "textbox"></input></td>
-				<td id="id7" width="15%">Disarm Schedule ID & Name</td>
-				<td><select size="1" name="DisarmSchID" id="DisarmSchID" class = "textbox">
-					{% if device_data.value7 == 0 %}
-                		<option disabled selected value> -- select ID -- </option>
-						{% endif %}
-                	{% for entry in items %}
-                		{% if entry.id == device_data.value7 %}
-                		<option value="" selected="selected">{{ entry.id }} & {{ entry.name }}</option>
-                		{% else %}
-                   	 	<option value="{{ entry.id }}">{{ entry.id }} & {{ entry.name }}</option>
-                   	 	{% endif %}
-                	{% endfor %}
-        			</select>
-				</td>
-			</tr>
-			<tr>
-    			<td> <br> </td>
-			</tr>
-			<tr bgcolor="#FFFFFF">
-				<td id="id8">Door Unlock Timer(sec)</td>
-				<td><select size="1" name="DoorUnlockimer" id="DoorUnlockimer" class = "textbox">
-					{% for no in timerange %}
-            			{% if no == device_data.value8 %}
-            				<option value="" selected="selected">{{ no }}</option>
-            			{% else %}
-               	 		<option value="{{ no }}">{{ no }}</option>
-               	 		{% endif %}
-            		{% endfor %}
-        			</select>
-				</td>
-				<td id="id9">Pre Alarm Timer(sec)</td>
-				<td><select size="1" name="PreAlarmTimer" id="PreAlarmTimer" class = "textbox">
-					{% for no in timerange %}
-            			{% if no == device_data.value9 %}
-            				<option value="" selected="selected">{{ no }}</option>
-            			{% else %}
-               	 		<option value="{{ no }}">{{ no }}</option>
-               	 		{% endif %}
-            		{% endfor %}
-        			</select>
-				</td>
-			</tr>
-			<tr bgcolor="#FFFFFF">
-				<td id="id10">DOTL Timer (sec)</td>
-				<td><select size="1" name="DOTLTimer" id="DOTLTimer" class = "textbox">
-					{% for no in timerange %}
-            			{% if no == device_data.value10 %}
-            				<option value="" selected="selected">{{ no }}</option>
-            			{% else %}
-               	 		<option value="{{ no }}">{{ no }}</option>
-               	 		{% endif %}
-            		{% endfor %}
-        			</select>
-				</td>
-			</tr>
-			<tr>
-    			<td> <br> </td>
-			</tr>
-			<tr bgcolor="#f1f0ee" >
-				<td id="id11" width="15%">Exit Button Input No & Name</td>
-				<td><select size="1" name="ExitButton" id="ExitButton" class = "textbox">
-					<option value="" >0</option>
-                	{% for input in inputs %}
-                		{% if input.id == device_data.value11 %}
-                   	 	<option value="{{ input.id }}" selected="selected">{{ input.id }} & {{ input.name }}</option>
-                   	 	{% else %}
-                   	 		<option value="{{ input.id }}" >{{ input.id }} & {{ input.name }}</option>
-                   	 	{% endif %}
-                	{% endfor %}
-        			</select>
-				</td>
-				<td id="id12" width="15%">Door Contact Input No & Name</td>
-				<td><select size="1" name="DoorContact" id="DoorContact" class = "textbox">
-					<option value="" >0</option>
-                	{% for input in inputs %}
-                		{% if input.id == device_data.value12 %}
-                   	 	<option value="{{ input.id }}" selected="selected">{{ input.id }} & {{ input.name }}</option>
-                   	 	{% else %}
-                   	 		<option value="{{ input.id }}" >{{ input.id }} & {{ input.name }}</option>
-                   	 	{% endif %}
-                	{% endfor %}
-        			</select>
-				</td>
-			</tr>
-			<tr bgcolor="#f1f0ee" >
-				<td id="id13" width="15%">Door Lock Ouput No & Name</td>
-				<td><select size="1" name="DoorLock" id="DoorLock" class = "textbox">
-					<option value="" >0</option>
-                	{% for output in outputs %}
-                		{% if output.id == device_data.value13 %}
-                   	 	<option value="{{ output.id }}" selected="selected">{{ output.id }} & {{ output.name }}</option>
-                   	 	{% else %}
-                   	 		<option value="{{ output.id }}" >{{ output.id }} & {{ output.name }}</option>
-                   	 	{% endif %}
-                	{% endfor %}
-        			</select>
-				</td>
-			</tr>
-			<tr>
-    			<td> <br> </td>
-			</tr>
-			<tr bgcolor="#FFFFFF">
-				<td id="id14" width="15%">Access Mode</td>
-				<td width="25%"><input type="text" name="AccessMode" id="AccessMode" value="NA" maxlength="16" size="20" class = "textbox"></input></td>
-				<td id="id15" width="15%">Pin Schedule ID & Name</td>
-				<td><select size="1" name="PinSchID" id="PinSchID" class = "textbox">
-					{% if device_data.value15 == 0 %}
-                		<option disabled selected value> -- select ID -- </option>
-						{% endif %}
-                	{% for entry in items %}
-                		{% if entry.id == device_data.value15 %}
-                		<option value="" selected="selected">{{ entry.id }} & {{ entry.name }}</option>
-                		{% else %}
-                   	 	<option value="{{ entry.id }}">{{ entry.id }} & {{ entry.name }}</option>
-                   	 	{% endif %}
-                	{% endfor %}
-        			</select>
-				</td>
-			</tr>
-			<tr>
-    			<td> <br> </td>
-			</tr>
-			<tr class="accessclass osdpclass">
-    			<td id="id27" width="15%">Number of PIN Retries Allowed</td>
-				<td><select size="1" name="NumPinRetry" id="NumPinRetry" class = "textbox">
-					{% for no in pinrange %}
-            			{% if no == device_data.value27 %}
-            				<option value="" selected="selected">{{ no }}</option>
-            			{% else %}
-               	 			<option value="{{ no }}">{{ no }}</option>
-               	 		{% endif %}
-            		{% endfor %}
-
-        			</select>
-				</td>
-				<td id="id30" width="15%">Maximum Invalid PIN Event Before Card Isolates</td>
-				<td><select size="1" name="MaxInvalidPin" id="MaxInvalidPin" class = "textbox">
-					<option value="0" selected="{% if 0 == device_data.value30 %}selected{% endif %}">Disable</option>         
-					{% for no in maxrange %}
-						{% if no == device_data.value30 %}
-           					<option value="" selected="selected">{{ no }}</option>
-           				{% else %}
-               	 			<option value="{{ no }}">{{ no }}</option>
-               	 		{% endif %}
-            		{% endfor %}
-        			</select>
-				</td>
-			</tr>
-			<tr class="accessclass osdpclass">
-    			<td> <br> </td>
-			</tr>
-			<tr bgcolor="#f1f0ee" class="osdpclass">
-    			<td id="id28" width="15%">Maximum Access Denied Before the Reader Locks</td>
-				<td><select size="1" name="MaxAccessDenied" id="MaxAccessDenied" class = "textbox">
-					<option value="0" selected="{% if 0 == device_data.value28 %}selected{% endif %}">Disable</option>
-					{% for no in maxrange %}
-            			{% if no == device_data.value28 %}
-            				<option value="" selected="selected">{{ no }}</option>
-            			{% else %}
-               	 			<option value="{{ no }}">{{ no }}</option>
-               	 		{% endif %}
-            		{% endfor %}
-        			</select>
-				</td>
-				<td id="id29" width="15%">Reader Lock Reset Timer</td>
-				<td width="25%">
-					<!--<input type="number" name="LockResetTimer" id="LockResetTimer" value="{{ device_data.value29 }}" max="9999" size="20" class="textbox"></input>-->
-					<select size="1" name="LockResetTimerMin" id="LockResetTimerMin" class = "textbox">
-					{% for no in minuterange %}
-            			{% if no == device_data.value29_1 %}
-            				<option value="" selected="selected">{{ no }}</option>
-            			{% else %}
-               	 			<option value="{{ no }}">{{ no }}</option>
-               	 		{% endif %}
-            		{% endfor %}
-        			</select> minute
-        			&nbsp;&nbsp;&nbsp;
-        			<select size="1" name="LockResetTimerSec" id="LockResetTimerSec" class = "textbox">
-					{% for no in secrange %}
-            			{% if no == device_data.value29_2 %}
-            				<option value="" selected="selected">{{ no }}</option>
-            			{% else %}
-               	 			<option value="{{ no }}">{{ no }}</option>
-               	 		{% endif %}
-            		{% endfor %}
-        			</select> sec
-				</td>
-			</tr>
-			<tr class="osdpclass">
-    			<td> <br> </td>
-			</tr>
-			<tr class="osdpclass">
-				<td id="id31" width="15%">Maximum Access Denied Event Before Card Isolates</td>
-				<td><select size="1" name="MaxAccessIsolate" id="MaxAccessIsolate" class = "textbox">
-					<option value="0" selected="{% if 0 == device_data.value31 %}selected{% endif %}">Disable</option>
-					{% for no in maxrange %}
-            			{% if no == device_data.value31 %}
-            				<option value="" selected="selected">{{ no }}</option>
-            			{% else %}
-               	 			<option value="{{ no }}">{{ no }}</option>
-               	 		{% endif %}
-            		{% endfor %}
-        			</select>
-				</td>
-			</tr>
-			<tr>
-    			<td> <br> </td>
-			</tr>
-			<tr bgcolor="#f1f0ee">
-				<td id="id16" width="15%">Anti-Passback Mode</td>
-				<td width="25%"><input type="text" name="AntipassbackMode" id="AntipassbackMode" value="NA" maxlength="16" size="20" class = "textbox"></input></td>
-
-				<td id="id21" width="15%">APB Reset Timer(hrs)</td>
-				<td width="25%"><input type="text" name="APBReset" id="APBReset" value="{{ device_data.value21 }}" maxlength="16" size="20" class = "textbox"></input></td>
-			</tr>
-			<tr>
-    			<td> <br> </td>
-			</tr>
-			<tr bgcolor="#FFFFFF">
-				<td id="id18" width="15%">Number of Cards</td>
-				<td><select size="1" name="NoofCards" id="NoofCards" class = "textbox">
-					<option value="{{ device_data.value18 }}" selected="selected">{{ device_data.value18 }}</option>
-					<option value="1" >1</option>
-					<option value="2" >2</option>
-					<option value="3" >3</option>
-					<option value="4" >4</option>
-        			</select>
-				</td>
-				<td id="id19" width="15%">Is Toggle Mode</td>
-				<td width="25%"><input type="text" name="IsToggleMode" id="IsToggleMode" value="NA" maxlength="16" size="20" class = "textbox"></input></td>
-			</tr>
-			<tr>
-    			<td> <br> </td>
-			</tr>
-			<tr bgcolor="#f1f0ee">
-				<td id="id20" width="15%">Door Interlock Output No & Name</td>
-				<td><select size="1" name="DoorInterlock" id="DoorInterlock" class = "textbox">
-					<option value="" >0</option>
-                	{% for output in outputs %}
-                		{% if output.id == device_data.value20 %}
-                   	 	<option value="{{ output.id }}" selected="selected">{{ output.id }} & {{ output.name }}</option>
-                   	 	{% else %}
-                   	 		<option value="{{ output.id }}" >{{ output.id }} & {{ output.name }}</option>
-                   	 	{% endif %}
-                	{% endfor %}
-        			</select>
-				</td>
-			</tr>
-			<tr>
-    			<td> <br> </td>
-			</tr>
-			<tr style="background-color: #f5f5f5; border-top: 1px solid #e5e5e5; *zoom: 1;">
-				<td></td>
-				<td></td>				
-			 	<td colspan="2">
-			 		<!--div class="col-md-offset-9 col-md-9"-->
-			 		<div style="float: left; margin: 20px 0px;">
-                         <button {% if not perms.hardware.change_devicereaders %} disabled {% endif %} type="button" class="btn blue" id="savebasic" onclick="">Save</button>
-              	    </div>
-              	    <div style="float:left; padding-left:8px; margin: 20px 0px;" id="alertMsg"></div>
+    <h4>
+        <strong>Reader No: {{ device_data.value2 }}</strong>
+    </h4>
+    <div class="tabbable-custom nav-justified" id="tabs">
+        <ul class="nav nav-tabs">
+            <li class="active">
+                <a href="#tab_1_1_1" data-toggle="tab">Basic</a>
+            </li>
+            <li>
+                <a href="#tab_1_1_2" data-toggle="tab">R385 Reader</a>
+            </li>
+            <li>
+                <a href="#tab_1_1_3" data-toggle="tab">Event Action/Script</a>
+            </li>
+        </ul>
+        <div class="tab-content">
+            <div class="tab-pane active" id="tab_1_1_1">
+                <table border="0" width="60%" id="tableReader">
+                    <tr bgcolor="#f1f0ee">
+                        <td id="id1" width="15%">Description</td>
+                        <td width="25%">
+                            <input type="text"
+                                   name="Description"
+                                   id="Description"
+                                   value="{{ device_data.value1 }}"
+                                   maxlength="16"
+                                   size="20"
+                                   class="textbox">
+                        </input>
+                    </td>
+                    <td id="id3" width="15%">Normal / Isolated</td>
+                    <td width="25%">
+                        <input type="text"
+                               name="NormalIsolate"
+                               id="NormalIsolate"
+                               value="NA"
+                               maxlength="16"
+                               size="20"
+                               class="textbox">
+                    </input>
                 </td>
-    			
-			</tr>			
-       </table>		
-	</div>
-	
-	<div class="tab-pane" id="tab_1_1_2">
-      <br />
-		<table class="table table-striped table-hover">
-			<tr>
-				<td id="id22">Mutual Authentication</td>
-        		<td><select size="1" name="MutualAuthentication" id="MutualAuthentication" class = "textbox">
-					<option value="0" >Disable</option>
-					<option value="1" >Enable</option>
-        		</select>
-				</td>
-        		<td>  </td>
-        		<td>
-            		<button {% if not perms.hardware.change_devicereaders %} disabled {% endif %} class="k-edit-button btn blue-madison pull-right tooltips" data-placement="bottom" data-original-title="Save MA Mode" onclick="" id="ma_id"><i class="fa fa-save"></i></button>
-        		</td>
-        		<td><div id="alertMsg_ma_id"></div></td>
-			</tr>
-      		<tr>
-				<td id="id23">Scramble Keypad</td>
-        		<td><select size="1" name="keypad" id="keypad" class = "textbox">
-					<option value="1" >Disable</option>
-					<option value="2" >Enable</option>
-        		</select>
-				</td>
-        		<td>  </td>
-        		<td>
-            		<button {% if not perms.hardware.change_devicereaders %} disabled {% endif %} class="k-edit-button btn blue-madison pull-right tooltips" data-placement="bottom" data-original-title="Save Key" onclick="" id="keypad_id"><i class="fa fa-save"></i></button>
-         		</td>
-         		<td><div id="alertMsg_keypad_id"></div></td>
-			</tr>
-      		<tr>
-				<td id="id24">Rolling Message (max 200 chars)</td>
-				<td><textarea  class="TextArea" cols="50" rows="4" name="rollmessage" id="rollmessage" maxlength="200"  placeholder="" ></textarea></td>
-	        	<td>  </td>
-        		<td>
-        			<button {% if not perms.hardware.change_devicereaders %} disabled {% endif %} class="k-edit-button btn blue-madison pull-right tooltips" data-placement="bottom" data-original-title="Save Message" onclick="" id="roll_id"><i class="fa fa-save"></i></button>
-        			<button {% if not perms.hardware.change_devicereaders %} disabled {% endif %} class="k-edit-button btn red pull-right tooltips" data-placement="bottom" data-original-title="Set Default Message" onclick="" id="roll_default"><i class="fa fa-rotate-left"></i></button>
-        		</td>
-        		<td><div id="alertMsg_roll_id"></div></td>
-			</tr>
-      		<!--tr>
+            </tr>
+            <tr>
+                <td>
+                    <br>
+                </td>
+            </tr>
+            <tr bgcolor="#FFFFFF">
+                <td id="id4" width="15%">Reader Function</td>
+                <td width="25%">
+                    <input type="text"
+                           name="ReaderFunction"
+                           id="ReaderFunction"
+                           value="Access"
+                           maxlength="16"
+                           size="20"
+                           class="textbox"
+                           readonly>
+                </input>
+            </td>
+            <td id="id5" width="15%">Entry / Exit Reader</td>
+            <td width="25%">
+                <input type="text"
+                       name="EntryExit"
+                       id="EntryExit"
+                       value="NA"
+                       maxlength="16"
+                       size="20"
+                       class="textbox">
+            </input>
+        </td>
+    </tr>
+    <tr>
+        <td>
+            <br>
+        </td>
+    </tr>
+    <tr bgcolor="#f1f0ee">
+        <td id="id6" width="15%">Arm Mode</td>
+        <td width="25%">
+            <input type="text"
+                   name="Armmode"
+                   id="Armmode"
+                   value="NA"
+                   maxlength="16"
+                   size="20"
+                   class="textbox">
+        </input>
+    </td>
+    <td id="id7" width="15%">Disarm Schedule ID & Name</td>
+    <td>
+        <select size="1" name="DisarmSchID" id="DisarmSchID" class = "textbox">
+            {% if device_data.value7 == 0 %}<option disabled selected value>-- select ID --</option>{% endif %}
+            {% for entry in items %}
+                {% if entry.id == device_data.value7 %}
+                    <option value="" selected="selected">{{ entry.id }} & {{ entry.name }}</option>
+                {% else %}
+                    <option value="{{ entry.id }}">{{ entry.id }} & {{ entry.name }}</option>
+                {% endif %}
+            {% endfor %}
+        </select>
+    </td>
+</tr>
+<tr>
+    <td>
+        <br>
+    </td>
+</tr>
+<tr bgcolor="#FFFFFF">
+    <td id="id8">Door Unlock Timer(sec)</td>
+    <td>
+        <select size="1" name="DoorUnlockimer" id="DoorUnlockimer" class = "textbox">
+            {% for no in timerange %}
+                {% if no == device_data.value8 %}
+                    <option value="" selected="selected">{{ no }}</option>
+                {% else %}
+                    <option value="{{ no }}">{{ no }}</option>
+                {% endif %}
+            {% endfor %}
+        </select>
+    </td>
+    <td id="id9">Pre Alarm Timer(sec)</td>
+    <td>
+        <select size="1" name="PreAlarmTimer" id="PreAlarmTimer" class = "textbox">
+            {% for no in timerange %}
+                {% if no == device_data.value9 %}
+                    <option value="" selected="selected">{{ no }}</option>
+                {% else %}
+                    <option value="{{ no }}">{{ no }}</option>
+                {% endif %}
+            {% endfor %}
+        </select>
+    </td>
+</tr>
+<tr bgcolor="#FFFFFF">
+    <td id="id10">DOTL Timer (sec)</td>
+    <td>
+        <select size="1" name="DOTLTimer" id="DOTLTimer" class = "textbox">
+            {% for no in timerange %}
+                {% if no == device_data.value10 %}
+                    <option value="" selected="selected">{{ no }}</option>
+                {% else %}
+                    <option value="{{ no }}">{{ no }}</option>
+                {% endif %}
+            {% endfor %}
+        </select>
+    </td>
+</tr>
+<tr>
+    <td>
+        <br>
+    </td>
+</tr>
+<tr bgcolor="#f1f0ee">
+    <td id="id11" width="15%">Exit Button Input No & Name</td>
+    <td>
+        <select size="1" name="ExitButton" id="ExitButton" class = "textbox">
+            <option value="">0</option>
+            {% for input in inputs %}
+                {% if input.id == device_data.value11 %}
+                    <option value="{{ input.id }}" selected="selected">{{ input.id }} & {{ input.name }}</option>
+                {% else %}
+                    <option value="{{ input.id }}">{{ input.id }} & {{ input.name }}</option>
+                {% endif %}
+            {% endfor %}
+        </select>
+    </td>
+    <td id="id12" width="15%">Door Contact Input No & Name</td>
+    <td>
+        <select size="1" name="DoorContact" id="DoorContact" class = "textbox">
+            <option value="">0</option>
+            {% for input in inputs %}
+                {% if input.id == device_data.value12 %}
+                    <option value="{{ input.id }}" selected="selected">{{ input.id }} & {{ input.name }}</option>
+                {% else %}
+                    <option value="{{ input.id }}">{{ input.id }} & {{ input.name }}</option>
+                {% endif %}
+            {% endfor %}
+        </select>
+    </td>
+</tr>
+<tr bgcolor="#f1f0ee">
+    <td id="id13" width="15%">Door Lock Ouput No & Name</td>
+    <td>
+        <select size="1" name="DoorLock" id="DoorLock" class = "textbox">
+            <option value="">0</option>
+            {% for output in outputs %}
+                {% if output.id == device_data.value13 %}
+                    <option value="{{ output.id }}" selected="selected">{{ output.id }} & {{ output.name }}</option>
+                {% else %}
+                    <option value="{{ output.id }}">{{ output.id }} & {{ output.name }}</option>
+                {% endif %}
+            {% endfor %}
+        </select>
+    </td>
+</tr>
+<tr>
+    <td>
+        <br>
+    </td>
+</tr>
+<tr bgcolor="#FFFFFF">
+    <td id="id14" width="15%">Access Mode</td>
+    <td width="25%">
+        <input type="text"
+               name="AccessMode"
+               id="AccessMode"
+               value="NA"
+               maxlength="16"
+               size="20"
+               class="textbox">
+    </input>
+</td>
+<td id="id15" width="15%">Pin Schedule ID & Name</td>
+<td>
+    <select size="1" name="PinSchID" id="PinSchID" class = "textbox">
+        {% if device_data.value15 == 0 %}<option disabled selected value>-- select ID --</option>{% endif %}
+        {% for entry in items %}
+            {% if entry.id == device_data.value15 %}
+                <option value="" selected="selected">{{ entry.id }} & {{ entry.name }}</option>
+            {% else %}
+                <option value="{{ entry.id }}">{{ entry.id }} & {{ entry.name }}</option>
+            {% endif %}
+        {% endfor %}
+    </select>
+</td>
+</tr>
+<tr>
+    <td>
+        <br>
+    </td>
+</tr>
+<tr class="accessclass osdpclass">
+    <td id="id27" width="15%">Number of PIN Retries Allowed</td>
+    <td>
+        <select size="1" name="NumPinRetry" id="NumPinRetry" class = "textbox">
+            {% for no in pinrange %}
+                {% if no == device_data.value27 %}
+                    <option value="" selected="selected">{{ no }}</option>
+                {% else %}
+                    <option value="{{ no }}">{{ no }}</option>
+                {% endif %}
+            {% endfor %}
+        </select>
+    </td>
+    <td id="id30" width="15%">Maximum Invalid PIN Event Before Card Isolates</td>
+    <td>
+        <select size="1" name="MaxInvalidPin" id="MaxInvalidPin" class = "textbox">
+            <option value="0"
+                    selected="{% if 0 == device_data.value30 %}selected{% endif %}">Disable</option>
+            {% for no in maxrange %}
+                {% if no == device_data.value30 %}
+                    <option value="" selected="selected">{{ no }}</option>
+                {% else %}
+                    <option value="{{ no }}">{{ no }}</option>
+                {% endif %}
+            {% endfor %}
+        </select>
+    </td>
+</tr>
+<tr class="accessclass osdpclass">
+    <td>
+        <br>
+    </td>
+</tr>
+<tr bgcolor="#f1f0ee" class="osdpclass">
+    <td id="id28" width="15%">Maximum Access Denied Before the Reader Locks</td>
+    <td>
+        <select size="1" name="MaxAccessDenied" id="MaxAccessDenied" class="textbox">
+            <option value="0"
+                    selected="{% if 0 == device_data.value28 %}selected{% endif %}">Disable</option>
+            {% for no in maxrange %}
+                {% if no == device_data.value28 %}
+                    <option value="" selected="selected">{{ no }}</option>
+                {% else %}
+                    <option value="{{ no }}">{{ no }}</option>
+                {% endif %}
+            {% endfor %}
+        </select>
+    </td>
+    <td id="id29" width="15%">Reader Lock Reset Timer</td>
+    <td width="25%">
+        <!--<input type="number" name="LockResetTimer" id="LockResetTimer" value="{{ device_data.value29 }}" max="9999" size="20" class="textbox"></input>-->
+        <select size="1"
+                name="LockResetTimerMin"
+                id="LockResetTimerMin"
+                class="textbox">
+            {% for no in minuterange %}
+                {% if no == device_data.value29_1 %}
+                    <option value="" selected="selected">{{ no }}</option>
+                {% else %}
+                    <option value="{{ no }}">{{ no }}</option>
+                {% endif %}
+            {% endfor %}
+        </select>
+        minute
+        &nbsp;&nbsp;&nbsp;
+        <select size="1"
+                name="LockResetTimerSec"
+                id="LockResetTimerSec"
+                class="textbox">
+            {% for no in secrange %}
+                {% if no == device_data.value29_2 %}
+                    <option value="" selected="selected">{{ no }}</option>
+                {% else %}
+                    <option value="{{ no }}">{{ no }}</option>
+                {% endif %}
+            {% endfor %}
+        </select>
+        sec
+    </td>
+</tr>
+<tr class="osdpclass">
+    <td>
+        <br>
+    </td>
+</tr>
+<tr class="osdpclass">
+    <td id="id31" width="15%">Maximum Access Denied Event Before Card Isolates</td>
+    <td>
+        <select size="1"
+                name="MaxAccessIsolate"
+                id="MaxAccessIsolate"
+                class="textbox">
+            <option value="0"
+                    selected="{% if 0 == device_data.value31 %}selected{% endif %}">Disable</option>
+            {% for no in maxrange %}
+                {% if no == device_data.value31 %}
+                    <option value="" selected="selected">{{ no }}</option>
+                {% else %}
+                    <option value="{{ no }}">{{ no }}</option>
+                {% endif %}
+            {% endfor %}
+        </select>
+    </td>
+</tr>
+<tr>
+    <td>
+        <br>
+    </td>
+</tr>
+<tr bgcolor="#f1f0ee">
+    <td id="id16" width="15%">Anti-Passback Mode</td>
+    <td width="25%">
+        <input type="text"
+               name="AntipassbackMode"
+               id="AntipassbackMode"
+               value="NA"
+               maxlength="16"
+               size="20"
+               class="textbox">
+    </input>
+</td>
+<td id="id21" width="15%">APB Reset Timer(hrs)</td>
+<td width="25%">
+    <input type="text"
+           name="APBReset"
+           id="APBReset"
+           value="{{ device_data.value21 }}"
+           maxlength="16"
+           size="20"
+           class="textbox">
+</input>
+</td>
+</tr>
+<tr>
+    <td>
+        <br>
+    </td>
+</tr>
+<tr bgcolor="#FFFFFF">
+    <td id="id18" width="15%">Number of Cards</td>
+    <td>
+        <select size="1" name="NoofCards" id="NoofCards" class = "textbox">
+            <option value="{{ device_data.value18 }}" selected="selected">{{ device_data.value18 }}</option>
+            <option value="1">1</option>
+            <option value="2">2</option>
+            <option value="3">3</option>
+            <option value="4">4</option>
+        </select>
+    </td>
+    <td id="id19" width="15%">Is Toggle Mode</td>
+    <td width="25%">
+        <input type="text"
+               name="IsToggleMode"
+               id="IsToggleMode"
+               value="NA"
+               maxlength="16"
+               size="20"
+               class="textbox">
+    </input>
+</td>
+</tr>
+<tr>
+    <td>
+        <br>
+    </td>
+</tr>
+<tr bgcolor="#f1f0ee">
+    <td id="id20" width="15%">Door Interlock Output No & Name</td>
+    <td>
+        <select size="1" name="DoorInterlock" id="DoorInterlock" class = "textbox">
+            <option value="">0</option>
+            {% for output in outputs %}
+                {% if output.id == device_data.value20 %}
+                    <option value="{{ output.id }}" selected="selected">{{ output.id }} & {{ output.name }}</option>
+                {% else %}
+                    <option value="{{ output.id }}">{{ output.id }} & {{ output.name }}</option>
+                {% endif %}
+            {% endfor %}
+        </select>
+    </td>
+</tr>
+<tr>
+    <td>
+        <br>
+    </td>
+</tr>
+<tr style="background-color: #f5f5f5;
+           border-top: 1px solid #e5e5e5;
+           *zoom: 1">
+    <td></td>
+    <td></td>
+    <td colspan="2">
+        <!--div class="col-md-offset-9 col-md-9"-->
+        <div style="float: left; margin: 20px 0px;">
+            <button {% if not perms.hardware.change_devicereaders %}disabled{% endif %}
+                    type="button"
+                    class="btn blue"
+                    id="savebasic"
+                    onclick="">Save</button>
+        </div>
+        <div style="float:left; padding-left:8px; margin: 20px 0px;" id="alertMsg"></div>
+    </td>
+</tr>
+</table>
+</div>
+<div class="tab-pane" id="tab_1_1_2">
+    <br />
+    <table class="table table-striped table-hover">
+        <tr>
+            <td id="id22">Mutual Authentication</td>
+            <td>
+                <select size="1"
+                        name="MutualAuthentication"
+                        id="MutualAuthentication"
+                        class="textbox">
+                    <option value="0">Disable</option>
+                    <option value="1">Enable</option>
+                </select>
+            </td>
+            <td></td>
+            <td>
+                <button {% if not perms.hardware.change_devicereaders %}disabled{% endif %}
+                        class="k-edit-button btn blue-madison pull-right tooltips"
+                        data-placement="bottom"
+                        data-original-title="Save MA Mode"
+                        onclick=""
+                        id="ma_id">
+                    <i class="fa fa-save"></i>
+                </button>
+            </td>
+            <td>
+                <div id="alertMsg_ma_id"></div>
+            </td>
+        </tr>
+        <tr>
+            <td id="id23">Scramble Keypad</td>
+            <td>
+                <select size="1" name="keypad" id="keypad" class = "textbox">
+                    <option value="1">Disable</option>
+                    <option value="2">Enable</option>
+                </select>
+            </td>
+            <td></td>
+            <td>
+                <button {% if not perms.hardware.change_devicereaders %}disabled{% endif %}
+                        class="k-edit-button btn blue-madison pull-right tooltips"
+                        data-placement="bottom"
+                        data-original-title="Save Key"
+                        onclick=""
+                        id="keypad_id">
+                    <i class="fa fa-save"></i>
+                </button>
+            </td>
+            <td>
+                <div id="alertMsg_keypad_id"></div>
+            </td>
+        </tr>
+        <tr>
+            <td id="id24">Rolling Message (max 200 chars)</td>
+            <td>
+                <textarea class="TextArea"
+                          cols="50"
+                          rows="4"
+                          name="rollmessage"
+                          id="rollmessage"
+                          maxlength="200"
+                          placeholder=""></textarea>
+            </td>
+            <td></td>
+            <td>
+                <button {% if not perms.hardware.change_devicereaders %}disabled{% endif %}
+                        class="k-edit-button btn blue-madison pull-right tooltips"
+                        data-placement="bottom"
+                        data-original-title="Save Message"
+                        onclick=""
+                        id="roll_id">
+                    <i class="fa fa-save"></i>
+                </button>
+                <button {% if not perms.hardware.change_devicereaders %}disabled{% endif %}
+                        class="k-edit-button btn red pull-right tooltips"
+                        data-placement="bottom"
+                        data-original-title="Set Default Message"
+                        onclick=""
+                        id="roll_default">
+                    <i class="fa fa-rotate-left"></i>
+                </button>
+            </td>
+            <td>
+                <div id="alertMsg_roll_id"></div>
+            </td>
+        </tr>
+        <!--tr>
 				<td id="id25">Rolling Message</td>
 				<td>Default Setting</td>
         		<td>  </td>
         		<td>
-            		<button {% if not perms.hardware.change_devicereaders %} disabled {% endif %} class="k-edit-button btn blue-madison pull-right tooltips" data-placement="bottom" data-original-title="Set Default Message" onclick="" id="roll_default"><i class="fa fa-save"></i></button>
+            		<button {% if not perms.hardware.change_devicereaders %}disabled{% endif %} class="k-edit-button btn blue-madison pull-right tooltips" data-placement="bottom" data-original-title="Set Default Message" onclick="" id="roll_default"><i class="fa fa-save"></i></button>
         		</td>
         		<td><div id="alertMsg_roll_default"></div></td>
-			</tr-->
-		  	<tr>
-		        <td width="25%"> </td>
-		        <td width="25%"> </td>
-		        <td width="15%"> </td>
-		        <td width="15%"> </td>
-		        <td width="20%"> </td>
-		    </tr>
-      		<tr>
-        		<td><strong>Function Code</strong></td>
-        		<td><strong>Description (max 14 chars)</strong></td>
-        		<td><strong>Colour</strong></td>
-        		<td></td>
-        		<td></td>
-      		</tr>
-      		<tr>
-        		<td><input type="text" value = "1" readonly= "true" style ="border: none" name="code" id="code"/></td>
-				<td><textarea class="TextArea" cols="14" rows="1" name="fndata1" id="fndata1" maxlength="14" placeholder=""></textarea></td>
-        		<td><input type="text" name="color1" id="color1" value="" class = "textbox"></input></td>
-        		<td>
-            		<button {% if not perms.hardware.change_devicereaders %} disabled {% endif %} class="k-edit-button btn blue-madison pull-right tooltips" data-placement="bottom" data-original-title="Save Function Code" onclick="" id="code_id1"><i class="fa fa-save"></i></button>
-        		</td>
-        		<td><div id="alertMsg_code_id1"></div></td>
-      		</tr>
-      		<tr>
-        		<td><input type="text" value = "2" readonly= "true" style ="border: none" name="code" id="code"/></td>
-        		<td><textarea class="TextArea" cols="14" rows="1" name="fndata2" id="fndata2" maxlength="14" placeholder=""></textarea></td>
-       			<td><input type="text" name="color2" id="color2" value="" class = "textbox"></input></td>
-        		<td>
-            		<button {% if not perms.hardware.change_devicereaders %} disabled {% endif %} class="k-edit-button btn blue-madison pull-right tooltips" data-placement="bottom" data-original-title="Save Function Code" onclick="" id="code_id2"><i class="fa fa-save"></i></button>
-        		</td>
-        		<td><div id="alertMsg_code_id2"></div></td>
-      		</tr>
-      		<tr>
-        		<td><input type="text" value = "3" readonly= "true" style ="border: none" name="code" id="code"/></td>
-        		<td><textarea class="TextArea" cols="14" rows="1" name="fndata3" id="fndata3" maxlength="14" placeholder=""></textarea></td>
-        		<td><input type="text" name="color3" id="color3" value="" class = "textbox"></input></td>
-        		<td>
-            		<button {% if not perms.hardware.change_devicereaders %} disabled {% endif %} class="k-edit-button btn blue-madison pull-right tooltips" data-placement="bottom" data-original-title="Save Function Code" onclick="" id="code_id3"><i class="fa fa-save"></i></button>
-        		</td>
-        		<td><div id="alertMsg_code_id3"></div></td>
-      		</tr>
-      		<tr>
-        		<td><input type="text" value = "4" readonly= "true" style ="border: none" name="code" id="code"/></td>
-        		<td><textarea class="TextArea" cols="14" rows="1" name="fndata4" id="fndata4" maxlength="14" placeholder=""></textarea></td>
-		        <td><input type="text" name="color4" id="color4" value="" class = "textbox"></input></td>
-		        <td>
-		            <button {% if not perms.hardware.change_devicereaders %} disabled {% endif %} class="k-edit-button btn blue-madison pull-right tooltips" data-placement="bottom" data-original-title="Save Function Code" onclick="" id="code_id4"><i class="fa fa-save"></i></button>
-		        </td>
-		        <td><div id="alertMsg_code_id4"></div></td>
-	      	</tr>
-	      	<tr>
-          		<td><input type="text" value = "5" readonly= "true" style ="border: none" name="code" id="code"/></td>
-		        <td><textarea class="TextArea" cols="14" rows="1" name="fndata5" id="fndata5" maxlength="14" placeholder=""></textarea></td>
-		        <td><input type="text" name="color5" id="color5" value="" class = "textbox"></input></td>
-		        <td>
-		            <button {% if not perms.hardware.change_devicereaders %} disabled {% endif %} class="k-edit-button btn blue-madison pull-right tooltips" data-placement="bottom" data-original-title="Save Function Code" onclick="" id="code_id5"><i class="fa fa-save"></i></button>
-		        </td>
-		        <td><div id="alertMsg_code_id5"></div></td>
-		    </tr>
-      		<tr>
-        		<td><input type="text" value = "6" readonly= "true" style ="border: none" name="code" id="code"/></td>
-        		<td><textarea class="TextArea" cols="14" rows="1" name="fndata6" id="fndata6" maxlength="14" placeholder=""></textarea></td>
-        		<td><input type="text" name="color6" id="color6" value="" class = "textbox"></input></td>
-        		<td>
-            		<button {% if not perms.hardware.change_devicereaders %} disabled {% endif %} class="k-edit-button btn blue-madison pull-right tooltips" data-placement="bottom" data-original-title="Save Function Code" onclick="" id="code_id6"><i class="fa fa-save"></i></button>
-        		</td>
-        		<td><div id="alertMsg_code_id6"></div></td>
-      		</tr>
-      		<tr>
-		        <td><input type="text" value = "7" readonly= "true" style ="border: none" name="code" id="code"/></td>
-		        <td><textarea class="TextArea" cols="14" rows="1" name="fndata7" id="fndata7" maxlength="14" placeholder=""></textarea></td>
-		        <td><input type="text" name="color7" id="color7" value="" class = "textbox"></input></td>
-		        <td>
-		            <button {% if not perms.hardware.change_devicereaders %} disabled {% endif %} class="k-edit-button btn blue-madison pull-right tooltips" data-placement="bottom" data-original-title="Save Function Code" onclick="" id="code_id7"><i class="fa fa-save"></i></button>
-		        </td>
-		        <td><div id="alertMsg_code_id7"></div></td>
-		    </tr>
-		    <tr>
-		        <td><input type="text" value = "8" readonly= "true" style ="border: none" name="code" id="code"/></td>
-		        <td><textarea class="TextArea" cols="14" rows="1" name="fndata8" id="fndata8" maxlength="14" placeholder=""></textarea></td>
-		        <td><input type="text" name="color8" id="color8" value="" class = "textbox"></input></td>
-		        <td>
-		            <button {% if not perms.hardware.change_devicereaders %} disabled {% endif %} class="k-edit-button btn blue-madison pull-right tooltips" data-placement="bottom" data-original-title="Save Function Code" onclick="" id="code_id8"><i class="fa fa-save"></i></button>
-		        </td>
-		        <td><div id="alertMsg_code_id8"></div></td>
-		    </tr>
-		    <tr>
-		        <td><input type="text" value = "9" readonly= "true" style ="border: none" name="code" id="code"/></td>
-		        <td><textarea class="TextArea" cols="14" rows="1" name="fndata9" id="fndata9" maxlength="14" placeholder=""></textarea></td>
-		        <td><input type="text" name="color9" id="color9" value="" class = "textbox"></input></td>
-		        <td>
-		            <button {% if not perms.hardware.change_devicereaders %} disabled {% endif %} class="k-edit-button btn blue-madison pull-right tooltips" data-placement="bottom" data-original-title="Save Function Code" onclick="" id="code_id9"><i class="fa fa-save"></i></button>
-		        </td>
-		        <td><div id="alertMsg_code_id9"></div></td>
-		    </tr>
-		    <tr>
-		        <td><input type="text" value = "10" readonly= "true" style ="border: none" name="code" id="code"/></td>
-		        <td><textarea class="TextArea" cols="14" rows="1" name="fndata10" id="fndata10" maxlength="14" placeholder=""></textarea></td>
-		        <td><input type="text" name="color10" id="color10" value="" class = "textbox"></input></td>
-		        <td>
-		            <button {% if not perms.hardware.change_devicereaders %} disabled {% endif %} class="k-edit-button btn blue-madison pull-right tooltips" data-placement="bottom" data-original-title="Save Function Code" onclick="" id="code_id10"><i class="fa fa-save"></i></button>
-		        </td>
-		        <td><div id="alertMsg_code_id10"></div></td>
-		    </tr>
-		    <tr>
-		        <td><input type="text" value = "11" readonly= "true" style ="border: none" name="code" id="code"/></td>
-		        <td><textarea class="TextArea" cols="14" rows="1" name="fndata11" id="fndata11" maxlength="14" placeholder=""></textarea></td>
-		        <td><input type="text" name="color11" id="color11" value="" class = "textbox"></input></td>
-		        <td>
-		            <button {% if not perms.hardware.change_devicereaders %} disabled {% endif %} class="k-edit-button btn blue-madison pull-right tooltips" data-placement="bottom" data-original-title="Save Function Code" onclick="" id="code_id11"><i class="fa fa-save"></i></button>
-		        </td>
-		        <td><div id="alertMsg_code_id11"></div></td>
-		    </tr>
-		    <tr>
-		        <td><input type="text" value = "12" readonly= "true" style ="border: none" name="code" id="code"/></td>
-		        <td><textarea class="TextArea" cols="14" rows="1" name="fndata12" id="fndata12" maxlength="14" placeholder=""></textarea></td>
-		        <td><input type="text" name="color12" id="color12" value="" class = "textbox"></input></td>
-		        <td>
-		            <button {% if not perms.hardware.change_devicereaders %} disabled {% endif %} class="k-edit-button btn blue-madison pull-right tooltips" data-placement="bottom" data-original-title="Save Function Code" onclick="" id="code_id12"><i class="fa fa-save"></i></button>
-		        </td>
-		        <td><div id="alertMsg_code_id12"></div></td>
-		    </tr>
-		    <tr>
-		        <td><input type="text" value = "13" readonly= "true" style ="border: none" name="code" id="code"/></td>
-		        <td><textarea class="TextArea" cols="14" rows="1" name="fndata13" id="fndata13" maxlength="14" placeholder=""></textarea></td>
-		        <td><input type="text" name="color13" id="color13" value="" class = "textbox"></input></td>
-		        <td>
-		            <button {% if not perms.hardware.change_devicereaders %} disabled {% endif %} class="k-edit-button btn blue-madison pull-right tooltips" data-placement="bottom" data-original-title="Save Function Code" onclick="" id="code_id13"><i class="fa fa-save"></i></button>
-		        </td>
-		        <td><div id="alertMsg_code_id13"></div></td>
-		    </tr>
-		    <tr>
-		        <td><input type="text" value = "14" readonly= "true" style ="border: none" name="code" id="code"/></td>
-		        <td><textarea class="TextArea" cols="14" rows="1" name="fndata14" id="fndata14" maxlength="14" placeholder=""></textarea></td>
-		        <td><input type="text" name="color14" id="color14" value="" class = "textbox"></input></td>
-		        <td>
-		            <button {% if not perms.hardware.change_devicereaders %} disabled {% endif %} class="k-edit-button btn blue-madison pull-right tooltips" data-placement="bottom" data-original-title="Save Function Code" onclick="" id="code_id14"><i class="fa fa-save"></i></button>
-		        </td>
-		        <td><div id="alertMsg_code_id14"></div></td>
-		    </tr>
-		    <tr>
-		        <td><input type="text" value = "15" readonly= "true" style ="border: none" name="code" id="code"/></td>
-		        <td><textarea class="TextArea" cols="14" rows="1" name="fndata15" id="fndata15" maxlength="14" placeholder=""></textarea></td>
-		        <td><input type="text" name="color15" id="color15" value="" class = "textbox"></input></td>
-		        <td>
-		            <button {% if not perms.hardware.change_devicereaders %} disabled {% endif %} class="k-edit-button btn blue-madison pull-right tooltips" data-placement="bottom" data-original-title="Save Function Code" onclick="" id="code_id15"><i class="fa fa-save"></i></button>
-		        </td>
-		        <td><div id="alertMsg_code_id15"></div></td>
-		    </tr>
-		    <tr>
-		        <td><input type="text" value = "16" readonly= "true" style ="border: none" name="code" id="code"/></td>
-		        <td><textarea class="TextArea" cols="14" rows="1" name="fndata16" id="fndata16" maxlength="14" placeholder=""></textarea></td>
-		        <td><input type="text" name="color16" id="color16" value="" class = "textbox"></input></td>
-		        <td>
-		            <button {% if not perms.hardware.change_devicereaders %} disabled {% endif %} class="k-edit-button btn blue-madison pull-right tooltips" data-placement="bottom" data-original-title="Save Function Code" onclick="" id="code_id16"><i class="fa fa-save"></i></button>
-		        </td>
-		        <td><div id="alertMsg_code_id16"></div></td>
-		    </tr>
-		    <tr>
-				<td id="id26">Function Keys</td>
-				<td>Default Setting</td>
-        		<td>  </td>
-		        <td>
-		            <button {% if not perms.hardware.change_devicereaders %} disabled {% endif %} class="k-edit-button btn blue-madison pull-right tooltips" data-placement="bottom" data-original-title="Set Default Function Keys" onclick="" id="code_default"><i class="fa fa-save"></i></button>
-		        </td>
-		        <td><div id="alertMsg_code_default"></div></td>
-			</tr>
-		</table>
-    </div>
-    <div class="tab-pane" id="tab_1_1_3">
-            <br />
-            <input type="hidden" id="eventact_url" value="{% url 'hardware:update_eventact' %}"/>
-            <div class="form">
-                <form class="form-horizontal eventact-form" method="post" action="">
-                    {% csrf_token %}
-                        <div class="form-body">
-                            <!-- Access Granted -->
-                            <div class="form-group" style="margin-bottom: 0px;">
-                                <div>
-	                                <label class="col-md-1 control-label" for="{{ form.grant_eventact.auto_id }}" style="padding-top:2px;">{{ form.grant_eventact.label }}</label>
-	                                <div class="radio-list"><label class="col-md-3"><input type="radio" name="grant_action" id="id_grant_action_0" value="0" {% if form_action.grant_action.value == 0 %}checked{% endif %}>&nbsp;&nbsp;<b>Event Action</b></label></div>
-	                                <div class="radio-list"><label class="col-md-3"><input type="radio" name="grant_action" id="id_grant_action_1" value="1" {% if form_action.grant_action.value == 1 %}checked{% endif %}>&nbsp;&nbsp;<b>Script</b></label></div>
-	                                
-                                </div>
-                            </div>
-                            <div class="form-group" style="margin-bottom: 20px;">
-                                <div>
-	                                <label class="col-md-1 control-label">&nbsp;&nbsp;</label>
-	                                <div class="col-md-3">{{ form.grant_eventact|add_class:"form-control"|attr:"style:width:80%;"}}<p class="help-block">{{ form.grant_eventact.help_text }}</p></div>
-	                                <div class="col-md-3"><label style="width:13%; text-align:left; margin-left:5px;">Pre</label>{{ form_action.grant_prescript|add_class:"form-control"|attr:"style:width:80%; display:inline"}}<p class="help-block">{{ form_action.grant_prescript.help_text }}</p></div>
-	                                <div class="col-md-3"><label style="width:13%; text-align:left; margin-left:5px;">Post</label>{{ form_action.grant_script|add_class:"form-control"|attr:"style:width:80%; display:inline"}}<p class="help-block">{{ form_action.grant_script.help_text }}</p></div>
-                                </div>
-                            </div>
-                            <!-- Access Denied -->
-                            <div class="form-group" style="margin-bottom: 0px;">
-                                <div>
-	                                <label class="col-md-1 control-label" for="{{ form.deny_eventact.auto_id }}" style="padding-top:2px;">{{ form.deny_eventact.label }}</label>
-	                                <div class="radio-list"><label class="col-md-3"><input type="radio" name="deny_action" id="id_deny_action_0" value="0" {% if form_action.deny_action.value == 0 %}checked{% endif %}>&nbsp;&nbsp;<b>Event Action</b></label></div>
-	                                <div class="radio-list"><label class="col-md-3"><input type="radio" name="deny_action" id="id_deny_action_1" value="1" {% if form_action.deny_action.value == 1 %}checked{% endif %}>&nbsp;&nbsp;<b>Script</b></label></div>
-                                </div>
-                            </div>
-                            <div class="form-group" style="margin-bottom: 20px;">
-                                <div>
-	                                <label class="col-md-1 control-label">&nbsp;&nbsp;</label>
-	                                <div class="col-md-3">{{ form.deny_eventact|add_class:"form-control"|attr:"style:width:80%;"}}<p class="help-block">{{ form.deny_eventact.help_text }}</p></div>
-	                                <div class="col-md-3"><label style="width:13%; text-align:left; margin-left:5px;">Pre</label>{{ form_action.deny_prescript|add_class:"form-control"|attr:"style:width:80%; display:inline"}}<p class="help-block">{{ form_action.deny_prescript.help_text }}</p></div>
-	                                <div class="col-md-3"><label style="width:13%; text-align:left; margin-left:5px;">Post</label>{{ form_action.deny_script|add_class:"form-control"|attr:"style:width:80%; display:inline"}}<p class="help-block">{{ form_action.deny_script.help_text }}</p></div>
-                                </div>
-                            </div>
-                            <!-- Guard Tour -->
-                            <div class="form-group" style="margin-bottom: 0px;">
-                                <div>
-	                                <label class="col-md-1 control-label" for="{{ form.guard_tour_eventact.auto_id }}" style="padding-top:2px;">{{ form.guard_tour_eventact.label }}</label>
-	                                <div class="radio-list"><label class="col-md-3"><input type="radio" name="guard_tour_action" id="id_guard_tour_action_0" value="0" {% if form_action.guard_tour_action.value == 0 %}checked{% endif %}>&nbsp;&nbsp;<b>Event Action</b></label></div>
-	                                <div class="radio-list"><label class="col-md-3"><input type="radio" name="guard_tour_action" id="id_guard_tour_action_1" value="1" {% if form_action.guard_tour_action.value == 1 %}checked{% endif %}>&nbsp;&nbsp;<b>Script</b></label></div>
-                                </div>
-                            </div>
-                            <div class="form-group" style="margin-bottom: 20px;">
-                                <div>
-	                                <label class="col-md-1 control-label">&nbsp;&nbsp;</label>
-	                                <div class="col-md-3">{{ form.guard_tour_eventact|add_class:"form-control"|attr:"style:width:80%;"}}<p class="help-block">{{ form.guard_tour_eventact.help_text }}</p></div>
-	                                <div class="col-md-3"><label style="width:13%; text-align:left; margin-left:5px;">Pre</label>{{ form_action.guard_tour_prescript|add_class:"form-control"|attr:"style:width:80%; display:inline"}}<p class="help-block">{{ form_action.guard_tour_prescript.help_text }}</p></div>
-	                                <div class="col-md-3"><label style="width:13%; text-align:left; margin-left:5px;">Post</label>{{ form_action.guard_tour_script|add_class:"form-control"|attr:"style:width:80%; display:inline"}}<p class="help-block">{{ form_action.guard_tour_script.help_text }}</p></div>
-                                </div>
-                            </div>
-                            <!-- Engineer -->
-                            <div class="form-group" style="margin-bottom: 0px;">
-                                <div>
-	                                <label class="col-md-1 control-label" for="{{ form.engineer_eventact.auto_id }}" style="padding-top:2px;">{{ form.engineer_eventact.label }}</label>
-	                                <div class="radio-list"><label class="col-md-3"><input type="radio" name="engineer_action" id="id_engineer_action_0" value="0" {% if form_action.engineer_action.value == 0 %}checked{% endif %}>&nbsp;&nbsp;<b>Event Action</b></label></div>
-	                                <div class="radio-list"><label class="col-md-3"><input type="radio" name="engineer_action" id="id_engineer_action_1" value="1" {% if form_action.engineer_action.value == 1 %}checked{% endif %}>&nbsp;&nbsp;<b>Script</b></label></div>
-                                </div>
-                            </div>
-                            <div class="form-group" style="margin-bottom: 20px;">
-                                <div>
-	                                <label class="col-md-1 control-label">&nbsp;&nbsp;</label>
-	                                <div class="col-md-3">{{ form.engineer_eventact|add_class:"form-control"|attr:"style:width:80%;"}}<p class="help-block">{{ form.engineer_eventact.help_text }}</p></div>
-	                                <div class="col-md-3"><label style="width:13%; text-align:left; margin-left:5px;">Pre</label>{{ form_action.engineer_prescript|add_class:"form-control"|attr:"style:width:80%; display:inline"}}<p class="help-block">{{ form_action.engineer_prescript.help_text }}</p></div>
-	                                <div class="col-md-3"><label style="width:13%; text-align:left; margin-left:5px;">Post</label>{{ form_action.engineer_script|add_class:"form-control"|attr:"style:width:80%; display:inline"}}<p class="help-block">{{ form_action.engineer_script.help_text }}</p></div>                                	                                
-                                </div>
-                            </div>
-                            <!-- VIP -->
-                            <div class="form-group" style="margin-bottom: 0px;">
-                                <div>
-	                                <label class="col-md-1 control-label" for="{{ form.vip_eventact.auto_id }}" style="padding-top:2px;">{{ form.vip_eventact.label }}</label>
-	                                <div class="radio-list"><label class="col-md-3"><input type="radio" name="vip_action" id="id_vip_action_0" value="0" {% if form_action.vip_action.value == 0 %}checked{% endif %}>&nbsp;&nbsp;<b>Event Action</b></label></div>
-	                                <div class="radio-list"><label class="col-md-3"><input type="radio" name="vip_action" id="id_vip_action_1" value="1" {% if form_action.vip_action.value == 1 %}checked{% endif %}>&nbsp;&nbsp;<b>Script</b></label></div>
-                                </div>
-                            </div>
-                            <div class="form-group" style="margin-bottom: 20px;">
-                                <div>
-	                                <label class="col-md-1 control-label">&nbsp;&nbsp;</label>
-	                                <div class="col-md-3">{{ form.vip_eventact|add_class:"form-control"|attr:"style:width:80%;"}}<p class="help-block">{{ form.vip_eventact.help_text }}</p></div>
-	                                <div class="col-md-3"><label style="width:13%; text-align:left; margin-left:5px;">Pre</label>{{ form_action.vip_prescript|add_class:"form-control"|attr:"style:width:80%; display:inline"}}<p class="help-block">{{ form_action.vip_prescript.help_text }}</p></div>
-	                                <div class="col-md-3"><label style="width:13%; text-align:left; margin-left:5px;">Post</label>{{ form_action.vip_script|add_class:"form-control"|attr:"style:width:80%; display:inline"}}<p class="help-block">{{ form_action.vip_script.help_text }}</p></div>
-                                </div>
-                            </div>
-                            <!-- Management -->
-                            <div class="form-group" style="margin-bottom: 0px;">
-                                <div>
-	                                <label class="col-md-1 control-label" for="{{ form.management_eventact.auto_id }}" style="padding-top:2px;">{{ form.management_eventact.label }}</label>
-	                                <div class="radio-list"><label class="col-md-3"><input type="radio" name="management_action" id="id_management_action_0" value="0" {% if form_action.management_action.value == 0 %}checked{% endif %}>&nbsp;&nbsp;<b>Event Action</b></label></div>
-	                                <div class="radio-list"><label class="col-md-3"><input type="radio" name="management_action" id="id_management_action_1" value="1" {% if form_action.management_action.value == 1 %}checked{% endif %}>&nbsp;&nbsp;<b>Script</b></label></div>
-                                </div>
-                            </div>
-                            <div class="form-group" style="margin-bottom: 20px;">
-                                <div>
-	                                <label class="col-md-1 control-label">&nbsp;&nbsp;</label>
-	                                <div class="col-md-3">{{ form.management_eventact|add_class:"form-control"|attr:"style:width:80%;"}}<p class="help-block">{{ form.management_eventact.help_text }}</p></div>
-	                                <div class="col-md-3"><label style="width:13%; text-align:left; margin-left:5px;">Pre</label>{{ form_action.management_prescript|add_class:"form-control"|attr:"style:width:80%; display:inline"}}<p class="help-block">{{ form_action.management_prescript.help_text }}</p></div>
-	                                <div class="col-md-3"><label style="width:13%; text-align:left; margin-left:5px;">Post</label>{{ form_action.management_script|add_class:"form-control"|attr:"style:width:80%; display:inline"}}<p class="help-block">{{ form_action.management_script.help_text }}</p></div>
-                                </div>
-                            </div>
-                            <!-- DOTL -->
-                            <div class="form-group" style="margin-bottom: 0px;">
-                                <div>
-	                                <label class="col-md-1 control-label" for="{{ form.dotl_eventact.auto_id }}" style="padding-top:2px;">{{ form.dotl_eventact.label }}</label>
-	                                <div class="radio-list"><label class="col-md-3"><input type="radio" name="dotl_action" id="id_dotl_action_0" value="0" {% if form_action.dotl_action.value == 0 %}checked{% endif %}>&nbsp;&nbsp;<b>Event Action</b></label></div>
-	                                <div class="radio-list"><label class="col-md-3"><input type="radio" name="dotl_action" id="id_dotl_action_1" value="1" {% if form_action.dotl_action.value == 1 %}checked{% endif %}>&nbsp;&nbsp;<b>Script</b></label></div>
-                                </div>
-                            </div>
-                            <div class="form-group" style="margin-bottom: 20px;">
-                                <div>
-                                	<label class="col-md-1 control-label">&nbsp;&nbsp;</label>
-	                                <div class="col-md-3">{{ form.dotl_eventact|add_class:"form-control"|attr:"style:width:80%;"}}<p class="help-block">{{ form.dotl_eventact.help_text }}</p></div>
-	                                <div class="col-md-3"><label style="width:13%; text-align:left; margin-left:5px;">Pre</label>{{ form_action.dotl_prescript|add_class:"form-control"|attr:"style:width:80%; display:inline"}}<p class="help-block">{{ form_action.dotl_prescript.help_text }}</p></div>
-	                                <div class="col-md-3"><label style="width:13%; text-align:left; margin-left:5px;">Post</label>{{ form_action.dotl_script|add_class:"form-control"|attr:"style:width:80%; display:inline"}}<p class="help-block">{{ form_action.dotl_script.help_text }}</p></div>
-                                </div>
-                            </div>
-                            <!-- Door Force -->
-                            <div class="form-group" style="margin-bottom: 0px;">
-                                <div>
-	                                <label class="col-md-1 control-label" for="{{ form.door_force_eventact.auto_id }}" style="padding-top:2px;">{{ form.door_force_eventact.label }}</label>
-	                                <div class="radio-list"><label class="col-md-3"><input type="radio" name="door_force_action" id="id_door_force_action_0" value="0" {% if form_action.door_force_action.value == 0 %}checked{% endif %}>&nbsp;&nbsp;<b>Event Action</b></label></div>
-	                                <div class="radio-list"><label class="col-md-3"><input type="radio" name="door_force_action" id="id_door_force_action_1" value="1" {% if form_action.door_force_action.value == 1 %}checked{% endif %}>&nbsp;&nbsp;<b>Script</b></label></div>
-                                </div>
-                            </div>
-                            <div class="form-group" style="margin-bottom: 20px;">
-                                <div>
-	                                <label class="col-md-1 control-label">&nbsp;&nbsp;</label>
-	                                <div class="col-md-3">{{ form.door_force_eventact|add_class:"form-control"|attr:"style:width:80%;"}}<p class="help-block">{{ form.door_force_eventact.help_text }}</p></div>
-	                                <div class="col-md-3"><label style="width:13%; text-align:left; margin-left:5px;">Pre</label>{{ form_action.door_force_prescript|add_class:"form-control"|attr:"style:width:80%; display:inline"}}<p class="help-block">{{ form_action.door_force_prescript.help_text }}</p></div>
-	                                <div class="col-md-3"><label style="width:13%; text-align:left; margin-left:5px;">Post</label>{{ form_action.door_force_script|add_class:"form-control"|attr:"style:width:80%; display:inline"}}<p class="help-block">{{ form_action.door_force_script.help_text }}</p></div>
-                                </div>
-                            </div>
-                            <!-- DOTL Restore -->
-                            <div class="form-group" style="margin-bottom: 0px;">
-                                <div>
-	                                <label class="col-md-1 control-label" for="{{ form.dotl_restore_eventact.auto_id }}" style="padding-top:2px;">{{ form.dotl_restore_eventact.label }}</label>
-	                                <div class="radio-list"><label class="col-md-3"><input type="radio" name="dotl_restore_action" id="id_dotl_restore_action_0" value="0" {% if form_action.dotl_restore_action.value == 0 %}checked{% endif %}>&nbsp;&nbsp;<b>Event Action</b></label></div>
-	                                <div class="radio-list"><label class="col-md-3"><input type="radio" name="dotl_restore_action" id="id_dotl_restore_action_1" value="1" {% if form_action.dotl_restore_action.value == 1 %}checked{% endif %}>&nbsp;&nbsp;<b>Script</b></label></div>
-                                </div>
-                            </div>
-                            <div class="form-group" style="margin-bottom: 20px;">
-                                <div>
-	                                <label class="col-md-1 control-label">&nbsp;&nbsp;</label>
-	                                <div class="col-md-3">{{ form.dotl_restore_eventact|add_class:"form-control"|attr:"style:width:80%;"}}<p class="help-block">{{ form.dotl_restore_eventact.help_text }}</p></div>
-	                                <div class="col-md-3"><label style="width:13%; text-align:left; margin-left:5px;">Pre</label>{{ form_action.dotl_restore_prescript|add_class:"form-control"|attr:"style:width:80%; display:inline"}}<p class="help-block">{{ form_action.dotl_restore_prescript.help_text }}</p></div>
-	                                <div class="col-md-3"><label style="width:13%; text-align:left; margin-left:5px;">Post</label>{{ form_action.dotl_restore_script|add_class:"form-control"|attr:"style:width:80%; display:inline"}}<p class="help-block">{{ form_action.dotl_restore_script.help_text }}</p></div>
-                                </div>
-                            </div>
-                            <!-- Forced Open Restore -->
-                            <div class="form-group" style="margin-bottom: 0px;">
-                                <div>
-	                                <label class="col-md-1 control-label" for="{{ form.force_open_restore_eventact.auto_id }}" style="padding-top:2px;">{{ form.force_open_restore_eventact.label }}</label>
-	                                <div class="radio-list"><label class="col-md-3"><input type="radio" name="force_open_restore_action" id="id_force_open_restore_action_0" value="0" {% if form_action.force_open_restore_action.value == 0 %}checked{% endif %}>&nbsp;&nbsp;<b>Event Action</b></label></div>
-	                                <div class="radio-list"><label class="col-md-3"><input type="radio" name="force_open_restore_action" id="id_force_open_restore_action_1" value="1" {% if form_action.force_open_restore_action.value == 1 %}checked{% endif %}>&nbsp;&nbsp;<b>Script</b></label></div>
-                                </div>
-                            </div>
-                            <div class="form-group" style="margin-bottom: 20px;">
-                                <div>
-	                                <label class="col-md-1 control-label">&nbsp;&nbsp;</label>
-	                                <div class="col-md-3">{{ form.force_open_restore_eventact|add_class:"form-control"|attr:"style:width:80%;"}}<p class="help-block">{{ form.force_open_restore_eventact.help_text }}</p></div>
-	                                <div class="col-md-3"><label style="width:13%; text-align:left; margin-left:5px;">Pre</label>{{ form_action.force_open_restore_prescript|add_class:"form-control"|attr:"style:width:80%; display:inline"}}<p class="help-block">{{ form_action.force_open_restore_prescript.help_text }}</p></div>
-	                                <div class="col-md-3"><label style="width:13%; text-align:left; margin-left:5px;">Post</label>{{ form_action.force_open_restore_script|add_class:"form-control"|attr:"style:width:80%; display:inline"}}<p class="help-block">{{ form_action.force_open_restore_script.help_text }}</p></div>
-                                </div>
-                            </div>
-                        {% for hidden in form.hidden_fields %}{{ hidden }}{% endfor %}
-                        <p>{{ form.non_field_errors }}</p>
-                        <p>{{ form.hidden_fields.errors }}</p>
+			</tr -->
+        <tr>
+            <td width="25%"></td>
+            <td width="25%"></td>
+            <td width="15%"></td>
+            <td width="15%"></td>
+            <td width="20%"></td>
+        </tr>
+        <tr>
+            <td>
+                <strong>Function Code</strong>
+            </td>
+            <td>
+                <strong>Description (max 14 chars)</strong>
+            </td>
+            <td>
+                <strong>Colour</strong>
+            </td>
+            <td></td>
+            <td></td>
+        </tr>
+        <tr>
+            <td>
+                <input type="text"
+                       value="1"
+                       readonly="true"
+                       style="border: none"
+                       name="code"
+                       id="code" />
+            </td>
+            <td>
+                <textarea class="TextArea"
+                          cols="14"
+                          rows="1"
+                          name="fndata1"
+                          id="fndata1"
+                          maxlength="14"
+                          placeholder=""></textarea>
+            </td>
+            <td>
+                <input type="text" name="color1" id="color1" value="" class = "textbox">
+            </input>
+        </td>
+        <td>
+            <button {% if not perms.hardware.change_devicereaders %}disabled{% endif %}
+                    class="k-edit-button btn blue-madison pull-right tooltips"
+                    data-placement="bottom"
+                    data-original-title="Save Function Code"
+                    onclick=""
+                    id="code_id1">
+                <i class="fa fa-save"></i>
+            </button>
+        </td>
+        <td>
+            <div id="alertMsg_code_id1"></div>
+        </td>
+    </tr>
+    <tr>
+        <td>
+            <input type="text"
+                   value="2"
+                   readonly="true"
+                   style="border: none"
+                   name="code"
+                   id="code" />
+        </td>
+        <td>
+            <textarea class="TextArea"
+                      cols="14"
+                      rows="1"
+                      name="fndata2"
+                      id="fndata2"
+                      maxlength="14"
+                      placeholder=""></textarea>
+        </td>
+        <td>
+            <input type="text" name="color2" id="color2" value="" class = "textbox">
+        </input>
+    </td>
+    <td>
+        <button {% if not perms.hardware.change_devicereaders %} disabled {% endif %}
+                class="k-edit-button btn blue-madison pull-right tooltips"
+                data-placement="bottom"
+                data-original-title="Save Function Code"
+                onclick=""
+                id="code_id2">
+            <i class="fa fa-save"></i>
+        </button>
+    </td>
+    <td>
+        <div id="alertMsg_code_id2"></div>
+    </td>
+</tr>
+<tr>
+    <td>
+        <input type="text"
+               value="3"
+               readonly="true"
+               style="border: none"
+               name="code"
+               id="code" />
+    </td>
+    <td>
+        <textarea class="TextArea"
+                  cols="14"
+                  rows="1"
+                  name="fndata3"
+                  id="fndata3"
+                  maxlength="14"
+                  placeholder=""></textarea>
+    </td>
+    <td>
+        <input type="text" name="color3" id="color3" value="" class = "textbox">
+    </input>
+</td>
+<td>
+    <button {% if not perms.hardware.change_devicereaders %}disabled{% endif %}
+            class="k-edit-button btn blue-madison pull-right tooltips"
+            data-placement="bottom"
+            data-original-title="Save Function Code"
+            onclick=""
+            id="code_id3">
+        <i class="fa fa-save"></i>
+    </button>
+</td>
+<td>
+    <div id="alertMsg_code_id3"></div>
+</td>
+</tr>
+<tr>
+    <td>
+        <input type="text"
+               value="4"
+               readonly="true"
+               style="border: none"
+               name="code"
+               id="code" />
+    </td>
+    <td>
+        <textarea class="TextArea"
+                  cols="14"
+                  rows="1"
+                  name="fndata4"
+                  id="fndata4"
+                  maxlength="14"
+                  placeholder=""></textarea>
+    </td>
+    <td>
+        <input type="text" name="color4" id="color4" value="" class = "textbox">
+    </input>
+</td>
+<td>
+    <button {% if not perms.hardware.change_devicereaders %}disabled{% endif %}
+            class="k-edit-button btn blue-madison pull-right tooltips"
+            data-placement="bottom"
+            data-original-title="Save Function Code"
+            onclick=""
+            id="code_id4">
+        <i class="fa fa-save"></i>
+    </button>
+</td>
+<td>
+    <div id="alertMsg_code_id4"></div>
+</td>
+</tr>
+<tr>
+    <td>
+        <input type="text"
+               value="5"
+               readonly="true"
+               style="border: none"
+               name="code"
+               id="code" />
+    </td>
+    <td>
+        <textarea class="TextArea"
+                  cols="14"
+                  rows="1"
+                  name="fndata5"
+                  id="fndata5"
+                  maxlength="14"
+                  placeholder=""></textarea>
+    </td>
+    <td>
+        <input type="text" name="color5" id="color5" value="" class = "textbox">
+    </input>
+</td>
+<td>
+    <button {% if not perms.hardware.change_devicereaders %}disabled{% endif %}
+            class="k-edit-button btn blue-madison pull-right tooltips"
+            data-placement="bottom"
+            data-original-title="Save Function Code"
+            onclick=""
+            id="code_id5">
+        <i class="fa fa-save"></i>
+    </button>
+</td>
+<td>
+    <div id="alertMsg_code_id5"></div>
+</td>
+</tr>
+<tr>
+    <td>
+        <input type="text"
+               value="6"
+               readonly="true"
+               style="border: none"
+               name="code"
+               id="code" />
+    </td>
+    <td>
+        <textarea class="TextArea"
+                  cols="14"
+                  rows="1"
+                  name="fndata6"
+                  id="fndata6"
+                  maxlength="14"
+                  placeholder=""></textarea>
+    </td>
+    <td>
+        <input type="text" name="color6" id="color6" value="" class = "textbox">
+    </input>
+</td>
+<td>
+    <button {% if not perms.hardware.change_devicereaders %}disabled{% endif %}
+            class="k-edit-button btn blue-madison pull-right tooltips"
+            data-placement="bottom"
+            data-original-title="Save Function Code"
+            onclick=""
+            id="code_id6">
+        <i class="fa fa-save"></i>
+    </button>
+</td>
+<td>
+    <div id="alertMsg_code_id6"></div>
+</td>
+</tr>
+<tr>
+    <td>
+        <input type="text"
+               value="7"
+               readonly="true"
+               style="border: none"
+               name="code"
+               id="code" />
+    </td>
+    <td>
+        <textarea class="TextArea"
+                  cols="14"
+                  rows="1"
+                  name="fndata7"
+                  id="fndata7"
+                  maxlength="14"
+                  placeholder=""></textarea>
+    </td>
+    <td>
+        <input type="text" name="color7" id="color7" value="" class = "textbox">
+    </input>
+</td>
+<td>
+    <button {% if not perms.hardware.change_devicereaders %}disabled{% endif %}
+            class="k-edit-button btn blue-madison pull-right tooltips"
+            data-placement="bottom"
+            data-original-title="Save Function Code"
+            onclick=""
+            id="code_id7">
+        <i class="fa fa-save"></i>
+    </button>
+</td>
+<td>
+    <div id="alertMsg_code_id7"></div>
+</td>
+</tr>
+<tr>
+    <td>
+        <input type="text"
+               value="8"
+               readonly="true"
+               style="border: none"
+               name="code"
+               id="code" />
+    </td>
+    <td>
+        <textarea class="TextArea"
+                  cols="14"
+                  rows="1"
+                  name="fndata8"
+                  id="fndata8"
+                  maxlength="14"
+                  placeholder=""></textarea>
+    </td>
+    <td>
+        <input type="text" name="color8" id="color8" value="" class = "textbox">
+    </input>
+</td>
+<td>
+    <button {% if not perms.hardware.change_devicereaders %}disabled{% endif %}
+            class="k-edit-button btn blue-madison pull-right tooltips"
+            data-placement="bottom"
+            data-original-title="Save Function Code"
+            onclick=""
+            id="code_id8">
+        <i class="fa fa-save"></i>
+    </button>
+</td>
+<td>
+    <div id="alertMsg_code_id8"></div>
+</td>
+</tr>
+<tr>
+    <td>
+        <input type="text"
+               value="9"
+               readonly="true"
+               style="border: none"
+               name="code"
+               id="code" />
+    </td>
+    <td>
+        <textarea class="TextArea"
+                  cols="14"
+                  rows="1"
+                  name="fndata9"
+                  id="fndata9"
+                  maxlength="14"
+                  placeholder=""></textarea>
+    </td>
+    <td>
+        <input type="text" name="color9" id="color9" value="" class = "textbox">
+    </input>
+</td>
+<td>
+    <button {% if not perms.hardware.change_devicereaders %}disabled{% endif %}
+            class="k-edit-button btn blue-madison pull-right tooltips"
+            data-placement="bottom"
+            data-original-title="Save Function Code"
+            onclick=""
+            id="code_id9">
+        <i class="fa fa-save"></i>
+    </button>
+</td>
+<td>
+    <div id="alertMsg_code_id9"></div>
+</td>
+</tr>
+<tr>
+    <td>
+        <input type="text"
+               value="10"
+               readonly="true"
+               style="border: none"
+               name="code"
+               id="code" />
+    </td>
+    <td>
+        <textarea class="TextArea"
+                  cols="14"
+                  rows="1"
+                  name="fndata10"
+                  id="fndata10"
+                  maxlength="14"
+                  placeholder=""></textarea>
+    </td>
+    <td>
+        <input type="text" name="color10" id="color10" value="" class = "textbox">
+    </input>
+</td>
+<td>
+    <button {% if not perms.hardware.change_devicereaders %}disabled{% endif %}
+            class="k-edit-button btn blue-madison pull-right tooltips"
+            data-placement="bottom"
+            data-original-title="Save Function Code"
+            onclick=""
+            id="code_id10">
+        <i class="fa fa-save"></i>
+    </button>
+</td>
+<td>
+    <div id="alertMsg_code_id10"></div>
+</td>
+</tr>
+<tr>
+    <td>
+        <input type="text"
+               value="11"
+               readonly="true"
+               style="border: none"
+               name="code"
+               id="code" />
+    </td>
+    <td>
+        <textarea class="TextArea"
+                  cols="14"
+                  rows="1"
+                  name="fndata11"
+                  id="fndata11"
+                  maxlength="14"
+                  placeholder=""></textarea>
+    </td>
+    <td>
+        <input type="text" name="color11" id="color11" value="" class = "textbox">
+    </input>
+</td>
+<td>
+    <button {% if not perms.hardware.change_devicereaders %}disabled{% endif %}
+            class="k-edit-button btn blue-madison pull-right tooltips"
+            data-placement="bottom"
+            data-original-title="Save Function Code"
+            onclick=""
+            id="code_id11">
+        <i class="fa fa-save"></i>
+    </button>
+</td>
+<td>
+    <div id="alertMsg_code_id11"></div>
+</td>
+</tr>
+<tr>
+    <td>
+        <input type="text"
+               value="12"
+               readonly="true"
+               style="border: none"
+               name="code"
+               id="code" />
+    </td>
+    <td>
+        <textarea class="TextArea"
+                  cols="14"
+                  rows="1"
+                  name="fndata12"
+                  id="fndata12"
+                  maxlength="14"
+                  placeholder=""></textarea>
+    </td>
+    <td>
+        <input type="text" name="color12" id="color12" value="" class = "textbox">
+    </input>
+</td>
+<td>
+    <button {% if not perms.hardware.change_devicereaders %}disabled{% endif %}
+            class="k-edit-button btn blue-madison pull-right tooltips"
+            data-placement="bottom"
+            data-original-title="Save Function Code"
+            onclick=""
+            id="code_id12">
+        <i class="fa fa-save"></i>
+    </button>
+</td>
+<td>
+    <div id="alertMsg_code_id12"></div>
+</td>
+</tr>
+<tr>
+    <td>
+        <input type="text"
+               value="13"
+               readonly="true"
+               style="border: none"
+               name="code"
+               id="code" />
+    </td>
+    <td>
+        <textarea class="TextArea"
+                  cols="14"
+                  rows="1"
+                  name="fndata13"
+                  id="fndata13"
+                  maxlength="14"
+                  placeholder=""></textarea>
+    </td>
+    <td>
+        <input type="text" name="color13" id="color13" value="" class = "textbox">
+    </input>
+</td>
+<td>
+    <button {% if not perms.hardware.change_devicereaders %}disabled{% endif %}
+            class="k-edit-button btn blue-madison pull-right tooltips"
+            data-placement="bottom"
+            data-original-title="Save Function Code"
+            onclick=""
+            id="code_id13">
+        <i class="fa fa-save"></i>
+    </button>
+</td>
+<td>
+    <div id="alertMsg_code_id13"></div>
+</td>
+</tr>
+<tr>
+    <td>
+        <input type="text"
+               value="14"
+               readonly="true"
+               style="border: none"
+               name="code"
+               id="code" />
+    </td>
+    <td>
+        <textarea class="TextArea"
+                  cols="14"
+                  rows="1"
+                  name="fndata14"
+                  id="fndata14"
+                  maxlength="14"
+                  placeholder=""></textarea>
+    </td>
+    <td>
+        <input type="text" name="color14" id="color14" value="" class = "textbox">
+    </input>
+</td>
+<td>
+    <button {% if not perms.hardware.change_devicereaders %}disabled{% endif %}
+            class="k-edit-button btn blue-madison pull-right tooltips"
+            data-placement="bottom"
+            data-original-title="Save Function Code"
+            onclick=""
+            id="code_id14">
+        <i class="fa fa-save"></i>
+    </button>
+</td>
+<td>
+    <div id="alertMsg_code_id14"></div>
+</td>
+</tr>
+<tr>
+    <td>
+        <input type="text"
+               value="15"
+               readonly="true"
+               style="border: none"
+               name="code"
+               id="code" />
+    </td>
+    <td>
+        <textarea class="TextArea"
+                  cols="14"
+                  rows="1"
+                  name="fndata15"
+                  id="fndata15"
+                  maxlength="14"
+                  placeholder=""></textarea>
+    </td>
+    <td>
+        <input type="text" name="color15" id="color15" value="" class = "textbox">
+    </input>
+</td>
+<td>
+    <button {% if not perms.hardware.change_devicereaders %}disabled{% endif %}
+            class="k-edit-button btn blue-madison pull-right tooltips"
+            data-placement="bottom"
+            data-original-title="Save Function Code"
+            onclick=""
+            id="code_id15">
+        <i class="fa fa-save"></i>
+    </button>
+</td>
+<td>
+    <div id="alertMsg_code_id15"></div>
+</td>
+</tr>
+<tr>
+    <td>
+        <input type="text"
+               value="16"
+               readonly="true"
+               style="border: none"
+               name="code"
+               id="code" />
+    </td>
+    <td>
+        <textarea class="TextArea"
+                  cols="14"
+                  rows="1"
+                  name="fndata16"
+                  id="fndata16"
+                  maxlength="14"
+                  placeholder=""></textarea>
+    </td>
+    <td>
+        <input type="text" name="color16" id="color16" value="" class = "textbox">
+    </input>
+</td>
+<td>
+    <button {% if not perms.hardware.change_devicereaders %}disabled{% endif %}
+            class="k-edit-button btn blue-madison pull-right tooltips"
+            data-placement="bottom"
+            data-original-title="Save Function Code"
+            onclick=""
+            id="code_id16">
+        <i class="fa fa-save"></i>
+    </button>
+</td>
+<td>
+    <div id="alertMsg_code_id16"></div>
+</td>
+</tr>
+<tr>
+    <td id="id26">Function Keys</td>
+    <td>Default Setting</td>
+    <td></td>
+    <td>
+        <button {% if not perms.hardware.change_devicereaders %}disabled{% endif %}
+                class="k-edit-button btn blue-madison pull-right tooltips"
+                data-placement="bottom"
+                data-original-title="Set Default Function Keys"
+                onclick=""
+                id="code_default">
+            <i class="fa fa-save"></i>
+        </button>
+    </td>
+    <td>
+        <div id="alertMsg_code_default"></div>
+    </td>
+</tr>
+</table>
+</div>
+<div class="tab-pane" id="tab_1_1_3">
+    <br />
+    <input type="hidden"
+           id="eventact_url"
+           value="{% url 'hardware:update_eventact' %}" />
+    <div class="form">
+        <form class="form-horizontal eventact-form" method="post" action="">
+            {% csrf_token %}
+            <div class="form-body">
+                <!-- Access Granted -->
+                <div class="form-group" style="margin-bottom: 0px;">
+                    <div>
+                        <label class="col-md-1 control-label"
+                               for="{{ form.grant_eventact.auto_id }}"
+                               style="padding-top:2px">{{ form.grant_eventact.label }}</label>
+                        <div class="radio-list">
+                            <label class="col-md-3">
+                                <input type="radio"
+                                       name="grant_action"
+                                       id="id_grant_action_0"
+                                       value="0"
+                                       {% if form_action.grant_action.value == 0 %}checked{% endif %}>
+                                &nbsp;&nbsp;<b>Event Action</b>
+                            </label>
                         </div>
-                    <div class="form-actions">
-                        <!--div class="col-md-offset-3 col-md-9" style="float:left"-->
-                        <div class="col-md-offset-3" style="float:left; vertical-align:bottom;">
-                            <button {% if not perms.hardware.change_devicereaders %} disabled {% endif %} type="button" class="btn blue" onclick="saveReaderEventAction('reader', {{ device_data.value2 }})">Save</button>
+                        <div class="radio-list">
+                            <label class="col-md-3">
+                                <input type="radio"
+                                       name="grant_action"
+                                       id="id_grant_action_1"
+                                       value="1"
+                                       {% if form_action.grant_action.value == 1 %}checked{% endif %}>
+                                &nbsp;&nbsp;<b>Script</b>
+                            </label>
                         </div>
-              	    	<div style="float:left; padding-left: 8px" id="alertMsg_eventact"></div>
                     </div>
-                </form>
+                </div>
+                <div class="form-group" style="margin-bottom: 20px;">
+                    <div>
+                        <label class="col-md-1 control-label">&nbsp;&nbsp;</label>
+                        <div class="col-md-3">
+                            {{ form.grant_eventact|add_class:"form-control"|attr:"style:width:80%;" }}
+                            <p class="help-block">{{ form.grant_eventact.help_text }}</p>
+                        </div>
+                        <div class="col-md-3">
+                            <label style="width:13%; text-align:left; margin-left:5px;">Pre</label>
+                            {{ form_action.grant_prescript|add_class:"form-control"|attr:"style:width:80%; display:inline" }}
+                            <p class="help-block">{{ form_action.grant_prescript.help_text }}</p>
+                        </div>
+                        <div class="col-md-3">
+                            <label style="width:13%; text-align:left; margin-left:5px;">Post</label>
+                            {{ form_action.grant_script|add_class:"form-control"|attr:"style:width:80%; display:inline" }}
+                            <p class="help-block">{{ form_action.grant_script.help_text }}</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Access Denied -->
+                <div class="form-group" style="margin-bottom: 0px;">
+                    <div>
+                        <label class="col-md-1 control-label"
+                               for="{{ form.deny_eventact.auto_id }}"
+                               style="padding-top:2px">{{ form.deny_eventact.label }}</label>
+                        <div class="radio-list">
+                            <label class="col-md-3">
+                                <input type="radio"
+                                       name="deny_action"
+                                       id="id_deny_action_0"
+                                       value="0"
+                                       {% if form_action.deny_action.value == 0 %}checked{% endif %}>
+                                &nbsp;&nbsp;<b>Event Action</b>
+                            </label>
+                        </div>
+                        <div class="radio-list">
+                            <label class="col-md-3">
+                                <input type="radio"
+                                       name="deny_action"
+                                       id="id_deny_action_1"
+                                       value="1"
+                                       {% if form_action.deny_action.value == 1 %}checked{% endif %}>
+                                &nbsp;&nbsp;<b>Script</b>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-group" style="margin-bottom: 20px;">
+                    <div>
+                        <label class="col-md-1 control-label">&nbsp;&nbsp;</label>
+                        <div class="col-md-3">
+                            {{ form.deny_eventact|add_class:"form-control"|attr:"style:width:80%;" }}
+                            <p class="help-block">{{ form.deny_eventact.help_text }}</p>
+                        </div>
+                        <div class="col-md-3">
+                            <label style="width:13%; text-align:left; margin-left:5px;">Pre</label>
+                            {{ form_action.deny_prescript|add_class:"form-control"|attr:"style:width:80%; display:inline" }}
+                            <p class="help-block">{{ form_action.deny_prescript.help_text }}</p>
+                        </div>
+                        <div class="col-md-3">
+                            <label style="width:13%; text-align:left; margin-left:5px;">Post</label>
+                            {{ form_action.deny_script|add_class:"form-control"|attr:"style:width:80%; display:inline" }}
+                            <p class="help-block">{{ form_action.deny_script.help_text }}</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Guard Tour -->
+                <div class="form-group" style="margin-bottom: 0px;">
+                    <div>
+                        <label class="col-md-1 control-label"
+                               for="{{ form.guard_tour_eventact.auto_id }}"
+                               style="padding-top:2px">{{ form.guard_tour_eventact.label }}</label>
+                        <div class="radio-list">
+                            <label class="col-md-3">
+                                <input type="radio"
+                                       name="guard_tour_action"
+                                       id="id_guard_tour_action_0"
+                                       value="0"
+                                       {% if form_action.guard_tour_action.value == 0 %}checked{% endif %}>
+                                &nbsp;&nbsp;<b>Event Action</b>
+                            </label>
+                        </div>
+                        <div class="radio-list">
+                            <label class="col-md-3">
+                                <input type="radio"
+                                       name="guard_tour_action"
+                                       id="id_guard_tour_action_1"
+                                       value="1"
+                                       {% if form_action.guard_tour_action.value == 1 %}checked{% endif %}>
+                                &nbsp;&nbsp;<b>Script</b>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-group" style="margin-bottom: 20px;">
+                    <div>
+                        <label class="col-md-1 control-label">&nbsp;&nbsp;</label>
+                        <div class="col-md-3">
+                            {{ form.guard_tour_eventact|add_class:"form-control"|attr:"style:width:80%;" }}
+                            <p class="help-block">{{ form.guard_tour_eventact.help_text }}</p>
+                        </div>
+                        <div class="col-md-3">
+                            <label style="width:13%; text-align:left; margin-left:5px;">Pre</label>
+                            {{ form_action.guard_tour_prescript|add_class:"form-control"|attr:"style:width:80%; display:inline" }}
+                            <p class="help-block">{{ form_action.guard_tour_prescript.help_text }}</p>
+                        </div>
+                        <div class="col-md-3">
+                            <label style="width:13%; text-align:left; margin-left:5px;">Post</label>
+                            {{ form_action.guard_tour_script|add_class:"form-control"|attr:"style:width:80%; display:inline" }}
+                            <p class="help-block">{{ form_action.guard_tour_script.help_text }}</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Engineer -->
+                <div class="form-group" style="margin-bottom: 0px;">
+                    <div>
+                        <label class="col-md-1 control-label"
+                               for="{{ form.engineer_eventact.auto_id }}"
+                               style="padding-top:2px">{{ form.engineer_eventact.label }}</label>
+                        <div class="radio-list">
+                            <label class="col-md-3">
+                                <input type="radio"
+                                       name="engineer_action"
+                                       id="id_engineer_action_0"
+                                       value="0"
+                                       {% if form_action.engineer_action.value == 0 %}checked{% endif %}>
+                                &nbsp;&nbsp;<b>Event Action</b>
+                            </label>
+                        </div>
+                        <div class="radio-list">
+                            <label class="col-md-3">
+                                <input type="radio"
+                                       name="engineer_action"
+                                       id="id_engineer_action_1"
+                                       value="1"
+                                       {% if form_action.engineer_action.value == 1 %}checked{% endif %}>
+                                &nbsp;&nbsp;<b>Script</b>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-group" style="margin-bottom: 20px;">
+                    <div>
+                        <label class="col-md-1 control-label">&nbsp;&nbsp;</label>
+                        <div class="col-md-3">
+                            {{ form.engineer_eventact|add_class:"form-control"|attr:"style:width:80%;" }}
+                            <p class="help-block">{{ form.engineer_eventact.help_text }}</p>
+                        </div>
+                        <div class="col-md-3">
+                            <label style="width:13%; text-align:left; margin-left:5px;">Pre</label>
+                            {{ form_action.engineer_prescript|add_class:"form-control"|attr:"style:width:80%; display:inline" }}
+                            <p class="help-block">{{ form_action.engineer_prescript.help_text }}</p>
+                        </div>
+                        <div class="col-md-3">
+                            <label style="width:13%; text-align:left; margin-left:5px;">Post</label>
+                            {{ form_action.engineer_script|add_class:"form-control"|attr:"style:width:80%; display:inline" }}
+                            <p class="help-block">{{ form_action.engineer_script.help_text }}</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- VIP -->
+                <div class="form-group" style="margin-bottom: 0px;">
+                    <div>
+                        <label class="col-md-1 control-label"
+                               for="{{ form.vip_eventact.auto_id }}"
+                               style="padding-top:2px">{{ form.vip_eventact.label }}</label>
+                        <div class="radio-list">
+                            <label class="col-md-3">
+                                <input type="radio"
+                                       name="vip_action"
+                                       id="id_vip_action_0"
+                                       value="0"
+                                       {% if form_action.vip_action.value == 0 %}checked{% endif %}>
+                                &nbsp;&nbsp;<b>Event Action</b>
+                            </label>
+                        </div>
+                        <div class="radio-list">
+                            <label class="col-md-3">
+                                <input type="radio"
+                                       name="vip_action"
+                                       id="id_vip_action_1"
+                                       value="1"
+                                       {% if form_action.vip_action.value == 1 %}checked{% endif %}>
+                                &nbsp;&nbsp;<b>Script</b>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-group" style="margin-bottom: 20px;">
+                    <div>
+                        <label class="col-md-1 control-label">&nbsp;&nbsp;</label>
+                        <div class="col-md-3">
+                            {{ form.vip_eventact|add_class:"form-control"|attr:"style:width:80%;" }}
+                            <p class="help-block">{{ form.vip_eventact.help_text }}</p>
+                        </div>
+                        <div class="col-md-3">
+                            <label style="width:13%; text-align:left; margin-left:5px;">Pre</label>
+                            {{ form_action.vip_prescript|add_class:"form-control"|attr:"style:width:80%; display:inline" }}
+                            <p class="help-block">{{ form_action.vip_prescript.help_text }}</p>
+                        </div>
+                        <div class="col-md-3">
+                            <label style="width:13%; text-align:left; margin-left:5px;">Post</label>
+                            {{ form_action.vip_script|add_class:"form-control"|attr:"style:width:80%; display:inline" }}
+                            <p class="help-block">{{ form_action.vip_script.help_text }}</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Management -->
+                <div class="form-group" style="margin-bottom: 0px;">
+                    <div>
+                        <label class="col-md-1 control-label"
+                               for="{{ form.management_eventact.auto_id }}"
+                               style="padding-top:2px">{{ form.management_eventact.label }}</label>
+                        <div class="radio-list">
+                            <label class="col-md-3">
+                                <input type="radio"
+                                       name="management_action"
+                                       id="id_management_action_0"
+                                       value="0"
+                                       {% if form_action.management_action.value == 0 %}checked{% endif %}>
+                                &nbsp;&nbsp;<b>Event Action</b>
+                            </label>
+                        </div>
+                        <div class="radio-list">
+                            <label class="col-md-3">
+                                <input type="radio"
+                                       name="management_action"
+                                       id="id_management_action_1"
+                                       value="1"
+                                       {% if form_action.management_action.value == 1 %}checked{% endif %}>
+                                &nbsp;&nbsp;<b>Script</b>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-group" style="margin-bottom: 20px;">
+                    <div>
+                        <label class="col-md-1 control-label">&nbsp;&nbsp;</label>
+                        <div class="col-md-3">
+                            {{ form.management_eventact|add_class:"form-control"|attr:"style:width:80%;" }}
+                            <p class="help-block">{{ form.management_eventact.help_text }}</p>
+                        </div>
+                        <div class="col-md-3">
+                            <label style="width:13%; text-align:left; margin-left:5px;">Pre</label>
+                            {{ form_action.management_prescript|add_class:"form-control"|attr:"style:width:80%; display:inline" }}
+                            <p class="help-block">{{ form_action.management_prescript.help_text }}</p>
+                        </div>
+                        <div class="col-md-3">
+                            <label style="width:13%; text-align:left; margin-left:5px;">Post</label>
+                            {{ form_action.management_script|add_class:"form-control"|attr:"style:width:80%; display:inline" }}
+                            <p class="help-block">{{ form_action.management_script.help_text }}</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- DOTL -->
+                <div class="form-group" style="margin-bottom: 0px;">
+                    <div>
+                        <label class="col-md-1 control-label"
+                               for="{{ form.dotl_eventact.auto_id }}"
+                               style="padding-top:2px">{{ form.dotl_eventact.label }}</label>
+                        <div class="radio-list">
+                            <label class="col-md-3">
+                                <input type="radio"
+                                       name="dotl_action"
+                                       id="id_dotl_action_0"
+                                       value="0"
+                                       {% if form_action.dotl_action.value == 0 %}checked{% endif %}>
+                                &nbsp;&nbsp;<b>Event Action</b>
+                            </label>
+                        </div>
+                        <div class="radio-list">
+                            <label class="col-md-3">
+                                <input type="radio"
+                                       name="dotl_action"
+                                       id="id_dotl_action_1"
+                                       value="1"
+                                       {% if form_action.dotl_action.value == 1 %}checked{% endif %}>
+                                &nbsp;&nbsp;<b>Script</b>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-group" style="margin-bottom: 20px;">
+                    <div>
+                        <label class="col-md-1 control-label">&nbsp;&nbsp;</label>
+                        <div class="col-md-3">
+                            {{ form.dotl_eventact|add_class:"form-control"|attr:"style:width:80%;" }}
+                            <p class="help-block">{{ form.dotl_eventact.help_text }}</p>
+                        </div>
+                        <div class="col-md-3">
+                            <label style="width:13%; text-align:left; margin-left:5px;">Pre</label>
+                            {{ form_action.dotl_prescript|add_class:"form-control"|attr:"style:width:80%; display:inline" }}
+                            <p class="help-block">{{ form_action.dotl_prescript.help_text }}</p>
+                        </div>
+                        <div class="col-md-3">
+                            <label style="width:13%; text-align:left; margin-left:5px;">Post</label>
+                            {{ form_action.dotl_script|add_class:"form-control"|attr:"style:width:80%; display:inline" }}
+                            <p class="help-block">{{ form_action.dotl_script.help_text }}</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Door Force -->
+                <div class="form-group" style="margin-bottom: 0px;">
+                    <div>
+                        <label class="col-md-1 control-label"
+                               for="{{ form.door_force_eventact.auto_id }}"
+                               style="padding-top:2px">{{ form.door_force_eventact.label }}</label>
+                        <div class="radio-list">
+                            <label class="col-md-3">
+                                <input type="radio"
+                                       name="door_force_action"
+                                       id="id_door_force_action_0"
+                                       value="0"
+                                       {% if form_action.door_force_action.value == 0 %}checked{% endif %}>
+                                &nbsp;&nbsp;<b>Event Action</b>
+                            </label>
+                        </div>
+                        <div class="radio-list">
+                            <label class="col-md-3">
+                                <input type="radio"
+                                       name="door_force_action"
+                                       id="id_door_force_action_1"
+                                       value="1"
+                                       {% if form_action.door_force_action.value == 1 %}checked{% endif %}>
+                                &nbsp;&nbsp;<b>Script</b>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-group" style="margin-bottom: 20px;">
+                    <div>
+                        <label class="col-md-1 control-label">&nbsp;&nbsp;</label>
+                        <div class="col-md-3">
+                            {{ form.door_force_eventact|add_class:"form-control"|attr:"style:width:80%;" }}
+                            <p class="help-block">{{ form.door_force_eventact.help_text }}</p>
+                        </div>
+                        <div class="col-md-3">
+                            <label style="width:13%; text-align:left; margin-left:5px;">Pre</label>
+                            {{ form_action.door_force_prescript|add_class:"form-control"|attr:"style:width:80%; display:inline" }}
+                            <p class="help-block">{{ form_action.door_force_prescript.help_text }}</p>
+                        </div>
+                        <div class="col-md-3">
+                            <label style="width:13%; text-align:left; margin-left:5px;">Post</label>
+                            {{ form_action.door_force_script|add_class:"form-control"|attr:"style:width:80%; display:inline" }}
+                            <p class="help-block">{{ form_action.door_force_script.help_text }}</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- DOTL Restore -->
+                <div class="form-group" style="margin-bottom: 0px;">
+                    <div>
+                        <label class="col-md-1 control-label"
+                               for="{{ form.dotl_restore_eventact.auto_id }}"
+                               style="padding-top:2px">{{ form.dotl_restore_eventact.label }}</label>
+                        <div class="radio-list">
+                            <label class="col-md-3">
+                                <input type="radio"
+                                       name="dotl_restore_action"
+                                       id="id_dotl_restore_action_0"
+                                       value="0"
+                                       {% if form_action.dotl_restore_action.value == 0 %}checked{% endif %}>
+                                &nbsp;&nbsp;<b>Event Action</b>
+                            </label>
+                        </div>
+                        <div class="radio-list">
+                            <label class="col-md-3">
+                                <input type="radio"
+                                       name="dotl_restore_action"
+                                       id="id_dotl_restore_action_1"
+                                       value="1"
+                                       {% if form_action.dotl_restore_action.value == 1 %}checked{% endif %}>
+                                &nbsp;&nbsp;<b>Script</b>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-group" style="margin-bottom: 20px;">
+                    <div>
+                        <label class="col-md-1 control-label">&nbsp;&nbsp;</label>
+                        <div class="col-md-3">
+                            {{ form.dotl_restore_eventact|add_class:"form-control"|attr:"style:width:80%;" }}
+                            <p class="help-block">{{ form.dotl_restore_eventact.help_text }}</p>
+                        </div>
+                        <div class="col-md-3">
+                            <label style="width:13%; text-align:left; margin-left:5px;">Pre</label>
+                            {{ form_action.dotl_restore_prescript|add_class:"form-control"|attr:"style:width:80%; display:inline" }}
+                            <p class="help-block">{{ form_action.dotl_restore_prescript.help_text }}</p>
+                        </div>
+                        <div class="col-md-3">
+                            <label style="width:13%; text-align:left; margin-left:5px;">Post</label>
+                            {{ form_action.dotl_restore_script|add_class:"form-control"|attr:"style:width:80%; display:inline" }}
+                            <p class="help-block">{{ form_action.dotl_restore_script.help_text }}</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Forced Open Restore -->
+                <div class="form-group" style="margin-bottom: 0px;">
+                    <div>
+                        <label class="col-md-1 control-label"
+                               for="{{ form.force_open_restore_eventact.auto_id }}"
+                               style="padding-top:2px">{{ form.force_open_restore_eventact.label }}</label>
+                        <div class="radio-list">
+                            <label class="col-md-3">
+                                <input type="radio"
+                                       name="force_open_restore_action"
+                                       id="id_force_open_restore_action_0"
+                                       value="0"
+                                       {% if form_action.force_open_restore_action.value == 0 %}checked{% endif %}>
+                                &nbsp;&nbsp;<b>Event Action</b>
+                            </label>
+                        </div>
+                        <div class="radio-list">
+                            <label class="col-md-3">
+                                <input type="radio"
+                                       name="force_open_restore_action"
+                                       id="id_force_open_restore_action_1"
+                                       value="1"
+                                       {% if form_action.force_open_restore_action.value == 1 %}checked{% endif %}>
+                                &nbsp;&nbsp;<b>Script</b>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-group" style="margin-bottom: 20px;">
+                    <div>
+                        <label class="col-md-1 control-label">&nbsp;&nbsp;</label>
+                        <div class="col-md-3">
+                            {{ form.force_open_restore_eventact|add_class:"form-control"|attr:"style:width:80%;" }}
+                            <p class="help-block">{{ form.force_open_restore_eventact.help_text }}</p>
+                        </div>
+                        <div class="col-md-3">
+                            <label style="width:13%; text-align:left; margin-left:5px;">Pre</label>
+                            {{ form_action.force_open_restore_prescript|add_class:"form-control"|attr:"style:width:80%; display:inline" }}
+                            <p class="help-block">{{ form_action.force_open_restore_prescript.help_text }}</p>
+                        </div>
+                        <div class="col-md-3">
+                            <label style="width:13%; text-align:left; margin-left:5px;">Post</label>
+                            {{ form_action.force_open_restore_script|add_class:"form-control"|attr:"style:width:80%; display:inline" }}
+                            <p class="help-block">{{ form_action.force_open_restore_script.help_text }}</p>
+                        </div>
+                    </div>
+                </div>
+                {% for hidden in form.hidden_fields %}{{ hidden }}{% endfor %}
+                <p>{{ form.non_field_errors }}</p>
+                <p>{{ form.hidden_fields.errors }}</p>
             </div>
-        </div>  
-   </div>
- </div>
- 
+            <div class="form-actions">
+                <!--div class="col-md-offset-3 col-md-9" style="float:left"-->
+                <div class="col-md-offset-3" style="float:left; vertical-align:bottom;">
+                    <button {% if not perms.hardware.change_devicereaders %}disabled{% endif %}
+                            type="button"
+                            class="btn blue"
+                            onclick="saveReaderEventAction('reader', {{ device_data.value2 }})">Save</button>
+                </div>
+                <div style="float:left; padding-left: 8px" id="alertMsg_eventact"></div>
+            </div>
+        </form>
+    </div>
+</div>
+</div>
+</div>
 {% endblock %}
-
 {% block scripts %}
-<script src="{%static 'custom/dashboard/kendo.all.min.js' %}"></script>
-<script src="{%static 'scripts/actions.js' %}"></script>
+    <script src="{%static 'custom/dashboard/kendo.all.min.js' %}"></script>
+    <script src="{%static 'scripts/actions.js' %}"></script>
 {% endblock %}
-
 {% block pglvl_js %}
-<style>
-
-</style>
-
-<script type="text/javascript">
+    <style></style>
+    <script type="text/javascript">
 $(document).ready(function() {
     reader_type = {{ reader_type }};
     var id3_data = [
@@ -1293,5 +2231,5 @@ function basicSetting() {
 	
 }
 
-</script>
+    </script>
 {% endblock %}

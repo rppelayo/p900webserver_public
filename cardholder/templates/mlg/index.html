@@ -1,35 +1,29 @@
 ﻿<!DOCTYPE html>
 {% extends "base.html" %}
 {% load static %}
-
-{% block cardholder %} active open {% endblock %}
-
-{% block title %}
-<h3 class="page-title">Multi Lift Access Group</h3>
-{% endblock %}
-
+{% block cardholder %}active open{% endblock %}
+{% block title %}<h3 class="page-title">Multi Lift Access Group</h3>{% endblock %}
 {% block path %}
-<li>
-    <i class="fa fa-tags"></i>
-    <a href="#">Cardholders</a>
-    <i class="fa fa-angle-right"></i>
-    <a href="#">Multi Lift Access Group</a>
-</li>
+    <li>
+        <i class="fa fa-tags"></i>
+        <a href="#">Cardholders</a>
+        <i class="fa fa-angle-right"></i>
+        <a href="#">Multi Lift Access Group</a>
+    </li>
 {% endblock %}
-
 {% block content %}
-<div class="row">
-    <div class="col-md-12">
-        <div class="portlet box blue-hoki">
-            <div class="portlet-title">
-                <div class="caption">{{ title }}</div>
-                <!-- <div class="actions">
+    <div class="row">
+        <div class="col-md-12">
+            <div class="portlet box blue-hoki">
+                <div class="portlet-title">
+                    <div class="caption">{{ title }}</div>
+                    <!-- <div class="actions">
                     <button class="btn btn-default tooltips" data-placement="bottom" data-original-title="Add New Multi Lift Group" onclick="location.href='{% url 'cardholder:new_mlg' %}'"><i class="fa fa-plus"></i>&nbsp;New</button>
                 </div> -->
-            </div>
-            {% block form %}
-            <div class="portlet-body">
-                <!-- <div class="table-responsive">
+                </div>
+                {% block form %}
+                    <div class="portlet-body">
+                        <!-- <div class="table-responsive">
 				    <table class="table table-striped table-hover">
 					<thead>
 					<tr>
@@ -54,86 +48,139 @@
 					</tbody>
 					</table>
 				</div> -->
-                <div class="modal fade" id="mlg_settings_form" tabindex="-1" aria-hidden="true">{% include 'mlg/mlg_settings.html' %}</div>
-                <div class="tabbable-custom nav-justified">
-				    <ul class="nav nav-tabs">
-						<li class="active"><a href="#tab_1_1_1" data-toggle="tab">MLG Settings</a></li>
-					    <li><a href="#tab_1_1_2" data-toggle="tab">Lift Output Assignment</a></li>
-					</ul>
-					<div class="tab-content">
-                        <div class="tab-pane active" id="tab_1_1_1">
-                            <br />
-                            <div>
-                                <button {% if not perms.cardholder.add_mlg %} disabled {% endif %} class="btn blue pull-right tooltips" data-placement="bottom" data-original-title="Add New Multi Lift Group" onclick="location.href='{% url 'cardholder:new_mlg' %}'"><i class="fa fa-plus"></i>&nbsp;New</button>
+                        <div class="modal fade"
+                             id="mlg_settings_form"
+                             tabindex="-1"
+                             aria-hidden="true">{% include 'mlg/mlg_settings.html' %}</div>
+                        <div class="tabbable-custom nav-justified">
+                            <ul class="nav nav-tabs">
+                                <li class="active">
+                                    <a href="#tab_1_1_1" data-toggle="tab">MLG Settings</a>
+                                </li>
+                                <li>
+                                    <a href="#tab_1_1_2" data-toggle="tab">Lift Output Assignment</a>
+                                </li>
+                            </ul>
+                            <div class="tab-content">
+                                <div class="tab-pane active" id="tab_1_1_1">
+                                    <br />
+                                    <div>
+                                        <button {% if not perms.cardholder.add_mlg %}disabled{% endif %}
+                                                class="btn blue pull-right tooltips"
+                                                data-placement="bottom"
+                                                data-original-title="Add New Multi Lift Group"
+                                                onclick="location.href='{% url 'cardholder:new_mlg' %}'">
+                                            <i class="fa fa-plus"></i>&nbsp;New
+                                        </button>
+                                    </div>
+                                    <table class="table table-striped table-hover" id="event-act-table">
+                                        <thead>
+                                            <tr>
+                                                <th>ID</th>
+                                                <th>Name</th>
+                                                <th>Description</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            {% for a in mlg %}
+                                                <tr>
+                                                    <td id="mlg_id">{{ a.id }}</td>
+                                                    <td>{{ a.name }}</td>
+                                                    <td>{{ a.description }}</td>
+                                                    <td>
+                                                        {% csrf_token %}
+                                                        <button {% if not perms.cardholder.delete_mlg %}disabled{% endif %}
+                                                                class="btn red pull-right tooltips dltbtn"
+                                                                data-placement="bottom"
+                                                                data-original-title="Delete Multi Lift Group"
+                                                                id="{{ a.id }}"
+                                                                data-url="{% url 'cardholder:delete_mlg' a.id %}">
+                                                            <i class="fa fa-trash-o"></i>
+                                                        </button>
+                                                        <button {% if not perms.cardholder.change_mlg %}disabled{% endif %}
+                                                                class="k-edit-button btn blue-madison pull-right tooltips"
+                                                                data-placement="bottom"
+                                                                data-original-title="Edit Multi Lift Group"
+                                                                onclick="location.href='{% url 'cardholder:edit_mlg' a.id %}'">
+                                                            <i class="fa fa-pencil"></i>
+                                                        </button>
+                                                        <button {% if not perms.cardholder.view_mlgsettings %}disabled{% endif %}
+                                                                class="btn blue-madison pull-right tooltips mlg-settings"
+                                                                data-placement="bottom"
+                                                                data-original-title="Multi Lift Group Details"
+                                                                data-url="{% url 'cardholder:mlg_settings' a.id %}">
+                                                            <i class="fa fa-cog"></i>
+                                                        </button>
+                                                    </td>
+                                                </tr>
+                                            {% endfor %}
+                                        </tbody>
+                                    </table>
+                                </div>
+                                <div class="tab-pane" id="tab_1_1_2">
+                                    <br />
+                                    <div>
+                                        <button id="add_loa"
+                                                {% if not perms.hardware.add_liftcontrolleroutputs or total_reader >= 8 %}disabled{% endif %}
+                                                class="btn blue pull-right"
+                                                data-placement="bottom"
+                                                data-original-title="Add new lift controller output"
+                                                onclick="location.href='{% url 'hardware:new_lift' %}'">
+                                            <i class="fa fa-plus"></i>&nbsp;New
+                                        </button>
+                                    </div>
+                                    <table class="table table-striped table-bordered" id="lift_table">
+                                        <thead>
+                                            <tr>
+                                                <th class="col-md-1">Reader</th>
+                                                <th class="col-md-8">Output Name</th>
+                                                <th class="col-md-2">Action</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            {% regroup lift_output by reader_id as lift_list %}
+                                            {% for lift in lift_list %}
+                                                <tr>
+                                                    <td>{{ lift.grouper }}</td>
+                                                    <td>
+                                                        <ul>
+                                                            {% for output in lift.list|dictsort:"id" %}<li>{{ output.output_id }}</li>{% endfor %}
+                                                        </ul>
+                                                    </td>
+                                                    <td>
+                                                        {#{{ lift.grouper.id }}#}
+                                                        <button {% if not perms.hardware.change_liftcontrolleroutputs %}disabled{% endif %}
+                                                                class="k-edit-button btn blue-madison tooltips"
+                                                                data-placement="bottom"
+                                                                data-original-title="Edit Lift Output"
+                                                                onclick="location.href='{% url 'hardware:edit_lift' lift.grouper.id %}'">
+                                                            <i class="fa fa-pencil"></i>
+                                                        </button>
+                                                        {% csrf_token %}
+                                                        <button {% if not perms.hardware.delete_liftcontrolleroutputs %}disabled{% endif %}
+                                                                class="btn red tooltips dltbtn"
+                                                                data-placement="bottom"
+                                                                data-original-title="Delete Lift Output"
+                                                                id="{{ lift.grouper.id }}"
+                                                                data-url="{% url 'hardware:delete_lift' lift.grouper.id %}">
+                                                            <i class="fa fa-trash-o"></i>
+                                                        </button>
+                                                    </td>
+                                                </tr>
+                                            {% endfor %}
+                                        </tbody>
+                                    </table>
+                                </div>
                             </div>
-                            <table class="table table-striped table-hover" id="event-act-table">
-					            <thead>
-					            <tr>
-						            <th>ID</th>
-						            <th>Name</th>
-						            <th>Description</th>
-                                </tr>
-				                </thead>
-					            <tbody>
-                                {% for a in mlg %}
-					            <tr>
-					                <td id="mlg_id">{{ a.id }}</td>
-						            <td>{{ a.name }}</td>
-						            <td>{{ a.description }}</td>
-                                    <td>
-                                        {% csrf_token %}<button {% if not perms.cardholder.delete_mlg %} disabled {% endif %}class="btn red pull-right tooltips dltbtn" data-placement="bottom" data-original-title="Delete Multi Lift Group" id="{{ a.id }}" data-url="{% url 'cardholder:delete_mlg' a.id %}"><i class="fa fa-trash-o"></i></button> 
-				                        <button {% if not perms.cardholder.change_mlg %} disabled {% endif %} class="k-edit-button btn blue-madison pull-right tooltips" data-placement="bottom" data-original-title="Edit Multi Lift Group" onclick="location.href='{% url 'cardholder:edit_mlg' a.id %}'"><i class="fa fa-pencil"></i></button>
-                                        <button {% if not perms.cardholder.view_mlgsettings %} disabled {% endif %}class="btn blue-madison pull-right tooltips mlg-settings" data-placement="bottom" data-original-title="Multi Lift Group Details" data-url="{% url 'cardholder:mlg_settings' a.id %}"><i class="fa fa-cog"></i></button>
-                                    </td>
-				                </tr>
-                                {% endfor %}
-					            </tbody>
-					        </table>
                         </div>
-                        <div class="tab-pane" id="tab_1_1_2">
-                            <br />
-                            <div>
-                                <button id="add_loa" {% if not perms.hardware.add_liftcontrolleroutputs or total_reader >= 8 %} disabled {% endif %} class="btn blue pull-right" data-placement="bottom" data-original-title="Add new lift controller output" onclick="location.href='{% url 'hardware:new_lift' %}'"><i class="fa fa-plus"></i>&nbsp;New</button>
-                            </div>
-                            <table class="table table-striped table-bordered" id="lift_table">
-					            <thead>
-					            <tr>
-						            <th class="col-md-1">Reader</th>
-						            <th class="col-md-8">Output Name</th>
-						            <th class="col-md-2">Action</th>
-                                </tr>
-				                </thead>
-					            <tbody>
-                                {% regroup lift_output by reader_id as lift_list %}
-                                {% for lift in lift_list %}
-					            <tr>
-					                <td>{{ lift.grouper }}</td>
-                                    <td>
-                                        <ul>{% for output in lift.list|dictsort:"id" %}
-                                            <li>{{ output.output_id }} </li>{% endfor %}
-                                        </ul>
-                                    </td>
-                                    <td>
-                                        {#{{ lift.grouper.id }}#}
-                                        <button {% if not perms.hardware.change_liftcontrolleroutputs %} disabled {% endif %} class="k-edit-button btn blue-madison tooltips" data-placement="bottom" data-original-title="Edit Lift Output" onclick="location.href='{% url 'hardware:edit_lift' lift.grouper.id %}'"><i class="fa fa-pencil"></i></button>
-                                        {% csrf_token %}<button {% if not perms.hardware.delete_liftcontrolleroutputs %} disabled {% endif %} class="btn red tooltips dltbtn" data-placement="bottom" data-original-title="Delete Lift Output" id="{{ lift.grouper.id }}" data-url="{% url 'hardware:delete_lift' lift.grouper.id %}"><i class="fa fa-trash-o"></i></button>
-                                    </td>
-				                </tr>
-                                {% endfor %}
-					            </tbody>
-					        </table>
-                        </div>
-				    </div>
-				 </div>
+                    </div>
+                {% endblock %}
             </div>
-            {% endblock %}
         </div>
     </div>
-</div>
 {% endblock %}
-
 {% block pglvl_js %}
-<script type="text/javascript">
+    <script type="text/javascript">
     jQuery(document).ready(function () {
         
         $(document).on("click", ".dltbtn", function (e) {
@@ -203,5 +250,5 @@
         });
        
     });
-</script>
+    </script>
 {% endblock %}

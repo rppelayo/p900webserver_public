@@ -26,7 +26,7 @@ Bootstrap Colorpicker
 Bootstrap Datepaginator
 ***/
 .datepaginator a {
-  font-family: 'Open Sans';
+  font-family: "Open Sans";
   font-size: 13px;
   font-weight: 300;
 }
@@ -60,7 +60,7 @@ Bootstrap Datepicker
 }
 
 .datepicker .active:hover {
-  background-color: #2678FC !important;
+  background-color: #2678fc !important;
   background-image: none !important;
   filter: none !important;
 }
@@ -75,13 +75,13 @@ Bootstrap Datepicker
 }
 
 .datepicker table td {
-  font-weight: 300  !important;
-  font-family: 'Open Sans' !important;
+  font-weight: 300 !important;
+  font-family: "Open Sans" !important;
 }
 
 .datepicker table th {
-  font-family: 'Open Sans' !important;
-  font-weight: 400  !important;
+  font-family: "Open Sans" !important;
+  font-weight: 400 !important;
 }
 
 .datepicker.dropdown-menu {
@@ -149,13 +149,13 @@ Bootstrap Daterangepicker
 Bootstrap  Datetimepicker
 ***/
 .datetimepicker table td {
-  font-weight: 300  !important;
-  font-family: 'Open Sans' !important;
+  font-weight: 300 !important;
+  font-family: "Open Sans" !important;
 }
 
 .datetimepicker table th {
-  font-family: 'Open Sans' !important;
-  font-weight: 400  !important;
+  font-family: "Open Sans" !important;
+  font-weight: 400 !important;
 }
 
 .datetimepicker.dropdown-menu {
@@ -169,7 +169,7 @@ Bootstrap  Datetimepicker
 }
 
 .datetimepicker .active:hover {
-  background-color: #2678FC !important;
+  background-color: #2678fc !important;
   background-image: none !important;
   filter: none !important;
 }
@@ -298,7 +298,7 @@ Bootstrap Select
 
 .bootstrap-select.btn-group .dropdown-menu > li > dt > .text {
   font-weight: 600;
-  font-family: 'Open Sans';
+  font-family: "Open Sans";
   font-size: 14px;
 }
 
@@ -1016,7 +1016,8 @@ Fullcalendar
   padding-right: 8px;
   padding-left: 10px;
 }
-.portlet.calendar .fc-button.fc-state-active, .portlet.calendar .fc-button.fc-state-hover {
+.portlet.calendar .fc-button.fc-state-active,
+.portlet.calendar .fc-button.fc-state-hover {
   color: #666;
   background-color: #fff;
 }
@@ -1079,7 +1080,8 @@ Fullcalendar
   text-shadow: none;
   text-align: center;
 }
-.portlet.calendar .mobile .fc-button.fc-state-hover, .portlet.calendar .mobile .fc-button.fc-state-active {
+.portlet.calendar .mobile .fc-button.fc-state-hover,
+.portlet.calendar .mobile .fc-button.fc-state-active {
   background-color: #eeeeee;
 }
 .portlet.calendar .mobile .fc-button.fc-state-disabled {
@@ -1321,7 +1323,8 @@ jQuery Slimscroll
 .scroller-footer {
   margin-top: 10px;
 }
-.scroller-footer:before, .scroller-footer:after {
+.scroller-footer:before,
+.scroller-footer:after {
   content: " ";
   display: table;
 }
@@ -1521,7 +1524,7 @@ Jstree
   min-width: 125px;
   background-color: #ffffff;
   font-size: 14px;
-  font-family: "Segoe UI",Helvetica, Arial, sans-serif;
+  font-family: "Segoe UI", Helvetica, Arial, sans-serif;
   box-shadow: 5px 5px rgba(102, 102, 102, 0.1);
   border: 1px solid #efefef;
 }

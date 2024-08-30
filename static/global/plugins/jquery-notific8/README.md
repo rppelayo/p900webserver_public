@@ -8,15 +8,15 @@ An interactive demo page can be found here http://willsteinmetz.net/jquery/notif
 
 ## Features
 
-* Notifications slide in and out from the upper right corner of the page
-* Configurable life span of the notification
-* Option to display a heading
-* Theme options (see CSS for built in themes)
-* Ability to make the notification sticky
-* Ability to set up custom settings for reuse without having to type them over and over
-* Ability to set which corner the notifications are shown in
-* Ability to set the z-index
-    * Can be set via config/configure or the zindex function
+- Notifications slide in and out from the upper right corner of the page
+- Configurable life span of the notification
+- Option to display a heading
+- Theme options (see CSS for built in themes)
+- Ability to make the notification sticky
+- Ability to set up custom settings for reuse without having to type them over and over
+- Ability to set which corner the notifications are shown in
+- Ability to set the z-index
+  - Can be set via config/configure or the zindex function
 
 ## Usage
 
@@ -46,7 +46,7 @@ An interactive demo page can be found here http://willsteinmetz.net/jquery/notif
       verticalEdge: 'left',
       zindex: 1500
     });
-    
+
     // set up your own default settings to save time and typing later
     // NOTE this is not required
     $.notific8('configure', {
@@ -57,43 +57,45 @@ An interactive demo page can be found here http://willsteinmetz.net/jquery/notif
       verticalEdge: 'left',
       zindex: 1500
     });
-    
+
     // set the zindex
     $.notific8('zindex', 1500);
 
-
 ## Options
 
-* life: number of milliseconds that the notification will be visible (default: 10000)
-* heading: short heading for the notification
-* theme: string for the theme (default: 'teal')
-    * Custom themes should be named .jquery-notific8-notification.[theme name] in your stylesheet - see note below about custom themes
-* sticky: boolean for whether or not the notification should stick
-    * If sticky is set to true, life will be ignored if it is also set
-* horizontalEdge: string value for top or bottom of the page (default: 'top')
-    * only accepts values 'top' and 'bottom'
-* verticalEdge: string value for left or right of the page (default: 'right')
-    * only accepts values 'left' and 'right'
-* zindex: integer value for the z-index (default: 1100)
-    * this must be set before calling notific8 to create a notification via either config/configure or zindex
+- life: number of milliseconds that the notification will be visible (default: 10000)
+- heading: short heading for the notification
+- theme: string for the theme (default: 'teal')
+  - Custom themes should be named .jquery-notific8-notification.[theme name] in your stylesheet - see note below about custom themes
+- sticky: boolean for whether or not the notification should stick
+  - If sticky is set to true, life will be ignored if it is also set
+- horizontalEdge: string value for top or bottom of the page (default: 'top')
+  - only accepts values 'top' and 'bottom'
+- verticalEdge: string value for left or right of the page (default: 'right')
+  - only accepts values 'left' and 'right'
+- zindex: integer value for the z-index (default: 1100)
+  - this must be set before calling notific8 to create a notification via either config/configure or zindex
 
 All of these settings are available to be configured. The configure function is used if you have specific settings such as theme and life that you want every notification to share. By configuring these settings, they become the new defaults and you don't have to type them for every notification. The configure function can be called multiple times.
 
 ## Custom themes
-As of notific8 version 0.9.0, the plug-in's CSS is coded in SASS (SCSS format) and Compass. To create a custom theme, open the jquery.notific8.scss file, copy and paste the template line, uncomment your pasted line, and replace the variables with your own values. Be sure to recompile your SASS file to CSS to use the new theme. The goal is to only make updates to the _notific8.scss file so that updates will not wipe out your custom themes.
 
-If you are using SASS for the rest of your project, you can include the _notific8.scss file in your project's main SCSS file to create your custom themes in there.
+As of notific8 version 0.9.0, the plug-in's CSS is coded in SASS (SCSS format) and Compass. To create a custom theme, open the jquery.notific8.scss file, copy and paste the template line, uncomment your pasted line, and replace the variables with your own values. Be sure to recompile your SASS file to CSS to use the new theme. The goal is to only make updates to the \_notific8.scss file so that updates will not wipe out your custom themes.
+
+If you are using SASS for the rest of your project, you can include the \_notific8.scss file in your project's main SCSS file to create your custom themes in there.
 
 ## Browser support
 
 Currently supported and testing:
-* Chrome
-* Firefox
-* Safari (Mac only)
-* IE 9+
+
+- Chrome
+- Firefox
+- Safari (Mac only)
+- IE 9+
 
 Future support and testing
-* Opera (will start after their transition to webkit)
+
+- Opera (will start after their transition to webkit)
 
 ### Browser version support
 
@@ -101,4 +103,4 @@ As a rule of thumb, only the most recent plus one version older of a browser is 
 
 ## Future plans
 
-* Ability to set an icon for the notification
+- Ability to set an icon for the notification

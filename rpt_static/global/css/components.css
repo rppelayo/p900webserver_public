@@ -175,7 +175,9 @@ a {
 a:hover {
   color: #2a6496;
 }
-a:focus, a:hover, a:active {
+a:focus,
+a:hover,
+a:active {
   outline: 0;
 }
 
@@ -449,8 +451,9 @@ Sidebar Tags
   margin: 0 2px 5px 0;
   display: inline-block;
 }
-.sidebar-tags li a:hover, .sidebar-tags li a:hover i {
-  background: #EEE;
+.sidebar-tags li a:hover,
+.sidebar-tags li a:hover i {
+  background: #eee;
   text-decoration: none;
   -webkit-transition: all 0.3s ease-in-out;
   -moz-transition: all 0.3s ease-in-out;
@@ -506,16 +509,18 @@ Custom vertical inline menu
 .ver-inline-menu li.active i {
   background: #0c91e5 !important;
 }
-.ver-inline-menu li.active a, .ver-inline-menu li.active i {
+.ver-inline-menu li.active a,
+.ver-inline-menu li.active i {
   color: #fff;
   background: #169ef4;
   text-decoration: none;
 }
-.ver-inline-menu li.active a, .ver-inline-menu li:hover a {
+.ver-inline-menu li.active a,
+.ver-inline-menu li:hover a {
   font-size: 14px;
 }
 .ver-inline-menu li.active:after {
-  content: '';
+  content: "";
   display: inline-block;
   border-bottom: 6px solid transparent;
   border-top: 6px solid transparent;
@@ -689,7 +694,14 @@ Customized Bootstrap Buttons
   text-shadow: none;
   height: 34px;
 }
-.btn.dropdown-toggle, .btn-group .btn.dropdown-toggle, .btn:hover, .btn:disabled, .btn[disabled], .btn:focus, .btn:active, .btn.active {
+.btn.dropdown-toggle,
+.btn-group .btn.dropdown-toggle,
+.btn:hover,
+.btn:disabled,
+.btn[disabled],
+.btn:focus,
+.btn:active,
+.btn.active {
   outline: none !important;
   background-image: none !important;
   filter: none;
@@ -717,7 +729,10 @@ Customized Bootstrap Buttons
   background-color: white;
   border-color: #cccccc;
 }
-.btn-default:hover, .btn-default:focus, .btn-default:active, .btn-default.active {
+.btn-default:hover,
+.btn-default:focus,
+.btn-default:active,
+.btn-default.active {
   color: #333333;
   background-color: #f0f0f0;
   border-color: #b3b3b3;
@@ -727,13 +742,28 @@ Customized Bootstrap Buttons
   background-color: #f0f0f0;
   border-color: #b3b3b3;
 }
-.btn-default:active, .btn-default.active {
+.btn-default:active,
+.btn-default.active {
   background-image: none;
 }
 .open .btn-default.dropdown-toggle {
   background-image: none;
 }
-.btn-default.disabled, .btn-default.disabled:hover, .btn-default.disabled:focus, .btn-default.disabled:active, .btn-default.disabled.active, .btn-default[disabled], .btn-default[disabled]:hover, .btn-default[disabled]:focus, .btn-default[disabled]:active, .btn-default[disabled].active, fieldset[disabled] .btn-default, fieldset[disabled] .btn-default:hover, fieldset[disabled] .btn-default:focus, fieldset[disabled] .btn-default:active, fieldset[disabled] .btn-default.active {
+.btn-default.disabled,
+.btn-default.disabled:hover,
+.btn-default.disabled:focus,
+.btn-default.disabled:active,
+.btn-default.disabled.active,
+.btn-default[disabled],
+.btn-default[disabled]:hover,
+.btn-default[disabled]:focus,
+.btn-default[disabled]:active,
+.btn-default[disabled].active,
+fieldset[disabled] .btn-default,
+fieldset[disabled] .btn-default:hover,
+fieldset[disabled] .btn-default:focus,
+fieldset[disabled] .btn-default:active,
+fieldset[disabled] .btn-default.active {
   background-color: white;
   border-color: #cccccc;
 }
@@ -747,7 +777,10 @@ Customized Bootstrap Buttons
   background-color: #428bca;
   border-color: #357ebd;
 }
-.btn-primary:hover, .btn-primary:focus, .btn-primary:active, .btn-primary.active {
+.btn-primary:hover,
+.btn-primary:focus,
+.btn-primary:active,
+.btn-primary.active {
   color: white;
   background-color: #347cb9;
   border-color: #2a6496;
@@ -757,13 +790,28 @@ Customized Bootstrap Buttons
   background-color: #347cb9;
   border-color: #2a6496;
 }
-.btn-primary:active, .btn-primary.active {
+.btn-primary:active,
+.btn-primary.active {
   background-image: none;
 }
 .open .btn-primary.dropdown-toggle {
   background-image: none;
 }
-.btn-primary.disabled, .btn-primary.disabled:hover, .btn-primary.disabled:focus, .btn-primary.disabled:active, .btn-primary.disabled.active, .btn-primary[disabled], .btn-primary[disabled]:hover, .btn-primary[disabled]:focus, .btn-primary[disabled]:active, .btn-primary[disabled].active, fieldset[disabled] .btn-primary, fieldset[disabled] .btn-primary:hover, fieldset[disabled] .btn-primary:focus, fieldset[disabled] .btn-primary:active, fieldset[disabled] .btn-primary.active {
+.btn-primary.disabled,
+.btn-primary.disabled:hover,
+.btn-primary.disabled:focus,
+.btn-primary.disabled:active,
+.btn-primary.disabled.active,
+.btn-primary[disabled],
+.btn-primary[disabled]:hover,
+.btn-primary[disabled]:focus,
+.btn-primary[disabled]:active,
+.btn-primary[disabled].active,
+fieldset[disabled] .btn-primary,
+fieldset[disabled] .btn-primary:hover,
+fieldset[disabled] .btn-primary:focus,
+fieldset[disabled] .btn-primary:active,
+fieldset[disabled] .btn-primary.active {
   background-color: #428bca;
   border-color: #357ebd;
 }
@@ -777,7 +825,10 @@ Customized Bootstrap Buttons
   background-color: #45b6af;
   border-color: #3ea49d;
 }
-.btn-success:hover, .btn-success:focus, .btn-success:active, .btn-success.active {
+.btn-success:hover,
+.btn-success:focus,
+.btn-success:active,
+.btn-success.active {
   color: white;
   background-color: #3da09a;
   border-color: #307f7a;
@@ -787,13 +838,28 @@ Customized Bootstrap Buttons
   background-color: #3da09a;
   border-color: #307f7a;
 }
-.btn-success:active, .btn-success.active {
+.btn-success:active,
+.btn-success.active {
   background-image: none;
 }
 .open .btn-success.dropdown-toggle {
   background-image: none;
 }
-.btn-success.disabled, .btn-success.disabled:hover, .btn-success.disabled:focus, .btn-success.disabled:active, .btn-success.disabled.active, .btn-success[disabled], .btn-success[disabled]:hover, .btn-success[disabled]:focus, .btn-success[disabled]:active, .btn-success[disabled].active, fieldset[disabled] .btn-success, fieldset[disabled] .btn-success:hover, fieldset[disabled] .btn-success:focus, fieldset[disabled] .btn-success:active, fieldset[disabled] .btn-success.active {
+.btn-success.disabled,
+.btn-success.disabled:hover,
+.btn-success.disabled:focus,
+.btn-success.disabled:active,
+.btn-success.disabled.active,
+.btn-success[disabled],
+.btn-success[disabled]:hover,
+.btn-success[disabled]:focus,
+.btn-success[disabled]:active,
+.btn-success[disabled].active,
+fieldset[disabled] .btn-success,
+fieldset[disabled] .btn-success:hover,
+fieldset[disabled] .btn-success:focus,
+fieldset[disabled] .btn-success:active,
+fieldset[disabled] .btn-success.active {
   background-color: #45b6af;
   border-color: #3ea49d;
 }
@@ -807,7 +873,10 @@ Customized Bootstrap Buttons
   background-color: #89c4f4;
   border-color: #72b8f2;
 }
-.btn-info:hover, .btn-info:focus, .btn-info:active, .btn-info.active {
+.btn-info:hover,
+.btn-info:focus,
+.btn-info:active,
+.btn-info.active {
   color: white;
   background-color: #6db6f1;
   border-color: #43a1ed;
@@ -817,13 +886,28 @@ Customized Bootstrap Buttons
   background-color: #6db6f1;
   border-color: #43a1ed;
 }
-.btn-info:active, .btn-info.active {
+.btn-info:active,
+.btn-info.active {
   background-image: none;
 }
 .open .btn-info.dropdown-toggle {
   background-image: none;
 }
-.btn-info.disabled, .btn-info.disabled:hover, .btn-info.disabled:focus, .btn-info.disabled:active, .btn-info.disabled.active, .btn-info[disabled], .btn-info[disabled]:hover, .btn-info[disabled]:focus, .btn-info[disabled]:active, .btn-info[disabled].active, fieldset[disabled] .btn-info, fieldset[disabled] .btn-info:hover, fieldset[disabled] .btn-info:focus, fieldset[disabled] .btn-info:active, fieldset[disabled] .btn-info.active {
+.btn-info.disabled,
+.btn-info.disabled:hover,
+.btn-info.disabled:focus,
+.btn-info.disabled:active,
+.btn-info.disabled.active,
+.btn-info[disabled],
+.btn-info[disabled]:hover,
+.btn-info[disabled]:focus,
+.btn-info[disabled]:active,
+.btn-info[disabled].active,
+fieldset[disabled] .btn-info,
+fieldset[disabled] .btn-info:hover,
+fieldset[disabled] .btn-info:focus,
+fieldset[disabled] .btn-info:active,
+fieldset[disabled] .btn-info.active {
   background-color: #89c4f4;
   border-color: #72b8f2;
 }
@@ -837,7 +921,10 @@ Customized Bootstrap Buttons
   background-color: #ecbc29;
   border-color: #e7b315;
 }
-.btn-warning:hover, .btn-warning:focus, .btn-warning:active, .btn-warning.active {
+.btn-warning:hover,
+.btn-warning:focus,
+.btn-warning:active,
+.btn-warning.active {
   color: white;
   background-color: #e2b014;
   border-color: #b88f10;
@@ -847,13 +934,28 @@ Customized Bootstrap Buttons
   background-color: #e2b014;
   border-color: #b88f10;
 }
-.btn-warning:active, .btn-warning.active {
+.btn-warning:active,
+.btn-warning.active {
   background-image: none;
 }
 .open .btn-warning.dropdown-toggle {
   background-image: none;
 }
-.btn-warning.disabled, .btn-warning.disabled:hover, .btn-warning.disabled:focus, .btn-warning.disabled:active, .btn-warning.disabled.active, .btn-warning[disabled], .btn-warning[disabled]:hover, .btn-warning[disabled]:focus, .btn-warning[disabled]:active, .btn-warning[disabled].active, fieldset[disabled] .btn-warning, fieldset[disabled] .btn-warning:hover, fieldset[disabled] .btn-warning:focus, fieldset[disabled] .btn-warning:active, fieldset[disabled] .btn-warning.active {
+.btn-warning.disabled,
+.btn-warning.disabled:hover,
+.btn-warning.disabled:focus,
+.btn-warning.disabled:active,
+.btn-warning.disabled.active,
+.btn-warning[disabled],
+.btn-warning[disabled]:hover,
+.btn-warning[disabled]:focus,
+.btn-warning[disabled]:active,
+.btn-warning[disabled].active,
+fieldset[disabled] .btn-warning,
+fieldset[disabled] .btn-warning:hover,
+fieldset[disabled] .btn-warning:focus,
+fieldset[disabled] .btn-warning:active,
+fieldset[disabled] .btn-warning.active {
   background-color: #ecbc29;
   border-color: #e7b315;
 }
@@ -867,7 +969,10 @@ Customized Bootstrap Buttons
   background-color: #f3565d;
   border-color: #f13e46;
 }
-.btn-danger:hover, .btn-danger:focus, .btn-danger:active, .btn-danger.active {
+.btn-danger:hover,
+.btn-danger:focus,
+.btn-danger:active,
+.btn-danger.active {
   color: white;
   background-color: #f13942;
   border-color: #ec111b;
@@ -877,13 +982,28 @@ Customized Bootstrap Buttons
   background-color: #f13942;
   border-color: #ec111b;
 }
-.btn-danger:active, .btn-danger.active {
+.btn-danger:active,
+.btn-danger.active {
   background-image: none;
 }
 .open .btn-danger.dropdown-toggle {
   background-image: none;
 }
-.btn-danger.disabled, .btn-danger.disabled:hover, .btn-danger.disabled:focus, .btn-danger.disabled:active, .btn-danger.disabled.active, .btn-danger[disabled], .btn-danger[disabled]:hover, .btn-danger[disabled]:focus, .btn-danger[disabled]:active, .btn-danger[disabled].active, fieldset[disabled] .btn-danger, fieldset[disabled] .btn-danger:hover, fieldset[disabled] .btn-danger:focus, fieldset[disabled] .btn-danger:active, fieldset[disabled] .btn-danger.active {
+.btn-danger.disabled,
+.btn-danger.disabled:hover,
+.btn-danger.disabled:focus,
+.btn-danger.disabled:active,
+.btn-danger.disabled.active,
+.btn-danger[disabled],
+.btn-danger[disabled]:hover,
+.btn-danger[disabled]:focus,
+.btn-danger[disabled]:active,
+.btn-danger[disabled].active,
+fieldset[disabled] .btn-danger,
+fieldset[disabled] .btn-danger:hover,
+fieldset[disabled] .btn-danger:focus,
+fieldset[disabled] .btn-danger:active,
+fieldset[disabled] .btn-danger.active {
   background-color: #f3565d;
   border-color: #f13e46;
 }
@@ -1082,7 +1202,7 @@ Chats
 }
 .chats li.in .message {
   text-align: left;
-  border-left: 2px solid #1BBC9B;
+  border-left: 2px solid #1bbc9b;
   margin-left: 65px;
   background: #fafafa;
 }
@@ -1095,10 +1215,10 @@ Chats
   height: 0;
   border-top: 8px solid transparent;
   border-bottom: 8px solid transparent;
-  border-right: 8px solid #1BBC9B;
+  border-right: 8px solid #1bbc9b;
 }
 .chats li.out .message {
-  border-right: 2px solid #F3565D;
+  border-right: 2px solid #f3565d;
   margin-right: 65px;
   background: #fafafa;
   text-align: right;
@@ -1110,7 +1230,7 @@ Chats
   right: -8px;
   border-top: 8px solid transparent;
   border-bottom: 8px solid transparent;
-  border-left: 8px solid #F3565D;
+  border-left: 8px solid #f3565d;
 }
 .chats li.out .name,
 .chats li.out .datetime {
@@ -1129,7 +1249,7 @@ Chats
 }
 .chat-form .input-cont .form-control {
   border: 1px solid #ddd;
-  width: 100%  !important;
+  width: 100% !important;
   margin-top: 0;
   background-color: #fff !important;
 }
@@ -1362,7 +1482,8 @@ System feeds
   background-color: #fafafa;
   margin-bottom: 7px;
 }
-.feeds li:before, .feeds li:after {
+.feeds li:before,
+.feeds li:after {
   display: table;
   line-height: 0;
   content: "";
@@ -1431,7 +1552,7 @@ Fontawesome Icons
   display: inline-block;
   margin-top: 1px;
   font-size: 14px;
-  *margin-right: .3em;
+  *margin-right: 0.3em;
   line-height: 14px;
   -webkit-font-smoothing: antialiased;
 }
@@ -1622,7 +1743,8 @@ Form Layouts
   font-size: 14px;
   font-weight: 600;
 }
-.static-info.align-reverse .name, .static-info.align-reverse .value {
+.static-info.align-reverse .name,
+.static-info.align-reverse .value {
   text-align: right;
 }
 
@@ -1666,7 +1788,8 @@ Form Layouts
   border-top: 1px solid #e5e5e5;
   *zoom: 1;
 }
-.form .form-actions:before, .form .form-actions:after {
+.form .form-actions:before,
+.form .form-actions:after {
   content: " ";
   display: table;
 }
@@ -1840,7 +1963,9 @@ Form Layouts
 .form-horizontal.form-bordered.form-label-stripped .form-group:nth-child(even) {
   background-color: #fcfcfc;
 }
-.form-horizontal.form-bordered.form-label-stripped .form-group:nth-child(even) > div {
+.form-horizontal.form-bordered.form-label-stripped
+  .form-group:nth-child(even)
+  > div {
   background-color: #ffffff;
 }
 .form-horizontal.form-bordered.form-label-stripped .form-group:nth-child(even) {
@@ -1872,8 +1997,12 @@ Forms
   border-radius: 0;
   -webkit-box-shadow: none;
   box-shadow: none;
-  -webkit-transition: border-color ease-in-out .15s, box-shadow ease-in-out .15s;
-  transition: border-color ease-in-out .15s, box-shadow ease-in-out .15s;
+  -webkit-transition:
+    border-color ease-in-out 0.15s,
+    box-shadow ease-in-out 0.15s;
+  transition:
+    border-color ease-in-out 0.15s,
+    box-shadow ease-in-out 0.15s;
 }
 .form-control:focus {
   border-color: #999999;
@@ -1881,7 +2010,9 @@ Forms
   -webkit-box-shadow: none;
   box-shadow: none;
 }
-.form-control[disabled], .form-control[readonly], fieldset[disabled] .form-control {
+.form-control[disabled],
+.form-control[readonly],
+fieldset[disabled] .form-control {
   cursor: not-allowed;
   background-color: #eeeeee;
 }
@@ -1902,8 +2033,12 @@ Forms
   border-radius: 0;
   -webkit-box-shadow: none;
   box-shadow: none;
-  -webkit-transition: border-color ease-in-out .15s, box-shadow ease-in-out .15s;
-  transition: border-color ease-in-out .15s, box-shadow ease-in-out .15s;
+  -webkit-transition:
+    border-color ease-in-out 0.15s,
+    box-shadow ease-in-out 0.15s;
+  transition:
+    border-color ease-in-out 0.15s,
+    box-shadow ease-in-out 0.15s;
 }
 
 /* Form input sizing */
@@ -2226,7 +2361,12 @@ Customized Bootstrap Labels
   font-size: 12px;
   padding: 1px 4px 1px 4px;
 }
-h1 .label, h2 .label, h3 .label, h4 .label, h5 .label, h6 .label {
+h1 .label,
+h2 .label,
+h3 .label,
+h4 .label,
+h5 .label,
+h6 .label {
   font-size: 75%;
 }
 
@@ -2234,42 +2374,48 @@ h1 .label, h2 .label, h3 .label, h4 .label, h5 .label, h6 .label {
 .label-default {
   background-color: #c6c6c6;
 }
-.label-default[href]:hover, .label-default[href]:focus {
+.label-default[href]:hover,
+.label-default[href]:focus {
   background-color: #adadad;
 }
 
 .label-primary {
   background-color: #428bca;
 }
-.label-primary[href]:hover, .label-primary[href]:focus {
+.label-primary[href]:hover,
+.label-primary[href]:focus {
   background-color: #3071a9;
 }
 
 .label-success {
   background-color: #45b6af;
 }
-.label-success[href]:hover, .label-success[href]:focus {
+.label-success[href]:hover,
+.label-success[href]:focus {
   background-color: #37918b;
 }
 
 .label-info {
   background-color: #89c4f4;
 }
-.label-info[href]:hover, .label-info[href]:focus {
+.label-info[href]:hover,
+.label-info[href]:focus {
   background-color: #5aadf0;
 }
 
 .label-warning {
   background-color: #ecbc29;
 }
-.label-warning[href]:hover, .label-warning[href]:focus {
+.label-warning[href]:hover,
+.label-warning[href]:focus {
   background-color: #d0a112;
 }
 
 .label-danger {
   background-color: #f3565d;
 }
-.label-danger[href]:hover, .label-danger[href]:focus {
+.label-danger[href]:hover,
+.label-danger[href]:focus {
   background-color: #f0262f;
 }
 
@@ -2285,7 +2431,8 @@ Iconic labels
   font-size: 12px;
   text-align: center !important;
 }
-.ie8 .label.label-icon, .ie9 .label.label-icon {
+.ie8 .label.label-icon,
+.ie9 .label.label-icon {
   padding: 3px 0px 3px 3px;
 }
 
@@ -2303,11 +2450,14 @@ Customized List Group
 .list-group a.list-group-item-success .list-group-item-heading {
   color: inherit;
 }
-.list-group a.list-group-item-success:hover, .list-group a.list-group-item-success:focus {
+.list-group a.list-group-item-success:hover,
+.list-group a.list-group-item-success:focus {
   color: #3c763d;
   background-color: #d0e9c6;
 }
-.list-group a.list-group-item-success.active, .list-group a.list-group-item-success.active:hover, .list-group a.list-group-item-success.active:focus {
+.list-group a.list-group-item-success.active,
+.list-group a.list-group-item-success.active:hover,
+.list-group a.list-group-item-success.active:focus {
   color: #fff;
   background-color: #3c763d;
   border-color: #3c763d;
@@ -2323,11 +2473,14 @@ Customized List Group
 .list-group a.list-group-item-info .list-group-item-heading {
   color: inherit;
 }
-.list-group a.list-group-item-info:hover, .list-group a.list-group-item-info:focus {
+.list-group a.list-group-item-info:hover,
+.list-group a.list-group-item-info:focus {
   color: #31708f;
   background-color: #c4e3f3;
 }
-.list-group a.list-group-item-info.active, .list-group a.list-group-item-info.active:hover, .list-group a.list-group-item-info.active:focus {
+.list-group a.list-group-item-info.active,
+.list-group a.list-group-item-info.active:hover,
+.list-group a.list-group-item-info.active:focus {
   color: #fff;
   background-color: #31708f;
   border-color: #31708f;
@@ -2343,11 +2496,14 @@ Customized List Group
 .list-group a.list-group-item-warning .list-group-item-heading {
   color: inherit;
 }
-.list-group a.list-group-item-warning:hover, .list-group a.list-group-item-warning:focus {
+.list-group a.list-group-item-warning:hover,
+.list-group a.list-group-item-warning:focus {
   color: #8a6d3b;
   background-color: #faf2cc;
 }
-.list-group a.list-group-item-warning.active, .list-group a.list-group-item-warning.active:hover, .list-group a.list-group-item-warning.active:focus {
+.list-group a.list-group-item-warning.active,
+.list-group a.list-group-item-warning.active:hover,
+.list-group a.list-group-item-warning.active:focus {
   color: #fff;
   background-color: #8a6d3b;
   border-color: #8a6d3b;
@@ -2363,11 +2519,14 @@ Customized List Group
 .list-group a.list-group-item-danger .list-group-item-heading {
   color: inherit;
 }
-.list-group a.list-group-item-danger:hover, .list-group a.list-group-item-danger:focus {
+.list-group a.list-group-item-danger:hover,
+.list-group a.list-group-item-danger:focus {
   color: #a94442;
   background-color: #ebcccc;
 }
-.list-group a.list-group-item-danger.active, .list-group a.list-group-item-danger.active:hover, .list-group a.list-group-item-danger.active:focus {
+.list-group a.list-group-item-danger.active,
+.list-group a.list-group-item-danger.active:hover,
+.list-group a.list-group-item-danger.active:focus {
   color: #fff;
   background-color: #a94442;
   border-color: #a94442;
@@ -2526,7 +2685,7 @@ Customized Bootstrap Modal
   /* Fix content shifting to the right on modal open due to scrollbar closed */
 }
 .modal .modal-header {
-  border-bottom: 1px solid #EFEFEF;
+  border-bottom: 1px solid #efefef;
 }
 .modal .modal-header h3 {
   font-weight: 300;
@@ -2558,7 +2717,8 @@ Customized Bootstrap Modal
   outline: none;
   z-index: 10049;
 }
-.modal-backdrop, .modal-backdrop.fade.in {
+.modal-backdrop,
+.modal-backdrop.fade.in {
   background-color: #333 !important;
 }
 
@@ -2658,7 +2818,10 @@ Customized Bootstrap Panels
   background-position: right -19px;
   margin-right: 15px;
 }
-.accordion .panel .panel-title .accordion-toggle.accordion-toggle-styled.collapsed {
+.accordion
+  .panel
+  .panel-title
+  .accordion-toggle.accordion-toggle-styled.collapsed {
   background-position: right 12px;
 }
 
@@ -2838,7 +3001,8 @@ Portlets
   margin-bottom: 15px;
   border-bottom: 1px solid #eee;
 }
-.portlet > .portlet-title:before, .portlet > .portlet-title:after {
+.portlet > .portlet-title:before,
+.portlet > .portlet-title:after {
   content: " ";
   display: table;
 }
@@ -2925,8 +3089,8 @@ Portlets
   -o-transition: all 0.1s ease-in-out;
   -ms-transition: all 0.1s ease-in-out;
   transition: all 0.1s ease-in-out;
-  opacity: .6;
-  filter: 'alpha(opacity=60)';
+  opacity: 0.6;
+  filter: "alpha(opacity=60)";
 }
 .portlet > .portlet-title > .actions > .dropdown-menu i {
   color: #555555;
@@ -2961,8 +3125,8 @@ Portlets
 /* Portlet actions on mobile view */
 @media (max-width: 767px) {
   /* 767px */
-  .portlet > > .portlet-title > .actions.btn-set > .btn-group,
-  .portlet > > .portlet-title > .actions.btn-set > .btn {
+  .portlet > .portlet-title > .actions.btn-set > .btn-group,
+  .portlet > .portlet-title > .actions.btn-set > .btn {
     margin-top: 0px;
     margin-bottom: 5px;
   }
@@ -3193,7 +3357,8 @@ Dashboard stats
 .dashboard-stat {
   margin-bottom: 25px;
 }
-.dashboard-stat:before, .dashboard-stat:after {
+.dashboard-stat:before,
+.dashboard-stat:after {
   content: " ";
   display: table;
 }
@@ -3287,7 +3452,8 @@ Social Icons
   padding: 0;
   margin: 0;
 }
-.social-icons:before, .social-icons:after {
+.social-icons:before,
+.social-icons:after {
   content: " ";
   display: table;
 }
@@ -3584,7 +3750,8 @@ Default table
 .table thead > tr > th {
   border-bottom: 0;
 }
-.table.table-striped tbody tr.active:nth-child(odd) td, .table.table-striped tbody tr.active:nth-child(odd) th {
+.table.table-striped tbody tr.active:nth-child(odd) td,
+.table.table-striped tbody tr.active:nth-child(odd) th {
   background-color: #017ebc;
 }
 .table tr.heading > th {
@@ -3596,7 +3763,9 @@ Default table
 
 /* Contextual table row variants */
 .table > thead > tr > td.active,
-.table > thead > tr > th.active, .table > thead > tr.active > td, .table > thead > tr.active > th,
+.table > thead > tr > th.active,
+.table > thead > tr.active > td,
+.table > thead > tr.active > th,
 .table > tbody > tr > td.active,
 .table > tbody > tr > th.active,
 .table > tbody > tr.active > td,
@@ -3610,12 +3779,16 @@ Default table
 }
 
 .table-hover > tbody > tr > td.active:hover,
-.table-hover > tbody > tr > th.active:hover, .table-hover > tbody > tr.active:hover > td, .table-hover > tbody > tr.active:hover > th {
+.table-hover > tbody > tr > th.active:hover,
+.table-hover > tbody > tr.active:hover > td,
+.table-hover > tbody > tr.active:hover > th {
   background-color: #357ebd;
 }
 
 .table > thead > tr > td.success,
-.table > thead > tr > th.success, .table > thead > tr.success > td, .table > thead > tr.success > th,
+.table > thead > tr > th.success,
+.table > thead > tr.success > td,
+.table > thead > tr.success > th,
 .table > tbody > tr > td.success,
 .table > tbody > tr > th.success,
 .table > tbody > tr.success > td,
@@ -3629,12 +3802,16 @@ Default table
 }
 
 .table-hover > tbody > tr > td.success:hover,
-.table-hover > tbody > tr > th.success:hover, .table-hover > tbody > tr.success:hover > td, .table-hover > tbody > tr.success:hover > th {
+.table-hover > tbody > tr > th.success:hover,
+.table-hover > tbody > tr.success:hover > td,
+.table-hover > tbody > tr.success:hover > th {
   background-color: #d0e9c6;
 }
 
 .table > thead > tr > td.info,
-.table > thead > tr > th.info, .table > thead > tr.info > td, .table > thead > tr.info > th,
+.table > thead > tr > th.info,
+.table > thead > tr.info > td,
+.table > thead > tr.info > th,
 .table > tbody > tr > td.info,
 .table > tbody > tr > th.info,
 .table > tbody > tr.info > td,
@@ -3648,12 +3825,16 @@ Default table
 }
 
 .table-hover > tbody > tr > td.info:hover,
-.table-hover > tbody > tr > th.info:hover, .table-hover > tbody > tr.info:hover > td, .table-hover > tbody > tr.info:hover > th {
+.table-hover > tbody > tr > th.info:hover,
+.table-hover > tbody > tr.info:hover > td,
+.table-hover > tbody > tr.info:hover > th {
   background-color: #c4e3f3;
 }
 
 .table > thead > tr > td.warning,
-.table > thead > tr > th.warning, .table > thead > tr.warning > td, .table > thead > tr.warning > th,
+.table > thead > tr > th.warning,
+.table > thead > tr.warning > td,
+.table > thead > tr.warning > th,
 .table > tbody > tr > td.warning,
 .table > tbody > tr > th.warning,
 .table > tbody > tr.warning > td,
@@ -3667,12 +3848,16 @@ Default table
 }
 
 .table-hover > tbody > tr > td.warning:hover,
-.table-hover > tbody > tr > th.warning:hover, .table-hover > tbody > tr.warning:hover > td, .table-hover > tbody > tr.warning:hover > th {
+.table-hover > tbody > tr > th.warning:hover,
+.table-hover > tbody > tr.warning:hover > td,
+.table-hover > tbody > tr.warning:hover > th {
   background-color: #faf2cc;
 }
 
 .table > thead > tr > td.danger,
-.table > thead > tr > th.danger, .table > thead > tr.danger > td, .table > thead > tr.danger > th,
+.table > thead > tr > th.danger,
+.table > thead > tr.danger > td,
+.table > thead > tr.danger > th,
 .table > tbody > tr > td.danger,
 .table > tbody > tr > th.danger,
 .table > tbody > tr.danger > td,
@@ -3686,7 +3871,9 @@ Default table
 }
 
 .table-hover > tbody > tr > td.danger:hover,
-.table-hover > tbody > tr > th.danger:hover, .table-hover > tbody > tr.danger:hover > td, .table-hover > tbody > tr.danger:hover > th {
+.table-hover > tbody > tr > th.danger:hover,
+.table-hover > tbody > tr.danger:hover > td,
+.table-hover > tbody > tr.danger:hover > th {
   background-color: #ebcccc;
 }
 
@@ -3884,7 +4071,7 @@ Custom tables
 }
 
 .table-advance thead tr th {
-  background-color: #DDD;
+  background-color: #ddd;
   font-size: 14px;
   font-weight: 400;
   color: #666;
@@ -3957,12 +4144,14 @@ Customized Bootstrap Tabs
 .nav-pills > li > a > .badge {
   margin-top: -3px;
 }
-.nav-tabs > li .dropdown-menu:before, .nav-tabs > li .dropdown-menu:after,
+.nav-tabs > li .dropdown-menu:before,
+.nav-tabs > li .dropdown-menu:after,
 .nav-pills > li .dropdown-menu:before,
 .nav-pills > li .dropdown-menu:after {
   display: none;
 }
-.nav-tabs.nav-tabs-sm > li > a, .nav-tabs.nav-pills-sm > li > a,
+.nav-tabs.nav-tabs-sm > li > a,
+.nav-tabs.nav-pills-sm > li > a,
 .nav-pills.nav-tabs-sm > li > a,
 .nav-pills.nav-pills-sm > li > a {
   font-size: 13px;
@@ -3999,12 +4188,12 @@ Customized Bootstrap Tabs
 .tabs-left > .nav-tabs > li > a {
   margin-right: -1px;
 }
-.tabs-left > .nav-tabs > li > a:hover, .tabs-left > .nav-tabs > li > a:focus {
+.tabs-left > .nav-tabs > li > a:hover,
+.tabs-left > .nav-tabs > li > a:focus {
   border-color: #eeeeee #dddddd #eeeeee #eeeeee;
 }
 .tabs-left > .nav-tabs > li.active > a,
-.tabs-left > .nav-tabs > li.active > a:hover
-> li.active > a:focus {
+.tabs-left > .nav-tabs > li.active > a:hover > li.active > a:focus {
   border-color: #ddd transparent #ddd #ddd;
   *border-right-color: #ffffff;
 }
@@ -4018,12 +4207,12 @@ Customized Bootstrap Tabs
 .tabs-right > .nav-tabs > li > a {
   margin-left: -1px;
 }
-.tabs-right > .nav-tabs > li > a:hover, .tabs-right > .nav-tabs > li > a:focus {
+.tabs-right > .nav-tabs > li > a:hover,
+.tabs-right > .nav-tabs > li > a:focus {
   border-color: #eeeeee #eeeeee #eeeeee #dddddd;
 }
 .tabs-right > .nav-tabs > li.active > a,
-.tabs-right > .nav-tabs > li.active > a:hover
-> li.active > a:focus {
+.tabs-right > .nav-tabs > li.active > a:hover > li.active > a:focus {
   border-color: #ddd #ddd #ddd transparent;
   *border-left-color: #ffffff;
 }
@@ -4045,13 +4234,13 @@ Customized Bootstrap Tabs
   margin-top: -1px;
   margin-bottom: 0;
 }
-.tabs-below > .nav-tabs > li > a:hover, .tabs-below > .nav-tabs > li > a:focus {
+.tabs-below > .nav-tabs > li > a:hover,
+.tabs-below > .nav-tabs > li > a:focus {
   border-top-color: #ddd;
   border-bottom-color: transparent;
 }
 .tabs-below > .nav-tabs .active a,
-.tabs-below > .nav-tabs .active a:hover
-.active a:focus {
+.tabs-below > .nav-tabs .active a:hover .active a:focus {
   border-color: transparent #ddd #ddd #ddd;
 }
 
@@ -4059,7 +4248,8 @@ Customized Bootstrap Tabs
 Custom tabs
 ***/
 /* In BS3.0.0 tabbable class was removed. We had to added it back */
-.tabbable:before, .tabbable:after {
+.tabbable:before,
+.tabbable:after {
   content: " ";
   display: table;
 }
@@ -4163,7 +4353,8 @@ Tiles(new in v1.1.1)
 .tiles {
   margin-right: -10px;
 }
-.tiles:before, .tiles:after {
+.tiles:before,
+.tiles:after {
   display: table;
   content: " ";
 }
@@ -4188,7 +4379,8 @@ Tiles(new in v1.1.1)
   border: 4px solid transparent;
   margin: 0 10px 10px 0;
 }
-.tiles .tile:after, .tiles .tile:before {
+.tiles .tile:after,
+.tiles .tile:before {
   content: "";
   float: left;
 }
@@ -4204,7 +4396,8 @@ Tiles(new in v1.1.1)
 .tiles .tile:hover {
   border-color: #aaa !important;
 }
-.tiles .tile:active, .tiles .tile.selected {
+.tiles .tile:active,
+.tiles .tile.selected {
   border-color: #ccc !important;
 }
 .tiles .tile.selected .corner:after {
@@ -4323,7 +4516,8 @@ Tiles(new in v1.1.1)
   background-color: transparent;
   *zoom: 1;
 }
-.tiles .tile .tile-object:before, .tiles .tile .tile-object:after {
+.tiles .tile .tile-object:before,
+.tiles .tile .tile-object:after {
   display: table;
   content: "";
 }
@@ -4380,7 +4574,10 @@ Custimized Bootstrap Wells
   background-color: #e5e5e5;
   border-color: "";
 }
-.btn.default:hover, .btn.default:focus, .btn.default:active, .btn.default.active {
+.btn.default:hover,
+.btn.default:focus,
+.btn.default:active,
+.btn.default.active {
   color: #333333;
   background-color: #d6d6d6;
 }
@@ -4388,13 +4585,28 @@ Custimized Bootstrap Wells
   color: #333333;
   background-color: #d6d6d6;
 }
-.btn.default:active, .btn.default.active {
+.btn.default:active,
+.btn.default.active {
   background-image: none;
 }
 .open .btn.default.dropdown-toggle {
   background-image: none;
 }
-.btn.default.disabled, .btn.default.disabled:hover, .btn.default.disabled:focus, .btn.default.disabled:active, .btn.default.disabled.active, .btn.default[disabled], .btn.default[disabled]:hover, .btn.default[disabled]:focus, .btn.default[disabled]:active, .btn.default[disabled].active, fieldset[disabled] .btn.default, fieldset[disabled] .btn.default:hover, fieldset[disabled] .btn.default:focus, fieldset[disabled] .btn.default:active, fieldset[disabled] .btn.default.active {
+.btn.default.disabled,
+.btn.default.disabled:hover,
+.btn.default.disabled:focus,
+.btn.default.disabled:active,
+.btn.default.disabled.active,
+.btn.default[disabled],
+.btn.default[disabled]:hover,
+.btn.default[disabled]:focus,
+.btn.default[disabled]:active,
+.btn.default[disabled].active,
+fieldset[disabled] .btn.default,
+fieldset[disabled] .btn.default:hover,
+fieldset[disabled] .btn.default:focus,
+fieldset[disabled] .btn.default:active,
+fieldset[disabled] .btn.default.active {
   background-color: #e5e5e5;
 }
 .btn.default .badge {
@@ -4414,7 +4626,10 @@ Blue Default
   background-color: #4b8df8;
   border-color: "";
 }
-.blue.btn:hover, .blue.btn:focus, .blue.btn:active, .blue.btn.active {
+.blue.btn:hover,
+.blue.btn:focus,
+.blue.btn:active,
+.blue.btn.active {
   color: white;
   background-color: #2e7af7;
 }
@@ -4422,13 +4637,28 @@ Blue Default
   color: white;
   background-color: #2e7af7;
 }
-.blue.btn:active, .blue.btn.active {
+.blue.btn:active,
+.blue.btn.active {
   background-image: none;
 }
 .open .blue.btn.dropdown-toggle {
   background-image: none;
 }
-.blue.btn.disabled, .blue.btn.disabled:hover, .blue.btn.disabled:focus, .blue.btn.disabled:active, .blue.btn.disabled.active, .blue.btn[disabled], .blue.btn[disabled]:hover, .blue.btn[disabled]:focus, .blue.btn[disabled]:active, .blue.btn[disabled].active, fieldset[disabled] .blue.btn, fieldset[disabled] .blue.btn:hover, fieldset[disabled] .blue.btn:focus, fieldset[disabled] .blue.btn:active, fieldset[disabled] .blue.btn.active {
+.blue.btn.disabled,
+.blue.btn.disabled:hover,
+.blue.btn.disabled:focus,
+.blue.btn.disabled:active,
+.blue.btn.disabled.active,
+.blue.btn[disabled],
+.blue.btn[disabled]:hover,
+.blue.btn[disabled]:focus,
+.blue.btn[disabled]:active,
+.blue.btn[disabled].active,
+fieldset[disabled] .blue.btn,
+fieldset[disabled] .blue.btn:hover,
+fieldset[disabled] .blue.btn:focus,
+fieldset[disabled] .blue.btn:active,
+fieldset[disabled] .blue.btn.active {
   background-color: #4b8df8;
 }
 .blue.btn .badge {
@@ -4472,7 +4702,10 @@ Blue Default
   border: 1px solid #b7d1fc;
   color: #d0e1fd;
 }
-.portlet.box.blue > .portlet-title > .actions .btn-default:hover, .portlet.box.blue > .portlet-title > .actions .btn-default:focus, .portlet.box.blue > .portlet-title > .actions .btn-default:active, .portlet.box.blue > .portlet-title > .actions .btn-default.active {
+.portlet.box.blue > .portlet-title > .actions .btn-default:hover,
+.portlet.box.blue > .portlet-title > .actions .btn-default:focus,
+.portlet.box.blue > .portlet-title > .actions .btn-default:active,
+.portlet.box.blue > .portlet-title > .actions .btn-default.active {
   border: 1px solid #e8f0fe;
   color: white;
 }
@@ -4521,7 +4754,10 @@ Blue Madison
   background-color: #578ebe;
   border-color: "";
 }
-.blue-madison.btn:hover, .blue-madison.btn:focus, .blue-madison.btn:active, .blue-madison.btn.active {
+.blue-madison.btn:hover,
+.blue-madison.btn:focus,
+.blue-madison.btn:active,
+.blue-madison.btn.active {
   color: white;
   background-color: #457fb2;
 }
@@ -4529,13 +4765,28 @@ Blue Madison
   color: white;
   background-color: #457fb2;
 }
-.blue-madison.btn:active, .blue-madison.btn.active {
+.blue-madison.btn:active,
+.blue-madison.btn.active {
   background-image: none;
 }
 .open .blue-madison.btn.dropdown-toggle {
   background-image: none;
 }
-.blue-madison.btn.disabled, .blue-madison.btn.disabled:hover, .blue-madison.btn.disabled:focus, .blue-madison.btn.disabled:active, .blue-madison.btn.disabled.active, .blue-madison.btn[disabled], .blue-madison.btn[disabled]:hover, .blue-madison.btn[disabled]:focus, .blue-madison.btn[disabled]:active, .blue-madison.btn[disabled].active, fieldset[disabled] .blue-madison.btn, fieldset[disabled] .blue-madison.btn:hover, fieldset[disabled] .blue-madison.btn:focus, fieldset[disabled] .blue-madison.btn:active, fieldset[disabled] .blue-madison.btn.active {
+.blue-madison.btn.disabled,
+.blue-madison.btn.disabled:hover,
+.blue-madison.btn.disabled:focus,
+.blue-madison.btn.disabled:active,
+.blue-madison.btn.disabled.active,
+.blue-madison.btn[disabled],
+.blue-madison.btn[disabled]:hover,
+.blue-madison.btn[disabled]:focus,
+.blue-madison.btn[disabled]:active,
+.blue-madison.btn[disabled].active,
+fieldset[disabled] .blue-madison.btn,
+fieldset[disabled] .blue-madison.btn:hover,
+fieldset[disabled] .blue-madison.btn:focus,
+fieldset[disabled] .blue-madison.btn:active,
+fieldset[disabled] .blue-madison.btn.active {
   background-color: #578ebe;
 }
 .blue-madison.btn .badge {
@@ -4579,7 +4830,10 @@ Blue Madison
   border: 1px solid #a8c4dd;
   color: #bad1e4;
 }
-.portlet.box.blue-madison > .portlet-title > .actions .btn-default:hover, .portlet.box.blue-madison > .portlet-title > .actions .btn-default:focus, .portlet.box.blue-madison > .portlet-title > .actions .btn-default:active, .portlet.box.blue-madison > .portlet-title > .actions .btn-default.active {
+.portlet.box.blue-madison > .portlet-title > .actions .btn-default:hover,
+.portlet.box.blue-madison > .portlet-title > .actions .btn-default:focus,
+.portlet.box.blue-madison > .portlet-title > .actions .btn-default:active,
+.portlet.box.blue-madison > .portlet-title > .actions .btn-default.active {
   border: 1px solid #cdddec;
   color: #dfeaf3;
 }
@@ -4628,7 +4882,10 @@ Blue Chambray
   background-color: #2c3e50;
   border-color: "";
 }
-.blue-chambray.btn:hover, .blue-chambray.btn:focus, .blue-chambray.btn:active, .blue-chambray.btn.active {
+.blue-chambray.btn:hover,
+.blue-chambray.btn:focus,
+.blue-chambray.btn:active,
+.blue-chambray.btn.active {
   color: white;
   background-color: #212f3c;
 }
@@ -4636,13 +4893,28 @@ Blue Chambray
   color: white;
   background-color: #212f3c;
 }
-.blue-chambray.btn:active, .blue-chambray.btn.active {
+.blue-chambray.btn:active,
+.blue-chambray.btn.active {
   background-image: none;
 }
 .open .blue-chambray.btn.dropdown-toggle {
   background-image: none;
 }
-.blue-chambray.btn.disabled, .blue-chambray.btn.disabled:hover, .blue-chambray.btn.disabled:focus, .blue-chambray.btn.disabled:active, .blue-chambray.btn.disabled.active, .blue-chambray.btn[disabled], .blue-chambray.btn[disabled]:hover, .blue-chambray.btn[disabled]:focus, .blue-chambray.btn[disabled]:active, .blue-chambray.btn[disabled].active, fieldset[disabled] .blue-chambray.btn, fieldset[disabled] .blue-chambray.btn:hover, fieldset[disabled] .blue-chambray.btn:focus, fieldset[disabled] .blue-chambray.btn:active, fieldset[disabled] .blue-chambray.btn.active {
+.blue-chambray.btn.disabled,
+.blue-chambray.btn.disabled:hover,
+.blue-chambray.btn.disabled:focus,
+.blue-chambray.btn.disabled:active,
+.blue-chambray.btn.disabled.active,
+.blue-chambray.btn[disabled],
+.blue-chambray.btn[disabled]:hover,
+.blue-chambray.btn[disabled]:focus,
+.blue-chambray.btn[disabled]:active,
+.blue-chambray.btn[disabled].active,
+fieldset[disabled] .blue-chambray.btn,
+fieldset[disabled] .blue-chambray.btn:hover,
+fieldset[disabled] .blue-chambray.btn:focus,
+fieldset[disabled] .blue-chambray.btn:active,
+fieldset[disabled] .blue-chambray.btn.active {
   background-color: #2c3e50;
 }
 .blue-chambray.btn .badge {
@@ -4686,7 +4958,10 @@ Blue Chambray
   border: 1px solid #547698;
   color: #5f83a7;
 }
-.portlet.box.blue-chambray > .portlet-title > .actions .btn-default:hover, .portlet.box.blue-chambray > .portlet-title > .actions .btn-default:focus, .portlet.box.blue-chambray > .portlet-title > .actions .btn-default:active, .portlet.box.blue-chambray > .portlet-title > .actions .btn-default.active {
+.portlet.box.blue-chambray > .portlet-title > .actions .btn-default:hover,
+.portlet.box.blue-chambray > .portlet-title > .actions .btn-default:focus,
+.portlet.box.blue-chambray > .portlet-title > .actions .btn-default:active,
+.portlet.box.blue-chambray > .portlet-title > .actions .btn-default.active {
   border: 1px solid #6f90b0;
   color: #809cb9;
 }
@@ -4735,7 +5010,10 @@ Blue Ebonyclay
   background-color: #22313f;
   border-color: "";
 }
-.blue-ebonyclay.btn:hover, .blue-ebonyclay.btn:focus, .blue-ebonyclay.btn:active, .blue-ebonyclay.btn.active {
+.blue-ebonyclay.btn:hover,
+.blue-ebonyclay.btn:focus,
+.blue-ebonyclay.btn:active,
+.blue-ebonyclay.btn.active {
   color: white;
   background-color: #17222b;
 }
@@ -4743,13 +5021,28 @@ Blue Ebonyclay
   color: white;
   background-color: #17222b;
 }
-.blue-ebonyclay.btn:active, .blue-ebonyclay.btn.active {
+.blue-ebonyclay.btn:active,
+.blue-ebonyclay.btn.active {
   background-image: none;
 }
 .open .blue-ebonyclay.btn.dropdown-toggle {
   background-image: none;
 }
-.blue-ebonyclay.btn.disabled, .blue-ebonyclay.btn.disabled:hover, .blue-ebonyclay.btn.disabled:focus, .blue-ebonyclay.btn.disabled:active, .blue-ebonyclay.btn.disabled.active, .blue-ebonyclay.btn[disabled], .blue-ebonyclay.btn[disabled]:hover, .blue-ebonyclay.btn[disabled]:focus, .blue-ebonyclay.btn[disabled]:active, .blue-ebonyclay.btn[disabled].active, fieldset[disabled] .blue-ebonyclay.btn, fieldset[disabled] .blue-ebonyclay.btn:hover, fieldset[disabled] .blue-ebonyclay.btn:focus, fieldset[disabled] .blue-ebonyclay.btn:active, fieldset[disabled] .blue-ebonyclay.btn.active {
+.blue-ebonyclay.btn.disabled,
+.blue-ebonyclay.btn.disabled:hover,
+.blue-ebonyclay.btn.disabled:focus,
+.blue-ebonyclay.btn.disabled:active,
+.blue-ebonyclay.btn.disabled.active,
+.blue-ebonyclay.btn[disabled],
+.blue-ebonyclay.btn[disabled]:hover,
+.blue-ebonyclay.btn[disabled]:focus,
+.blue-ebonyclay.btn[disabled]:active,
+.blue-ebonyclay.btn[disabled].active,
+fieldset[disabled] .blue-ebonyclay.btn,
+fieldset[disabled] .blue-ebonyclay.btn:hover,
+fieldset[disabled] .blue-ebonyclay.btn:focus,
+fieldset[disabled] .blue-ebonyclay.btn:active,
+fieldset[disabled] .blue-ebonyclay.btn.active {
   background-color: #22313f;
 }
 .blue-ebonyclay.btn .badge {
@@ -4793,7 +5086,10 @@ Blue Ebonyclay
   border: 1px solid #496a88;
   color: #527798;
 }
-.portlet.box.blue-ebonyclay > .portlet-title > .actions .btn-default:hover, .portlet.box.blue-ebonyclay > .portlet-title > .actions .btn-default:focus, .portlet.box.blue-ebonyclay > .portlet-title > .actions .btn-default:active, .portlet.box.blue-ebonyclay > .portlet-title > .actions .btn-default.active {
+.portlet.box.blue-ebonyclay > .portlet-title > .actions .btn-default:hover,
+.portlet.box.blue-ebonyclay > .portlet-title > .actions .btn-default:focus,
+.portlet.box.blue-ebonyclay > .portlet-title > .actions .btn-default:active,
+.portlet.box.blue-ebonyclay > .portlet-title > .actions .btn-default.active {
   border: 1px solid #5d83a7;
   color: #6d90b0;
 }
@@ -4842,7 +5138,10 @@ Blue Hoki
   background-color: #67809f;
   border-color: "";
 }
-.blue-hoki.btn:hover, .blue-hoki.btn:focus, .blue-hoki.btn:active, .blue-hoki.btn.active {
+.blue-hoki.btn:hover,
+.blue-hoki.btn:focus,
+.blue-hoki.btn:active,
+.blue-hoki.btn.active {
   color: white;
   background-color: #5a718e;
 }
@@ -4850,13 +5149,28 @@ Blue Hoki
   color: white;
   background-color: #5a718e;
 }
-.blue-hoki.btn:active, .blue-hoki.btn.active {
+.blue-hoki.btn:active,
+.blue-hoki.btn.active {
   background-image: none;
 }
 .open .blue-hoki.btn.dropdown-toggle {
   background-image: none;
 }
-.blue-hoki.btn.disabled, .blue-hoki.btn.disabled:hover, .blue-hoki.btn.disabled:focus, .blue-hoki.btn.disabled:active, .blue-hoki.btn.disabled.active, .blue-hoki.btn[disabled], .blue-hoki.btn[disabled]:hover, .blue-hoki.btn[disabled]:focus, .blue-hoki.btn[disabled]:active, .blue-hoki.btn[disabled].active, fieldset[disabled] .blue-hoki.btn, fieldset[disabled] .blue-hoki.btn:hover, fieldset[disabled] .blue-hoki.btn:focus, fieldset[disabled] .blue-hoki.btn:active, fieldset[disabled] .blue-hoki.btn.active {
+.blue-hoki.btn.disabled,
+.blue-hoki.btn.disabled:hover,
+.blue-hoki.btn.disabled:focus,
+.blue-hoki.btn.disabled:active,
+.blue-hoki.btn.disabled.active,
+.blue-hoki.btn[disabled],
+.blue-hoki.btn[disabled]:hover,
+.blue-hoki.btn[disabled]:focus,
+.blue-hoki.btn[disabled]:active,
+.blue-hoki.btn[disabled].active,
+fieldset[disabled] .blue-hoki.btn,
+fieldset[disabled] .blue-hoki.btn:hover,
+fieldset[disabled] .blue-hoki.btn:focus,
+fieldset[disabled] .blue-hoki.btn:active,
+fieldset[disabled] .blue-hoki.btn.active {
   background-color: #67809f;
 }
 .blue-hoki.btn .badge {
@@ -4900,7 +5214,10 @@ Blue Hoki
   border: 1px solid #acb9ca;
   color: #bbc7d4;
 }
-.portlet.box.blue-hoki > .portlet-title > .actions .btn-default:hover, .portlet.box.blue-hoki > .portlet-title > .actions .btn-default:focus, .portlet.box.blue-hoki > .portlet-title > .actions .btn-default:active, .portlet.box.blue-hoki > .portlet-title > .actions .btn-default.active {
+.portlet.box.blue-hoki > .portlet-title > .actions .btn-default:hover,
+.portlet.box.blue-hoki > .portlet-title > .actions .btn-default:focus,
+.portlet.box.blue-hoki > .portlet-title > .actions .btn-default:active,
+.portlet.box.blue-hoki > .portlet-title > .actions .btn-default.active {
   border: 1px solid #cbd4de;
   color: #dbe1e8;
 }
@@ -4949,7 +5266,10 @@ Blue Stell
   background-color: #4b77be;
   border-color: "";
 }
-.blue-steel.btn:hover, .blue-steel.btn:focus, .blue-steel.btn:active, .blue-steel.btn.active {
+.blue-steel.btn:hover,
+.blue-steel.btn:focus,
+.blue-steel.btn:active,
+.blue-steel.btn.active {
   color: white;
   background-color: #3e68ac;
 }
@@ -4957,13 +5277,28 @@ Blue Stell
   color: white;
   background-color: #3e68ac;
 }
-.blue-steel.btn:active, .blue-steel.btn.active {
+.blue-steel.btn:active,
+.blue-steel.btn.active {
   background-image: none;
 }
 .open .blue-steel.btn.dropdown-toggle {
   background-image: none;
 }
-.blue-steel.btn.disabled, .blue-steel.btn.disabled:hover, .blue-steel.btn.disabled:focus, .blue-steel.btn.disabled:active, .blue-steel.btn.disabled.active, .blue-steel.btn[disabled], .blue-steel.btn[disabled]:hover, .blue-steel.btn[disabled]:focus, .blue-steel.btn[disabled]:active, .blue-steel.btn[disabled].active, fieldset[disabled] .blue-steel.btn, fieldset[disabled] .blue-steel.btn:hover, fieldset[disabled] .blue-steel.btn:focus, fieldset[disabled] .blue-steel.btn:active, fieldset[disabled] .blue-steel.btn.active {
+.blue-steel.btn.disabled,
+.blue-steel.btn.disabled:hover,
+.blue-steel.btn.disabled:focus,
+.blue-steel.btn.disabled:active,
+.blue-steel.btn.disabled.active,
+.blue-steel.btn[disabled],
+.blue-steel.btn[disabled]:hover,
+.blue-steel.btn[disabled]:focus,
+.blue-steel.btn[disabled]:active,
+.blue-steel.btn[disabled].active,
+fieldset[disabled] .blue-steel.btn,
+fieldset[disabled] .blue-steel.btn:hover,
+fieldset[disabled] .blue-steel.btn:focus,
+fieldset[disabled] .blue-steel.btn:active,
+fieldset[disabled] .blue-steel.btn.active {
   background-color: #4b77be;
 }
 .blue-steel.btn .badge {
@@ -5007,7 +5342,10 @@ Blue Stell
   border: 1px solid #9db5dc;
   color: #b0c3e3;
 }
-.portlet.box.blue-steel > .portlet-title > .actions .btn-default:hover, .portlet.box.blue-steel > .portlet-title > .actions .btn-default:focus, .portlet.box.blue-steel > .portlet-title > .actions .btn-default:active, .portlet.box.blue-steel > .portlet-title > .actions .btn-default.active {
+.portlet.box.blue-steel > .portlet-title > .actions .btn-default:hover,
+.portlet.box.blue-steel > .portlet-title > .actions .btn-default:focus,
+.portlet.box.blue-steel > .portlet-title > .actions .btn-default:active,
+.portlet.box.blue-steel > .portlet-title > .actions .btn-default.active {
   border: 1px solid #c3d2e9;
   color: #d6e0f0;
 }
@@ -5059,7 +5397,10 @@ Green Default
   background-color: #35aa47;
   border-color: "";
 }
-.green.btn:hover, .green.btn:focus, .green.btn:active, .green.btn.active {
+.green.btn:hover,
+.green.btn:focus,
+.green.btn:active,
+.green.btn.active {
   color: white;
   background-color: #2e933d;
 }
@@ -5067,13 +5408,28 @@ Green Default
   color: white;
   background-color: #2e933d;
 }
-.green.btn:active, .green.btn.active {
+.green.btn:active,
+.green.btn.active {
   background-image: none;
 }
 .open .green.btn.dropdown-toggle {
   background-image: none;
 }
-.green.btn.disabled, .green.btn.disabled:hover, .green.btn.disabled:focus, .green.btn.disabled:active, .green.btn.disabled.active, .green.btn[disabled], .green.btn[disabled]:hover, .green.btn[disabled]:focus, .green.btn[disabled]:active, .green.btn[disabled].active, fieldset[disabled] .green.btn, fieldset[disabled] .green.btn:hover, fieldset[disabled] .green.btn:focus, fieldset[disabled] .green.btn:active, fieldset[disabled] .green.btn.active {
+.green.btn.disabled,
+.green.btn.disabled:hover,
+.green.btn.disabled:focus,
+.green.btn.disabled:active,
+.green.btn.disabled.active,
+.green.btn[disabled],
+.green.btn[disabled]:hover,
+.green.btn[disabled]:focus,
+.green.btn[disabled]:active,
+.green.btn[disabled].active,
+fieldset[disabled] .green.btn,
+fieldset[disabled] .green.btn:hover,
+fieldset[disabled] .green.btn:focus,
+fieldset[disabled] .green.btn:active,
+fieldset[disabled] .green.btn.active {
   background-color: #35aa47;
 }
 .green.btn .badge {
@@ -5117,7 +5473,10 @@ Green Default
   border: 1px solid #7ad588;
   color: #8ddc99;
 }
-.portlet.box.green > .portlet-title > .actions .btn-default:hover, .portlet.box.green > .portlet-title > .actions .btn-default:focus, .portlet.box.green > .portlet-title > .actions .btn-default:active, .portlet.box.green > .portlet-title > .actions .btn-default.active {
+.portlet.box.green > .portlet-title > .actions .btn-default:hover,
+.portlet.box.green > .portlet-title > .actions .btn-default:focus,
+.portlet.box.green > .portlet-title > .actions .btn-default:active,
+.portlet.box.green > .portlet-title > .actions .btn-default.active {
   border: 1px solid #a1e2ab;
   color: #b4e8bc;
 }
@@ -5166,7 +5525,10 @@ Green Meadow
   background-color: #1bbc9b;
   border-color: "";
 }
-.green-meadow.btn:hover, .green-meadow.btn:focus, .green-meadow.btn:active, .green-meadow.btn.active {
+.green-meadow.btn:hover,
+.green-meadow.btn:focus,
+.green-meadow.btn:active,
+.green-meadow.btn.active {
   color: white;
   background-color: #17a185;
 }
@@ -5174,13 +5536,28 @@ Green Meadow
   color: white;
   background-color: #17a185;
 }
-.green-meadow.btn:active, .green-meadow.btn.active {
+.green-meadow.btn:active,
+.green-meadow.btn.active {
   background-image: none;
 }
 .open .green-meadow.btn.dropdown-toggle {
   background-image: none;
 }
-.green-meadow.btn.disabled, .green-meadow.btn.disabled:hover, .green-meadow.btn.disabled:focus, .green-meadow.btn.disabled:active, .green-meadow.btn.disabled.active, .green-meadow.btn[disabled], .green-meadow.btn[disabled]:hover, .green-meadow.btn[disabled]:focus, .green-meadow.btn[disabled]:active, .green-meadow.btn[disabled].active, fieldset[disabled] .green-meadow.btn, fieldset[disabled] .green-meadow.btn:hover, fieldset[disabled] .green-meadow.btn:focus, fieldset[disabled] .green-meadow.btn:active, fieldset[disabled] .green-meadow.btn.active {
+.green-meadow.btn.disabled,
+.green-meadow.btn.disabled:hover,
+.green-meadow.btn.disabled:focus,
+.green-meadow.btn.disabled:active,
+.green-meadow.btn.disabled.active,
+.green-meadow.btn[disabled],
+.green-meadow.btn[disabled]:hover,
+.green-meadow.btn[disabled]:focus,
+.green-meadow.btn[disabled]:active,
+.green-meadow.btn[disabled].active,
+fieldset[disabled] .green-meadow.btn,
+fieldset[disabled] .green-meadow.btn:hover,
+fieldset[disabled] .green-meadow.btn:focus,
+fieldset[disabled] .green-meadow.btn:active,
+fieldset[disabled] .green-meadow.btn.active {
   background-color: #1bbc9b;
 }
 .green-meadow.btn .badge {
@@ -5224,7 +5601,10 @@ Green Meadow
   border: 1px solid #5fe8cc;
   color: #75ebd3;
 }
-.portlet.box.green-meadow > .portlet-title > .actions .btn-default:hover, .portlet.box.green-meadow > .portlet-title > .actions .btn-default:focus, .portlet.box.green-meadow > .portlet-title > .actions .btn-default:active, .portlet.box.green-meadow > .portlet-title > .actions .btn-default.active {
+.portlet.box.green-meadow > .portlet-title > .actions .btn-default:hover,
+.portlet.box.green-meadow > .portlet-title > .actions .btn-default:focus,
+.portlet.box.green-meadow > .portlet-title > .actions .btn-default:active,
+.portlet.box.green-meadow > .portlet-title > .actions .btn-default.active {
   border: 1px solid #8ceeda;
   color: #a2f2e1;
 }
@@ -5273,7 +5653,10 @@ Green Seagreen
   background-color: #1ba39c;
   border-color: "";
 }
-.green-seagreen.btn:hover, .green-seagreen.btn:focus, .green-seagreen.btn:active, .green-seagreen.btn.active {
+.green-seagreen.btn:hover,
+.green-seagreen.btn:focus,
+.green-seagreen.btn:active,
+.green-seagreen.btn.active {
   color: white;
   background-color: #178983;
 }
@@ -5281,13 +5664,28 @@ Green Seagreen
   color: white;
   background-color: #178983;
 }
-.green-seagreen.btn:active, .green-seagreen.btn.active {
+.green-seagreen.btn:active,
+.green-seagreen.btn.active {
   background-image: none;
 }
 .open .green-seagreen.btn.dropdown-toggle {
   background-image: none;
 }
-.green-seagreen.btn.disabled, .green-seagreen.btn.disabled:hover, .green-seagreen.btn.disabled:focus, .green-seagreen.btn.disabled:active, .green-seagreen.btn.disabled.active, .green-seagreen.btn[disabled], .green-seagreen.btn[disabled]:hover, .green-seagreen.btn[disabled]:focus, .green-seagreen.btn[disabled]:active, .green-seagreen.btn[disabled].active, fieldset[disabled] .green-seagreen.btn, fieldset[disabled] .green-seagreen.btn:hover, fieldset[disabled] .green-seagreen.btn:focus, fieldset[disabled] .green-seagreen.btn:active, fieldset[disabled] .green-seagreen.btn.active {
+.green-seagreen.btn.disabled,
+.green-seagreen.btn.disabled:hover,
+.green-seagreen.btn.disabled:focus,
+.green-seagreen.btn.disabled:active,
+.green-seagreen.btn.disabled.active,
+.green-seagreen.btn[disabled],
+.green-seagreen.btn[disabled]:hover,
+.green-seagreen.btn[disabled]:focus,
+.green-seagreen.btn[disabled]:active,
+.green-seagreen.btn[disabled].active,
+fieldset[disabled] .green-seagreen.btn,
+fieldset[disabled] .green-seagreen.btn:hover,
+fieldset[disabled] .green-seagreen.btn:focus,
+fieldset[disabled] .green-seagreen.btn:active,
+fieldset[disabled] .green-seagreen.btn.active {
   background-color: #1ba39c;
 }
 .green-seagreen.btn .badge {
@@ -5331,7 +5729,10 @@ Green Seagreen
   border: 1px solid #4de1da;
   color: #63e5de;
 }
-.portlet.box.green-seagreen > .portlet-title > .actions .btn-default:hover, .portlet.box.green-seagreen > .portlet-title > .actions .btn-default:focus, .portlet.box.green-seagreen > .portlet-title > .actions .btn-default:active, .portlet.box.green-seagreen > .portlet-title > .actions .btn-default.active {
+.portlet.box.green-seagreen > .portlet-title > .actions .btn-default:hover,
+.portlet.box.green-seagreen > .portlet-title > .actions .btn-default:focus,
+.portlet.box.green-seagreen > .portlet-title > .actions .btn-default:active,
+.portlet.box.green-seagreen > .portlet-title > .actions .btn-default.active {
   border: 1px solid #78e9e3;
   color: #8eece8;
 }
@@ -5380,7 +5781,10 @@ Green Turquoise
   background-color: #36d7b7;
   border-color: "";
 }
-.green-turquoise.btn:hover, .green-turquoise.btn:focus, .green-turquoise.btn:active, .green-turquoise.btn.active {
+.green-turquoise.btn:hover,
+.green-turquoise.btn:focus,
+.green-turquoise.btn:active,
+.green-turquoise.btn.active {
   color: white;
   background-color: #28c7a7;
 }
@@ -5388,13 +5792,28 @@ Green Turquoise
   color: white;
   background-color: #28c7a7;
 }
-.green-turquoise.btn:active, .green-turquoise.btn.active {
+.green-turquoise.btn:active,
+.green-turquoise.btn.active {
   background-image: none;
 }
 .open .green-turquoise.btn.dropdown-toggle {
   background-image: none;
 }
-.green-turquoise.btn.disabled, .green-turquoise.btn.disabled:hover, .green-turquoise.btn.disabled:focus, .green-turquoise.btn.disabled:active, .green-turquoise.btn.disabled.active, .green-turquoise.btn[disabled], .green-turquoise.btn[disabled]:hover, .green-turquoise.btn[disabled]:focus, .green-turquoise.btn[disabled]:active, .green-turquoise.btn[disabled].active, fieldset[disabled] .green-turquoise.btn, fieldset[disabled] .green-turquoise.btn:hover, fieldset[disabled] .green-turquoise.btn:focus, fieldset[disabled] .green-turquoise.btn:active, fieldset[disabled] .green-turquoise.btn.active {
+.green-turquoise.btn.disabled,
+.green-turquoise.btn.disabled:hover,
+.green-turquoise.btn.disabled:focus,
+.green-turquoise.btn.disabled:active,
+.green-turquoise.btn.disabled.active,
+.green-turquoise.btn[disabled],
+.green-turquoise.btn[disabled]:hover,
+.green-turquoise.btn[disabled]:focus,
+.green-turquoise.btn[disabled]:active,
+.green-turquoise.btn[disabled].active,
+fieldset[disabled] .green-turquoise.btn,
+fieldset[disabled] .green-turquoise.btn:hover,
+fieldset[disabled] .green-turquoise.btn:focus,
+fieldset[disabled] .green-turquoise.btn:active,
+fieldset[disabled] .green-turquoise.btn.active {
   background-color: #36d7b7;
 }
 .green-turquoise.btn .badge {
@@ -5438,7 +5857,10 @@ Green Turquoise
   border: 1px solid #94ead9;
   color: #a9eee0;
 }
-.portlet.box.green-turquoise > .portlet-title > .actions .btn-default:hover, .portlet.box.green-turquoise > .portlet-title > .actions .btn-default:focus, .portlet.box.green-turquoise > .portlet-title > .actions .btn-default:active, .portlet.box.green-turquoise > .portlet-title > .actions .btn-default.active {
+.portlet.box.green-turquoise > .portlet-title > .actions .btn-default:hover,
+.portlet.box.green-turquoise > .portlet-title > .actions .btn-default:focus,
+.portlet.box.green-turquoise > .portlet-title > .actions .btn-default:active,
+.portlet.box.green-turquoise > .portlet-title > .actions .btn-default.active {
   border: 1px solid #bef2e8;
   color: #d3f6ef;
 }
@@ -5487,7 +5909,10 @@ Green Haze
   background-color: #44b6ae;
   border-color: "";
 }
-.green-haze.btn:hover, .green-haze.btn:focus, .green-haze.btn:active, .green-haze.btn.active {
+.green-haze.btn:hover,
+.green-haze.btn:focus,
+.green-haze.btn:active,
+.green-haze.btn.active {
   color: white;
   background-color: #3ca099;
 }
@@ -5495,13 +5920,28 @@ Green Haze
   color: white;
   background-color: #3ca099;
 }
-.green-haze.btn:active, .green-haze.btn.active {
+.green-haze.btn:active,
+.green-haze.btn.active {
   background-image: none;
 }
 .open .green-haze.btn.dropdown-toggle {
   background-image: none;
 }
-.green-haze.btn.disabled, .green-haze.btn.disabled:hover, .green-haze.btn.disabled:focus, .green-haze.btn.disabled:active, .green-haze.btn.disabled.active, .green-haze.btn[disabled], .green-haze.btn[disabled]:hover, .green-haze.btn[disabled]:focus, .green-haze.btn[disabled]:active, .green-haze.btn[disabled].active, fieldset[disabled] .green-haze.btn, fieldset[disabled] .green-haze.btn:hover, fieldset[disabled] .green-haze.btn:focus, fieldset[disabled] .green-haze.btn:active, fieldset[disabled] .green-haze.btn.active {
+.green-haze.btn.disabled,
+.green-haze.btn.disabled:hover,
+.green-haze.btn.disabled:focus,
+.green-haze.btn.disabled:active,
+.green-haze.btn.disabled.active,
+.green-haze.btn[disabled],
+.green-haze.btn[disabled]:hover,
+.green-haze.btn[disabled]:focus,
+.green-haze.btn[disabled]:active,
+.green-haze.btn[disabled].active,
+fieldset[disabled] .green-haze.btn,
+fieldset[disabled] .green-haze.btn:hover,
+fieldset[disabled] .green-haze.btn:focus,
+fieldset[disabled] .green-haze.btn:active,
+fieldset[disabled] .green-haze.btn.active {
   background-color: #44b6ae;
 }
 .green-haze.btn .badge {
@@ -5545,7 +5985,10 @@ Green Haze
   border: 1px solid #93d7d2;
   color: #a6deda;
 }
-.portlet.box.green-haze > .portlet-title > .actions .btn-default:hover, .portlet.box.green-haze > .portlet-title > .actions .btn-default:focus, .portlet.box.green-haze > .portlet-title > .actions .btn-default:active, .portlet.box.green-haze > .portlet-title > .actions .btn-default.active {
+.portlet.box.green-haze > .portlet-title > .actions .btn-default:hover,
+.portlet.box.green-haze > .portlet-title > .actions .btn-default:focus,
+.portlet.box.green-haze > .portlet-title > .actions .btn-default:active,
+.portlet.box.green-haze > .portlet-title > .actions .btn-default.active {
   border: 1px solid #b9e5e2;
   color: #cbece9;
 }
@@ -5594,7 +6037,10 @@ Green Jungle
   background-color: #26c281;
   border-color: "";
 }
-.green-jungle.btn:hover, .green-jungle.btn:focus, .green-jungle.btn:active, .green-jungle.btn.active {
+.green-jungle.btn:hover,
+.green-jungle.btn:focus,
+.green-jungle.btn:active,
+.green-jungle.btn.active {
   color: white;
   background-color: #21a870;
 }
@@ -5602,13 +6048,28 @@ Green Jungle
   color: white;
   background-color: #21a870;
 }
-.green-jungle.btn:active, .green-jungle.btn.active {
+.green-jungle.btn:active,
+.green-jungle.btn.active {
   background-image: none;
 }
 .open .green-jungle.btn.dropdown-toggle {
   background-image: none;
 }
-.green-jungle.btn.disabled, .green-jungle.btn.disabled:hover, .green-jungle.btn.disabled:focus, .green-jungle.btn.disabled:active, .green-jungle.btn.disabled.active, .green-jungle.btn[disabled], .green-jungle.btn[disabled]:hover, .green-jungle.btn[disabled]:focus, .green-jungle.btn[disabled]:active, .green-jungle.btn[disabled].active, fieldset[disabled] .green-jungle.btn, fieldset[disabled] .green-jungle.btn:hover, fieldset[disabled] .green-jungle.btn:focus, fieldset[disabled] .green-jungle.btn:active, fieldset[disabled] .green-jungle.btn.active {
+.green-jungle.btn.disabled,
+.green-jungle.btn.disabled:hover,
+.green-jungle.btn.disabled:focus,
+.green-jungle.btn.disabled:active,
+.green-jungle.btn.disabled.active,
+.green-jungle.btn[disabled],
+.green-jungle.btn[disabled]:hover,
+.green-jungle.btn[disabled]:focus,
+.green-jungle.btn[disabled]:active,
+.green-jungle.btn[disabled].active,
+fieldset[disabled] .green-jungle.btn,
+fieldset[disabled] .green-jungle.btn:hover,
+fieldset[disabled] .green-jungle.btn:focus,
+fieldset[disabled] .green-jungle.btn:active,
+fieldset[disabled] .green-jungle.btn.active {
   background-color: #26c281;
 }
 .green-jungle.btn .badge {
@@ -5652,7 +6113,10 @@ Green Jungle
   border: 1px solid #74e4b5;
   color: #8ae8c1;
 }
-.portlet.box.green-jungle > .portlet-title > .actions .btn-default:hover, .portlet.box.green-jungle > .portlet-title > .actions .btn-default:focus, .portlet.box.green-jungle > .portlet-title > .actions .btn-default:active, .portlet.box.green-jungle > .portlet-title > .actions .btn-default.active {
+.portlet.box.green-jungle > .portlet-title > .actions .btn-default:hover,
+.portlet.box.green-jungle > .portlet-title > .actions .btn-default:focus,
+.portlet.box.green-jungle > .portlet-title > .actions .btn-default:active,
+.portlet.box.green-jungle > .portlet-title > .actions .btn-default.active {
   border: 1px solid #9feccc;
   color: #b4f0d7;
 }
@@ -5704,7 +6168,10 @@ Grey Default
   background-color: #e5e5e5;
   border-color: "";
 }
-.grey.btn:hover, .grey.btn:focus, .grey.btn:active, .grey.btn.active {
+.grey.btn:hover,
+.grey.btn:focus,
+.grey.btn:active,
+.grey.btn.active {
   color: #333333;
   background-color: #d6d6d6;
 }
@@ -5712,13 +6179,28 @@ Grey Default
   color: #333333;
   background-color: #d6d6d6;
 }
-.grey.btn:active, .grey.btn.active {
+.grey.btn:active,
+.grey.btn.active {
   background-image: none;
 }
 .open .grey.btn.dropdown-toggle {
   background-image: none;
 }
-.grey.btn.disabled, .grey.btn.disabled:hover, .grey.btn.disabled:focus, .grey.btn.disabled:active, .grey.btn.disabled.active, .grey.btn[disabled], .grey.btn[disabled]:hover, .grey.btn[disabled]:focus, .grey.btn[disabled]:active, .grey.btn[disabled].active, fieldset[disabled] .grey.btn, fieldset[disabled] .grey.btn:hover, fieldset[disabled] .grey.btn:focus, fieldset[disabled] .grey.btn:active, fieldset[disabled] .grey.btn.active {
+.grey.btn.disabled,
+.grey.btn.disabled:hover,
+.grey.btn.disabled:focus,
+.grey.btn.disabled:active,
+.grey.btn.disabled.active,
+.grey.btn[disabled],
+.grey.btn[disabled]:hover,
+.grey.btn[disabled]:focus,
+.grey.btn[disabled]:active,
+.grey.btn[disabled].active,
+fieldset[disabled] .grey.btn,
+fieldset[disabled] .grey.btn:hover,
+fieldset[disabled] .grey.btn:focus,
+fieldset[disabled] .grey.btn:active,
+fieldset[disabled] .grey.btn.active {
   background-color: #e5e5e5;
 }
 .grey.btn .badge {
@@ -5762,7 +6244,10 @@ Grey Default
   border: 1px solid white;
   color: white;
 }
-.portlet.box.grey > .portlet-title > .actions .btn-default:hover, .portlet.box.grey > .portlet-title > .actions .btn-default:focus, .portlet.box.grey > .portlet-title > .actions .btn-default:active, .portlet.box.grey > .portlet-title > .actions .btn-default.active {
+.portlet.box.grey > .portlet-title > .actions .btn-default:hover,
+.portlet.box.grey > .portlet-title > .actions .btn-default:focus,
+.portlet.box.grey > .portlet-title > .actions .btn-default:active,
+.portlet.box.grey > .portlet-title > .actions .btn-default.active {
   border: 1px solid white;
   color: white;
 }
@@ -5811,7 +6296,10 @@ Grey Steel
   background-color: #e9edef;
   border-color: "";
 }
-.grey-steel.btn:hover, .grey-steel.btn:focus, .grey-steel.btn:active, .grey-steel.btn.active {
+.grey-steel.btn:hover,
+.grey-steel.btn:focus,
+.grey-steel.btn:active,
+.grey-steel.btn.active {
   color: #80898e;
   background-color: #d7dfe2;
 }
@@ -5819,13 +6307,28 @@ Grey Steel
   color: #80898e;
   background-color: #d7dfe2;
 }
-.grey-steel.btn:active, .grey-steel.btn.active {
+.grey-steel.btn:active,
+.grey-steel.btn.active {
   background-image: none;
 }
 .open .grey-steel.btn.dropdown-toggle {
   background-image: none;
 }
-.grey-steel.btn.disabled, .grey-steel.btn.disabled:hover, .grey-steel.btn.disabled:focus, .grey-steel.btn.disabled:active, .grey-steel.btn.disabled.active, .grey-steel.btn[disabled], .grey-steel.btn[disabled]:hover, .grey-steel.btn[disabled]:focus, .grey-steel.btn[disabled]:active, .grey-steel.btn[disabled].active, fieldset[disabled] .grey-steel.btn, fieldset[disabled] .grey-steel.btn:hover, fieldset[disabled] .grey-steel.btn:focus, fieldset[disabled] .grey-steel.btn:active, fieldset[disabled] .grey-steel.btn.active {
+.grey-steel.btn.disabled,
+.grey-steel.btn.disabled:hover,
+.grey-steel.btn.disabled:focus,
+.grey-steel.btn.disabled:active,
+.grey-steel.btn.disabled.active,
+.grey-steel.btn[disabled],
+.grey-steel.btn[disabled]:hover,
+.grey-steel.btn[disabled]:focus,
+.grey-steel.btn[disabled]:active,
+.grey-steel.btn[disabled].active,
+fieldset[disabled] .grey-steel.btn,
+fieldset[disabled] .grey-steel.btn:hover,
+fieldset[disabled] .grey-steel.btn:focus,
+fieldset[disabled] .grey-steel.btn:active,
+fieldset[disabled] .grey-steel.btn.active {
   background-color: #e9edef;
 }
 .grey-steel.btn .badge {
@@ -5869,7 +6372,10 @@ Grey Steel
   border: 1px solid white;
   color: white;
 }
-.portlet.box.grey-steel > .portlet-title > .actions .btn-default:hover, .portlet.box.grey-steel > .portlet-title > .actions .btn-default:focus, .portlet.box.grey-steel > .portlet-title > .actions .btn-default:active, .portlet.box.grey-steel > .portlet-title > .actions .btn-default.active {
+.portlet.box.grey-steel > .portlet-title > .actions .btn-default:hover,
+.portlet.box.grey-steel > .portlet-title > .actions .btn-default:focus,
+.portlet.box.grey-steel > .portlet-title > .actions .btn-default:active,
+.portlet.box.grey-steel > .portlet-title > .actions .btn-default.active {
   border: 1px solid white;
   color: white;
 }
@@ -5918,7 +6424,10 @@ Grey Cararra
   background-color: #fafafa;
   border-color: "";
 }
-.grey-cararra.btn:hover, .grey-cararra.btn:focus, .grey-cararra.btn:active, .grey-cararra.btn.active {
+.grey-cararra.btn:hover,
+.grey-cararra.btn:focus,
+.grey-cararra.btn:active,
+.grey-cararra.btn.active {
   color: #333333;
   background-color: #ebebeb;
 }
@@ -5926,13 +6435,28 @@ Grey Cararra
   color: #333333;
   background-color: #ebebeb;
 }
-.grey-cararra.btn:active, .grey-cararra.btn.active {
+.grey-cararra.btn:active,
+.grey-cararra.btn.active {
   background-image: none;
 }
 .open .grey-cararra.btn.dropdown-toggle {
   background-image: none;
 }
-.grey-cararra.btn.disabled, .grey-cararra.btn.disabled:hover, .grey-cararra.btn.disabled:focus, .grey-cararra.btn.disabled:active, .grey-cararra.btn.disabled.active, .grey-cararra.btn[disabled], .grey-cararra.btn[disabled]:hover, .grey-cararra.btn[disabled]:focus, .grey-cararra.btn[disabled]:active, .grey-cararra.btn[disabled].active, fieldset[disabled] .grey-cararra.btn, fieldset[disabled] .grey-cararra.btn:hover, fieldset[disabled] .grey-cararra.btn:focus, fieldset[disabled] .grey-cararra.btn:active, fieldset[disabled] .grey-cararra.btn.active {
+.grey-cararra.btn.disabled,
+.grey-cararra.btn.disabled:hover,
+.grey-cararra.btn.disabled:focus,
+.grey-cararra.btn.disabled:active,
+.grey-cararra.btn.disabled.active,
+.grey-cararra.btn[disabled],
+.grey-cararra.btn[disabled]:hover,
+.grey-cararra.btn[disabled]:focus,
+.grey-cararra.btn[disabled]:active,
+.grey-cararra.btn[disabled].active,
+fieldset[disabled] .grey-cararra.btn,
+fieldset[disabled] .grey-cararra.btn:hover,
+fieldset[disabled] .grey-cararra.btn:focus,
+fieldset[disabled] .grey-cararra.btn:active,
+fieldset[disabled] .grey-cararra.btn.active {
   background-color: #fafafa;
 }
 .grey-cararra.btn .badge {
@@ -5976,7 +6500,10 @@ Grey Cararra
   border: 1px solid white;
   color: white;
 }
-.portlet.box.grey-cararra > .portlet-title > .actions .btn-default:hover, .portlet.box.grey-cararra > .portlet-title > .actions .btn-default:focus, .portlet.box.grey-cararra > .portlet-title > .actions .btn-default:active, .portlet.box.grey-cararra > .portlet-title > .actions .btn-default.active {
+.portlet.box.grey-cararra > .portlet-title > .actions .btn-default:hover,
+.portlet.box.grey-cararra > .portlet-title > .actions .btn-default:focus,
+.portlet.box.grey-cararra > .portlet-title > .actions .btn-default:active,
+.portlet.box.grey-cararra > .portlet-title > .actions .btn-default.active {
   border: 1px solid white;
   color: white;
 }
@@ -6025,7 +6552,10 @@ Grey Gallery
   background-color: #555555;
   border-color: "";
 }
-.grey-gallery.btn:hover, .grey-gallery.btn:focus, .grey-gallery.btn:active, .grey-gallery.btn.active {
+.grey-gallery.btn:hover,
+.grey-gallery.btn:focus,
+.grey-gallery.btn:active,
+.grey-gallery.btn.active {
   color: white;
   background-color: #464646;
 }
@@ -6033,13 +6563,28 @@ Grey Gallery
   color: white;
   background-color: #464646;
 }
-.grey-gallery.btn:active, .grey-gallery.btn.active {
+.grey-gallery.btn:active,
+.grey-gallery.btn.active {
   background-image: none;
 }
 .open .grey-gallery.btn.dropdown-toggle {
   background-image: none;
 }
-.grey-gallery.btn.disabled, .grey-gallery.btn.disabled:hover, .grey-gallery.btn.disabled:focus, .grey-gallery.btn.disabled:active, .grey-gallery.btn.disabled.active, .grey-gallery.btn[disabled], .grey-gallery.btn[disabled]:hover, .grey-gallery.btn[disabled]:focus, .grey-gallery.btn[disabled]:active, .grey-gallery.btn[disabled].active, fieldset[disabled] .grey-gallery.btn, fieldset[disabled] .grey-gallery.btn:hover, fieldset[disabled] .grey-gallery.btn:focus, fieldset[disabled] .grey-gallery.btn:active, fieldset[disabled] .grey-gallery.btn.active {
+.grey-gallery.btn.disabled,
+.grey-gallery.btn.disabled:hover,
+.grey-gallery.btn.disabled:focus,
+.grey-gallery.btn.disabled:active,
+.grey-gallery.btn.disabled.active,
+.grey-gallery.btn[disabled],
+.grey-gallery.btn[disabled]:hover,
+.grey-gallery.btn[disabled]:focus,
+.grey-gallery.btn[disabled]:active,
+.grey-gallery.btn[disabled].active,
+fieldset[disabled] .grey-gallery.btn,
+fieldset[disabled] .grey-gallery.btn:hover,
+fieldset[disabled] .grey-gallery.btn:focus,
+fieldset[disabled] .grey-gallery.btn:active,
+fieldset[disabled] .grey-gallery.btn.active {
   background-color: #555555;
 }
 .grey-gallery.btn .badge {
@@ -6083,7 +6628,10 @@ Grey Gallery
   border: 1px solid #8d8d8d;
   color: #9a9a9a;
 }
-.portlet.box.grey-gallery > .portlet-title > .actions .btn-default:hover, .portlet.box.grey-gallery > .portlet-title > .actions .btn-default:focus, .portlet.box.grey-gallery > .portlet-title > .actions .btn-default:active, .portlet.box.grey-gallery > .portlet-title > .actions .btn-default.active {
+.portlet.box.grey-gallery > .portlet-title > .actions .btn-default:hover,
+.portlet.box.grey-gallery > .portlet-title > .actions .btn-default:focus,
+.portlet.box.grey-gallery > .portlet-title > .actions .btn-default:active,
+.portlet.box.grey-gallery > .portlet-title > .actions .btn-default.active {
   border: 1px solid #a7a7a7;
   color: #b3b3b3;
 }
@@ -6132,7 +6680,10 @@ Grey Cascade
   background-color: #95a5a6;
   border-color: "";
 }
-.grey-cascade.btn:hover, .grey-cascade.btn:focus, .grey-cascade.btn:active, .grey-cascade.btn.active {
+.grey-cascade.btn:hover,
+.grey-cascade.btn:focus,
+.grey-cascade.btn:active,
+.grey-cascade.btn.active {
   color: white;
   background-color: #849798;
 }
@@ -6140,13 +6691,28 @@ Grey Cascade
   color: white;
   background-color: #849798;
 }
-.grey-cascade.btn:active, .grey-cascade.btn.active {
+.grey-cascade.btn:active,
+.grey-cascade.btn.active {
   background-image: none;
 }
 .open .grey-cascade.btn.dropdown-toggle {
   background-image: none;
 }
-.grey-cascade.btn.disabled, .grey-cascade.btn.disabled:hover, .grey-cascade.btn.disabled:focus, .grey-cascade.btn.disabled:active, .grey-cascade.btn.disabled.active, .grey-cascade.btn[disabled], .grey-cascade.btn[disabled]:hover, .grey-cascade.btn[disabled]:focus, .grey-cascade.btn[disabled]:active, .grey-cascade.btn[disabled].active, fieldset[disabled] .grey-cascade.btn, fieldset[disabled] .grey-cascade.btn:hover, fieldset[disabled] .grey-cascade.btn:focus, fieldset[disabled] .grey-cascade.btn:active, fieldset[disabled] .grey-cascade.btn.active {
+.grey-cascade.btn.disabled,
+.grey-cascade.btn.disabled:hover,
+.grey-cascade.btn.disabled:focus,
+.grey-cascade.btn.disabled:active,
+.grey-cascade.btn.disabled.active,
+.grey-cascade.btn[disabled],
+.grey-cascade.btn[disabled]:hover,
+.grey-cascade.btn[disabled]:focus,
+.grey-cascade.btn[disabled]:active,
+.grey-cascade.btn[disabled].active,
+fieldset[disabled] .grey-cascade.btn,
+fieldset[disabled] .grey-cascade.btn:hover,
+fieldset[disabled] .grey-cascade.btn:focus,
+fieldset[disabled] .grey-cascade.btn:active,
+fieldset[disabled] .grey-cascade.btn.active {
   background-color: #95a5a6;
 }
 .grey-cascade.btn .badge {
@@ -6190,7 +6756,10 @@ Grey Cascade
   border: 1px solid #d2d9d9;
   color: #e0e5e5;
 }
-.portlet.box.grey-cascade > .portlet-title > .actions .btn-default:hover, .portlet.box.grey-cascade > .portlet-title > .actions .btn-default:focus, .portlet.box.grey-cascade > .portlet-title > .actions .btn-default:active, .portlet.box.grey-cascade > .portlet-title > .actions .btn-default.active {
+.portlet.box.grey-cascade > .portlet-title > .actions .btn-default:hover,
+.portlet.box.grey-cascade > .portlet-title > .actions .btn-default:focus,
+.portlet.box.grey-cascade > .portlet-title > .actions .btn-default:active,
+.portlet.box.grey-cascade > .portlet-title > .actions .btn-default.active {
   border: 1px solid #eef0f0;
   color: #fcfcfc;
 }
@@ -6239,7 +6808,10 @@ Grey Silver
   background-color: #bfbfbf;
   border-color: "";
 }
-.grey-silver.btn:hover, .grey-silver.btn:focus, .grey-silver.btn:active, .grey-silver.btn.active {
+.grey-silver.btn:hover,
+.grey-silver.btn:focus,
+.grey-silver.btn:active,
+.grey-silver.btn.active {
   color: white;
   background-color: #b0b0b0;
 }
@@ -6247,13 +6819,28 @@ Grey Silver
   color: white;
   background-color: #b0b0b0;
 }
-.grey-silver.btn:active, .grey-silver.btn.active {
+.grey-silver.btn:active,
+.grey-silver.btn.active {
   background-image: none;
 }
 .open .grey-silver.btn.dropdown-toggle {
   background-image: none;
 }
-.grey-silver.btn.disabled, .grey-silver.btn.disabled:hover, .grey-silver.btn.disabled:focus, .grey-silver.btn.disabled:active, .grey-silver.btn.disabled.active, .grey-silver.btn[disabled], .grey-silver.btn[disabled]:hover, .grey-silver.btn[disabled]:focus, .grey-silver.btn[disabled]:active, .grey-silver.btn[disabled].active, fieldset[disabled] .grey-silver.btn, fieldset[disabled] .grey-silver.btn:hover, fieldset[disabled] .grey-silver.btn:focus, fieldset[disabled] .grey-silver.btn:active, fieldset[disabled] .grey-silver.btn.active {
+.grey-silver.btn.disabled,
+.grey-silver.btn.disabled:hover,
+.grey-silver.btn.disabled:focus,
+.grey-silver.btn.disabled:active,
+.grey-silver.btn.disabled.active,
+.grey-silver.btn[disabled],
+.grey-silver.btn[disabled]:hover,
+.grey-silver.btn[disabled]:focus,
+.grey-silver.btn[disabled]:active,
+.grey-silver.btn[disabled].active,
+fieldset[disabled] .grey-silver.btn,
+fieldset[disabled] .grey-silver.btn:hover,
+fieldset[disabled] .grey-silver.btn:focus,
+fieldset[disabled] .grey-silver.btn:active,
+fieldset[disabled] .grey-silver.btn.active {
   background-color: #bfbfbf;
 }
 .grey-silver.btn .badge {
@@ -6297,7 +6884,10 @@ Grey Silver
   border: 1px solid #f7f7f7;
   color: white;
 }
-.portlet.box.grey-silver > .portlet-title > .actions .btn-default:hover, .portlet.box.grey-silver > .portlet-title > .actions .btn-default:focus, .portlet.box.grey-silver > .portlet-title > .actions .btn-default:active, .portlet.box.grey-silver > .portlet-title > .actions .btn-default.active {
+.portlet.box.grey-silver > .portlet-title > .actions .btn-default:hover,
+.portlet.box.grey-silver > .portlet-title > .actions .btn-default:focus,
+.portlet.box.grey-silver > .portlet-title > .actions .btn-default:active,
+.portlet.box.grey-silver > .portlet-title > .actions .btn-default.active {
   border: 1px solid white;
   color: white;
 }
@@ -6349,7 +6939,10 @@ Red Default
   background-color: #d84a38;
   border-color: "";
 }
-.red.btn:hover, .red.btn:focus, .red.btn:active, .red.btn.active {
+.red.btn:hover,
+.red.btn:focus,
+.red.btn:active,
+.red.btn.active {
   color: white;
   background-color: #ca3a28;
 }
@@ -6357,13 +6950,28 @@ Red Default
   color: white;
   background-color: #ca3a28;
 }
-.red.btn:active, .red.btn.active {
+.red.btn:active,
+.red.btn.active {
   background-image: none;
 }
 .open .red.btn.dropdown-toggle {
   background-image: none;
 }
-.red.btn.disabled, .red.btn.disabled:hover, .red.btn.disabled:focus, .red.btn.disabled:active, .red.btn.disabled.active, .red.btn[disabled], .red.btn[disabled]:hover, .red.btn[disabled]:focus, .red.btn[disabled]:active, .red.btn[disabled].active, fieldset[disabled] .red.btn, fieldset[disabled] .red.btn:hover, fieldset[disabled] .red.btn:focus, fieldset[disabled] .red.btn:active, fieldset[disabled] .red.btn.active {
+.red.btn.disabled,
+.red.btn.disabled:hover,
+.red.btn.disabled:focus,
+.red.btn.disabled:active,
+.red.btn.disabled.active,
+.red.btn[disabled],
+.red.btn[disabled]:hover,
+.red.btn[disabled]:focus,
+.red.btn[disabled]:active,
+.red.btn[disabled].active,
+fieldset[disabled] .red.btn,
+fieldset[disabled] .red.btn:hover,
+fieldset[disabled] .red.btn:focus,
+fieldset[disabled] .red.btn:active,
+fieldset[disabled] .red.btn.active {
   background-color: #d84a38;
 }
 .red.btn .badge {
@@ -6407,7 +7015,10 @@ Red Default
   border: 1px solid #ea9f96;
   color: #efb3ab;
 }
-.portlet.box.red > .portlet-title > .actions .btn-default:hover, .portlet.box.red > .portlet-title > .actions .btn-default:focus, .portlet.box.red > .portlet-title > .actions .btn-default:active, .portlet.box.red > .portlet-title > .actions .btn-default.active {
+.portlet.box.red > .portlet-title > .actions .btn-default:hover,
+.portlet.box.red > .portlet-title > .actions .btn-default:focus,
+.portlet.box.red > .portlet-title > .actions .btn-default:active,
+.portlet.box.red > .portlet-title > .actions .btn-default.active {
   border: 1px solid #f3c6c0;
   color: #f7dad6;
 }
@@ -6456,7 +7067,10 @@ Red Pink
   background-color: #e08283;
   border-color: "";
 }
-.red-pink.btn:hover, .red-pink.btn:focus, .red-pink.btn:active, .red-pink.btn.active {
+.red-pink.btn:hover,
+.red-pink.btn:focus,
+.red-pink.btn:active,
+.red-pink.btn.active {
   color: white;
   background-color: #da696b;
 }
@@ -6464,13 +7078,28 @@ Red Pink
   color: white;
   background-color: #da696b;
 }
-.red-pink.btn:active, .red-pink.btn.active {
+.red-pink.btn:active,
+.red-pink.btn.active {
   background-image: none;
 }
 .open .red-pink.btn.dropdown-toggle {
   background-image: none;
 }
-.red-pink.btn.disabled, .red-pink.btn.disabled:hover, .red-pink.btn.disabled:focus, .red-pink.btn.disabled:active, .red-pink.btn.disabled.active, .red-pink.btn[disabled], .red-pink.btn[disabled]:hover, .red-pink.btn[disabled]:focus, .red-pink.btn[disabled]:active, .red-pink.btn[disabled].active, fieldset[disabled] .red-pink.btn, fieldset[disabled] .red-pink.btn:hover, fieldset[disabled] .red-pink.btn:focus, fieldset[disabled] .red-pink.btn:active, fieldset[disabled] .red-pink.btn.active {
+.red-pink.btn.disabled,
+.red-pink.btn.disabled:hover,
+.red-pink.btn.disabled:focus,
+.red-pink.btn.disabled:active,
+.red-pink.btn.disabled.active,
+.red-pink.btn[disabled],
+.red-pink.btn[disabled]:hover,
+.red-pink.btn[disabled]:focus,
+.red-pink.btn[disabled]:active,
+.red-pink.btn[disabled].active,
+fieldset[disabled] .red-pink.btn,
+fieldset[disabled] .red-pink.btn:hover,
+fieldset[disabled] .red-pink.btn:focus,
+fieldset[disabled] .red-pink.btn:active,
+fieldset[disabled] .red-pink.btn.active {
   background-color: #e08283;
 }
 .red-pink.btn .badge {
@@ -6514,7 +7143,10 @@ Red Pink
   border: 1px solid #f6dcdc;
   color: #fbf0f0;
 }
-.portlet.box.red-pink > .portlet-title > .actions .btn-default:hover, .portlet.box.red-pink > .portlet-title > .actions .btn-default:focus, .portlet.box.red-pink > .portlet-title > .actions .btn-default:active, .portlet.box.red-pink > .portlet-title > .actions .btn-default.active {
+.portlet.box.red-pink > .portlet-title > .actions .btn-default:hover,
+.portlet.box.red-pink > .portlet-title > .actions .btn-default:focus,
+.portlet.box.red-pink > .portlet-title > .actions .btn-default:active,
+.portlet.box.red-pink > .portlet-title > .actions .btn-default.active {
   border: 1px solid white;
   color: white;
 }
@@ -6563,7 +7195,10 @@ Red Sunglo
   background-color: #e26a6a;
   border-color: "";
 }
-.red-sunglo.btn:hover, .red-sunglo.btn:focus, .red-sunglo.btn:active, .red-sunglo.btn.active {
+.red-sunglo.btn:hover,
+.red-sunglo.btn:focus,
+.red-sunglo.btn:active,
+.red-sunglo.btn.active {
   color: white;
   background-color: #dd5050;
 }
@@ -6571,13 +7206,28 @@ Red Sunglo
   color: white;
   background-color: #dd5050;
 }
-.red-sunglo.btn:active, .red-sunglo.btn.active {
+.red-sunglo.btn:active,
+.red-sunglo.btn.active {
   background-image: none;
 }
 .open .red-sunglo.btn.dropdown-toggle {
   background-image: none;
 }
-.red-sunglo.btn.disabled, .red-sunglo.btn.disabled:hover, .red-sunglo.btn.disabled:focus, .red-sunglo.btn.disabled:active, .red-sunglo.btn.disabled.active, .red-sunglo.btn[disabled], .red-sunglo.btn[disabled]:hover, .red-sunglo.btn[disabled]:focus, .red-sunglo.btn[disabled]:active, .red-sunglo.btn[disabled].active, fieldset[disabled] .red-sunglo.btn, fieldset[disabled] .red-sunglo.btn:hover, fieldset[disabled] .red-sunglo.btn:focus, fieldset[disabled] .red-sunglo.btn:active, fieldset[disabled] .red-sunglo.btn.active {
+.red-sunglo.btn.disabled,
+.red-sunglo.btn.disabled:hover,
+.red-sunglo.btn.disabled:focus,
+.red-sunglo.btn.disabled:active,
+.red-sunglo.btn.disabled.active,
+.red-sunglo.btn[disabled],
+.red-sunglo.btn[disabled]:hover,
+.red-sunglo.btn[disabled]:focus,
+.red-sunglo.btn[disabled]:active,
+.red-sunglo.btn[disabled].active,
+fieldset[disabled] .red-sunglo.btn,
+fieldset[disabled] .red-sunglo.btn:hover,
+fieldset[disabled] .red-sunglo.btn:focus,
+fieldset[disabled] .red-sunglo.btn:active,
+fieldset[disabled] .red-sunglo.btn.active {
   background-color: #e26a6a;
 }
 .red-sunglo.btn .badge {
@@ -6621,7 +7271,10 @@ Red Sunglo
   border: 1px solid #f4c8c8;
   color: #f8dddd;
 }
-.portlet.box.red-sunglo > .portlet-title > .actions .btn-default:hover, .portlet.box.red-sunglo > .portlet-title > .actions .btn-default:focus, .portlet.box.red-sunglo > .portlet-title > .actions .btn-default:active, .portlet.box.red-sunglo > .portlet-title > .actions .btn-default.active {
+.portlet.box.red-sunglo > .portlet-title > .actions .btn-default:hover,
+.portlet.box.red-sunglo > .portlet-title > .actions .btn-default:focus,
+.portlet.box.red-sunglo > .portlet-title > .actions .btn-default:active,
+.portlet.box.red-sunglo > .portlet-title > .actions .btn-default.active {
   border: 1px solid #fdf3f3;
   color: white;
 }
@@ -6670,7 +7323,10 @@ Red Intense
   background-color: #e35b5a;
   border-color: "";
 }
-.red-intense.btn:hover, .red-intense.btn:focus, .red-intense.btn:active, .red-intense.btn.active {
+.red-intense.btn:hover,
+.red-intense.btn:focus,
+.red-intense.btn:active,
+.red-intense.btn.active {
   color: white;
   background-color: #df4140;
 }
@@ -6678,13 +7334,28 @@ Red Intense
   color: white;
   background-color: #df4140;
 }
-.red-intense.btn:active, .red-intense.btn.active {
+.red-intense.btn:active,
+.red-intense.btn.active {
   background-image: none;
 }
 .open .red-intense.btn.dropdown-toggle {
   background-image: none;
 }
-.red-intense.btn.disabled, .red-intense.btn.disabled:hover, .red-intense.btn.disabled:focus, .red-intense.btn.disabled:active, .red-intense.btn.disabled.active, .red-intense.btn[disabled], .red-intense.btn[disabled]:hover, .red-intense.btn[disabled]:focus, .red-intense.btn[disabled]:active, .red-intense.btn[disabled].active, fieldset[disabled] .red-intense.btn, fieldset[disabled] .red-intense.btn:hover, fieldset[disabled] .red-intense.btn:focus, fieldset[disabled] .red-intense.btn:active, fieldset[disabled] .red-intense.btn.active {
+.red-intense.btn.disabled,
+.red-intense.btn.disabled:hover,
+.red-intense.btn.disabled:focus,
+.red-intense.btn.disabled:active,
+.red-intense.btn.disabled.active,
+.red-intense.btn[disabled],
+.red-intense.btn[disabled]:hover,
+.red-intense.btn[disabled]:focus,
+.red-intense.btn[disabled]:active,
+.red-intense.btn[disabled].active,
+fieldset[disabled] .red-intense.btn,
+fieldset[disabled] .red-intense.btn:hover,
+fieldset[disabled] .red-intense.btn:focus,
+fieldset[disabled] .red-intense.btn:active,
+fieldset[disabled] .red-intense.btn.active {
   background-color: #e35b5a;
 }
 .red-intense.btn .badge {
@@ -6728,7 +7399,10 @@ Red Intense
   border: 1px solid #f3baba;
   color: #f7d0d0;
 }
-.portlet.box.red-intense > .portlet-title > .actions .btn-default:hover, .portlet.box.red-intense > .portlet-title > .actions .btn-default:focus, .portlet.box.red-intense > .portlet-title > .actions .btn-default:active, .portlet.box.red-intense > .portlet-title > .actions .btn-default.active {
+.portlet.box.red-intense > .portlet-title > .actions .btn-default:hover,
+.portlet.box.red-intense > .portlet-title > .actions .btn-default:focus,
+.portlet.box.red-intense > .portlet-title > .actions .btn-default:active,
+.portlet.box.red-intense > .portlet-title > .actions .btn-default.active {
   border: 1px solid #fbe6e6;
   color: #fefbfb;
 }
@@ -6777,7 +7451,10 @@ Red Thunderbird
   background-color: #d91e18;
   border-color: "";
 }
-.red-thunderbird.btn:hover, .red-thunderbird.btn:focus, .red-thunderbird.btn:active, .red-thunderbird.btn.active {
+.red-thunderbird.btn:hover,
+.red-thunderbird.btn:focus,
+.red-thunderbird.btn:active,
+.red-thunderbird.btn.active {
   color: white;
   background-color: #bd1a15;
 }
@@ -6785,13 +7462,28 @@ Red Thunderbird
   color: white;
   background-color: #bd1a15;
 }
-.red-thunderbird.btn:active, .red-thunderbird.btn.active {
+.red-thunderbird.btn:active,
+.red-thunderbird.btn.active {
   background-image: none;
 }
 .open .red-thunderbird.btn.dropdown-toggle {
   background-image: none;
 }
-.red-thunderbird.btn.disabled, .red-thunderbird.btn.disabled:hover, .red-thunderbird.btn.disabled:focus, .red-thunderbird.btn.disabled:active, .red-thunderbird.btn.disabled.active, .red-thunderbird.btn[disabled], .red-thunderbird.btn[disabled]:hover, .red-thunderbird.btn[disabled]:focus, .red-thunderbird.btn[disabled]:active, .red-thunderbird.btn[disabled].active, fieldset[disabled] .red-thunderbird.btn, fieldset[disabled] .red-thunderbird.btn:hover, fieldset[disabled] .red-thunderbird.btn:focus, fieldset[disabled] .red-thunderbird.btn:active, fieldset[disabled] .red-thunderbird.btn.active {
+.red-thunderbird.btn.disabled,
+.red-thunderbird.btn.disabled:hover,
+.red-thunderbird.btn.disabled:focus,
+.red-thunderbird.btn.disabled:active,
+.red-thunderbird.btn.disabled.active,
+.red-thunderbird.btn[disabled],
+.red-thunderbird.btn[disabled]:hover,
+.red-thunderbird.btn[disabled]:focus,
+.red-thunderbird.btn[disabled]:active,
+.red-thunderbird.btn[disabled].active,
+fieldset[disabled] .red-thunderbird.btn,
+fieldset[disabled] .red-thunderbird.btn:hover,
+fieldset[disabled] .red-thunderbird.btn:focus,
+fieldset[disabled] .red-thunderbird.btn:active,
+fieldset[disabled] .red-thunderbird.btn.active {
   background-color: #d91e18;
 }
 .red-thunderbird.btn .badge {
@@ -6835,7 +7527,10 @@ Red Thunderbird
   border: 1px solid #ef7672;
   color: #f28c89;
 }
-.portlet.box.red-thunderbird > .portlet-title > .actions .btn-default:hover, .portlet.box.red-thunderbird > .portlet-title > .actions .btn-default:focus, .portlet.box.red-thunderbird > .portlet-title > .actions .btn-default:active, .portlet.box.red-thunderbird > .portlet-title > .actions .btn-default.active {
+.portlet.box.red-thunderbird > .portlet-title > .actions .btn-default:hover,
+.portlet.box.red-thunderbird > .portlet-title > .actions .btn-default:focus,
+.portlet.box.red-thunderbird > .portlet-title > .actions .btn-default:active,
+.portlet.box.red-thunderbird > .portlet-title > .actions .btn-default.active {
   border: 1px solid #f4a2a0;
   color: #f7b9b7;
 }
@@ -6884,7 +7579,10 @@ Red Flamingo
   background-color: #ef4836;
   border-color: "";
 }
-.red-flamingo.btn:hover, .red-flamingo.btn:focus, .red-flamingo.btn:active, .red-flamingo.btn.active {
+.red-flamingo.btn:hover,
+.red-flamingo.btn:focus,
+.red-flamingo.btn:active,
+.red-flamingo.btn.active {
   color: white;
   background-color: #ed2e1a;
 }
@@ -6892,13 +7590,28 @@ Red Flamingo
   color: white;
   background-color: #ed2e1a;
 }
-.red-flamingo.btn:active, .red-flamingo.btn.active {
+.red-flamingo.btn:active,
+.red-flamingo.btn.active {
   background-image: none;
 }
 .open .red-flamingo.btn.dropdown-toggle {
   background-image: none;
 }
-.red-flamingo.btn.disabled, .red-flamingo.btn.disabled:hover, .red-flamingo.btn.disabled:focus, .red-flamingo.btn.disabled:active, .red-flamingo.btn.disabled.active, .red-flamingo.btn[disabled], .red-flamingo.btn[disabled]:hover, .red-flamingo.btn[disabled]:focus, .red-flamingo.btn[disabled]:active, .red-flamingo.btn[disabled].active, fieldset[disabled] .red-flamingo.btn, fieldset[disabled] .red-flamingo.btn:hover, fieldset[disabled] .red-flamingo.btn:focus, fieldset[disabled] .red-flamingo.btn:active, fieldset[disabled] .red-flamingo.btn.active {
+.red-flamingo.btn.disabled,
+.red-flamingo.btn.disabled:hover,
+.red-flamingo.btn.disabled:focus,
+.red-flamingo.btn.disabled:active,
+.red-flamingo.btn.disabled.active,
+.red-flamingo.btn[disabled],
+.red-flamingo.btn[disabled]:hover,
+.red-flamingo.btn[disabled]:focus,
+.red-flamingo.btn[disabled]:active,
+.red-flamingo.btn[disabled].active,
+fieldset[disabled] .red-flamingo.btn,
+fieldset[disabled] .red-flamingo.btn:hover,
+fieldset[disabled] .red-flamingo.btn:focus,
+fieldset[disabled] .red-flamingo.btn:active,
+fieldset[disabled] .red-flamingo.btn.active {
   background-color: #ef4836;
 }
 .red-flamingo.btn .badge {
@@ -6942,7 +7655,10 @@ Red Flamingo
   border: 1px solid #f7a79e;
   color: #f9bcb6;
 }
-.portlet.box.red-flamingo > .portlet-title > .actions .btn-default:hover, .portlet.box.red-flamingo > .portlet-title > .actions .btn-default:focus, .portlet.box.red-flamingo > .portlet-title > .actions .btn-default:active, .portlet.box.red-flamingo > .portlet-title > .actions .btn-default.active {
+.portlet.box.red-flamingo > .portlet-title > .actions .btn-default:hover,
+.portlet.box.red-flamingo > .portlet-title > .actions .btn-default:focus,
+.portlet.box.red-flamingo > .portlet-title > .actions .btn-default:active,
+.portlet.box.red-flamingo > .portlet-title > .actions .btn-default.active {
   border: 1px solid #fbd2cd;
   color: #fde7e5;
 }
@@ -6994,7 +7710,10 @@ Yellow Default
   background-color: #ffb848;
   border-color: "";
 }
-.yellow.btn:hover, .yellow.btn:focus, .yellow.btn:active, .yellow.btn.active {
+.yellow.btn:hover,
+.yellow.btn:focus,
+.yellow.btn:active,
+.yellow.btn.active {
   color: white;
   background-color: #ffac29;
 }
@@ -7002,13 +7721,28 @@ Yellow Default
   color: white;
   background-color: #ffac29;
 }
-.yellow.btn:active, .yellow.btn.active {
+.yellow.btn:active,
+.yellow.btn.active {
   background-image: none;
 }
 .open .yellow.btn.dropdown-toggle {
   background-image: none;
 }
-.yellow.btn.disabled, .yellow.btn.disabled:hover, .yellow.btn.disabled:focus, .yellow.btn.disabled:active, .yellow.btn.disabled.active, .yellow.btn[disabled], .yellow.btn[disabled]:hover, .yellow.btn[disabled]:focus, .yellow.btn[disabled]:active, .yellow.btn[disabled].active, fieldset[disabled] .yellow.btn, fieldset[disabled] .yellow.btn:hover, fieldset[disabled] .yellow.btn:focus, fieldset[disabled] .yellow.btn:active, fieldset[disabled] .yellow.btn.active {
+.yellow.btn.disabled,
+.yellow.btn.disabled:hover,
+.yellow.btn.disabled:focus,
+.yellow.btn.disabled:active,
+.yellow.btn.disabled.active,
+.yellow.btn[disabled],
+.yellow.btn[disabled]:hover,
+.yellow.btn[disabled]:focus,
+.yellow.btn[disabled]:active,
+.yellow.btn[disabled].active,
+fieldset[disabled] .yellow.btn,
+fieldset[disabled] .yellow.btn:hover,
+fieldset[disabled] .yellow.btn:focus,
+fieldset[disabled] .yellow.btn:active,
+fieldset[disabled] .yellow.btn.active {
   background-color: #ffb848;
 }
 .yellow.btn .badge {
@@ -7052,7 +7786,10 @@ Yellow Default
   border: 1px solid #ffe4b8;
   color: #ffedd2;
 }
-.portlet.box.yellow > .portlet-title > .actions .btn-default:hover, .portlet.box.yellow > .portlet-title > .actions .btn-default:focus, .portlet.box.yellow > .portlet-title > .actions .btn-default:active, .portlet.box.yellow > .portlet-title > .actions .btn-default.active {
+.portlet.box.yellow > .portlet-title > .actions .btn-default:hover,
+.portlet.box.yellow > .portlet-title > .actions .btn-default:focus,
+.portlet.box.yellow > .portlet-title > .actions .btn-default:active,
+.portlet.box.yellow > .portlet-title > .actions .btn-default.active {
   border: 1px solid #fff7eb;
   color: white;
 }
@@ -7101,7 +7838,10 @@ Yellow Gold
   background-color: #e87e04;
   border-color: "";
 }
-.yellow-gold.btn:hover, .yellow-gold.btn:focus, .yellow-gold.btn:active, .yellow-gold.btn.active {
+.yellow-gold.btn:hover,
+.yellow-gold.btn:focus,
+.yellow-gold.btn:active,
+.yellow-gold.btn.active {
   color: white;
   background-color: #ca6e03;
 }
@@ -7109,13 +7849,28 @@ Yellow Gold
   color: white;
   background-color: #ca6e03;
 }
-.yellow-gold.btn:active, .yellow-gold.btn.active {
+.yellow-gold.btn:active,
+.yellow-gold.btn.active {
   background-image: none;
 }
 .open .yellow-gold.btn.dropdown-toggle {
   background-image: none;
 }
-.yellow-gold.btn.disabled, .yellow-gold.btn.disabled:hover, .yellow-gold.btn.disabled:focus, .yellow-gold.btn.disabled:active, .yellow-gold.btn.disabled.active, .yellow-gold.btn[disabled], .yellow-gold.btn[disabled]:hover, .yellow-gold.btn[disabled]:focus, .yellow-gold.btn[disabled]:active, .yellow-gold.btn[disabled].active, fieldset[disabled] .yellow-gold.btn, fieldset[disabled] .yellow-gold.btn:hover, fieldset[disabled] .yellow-gold.btn:focus, fieldset[disabled] .yellow-gold.btn:active, fieldset[disabled] .yellow-gold.btn.active {
+.yellow-gold.btn.disabled,
+.yellow-gold.btn.disabled:hover,
+.yellow-gold.btn.disabled:focus,
+.yellow-gold.btn.disabled:active,
+.yellow-gold.btn.disabled.active,
+.yellow-gold.btn[disabled],
+.yellow-gold.btn[disabled]:hover,
+.yellow-gold.btn[disabled]:focus,
+.yellow-gold.btn[disabled]:active,
+.yellow-gold.btn[disabled].active,
+fieldset[disabled] .yellow-gold.btn,
+fieldset[disabled] .yellow-gold.btn:hover,
+fieldset[disabled] .yellow-gold.btn:focus,
+fieldset[disabled] .yellow-gold.btn:active,
+fieldset[disabled] .yellow-gold.btn.active {
   background-color: #e87e04;
 }
 .yellow-gold.btn .badge {
@@ -7159,7 +7914,10 @@ Yellow Gold
   border: 1px solid #fcb460;
   color: #fdbf79;
 }
-.portlet.box.yellow-gold > .portlet-title > .actions .btn-default:hover, .portlet.box.yellow-gold > .portlet-title > .actions .btn-default:focus, .portlet.box.yellow-gold > .portlet-title > .actions .btn-default:active, .portlet.box.yellow-gold > .portlet-title > .actions .btn-default.active {
+.portlet.box.yellow-gold > .portlet-title > .actions .btn-default:hover,
+.portlet.box.yellow-gold > .portlet-title > .actions .btn-default:focus,
+.portlet.box.yellow-gold > .portlet-title > .actions .btn-default:active,
+.portlet.box.yellow-gold > .portlet-title > .actions .btn-default.active {
   border: 1px solid #fdcb92;
   color: #fed7ab;
 }
@@ -7208,7 +7966,10 @@ Yellow Casablanca
   background-color: #f2784b;
   border-color: "";
 }
-.yellow-casablanca.btn:hover, .yellow-casablanca.btn:focus, .yellow-casablanca.btn:active, .yellow-casablanca.btn.active {
+.yellow-casablanca.btn:hover,
+.yellow-casablanca.btn:focus,
+.yellow-casablanca.btn:active,
+.yellow-casablanca.btn.active {
   color: white;
   background-color: #f0632e;
 }
@@ -7216,13 +7977,28 @@ Yellow Casablanca
   color: white;
   background-color: #f0632e;
 }
-.yellow-casablanca.btn:active, .yellow-casablanca.btn.active {
+.yellow-casablanca.btn:active,
+.yellow-casablanca.btn.active {
   background-image: none;
 }
 .open .yellow-casablanca.btn.dropdown-toggle {
   background-image: none;
 }
-.yellow-casablanca.btn.disabled, .yellow-casablanca.btn.disabled:hover, .yellow-casablanca.btn.disabled:focus, .yellow-casablanca.btn.disabled:active, .yellow-casablanca.btn.disabled.active, .yellow-casablanca.btn[disabled], .yellow-casablanca.btn[disabled]:hover, .yellow-casablanca.btn[disabled]:focus, .yellow-casablanca.btn[disabled]:active, .yellow-casablanca.btn[disabled].active, fieldset[disabled] .yellow-casablanca.btn, fieldset[disabled] .yellow-casablanca.btn:hover, fieldset[disabled] .yellow-casablanca.btn:focus, fieldset[disabled] .yellow-casablanca.btn:active, fieldset[disabled] .yellow-casablanca.btn.active {
+.yellow-casablanca.btn.disabled,
+.yellow-casablanca.btn.disabled:hover,
+.yellow-casablanca.btn.disabled:focus,
+.yellow-casablanca.btn.disabled:active,
+.yellow-casablanca.btn.disabled.active,
+.yellow-casablanca.btn[disabled],
+.yellow-casablanca.btn[disabled]:hover,
+.yellow-casablanca.btn[disabled]:focus,
+.yellow-casablanca.btn[disabled]:active,
+.yellow-casablanca.btn[disabled].active,
+fieldset[disabled] .yellow-casablanca.btn,
+fieldset[disabled] .yellow-casablanca.btn:hover,
+fieldset[disabled] .yellow-casablanca.btn:focus,
+fieldset[disabled] .yellow-casablanca.btn:active,
+fieldset[disabled] .yellow-casablanca.btn.active {
   background-color: #f2784b;
 }
 .yellow-casablanca.btn .badge {
@@ -7266,7 +8042,10 @@ Yellow Casablanca
   border: 1px solid #fac6b4;
   color: #fbd8cb;
 }
-.portlet.box.yellow-casablanca > .portlet-title > .actions .btn-default:hover, .portlet.box.yellow-casablanca > .portlet-title > .actions .btn-default:focus, .portlet.box.yellow-casablanca > .portlet-title > .actions .btn-default:active, .portlet.box.yellow-casablanca > .portlet-title > .actions .btn-default.active {
+.portlet.box.yellow-casablanca > .portlet-title > .actions .btn-default:hover,
+.portlet.box.yellow-casablanca > .portlet-title > .actions .btn-default:focus,
+.portlet.box.yellow-casablanca > .portlet-title > .actions .btn-default:active,
+.portlet.box.yellow-casablanca > .portlet-title > .actions .btn-default.active {
   border: 1px solid #fdeae3;
   color: #fffcfb;
 }
@@ -7315,7 +8094,10 @@ Yellow Crusta
   background-color: #f3c200;
   border-color: "";
 }
-.yellow-crusta.btn:hover, .yellow-crusta.btn:focus, .yellow-crusta.btn:active, .yellow-crusta.btn.active {
+.yellow-crusta.btn:hover,
+.yellow-crusta.btn:focus,
+.yellow-crusta.btn:active,
+.yellow-crusta.btn.active {
   color: white;
   background-color: #d4aa00;
 }
@@ -7323,13 +8105,28 @@ Yellow Crusta
   color: white;
   background-color: #d4aa00;
 }
-.yellow-crusta.btn:active, .yellow-crusta.btn.active {
+.yellow-crusta.btn:active,
+.yellow-crusta.btn.active {
   background-image: none;
 }
 .open .yellow-crusta.btn.dropdown-toggle {
   background-image: none;
 }
-.yellow-crusta.btn.disabled, .yellow-crusta.btn.disabled:hover, .yellow-crusta.btn.disabled:focus, .yellow-crusta.btn.disabled:active, .yellow-crusta.btn.disabled.active, .yellow-crusta.btn[disabled], .yellow-crusta.btn[disabled]:hover, .yellow-crusta.btn[disabled]:focus, .yellow-crusta.btn[disabled]:active, .yellow-crusta.btn[disabled].active, fieldset[disabled] .yellow-crusta.btn, fieldset[disabled] .yellow-crusta.btn:hover, fieldset[disabled] .yellow-crusta.btn:focus, fieldset[disabled] .yellow-crusta.btn:active, fieldset[disabled] .yellow-crusta.btn.active {
+.yellow-crusta.btn.disabled,
+.yellow-crusta.btn.disabled:hover,
+.yellow-crusta.btn.disabled:focus,
+.yellow-crusta.btn.disabled:active,
+.yellow-crusta.btn.disabled.active,
+.yellow-crusta.btn[disabled],
+.yellow-crusta.btn[disabled]:hover,
+.yellow-crusta.btn[disabled]:focus,
+.yellow-crusta.btn[disabled]:active,
+.yellow-crusta.btn[disabled].active,
+fieldset[disabled] .yellow-crusta.btn,
+fieldset[disabled] .yellow-crusta.btn:hover,
+fieldset[disabled] .yellow-crusta.btn:focus,
+fieldset[disabled] .yellow-crusta.btn:active,
+fieldset[disabled] .yellow-crusta.btn.active {
   background-color: #f3c200;
 }
 .yellow-crusta.btn .badge {
@@ -7373,7 +8170,10 @@ Yellow Crusta
   border: 1px solid #ffe064;
   color: #ffe57e;
 }
-.portlet.box.yellow-crusta > .portlet-title > .actions .btn-default:hover, .portlet.box.yellow-crusta > .portlet-title > .actions .btn-default:focus, .portlet.box.yellow-crusta > .portlet-title > .actions .btn-default:active, .portlet.box.yellow-crusta > .portlet-title > .actions .btn-default.active {
+.portlet.box.yellow-crusta > .portlet-title > .actions .btn-default:hover,
+.portlet.box.yellow-crusta > .portlet-title > .actions .btn-default:focus,
+.portlet.box.yellow-crusta > .portlet-title > .actions .btn-default:active,
+.portlet.box.yellow-crusta > .portlet-title > .actions .btn-default.active {
   border: 1px solid #ffea97;
   color: #ffefb1;
 }
@@ -7422,7 +8222,10 @@ Yellow Lemon
   background-color: #f7ca18;
   border-color: "";
 }
-.yellow-lemon.btn:hover, .yellow-lemon.btn:focus, .yellow-lemon.btn:active, .yellow-lemon.btn.active {
+.yellow-lemon.btn:hover,
+.yellow-lemon.btn:focus,
+.yellow-lemon.btn:active,
+.yellow-lemon.btn.active {
   color: white;
   background-color: #e8bb08;
 }
@@ -7430,13 +8233,28 @@ Yellow Lemon
   color: white;
   background-color: #e8bb08;
 }
-.yellow-lemon.btn:active, .yellow-lemon.btn.active {
+.yellow-lemon.btn:active,
+.yellow-lemon.btn.active {
   background-image: none;
 }
 .open .yellow-lemon.btn.dropdown-toggle {
   background-image: none;
 }
-.yellow-lemon.btn.disabled, .yellow-lemon.btn.disabled:hover, .yellow-lemon.btn.disabled:focus, .yellow-lemon.btn.disabled:active, .yellow-lemon.btn.disabled.active, .yellow-lemon.btn[disabled], .yellow-lemon.btn[disabled]:hover, .yellow-lemon.btn[disabled]:focus, .yellow-lemon.btn[disabled]:active, .yellow-lemon.btn[disabled].active, fieldset[disabled] .yellow-lemon.btn, fieldset[disabled] .yellow-lemon.btn:hover, fieldset[disabled] .yellow-lemon.btn:focus, fieldset[disabled] .yellow-lemon.btn:active, fieldset[disabled] .yellow-lemon.btn.active {
+.yellow-lemon.btn.disabled,
+.yellow-lemon.btn.disabled:hover,
+.yellow-lemon.btn.disabled:focus,
+.yellow-lemon.btn.disabled:active,
+.yellow-lemon.btn.disabled.active,
+.yellow-lemon.btn[disabled],
+.yellow-lemon.btn[disabled]:hover,
+.yellow-lemon.btn[disabled]:focus,
+.yellow-lemon.btn[disabled]:active,
+.yellow-lemon.btn[disabled].active,
+fieldset[disabled] .yellow-lemon.btn,
+fieldset[disabled] .yellow-lemon.btn:hover,
+fieldset[disabled] .yellow-lemon.btn:focus,
+fieldset[disabled] .yellow-lemon.btn:active,
+fieldset[disabled] .yellow-lemon.btn.active {
   background-color: #f7ca18;
 }
 .yellow-lemon.btn .badge {
@@ -7480,7 +8298,10 @@ Yellow Lemon
   border: 1px solid #fbe384;
   color: #fce99d;
 }
-.portlet.box.yellow-lemon > .portlet-title > .actions .btn-default:hover, .portlet.box.yellow-lemon > .portlet-title > .actions .btn-default:focus, .portlet.box.yellow-lemon > .portlet-title > .actions .btn-default:active, .portlet.box.yellow-lemon > .portlet-title > .actions .btn-default.active {
+.portlet.box.yellow-lemon > .portlet-title > .actions .btn-default:hover,
+.portlet.box.yellow-lemon > .portlet-title > .actions .btn-default:focus,
+.portlet.box.yellow-lemon > .portlet-title > .actions .btn-default:active,
+.portlet.box.yellow-lemon > .portlet-title > .actions .btn-default.active {
   border: 1px solid #fceeb6;
   color: #fdf4ce;
 }
@@ -7529,7 +8350,10 @@ Yellow Saffron
   background-color: #f4d03f;
   border-color: "";
 }
-.yellow-saffron.btn:hover, .yellow-saffron.btn:focus, .yellow-saffron.btn:active, .yellow-saffron.btn.active {
+.yellow-saffron.btn:hover,
+.yellow-saffron.btn:focus,
+.yellow-saffron.btn:active,
+.yellow-saffron.btn.active {
   color: white;
   background-color: #f2c922;
 }
@@ -7537,13 +8361,28 @@ Yellow Saffron
   color: white;
   background-color: #f2c922;
 }
-.yellow-saffron.btn:active, .yellow-saffron.btn.active {
+.yellow-saffron.btn:active,
+.yellow-saffron.btn.active {
   background-image: none;
 }
 .open .yellow-saffron.btn.dropdown-toggle {
   background-image: none;
 }
-.yellow-saffron.btn.disabled, .yellow-saffron.btn.disabled:hover, .yellow-saffron.btn.disabled:focus, .yellow-saffron.btn.disabled:active, .yellow-saffron.btn.disabled.active, .yellow-saffron.btn[disabled], .yellow-saffron.btn[disabled]:hover, .yellow-saffron.btn[disabled]:focus, .yellow-saffron.btn[disabled]:active, .yellow-saffron.btn[disabled].active, fieldset[disabled] .yellow-saffron.btn, fieldset[disabled] .yellow-saffron.btn:hover, fieldset[disabled] .yellow-saffron.btn:focus, fieldset[disabled] .yellow-saffron.btn:active, fieldset[disabled] .yellow-saffron.btn.active {
+.yellow-saffron.btn.disabled,
+.yellow-saffron.btn.disabled:hover,
+.yellow-saffron.btn.disabled:focus,
+.yellow-saffron.btn.disabled:active,
+.yellow-saffron.btn.disabled.active,
+.yellow-saffron.btn[disabled],
+.yellow-saffron.btn[disabled]:hover,
+.yellow-saffron.btn[disabled]:focus,
+.yellow-saffron.btn[disabled]:active,
+.yellow-saffron.btn[disabled].active,
+fieldset[disabled] .yellow-saffron.btn,
+fieldset[disabled] .yellow-saffron.btn:hover,
+fieldset[disabled] .yellow-saffron.btn:focus,
+fieldset[disabled] .yellow-saffron.btn:active,
+fieldset[disabled] .yellow-saffron.btn.active {
   background-color: #f4d03f;
 }
 .yellow-saffron.btn .badge {
@@ -7587,7 +8426,10 @@ Yellow Saffron
   border: 1px solid #faeaa9;
   color: #fbf0c1;
 }
-.portlet.box.yellow-saffron > .portlet-title > .actions .btn-default:hover, .portlet.box.yellow-saffron > .portlet-title > .actions .btn-default:focus, .portlet.box.yellow-saffron > .portlet-title > .actions .btn-default:active, .portlet.box.yellow-saffron > .portlet-title > .actions .btn-default.active {
+.portlet.box.yellow-saffron > .portlet-title > .actions .btn-default:hover,
+.portlet.box.yellow-saffron > .portlet-title > .actions .btn-default:focus,
+.portlet.box.yellow-saffron > .portlet-title > .actions .btn-default:active,
+.portlet.box.yellow-saffron > .portlet-title > .actions .btn-default.active {
   border: 1px solid #fdf6d9;
   color: #fefcf1;
 }
@@ -7639,7 +8481,10 @@ Purple Default
   background-color: #8e44ad;
   border-color: "";
 }
-.purple.btn:hover, .purple.btn:focus, .purple.btn:active, .purple.btn.active {
+.purple.btn:hover,
+.purple.btn:focus,
+.purple.btn:active,
+.purple.btn.active {
   color: white;
   background-color: #7c3b97;
 }
@@ -7647,13 +8492,28 @@ Purple Default
   color: white;
   background-color: #7c3b97;
 }
-.purple.btn:active, .purple.btn.active {
+.purple.btn:active,
+.purple.btn.active {
   background-image: none;
 }
 .open .purple.btn.dropdown-toggle {
   background-image: none;
 }
-.purple.btn.disabled, .purple.btn.disabled:hover, .purple.btn.disabled:focus, .purple.btn.disabled:active, .purple.btn.disabled.active, .purple.btn[disabled], .purple.btn[disabled]:hover, .purple.btn[disabled]:focus, .purple.btn[disabled]:active, .purple.btn[disabled].active, fieldset[disabled] .purple.btn, fieldset[disabled] .purple.btn:hover, fieldset[disabled] .purple.btn:focus, fieldset[disabled] .purple.btn:active, fieldset[disabled] .purple.btn.active {
+.purple.btn.disabled,
+.purple.btn.disabled:hover,
+.purple.btn.disabled:focus,
+.purple.btn.disabled:active,
+.purple.btn.disabled.active,
+.purple.btn[disabled],
+.purple.btn[disabled]:hover,
+.purple.btn[disabled]:focus,
+.purple.btn[disabled]:active,
+.purple.btn[disabled].active,
+fieldset[disabled] .purple.btn,
+fieldset[disabled] .purple.btn:hover,
+fieldset[disabled] .purple.btn:focus,
+fieldset[disabled] .purple.btn:active,
+fieldset[disabled] .purple.btn.active {
   background-color: #8e44ad;
 }
 .purple.btn .badge {
@@ -7697,7 +8557,10 @@ Purple Default
   border: 1px solid #bf8ed3;
   color: #c9a1da;
 }
-.portlet.box.purple > .portlet-title > .actions .btn-default:hover, .portlet.box.purple > .portlet-title > .actions .btn-default:focus, .portlet.box.purple > .portlet-title > .actions .btn-default:active, .portlet.box.purple > .portlet-title > .actions .btn-default.active {
+.portlet.box.purple > .portlet-title > .actions .btn-default:hover,
+.portlet.box.purple > .portlet-title > .actions .btn-default:focus,
+.portlet.box.purple > .portlet-title > .actions .btn-default:active,
+.portlet.box.purple > .portlet-title > .actions .btn-default.active {
   border: 1px solid #d4b3e1;
   color: #dec5e8;
 }
@@ -7746,7 +8609,10 @@ Purple Plum
   background-color: #8775a7;
   border-color: "";
 }
-.purple-plum.btn:hover, .purple-plum.btn:focus, .purple-plum.btn:active, .purple-plum.btn.active {
+.purple-plum.btn:hover,
+.purple-plum.btn:focus,
+.purple-plum.btn:active,
+.purple-plum.btn.active {
   color: white;
   background-color: #77639b;
 }
@@ -7754,13 +8620,28 @@ Purple Plum
   color: white;
   background-color: #77639b;
 }
-.purple-plum.btn:active, .purple-plum.btn.active {
+.purple-plum.btn:active,
+.purple-plum.btn.active {
   background-image: none;
 }
 .open .purple-plum.btn.dropdown-toggle {
   background-image: none;
 }
-.purple-plum.btn.disabled, .purple-plum.btn.disabled:hover, .purple-plum.btn.disabled:focus, .purple-plum.btn.disabled:active, .purple-plum.btn.disabled.active, .purple-plum.btn[disabled], .purple-plum.btn[disabled]:hover, .purple-plum.btn[disabled]:focus, .purple-plum.btn[disabled]:active, .purple-plum.btn[disabled].active, fieldset[disabled] .purple-plum.btn, fieldset[disabled] .purple-plum.btn:hover, fieldset[disabled] .purple-plum.btn:focus, fieldset[disabled] .purple-plum.btn:active, fieldset[disabled] .purple-plum.btn.active {
+.purple-plum.btn.disabled,
+.purple-plum.btn.disabled:hover,
+.purple-plum.btn.disabled:focus,
+.purple-plum.btn.disabled:active,
+.purple-plum.btn.disabled.active,
+.purple-plum.btn[disabled],
+.purple-plum.btn[disabled]:hover,
+.purple-plum.btn[disabled]:focus,
+.purple-plum.btn[disabled]:active,
+.purple-plum.btn[disabled].active,
+fieldset[disabled] .purple-plum.btn,
+fieldset[disabled] .purple-plum.btn:hover,
+fieldset[disabled] .purple-plum.btn:focus,
+fieldset[disabled] .purple-plum.btn:active,
+fieldset[disabled] .purple-plum.btn.active {
   background-color: #8775a7;
 }
 .purple-plum.btn .badge {
@@ -7804,7 +8685,10 @@ Purple Plum
   border: 1px solid #c3bad3;
   color: #d0c9dd;
 }
-.portlet.box.purple-plum > .portlet-title > .actions .btn-default:hover, .portlet.box.purple-plum > .portlet-title > .actions .btn-default:focus, .portlet.box.purple-plum > .portlet-title > .actions .btn-default:active, .portlet.box.purple-plum > .portlet-title > .actions .btn-default.active {
+.portlet.box.purple-plum > .portlet-title > .actions .btn-default:hover,
+.portlet.box.purple-plum > .portlet-title > .actions .btn-default:focus,
+.portlet.box.purple-plum > .portlet-title > .actions .btn-default:active,
+.portlet.box.purple-plum > .portlet-title > .actions .btn-default.active {
   border: 1px solid #ded9e7;
   color: #ebe8f0;
 }
@@ -7853,7 +8737,10 @@ Purple Medium
   background-color: #bf55ec;
   border-color: "";
 }
-.purple-medium.btn:hover, .purple-medium.btn:focus, .purple-medium.btn:active, .purple-medium.btn.active {
+.purple-medium.btn:hover,
+.purple-medium.btn:focus,
+.purple-medium.btn:active,
+.purple-medium.btn.active {
   color: white;
   background-color: #b539e9;
 }
@@ -7861,13 +8748,28 @@ Purple Medium
   color: white;
   background-color: #b539e9;
 }
-.purple-medium.btn:active, .purple-medium.btn.active {
+.purple-medium.btn:active,
+.purple-medium.btn.active {
   background-image: none;
 }
 .open .purple-medium.btn.dropdown-toggle {
   background-image: none;
 }
-.purple-medium.btn.disabled, .purple-medium.btn.disabled:hover, .purple-medium.btn.disabled:focus, .purple-medium.btn.disabled:active, .purple-medium.btn.disabled.active, .purple-medium.btn[disabled], .purple-medium.btn[disabled]:hover, .purple-medium.btn[disabled]:focus, .purple-medium.btn[disabled]:active, .purple-medium.btn[disabled].active, fieldset[disabled] .purple-medium.btn, fieldset[disabled] .purple-medium.btn:hover, fieldset[disabled] .purple-medium.btn:focus, fieldset[disabled] .purple-medium.btn:active, fieldset[disabled] .purple-medium.btn.active {
+.purple-medium.btn.disabled,
+.purple-medium.btn.disabled:hover,
+.purple-medium.btn.disabled:focus,
+.purple-medium.btn.disabled:active,
+.purple-medium.btn.disabled.active,
+.purple-medium.btn[disabled],
+.purple-medium.btn[disabled]:hover,
+.purple-medium.btn[disabled]:focus,
+.purple-medium.btn[disabled]:active,
+.purple-medium.btn[disabled].active,
+fieldset[disabled] .purple-medium.btn,
+fieldset[disabled] .purple-medium.btn:hover,
+fieldset[disabled] .purple-medium.btn:focus,
+fieldset[disabled] .purple-medium.btn:active,
+fieldset[disabled] .purple-medium.btn.active {
   background-color: #bf55ec;
 }
 .purple-medium.btn .badge {
@@ -7911,7 +8813,10 @@ Purple Medium
   border: 1px solid #e5baf7;
   color: #eed1fa;
 }
-.portlet.box.purple-medium > .portlet-title > .actions .btn-default:hover, .portlet.box.purple-medium > .portlet-title > .actions .btn-default:focus, .portlet.box.purple-medium > .portlet-title > .actions .btn-default:active, .portlet.box.purple-medium > .portlet-title > .actions .btn-default.active {
+.portlet.box.purple-medium > .portlet-title > .actions .btn-default:hover,
+.portlet.box.purple-medium > .portlet-title > .actions .btn-default:focus,
+.portlet.box.purple-medium > .portlet-title > .actions .btn-default:active,
+.portlet.box.purple-medium > .portlet-title > .actions .btn-default.active {
   border: 1px solid #f6e8fc;
   color: white;
 }
@@ -7960,7 +8865,10 @@ Purple Studio
   background-color: #8e44ad;
   border-color: "";
 }
-.purple-studio.btn:hover, .purple-studio.btn:focus, .purple-studio.btn:active, .purple-studio.btn.active {
+.purple-studio.btn:hover,
+.purple-studio.btn:focus,
+.purple-studio.btn:active,
+.purple-studio.btn.active {
   color: white;
   background-color: #7c3b97;
 }
@@ -7968,13 +8876,28 @@ Purple Studio
   color: white;
   background-color: #7c3b97;
 }
-.purple-studio.btn:active, .purple-studio.btn.active {
+.purple-studio.btn:active,
+.purple-studio.btn.active {
   background-image: none;
 }
 .open .purple-studio.btn.dropdown-toggle {
   background-image: none;
 }
-.purple-studio.btn.disabled, .purple-studio.btn.disabled:hover, .purple-studio.btn.disabled:focus, .purple-studio.btn.disabled:active, .purple-studio.btn.disabled.active, .purple-studio.btn[disabled], .purple-studio.btn[disabled]:hover, .purple-studio.btn[disabled]:focus, .purple-studio.btn[disabled]:active, .purple-studio.btn[disabled].active, fieldset[disabled] .purple-studio.btn, fieldset[disabled] .purple-studio.btn:hover, fieldset[disabled] .purple-studio.btn:focus, fieldset[disabled] .purple-studio.btn:active, fieldset[disabled] .purple-studio.btn.active {
+.purple-studio.btn.disabled,
+.purple-studio.btn.disabled:hover,
+.purple-studio.btn.disabled:focus,
+.purple-studio.btn.disabled:active,
+.purple-studio.btn.disabled.active,
+.purple-studio.btn[disabled],
+.purple-studio.btn[disabled]:hover,
+.purple-studio.btn[disabled]:focus,
+.purple-studio.btn[disabled]:active,
+.purple-studio.btn[disabled].active,
+fieldset[disabled] .purple-studio.btn,
+fieldset[disabled] .purple-studio.btn:hover,
+fieldset[disabled] .purple-studio.btn:focus,
+fieldset[disabled] .purple-studio.btn:active,
+fieldset[disabled] .purple-studio.btn.active {
   background-color: #8e44ad;
 }
 .purple-studio.btn .badge {
@@ -8018,7 +8941,10 @@ Purple Studio
   border: 1px solid #bf8ed3;
   color: #c9a1da;
 }
-.portlet.box.purple-studio > .portlet-title > .actions .btn-default:hover, .portlet.box.purple-studio > .portlet-title > .actions .btn-default:focus, .portlet.box.purple-studio > .portlet-title > .actions .btn-default:active, .portlet.box.purple-studio > .portlet-title > .actions .btn-default.active {
+.portlet.box.purple-studio > .portlet-title > .actions .btn-default:hover,
+.portlet.box.purple-studio > .portlet-title > .actions .btn-default:focus,
+.portlet.box.purple-studio > .portlet-title > .actions .btn-default:active,
+.portlet.box.purple-studio > .portlet-title > .actions .btn-default.active {
   border: 1px solid #d4b3e1;
   color: #dec5e8;
 }
@@ -8067,7 +8993,10 @@ Purple Wisteria
   background-color: #9b59b6;
   border-color: "";
 }
-.purple-wisteria.btn:hover, .purple-wisteria.btn:focus, .purple-wisteria.btn:active, .purple-wisteria.btn.active {
+.purple-wisteria.btn:hover,
+.purple-wisteria.btn:focus,
+.purple-wisteria.btn:active,
+.purple-wisteria.btn.active {
   color: white;
   background-color: #8c49a7;
 }
@@ -8075,13 +9004,28 @@ Purple Wisteria
   color: white;
   background-color: #8c49a7;
 }
-.purple-wisteria.btn:active, .purple-wisteria.btn.active {
+.purple-wisteria.btn:active,
+.purple-wisteria.btn.active {
   background-image: none;
 }
 .open .purple-wisteria.btn.dropdown-toggle {
   background-image: none;
 }
-.purple-wisteria.btn.disabled, .purple-wisteria.btn.disabled:hover, .purple-wisteria.btn.disabled:focus, .purple-wisteria.btn.disabled:active, .purple-wisteria.btn.disabled.active, .purple-wisteria.btn[disabled], .purple-wisteria.btn[disabled]:hover, .purple-wisteria.btn[disabled]:focus, .purple-wisteria.btn[disabled]:active, .purple-wisteria.btn[disabled].active, fieldset[disabled] .purple-wisteria.btn, fieldset[disabled] .purple-wisteria.btn:hover, fieldset[disabled] .purple-wisteria.btn:focus, fieldset[disabled] .purple-wisteria.btn:active, fieldset[disabled] .purple-wisteria.btn.active {
+.purple-wisteria.btn.disabled,
+.purple-wisteria.btn.disabled:hover,
+.purple-wisteria.btn.disabled:focus,
+.purple-wisteria.btn.disabled:active,
+.purple-wisteria.btn.disabled.active,
+.purple-wisteria.btn[disabled],
+.purple-wisteria.btn[disabled]:hover,
+.purple-wisteria.btn[disabled]:focus,
+.purple-wisteria.btn[disabled]:active,
+.purple-wisteria.btn[disabled].active,
+fieldset[disabled] .purple-wisteria.btn,
+fieldset[disabled] .purple-wisteria.btn:hover,
+fieldset[disabled] .purple-wisteria.btn:focus,
+fieldset[disabled] .purple-wisteria.btn:active,
+fieldset[disabled] .purple-wisteria.btn.active {
   background-color: #9b59b6;
 }
 .purple-wisteria.btn .badge {
@@ -8125,7 +9069,10 @@ Purple Wisteria
   border: 1px solid #caa7d8;
   color: #d5b9e0;
 }
-.portlet.box.purple-wisteria > .portlet-title > .actions .btn-default:hover, .portlet.box.purple-wisteria > .portlet-title > .actions .btn-default:focus, .portlet.box.purple-wisteria > .portlet-title > .actions .btn-default:active, .portlet.box.purple-wisteria > .portlet-title > .actions .btn-default.active {
+.portlet.box.purple-wisteria > .portlet-title > .actions .btn-default:hover,
+.portlet.box.purple-wisteria > .portlet-title > .actions .btn-default:focus,
+.portlet.box.purple-wisteria > .portlet-title > .actions .btn-default:active,
+.portlet.box.purple-wisteria > .portlet-title > .actions .btn-default.active {
   border: 1px solid #dfcae8;
   color: #eadcf0;
 }
@@ -8174,7 +9121,10 @@ Purple Seance
   background-color: #9a12b3;
   border-color: "";
 }
-.purple-seance.btn:hover, .purple-seance.btn:focus, .purple-seance.btn:active, .purple-seance.btn.active {
+.purple-seance.btn:hover,
+.purple-seance.btn:focus,
+.purple-seance.btn:active,
+.purple-seance.btn.active {
   color: white;
   background-color: #820f97;
 }
@@ -8182,13 +9132,28 @@ Purple Seance
   color: white;
   background-color: #820f97;
 }
-.purple-seance.btn:active, .purple-seance.btn.active {
+.purple-seance.btn:active,
+.purple-seance.btn.active {
   background-image: none;
 }
 .open .purple-seance.btn.dropdown-toggle {
   background-image: none;
 }
-.purple-seance.btn.disabled, .purple-seance.btn.disabled:hover, .purple-seance.btn.disabled:focus, .purple-seance.btn.disabled:active, .purple-seance.btn.disabled.active, .purple-seance.btn[disabled], .purple-seance.btn[disabled]:hover, .purple-seance.btn[disabled]:focus, .purple-seance.btn[disabled]:active, .purple-seance.btn[disabled].active, fieldset[disabled] .purple-seance.btn, fieldset[disabled] .purple-seance.btn:hover, fieldset[disabled] .purple-seance.btn:focus, fieldset[disabled] .purple-seance.btn:active, fieldset[disabled] .purple-seance.btn.active {
+.purple-seance.btn.disabled,
+.purple-seance.btn.disabled:hover,
+.purple-seance.btn.disabled:focus,
+.purple-seance.btn.disabled:active,
+.purple-seance.btn.disabled.active,
+.purple-seance.btn[disabled],
+.purple-seance.btn[disabled]:hover,
+.purple-seance.btn[disabled]:focus,
+.purple-seance.btn[disabled]:active,
+.purple-seance.btn[disabled].active,
+fieldset[disabled] .purple-seance.btn,
+fieldset[disabled] .purple-seance.btn:hover,
+fieldset[disabled] .purple-seance.btn:focus,
+fieldset[disabled] .purple-seance.btn:active,
+fieldset[disabled] .purple-seance.btn.active {
   background-color: #9a12b3;
 }
 .purple-seance.btn .badge {
@@ -8232,7 +9197,10 @@ Purple Seance
   border: 1px solid #d349ed;
   color: #d960ef;
 }
-.portlet.box.purple-seance > .portlet-title > .actions .btn-default:hover, .portlet.box.purple-seance > .portlet-title > .actions .btn-default:focus, .portlet.box.purple-seance > .portlet-title > .actions .btn-default:active, .portlet.box.purple-seance > .portlet-title > .actions .btn-default.active {
+.portlet.box.purple-seance > .portlet-title > .actions .btn-default:hover,
+.portlet.box.purple-seance > .portlet-title > .actions .btn-default:focus,
+.portlet.box.purple-seance > .portlet-title > .actions .btn-default:active,
+.portlet.box.purple-seance > .portlet-title > .actions .btn-default.active {
   border: 1px solid #de77f1;
   color: #e48ef4;
 }

@@ -1,93 +1,124 @@
 ﻿<!DOCTYPE html>
 {% extends 'controller/index.html' %}
-
 {% load static %}
-
 {% block css %}
-    <link rel="stylesheet" href="{%static 'custom/dashboard/kendo.common.min.css' %}" />
-    <link rel="stylesheet" href="{%static 'custom/dashboard/kendo.default.min.css' %}" />
-    <link rel="stylesheet" href="{%static 'custom/dashboard/kendo.default.mobile.min.css' %}" />
-
+    <link rel="stylesheet"
+          href="{% static 'custom/dashboard/kendo.common.min.css' %}" />
+    <link rel="stylesheet"
+          href="{% static 'custom/dashboard/kendo.default.min.css' %}" />
+    <link rel="stylesheet"
+          href="{% static 'custom/dashboard/kendo.default.mobile.min.css' %}" />
 {% endblock %}
-
 {% block content %}
-<fieldset>
-	<form name="formSetup" >
-		<h4><strong>Output No: {{ device_data.value2 }}</strong></h4>
-		<table border="0" width="60%" id="tableReader" >
-			<tr bgcolor="#f1f0ee" >
-				<td id="id1" width="15%">Description</td>
-				<td width="25%"><input type="text" name="nameid" id="nameid" value="{{ device_output.output1 }}" maxlength="16" size="20" class = "textbox"></input></td>		
-			</tr>
-			<tr>
-    			<td> <br> </td> 
-			</tr>
-			<tr bgcolor="#FFFFFF" >				
-				<td id="id3" width="15%">Normal / Isolated</td>
-				<td width="25%"><input type="text" name="mode" id="mode" value="NA" maxlength="16" size="20" class = "textbox"></input></td>			
-			</tr>
-			<tr>
-    			<td> <br> </td> 
-			</tr>
-			<tr bgcolor="#f1f0ee" >
-				<td id="id4" width="15%">Active Method</td>
-				<td width="25%"><input type="text" name="logicmode" id="logicmode" value="NA" maxlength="16" size="20" class = "textbox"></input></td>									
-			</tr>
-			<tr>
-    			<td> <br> </td> 
-			</tr>
-			<tr bgcolor="#FFFFFF" >
-				<td id="id7" width="15%">Schedule ID & Name</td>
-				<td><select size="1" name="schmode" id="schmode" class = "textbox">	
-					{% if device_output.output7 == 0 %}
-                		<option disabled selected value> -- select ID -- </option>
-						{% endif %}           	                 	            							
-                	{% for entry in items %}                  		   
-                		{% if entry.id == device_output.output7 %}
-                		<option value="" selected="selected">{{ entry.id }} & {{ entry.name }}</option>   
-                		{% endif %}                		            		
-                   	 	<option value="{{ entry.id }}">{{ entry.id }} & {{ entry.name }}</option>
-                	{% endfor %}        			
-        			</select>
-				</td>
-			</tr>
-			<tr bgcolor="#FFFFFF" >
-				<td id="id5" width="15%">Pulse ON Time</td>
-				<td><select size="1" name="pulsemodeon" id="pulsemodeon" class = "textbox">	
-					{% for no in timerange %}  
-            			{% if no == device_output.output5 %}
-            				<option value="" selected="selected">{{ no }}</option>   
-            			{% endif %}                		            		
-               	 		<option value="{{ no }}">{{ no }}</option>
-            		{% endfor %}
-        			</select>   
-				</td>
-				<td id="id6" width="15%">Pulse ON Time</td>
-				<td><select size="1" name="pulsemodeoff" id="pulsemodeoff" class = "textbox">	
-					{% for no in timerange %}  
-            			{% if no == device_output.output6 %}
-            				<option value="" selected="selected">{{ no }}</option>   
-            			{% endif %}                		            		
-               	 		<option value="{{ no }}">{{ no }}</option>
-            		{% endfor %}
-        			</select>   
-				</td>											
-			</tr>			
-		</table>
-		<p>	
-			<button class="k-button k-primary" id="save" style="margin-top: 1em; float: left;">Save</button>
-		</p>
-	</form>
+    <fieldset>
+        <form name="formSetup">
+            <h4>
+                <strong>Output No: {{ device_data.value2 }}</strong>
+            </h4>
+            <table border="0" width="60%" id="tableReader">
+                <tr bgcolor="#f1f0ee">
+                    <td id="id1" width="15%">Description</td>
+                    <td width="25%">
+                        <input type="text"
+                               name="nameid"
+                               id="nameid"
+                               value="{{ device_output.output1 }}"
+                               maxlength="16"
+                               size="20"
+                               class="textbox">
+                    </input>
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <br>
+                </td>
+            </tr>
+            <tr bgcolor="#FFFFFF">
+                <td id="id3" width="15%">Normal / Isolated</td>
+                <td width="25%">
+                    <input type="text"
+                           name="mode"
+                           id="mode"
+                           value="NA"
+                           maxlength="16"
+                           size="20"
+                           class="textbox">
+                </input>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <br>
+            </td>
+        </tr>
+        <tr bgcolor="#f1f0ee">
+            <td id="id4" width="15%">Active Method</td>
+            <td width="25%">
+                <input type="text"
+                       name="logicmode"
+                       id="logicmode"
+                       value="NA"
+                       maxlength="16"
+                       size="20"
+                       class="textbox">
+            </input>
+        </td>
+    </tr>
+    <tr>
+        <td>
+            <br>
+        </td>
+    </tr>
+    <tr bgcolor="#FFFFFF">
+        <td id="id7" width="15%">Schedule ID & Name</td>
+        <td>
+            <select size="1" name="schmode" id="schmode" class = "textbox">
+                {% if device_output.output7 == 0 %}<option disabled selected value>-- select ID --</option>{% endif %}
+                {% for entry in items %}
+                    {% if entry.id == device_output.output7 %}
+                        <option value="" selected="selected">{{ entry.id }} & {{ entry.name }}</option>
+                    {% endif %}
+                    <option value="{{ entry.id }}">{{ entry.id }} & {{ entry.name }}</option>
+                {% endfor %}
+            </select>
+        </td>
+    </tr>
+    <tr bgcolor="#FFFFFF">
+        <td id="id5" width="15%">Pulse ON Time</td>
+        <td>
+            <select size="1" name="pulsemodeon" id="pulsemodeon" class = "textbox">
+                {% for no in timerange %}
+                    {% if no == device_output.output5 %}<option value="" selected="selected">{{ no }}</option>{% endif %}
+                    <option value="{{ no }}">{{ no }}</option>
+                {% endfor %}
+            </select>
+        </td>
+        <td id="id6" width="15%">Pulse ON Time</td>
+        <td>
+            <select size="1" name="pulsemodeoff" id="pulsemodeoff" class = "textbox">
+                {% for no in timerange %}
+                    {% if no == device_output.output6 %}<option value="" selected="selected">{{ no }}</option>{% endif %}
+                    <option value="{{ no }}">{{ no }}</option>
+                {% endfor %}
+            </select>
+        </td>
+    </tr>
+</table>
+<p>
+    <button class="k-button k-primary"
+            id="save"
+            style="margin-top: 1em;
+                   float: left">Save</button>
+</p>
+</form>
 </fieldset>
-
 {% endblock %}
-
 {% block scripts %}
-<script src="{%static 'custom/dashboard/kendo.all.min.js' %}"></script>
+    <script src="{%static 'custom/dashboard/kendo.all.min.js' %}"></script>
 {% endblock %}
-
 {% block pglvl_js %}
-<script type="text/javascript">
+    <script type="text/javascript">
 $(document).ready(function() {
 	
     var mode_data = [
@@ -197,5 +228,5 @@ $(document).ready(function() {
         });
     });
 });
-</script>
+    </script>
 {% endblock %}

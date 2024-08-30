@@ -2,40 +2,44 @@
 {% extends "base.html" %}
 {% load widget_tweaks %}
 {% load static %}
-
 {% block css %}
-<link rel="stylesheet" type="text/css" href="{% static 'global/plugins/select2/select2.css' %}"/>
+    <link rel="stylesheet"
+          type="text/css"
+          href="{% static 'global/plugins/select2/select2.css' %}" />
 {% endblock %}
-
-{% block reports %} active open {% endblock %}
-
-{% block title %}
-<h3 class="page-title">{{ title }}</h3>
-{% endblock %}
-
+{% block reports %}active open{% endblock %}
+{% block title %}<h3 class="page-title">{{ title }}</h3>{% endblock %}
 {% block path %}
-<li>
-    <i class="fa fa-file-text"></i>
-    <a href="#">Reports</a>
-    <i class="fa fa-angle-right"></i>
-    <a href="#">{{ title }}</a>
-</li>
+    <li>
+        <i class="fa fa-file-text"></i>
+        <a href="#">Reports</a>
+        <i class="fa fa-angle-right"></i>
+        <a href="#">{{ title }}</a>
+    </li>
 {% endblock %}
-
 {% block content %}
-<div class="row">
-    <div class="col-md-12">
-        <div class="portlet box blue-hoki">
-            <div class="portlet-title">
-	            <div class="caption">{{ title }}</div>
-            </div>
-			<div class="portlet-body">
-                <br />
-                <form method="get">
-                    <button type="submit" name="CSV" data-loading-text="Loading..." class="demo-loading-btn btn green-seagreen" onclick="">CSV Report</button>&nbsp;&nbsp;&nbsp;
-                    <button type="submit" name="PDF" data-loading-text="Loading..." class="demo-loading-btn btn green-seagreen" onclick="">PDF Report</button>
-                </form>
-               <!-- <ul class="nav nav-tabs">
+    <div class="row">
+        <div class="col-md-12">
+            <div class="portlet box blue-hoki">
+                <div class="portlet-title">
+                    <div class="caption">{{ title }}</div>
+                </div>
+                <div class="portlet-body">
+                    <br />
+                    <form method="get">
+                        <button type="submit"
+                                name="CSV"
+                                data-loading-text="Loading..."
+                                class="demo-loading-btn btn green-seagreen"
+                                onclick="">CSV Report</button>
+                        &nbsp;&nbsp;&nbsp;
+                        <button type="submit"
+                                name="PDF"
+                                data-loading-text="Loading..."
+                                class="demo-loading-btn btn green-seagreen"
+                                onclick="">PDF Report</button>
+                    </form>
+                    <!-- <ul class="nav nav-tabs">
 				    <li class="active"><a href="#tab_1_1" data-toggle="tab">Basic</a></li>
 					<li><a href="#tab_1_2" data-toggle="tab">Details</a></li>
                 </ul>
@@ -57,7 +61,8 @@
                                             <label class="col-md-3 control-label">{{ uag_basic_f.uag.label }}</label>
 									        <div class="col-md-7">
 									            {{ uag_basic_f.uag|add_class:"form-control select2me" }}
-									        </div>                                        </div>
+									        </div>
+                                        </div>
                                     </div>
                                     <div class="form-actions">
                                         <div class="col-md-offset-9">
@@ -106,7 +111,12 @@
                         </form>
 					</div>
                 </div> -->
-			</div>
-		</div>    </div></div>{% endblock %}{% block scripts %}
-<script type="text/javascript" src="{% static 'global/plugins/select2/select2.min.js' %}"></script>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}
+{% block scripts %}
+    <script type="text/javascript"
+            src="{% static 'global/plugins/select2/select2.min.js' %}"></script>
 {% endblock %}

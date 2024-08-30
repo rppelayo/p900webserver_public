@@ -1,53 +1,64 @@
 ﻿<!DOCTYPE html>
 {% extends "base.html" %}
-
-{% block general %} active open {% endblock %}
-
-{% block title %}
-<h3 class="page-title">Security Access</h3>
-{% endblock %}
-
+{% block general %}active open{% endblock %}
+{% block title %}<h3 class="page-title">Security Access</h3>{% endblock %}
 {% block path %}
-<li>
-    <i class="fa fa-folder-o"></i>
-    <a href="#">General</a>
-    <i class="fa fa-angle-right"></i>
-    <a href="#">Security Access</a>
-</li>
+    <li>
+        <i class="fa fa-folder-o"></i>
+        <a href="#">General</a>
+        <i class="fa fa-angle-right"></i>
+        <a href="#">Security Access</a>
+    </li>
 {% endblock %}
-
 {% block content %}
-<div class="row">
-    <div class="col-md-12">
-        <div class="portlet box blue-hoki">
-            <div class="portlet-title">
-                <div class="caption">Security Level</div>
-                <div class="actions">
-                    <button class="btn btn-default" data-placement="bottom" data-original-title="Add new security level" onclick="" {% if not perms.general.add_securityaccess %} disabled {% endif %}><i class="fa fa-plus"></i>&nbsp;New</button>
+    <div class="row">
+        <div class="col-md-12">
+            <div class="portlet box blue-hoki">
+                <div class="portlet-title">
+                    <div class="caption">Security Level</div>
+                    <div class="actions">
+                        <button class="btn btn-default"
+                                data-placement="bottom"
+                                data-original-title="Add new security level"
+                                onclick=""
+                                {% if not perms.general.add_securityaccess %}disabled{% endif %}>
+                            <i class="fa fa-plus"></i>&nbsp;New
+                        </button>
+                    </div>
+                </div>
+                <div class="portlet-body">
+                    <div class="table-responsive">
+                        <table class="table table-striped table-hover">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Description</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Level 1</td>
+                                    <td>Security Level 1</td>
+                                    <td>
+                                        <button class="btn red pull-right"
+                                                data-placement="bottom"
+                                                data-original-title="Delete Security Level"
+                                                {% if not perms.general.delete_securityaccess %}disabled{% endif %}>
+                                            <i class="fa fa-trash-o"></i>
+                                        </button>
+                                        <button class="k-edit-button btn blue-madison pull-right"
+                                                data-placement="bottom"
+                                                data-original-title="Edit Security Level"
+                                                {% if not perms.general.edit_securityaccess %}disabled{% endif %}>
+                                            <i class="fa fa-pencil"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
                 </div>
             </div>
-            <div class="portlet-body">
-                <div class="table-responsive">
-				    <table class="table table-striped table-hover">
-					<thead>
-					<tr>
-						<th>Name</th>
-						<th>Description</th>
-                    </tr>
-				    </thead>
-					<tbody>
-					<tr>
-					    <td>Level 1</td>
-						<td>Security Level 1</td>
-                        <td>
-                            <button class="btn red pull-right" data-placement="bottom" data-original-title="Delete Security Level" {% if not perms.general.delete_securityaccess %} disabled {% endif %} ><i class="fa fa-trash-o"></i></button> 
-				            <button class="k-edit-button btn blue-madison pull-right" data-placement="bottom" data-original-title="Edit Security Level" {% if not perms.general.edit_securityaccess %} disabled {% endif %}><i class="fa fa-pencil"></i></button>
-                        </td>
-				    </tr>
-					</tbody>
-					</table>
-				</div>            </div>
         </div>
     </div>
-</div>
 {% endblock %}

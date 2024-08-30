@@ -1,5 +1,5 @@
-﻿{% load widget_tweaks %}
-
+﻿
+{% load widget_tweaks %}
 <div class="modal-dialog">
     <div class="modal-content">
         <form class="form-content form-horizontal" method='post' action="">
@@ -7,34 +7,36 @@
                 <button type="button" class="close" data-dismiss="modal" aria-hidden="true">×</button>
                 <h4 class="modal-title">{{ title }}</h4>
             </div>
-            <div class="modal-body">{% csrf_token %}
+            <div class="modal-body">
+                {% csrf_token %}
                 <div class="row">
                     <div id="error_msg"></div>
                     <div class="form-body">
                         <div class="table-responsive">
-							<table class="table table-bordered table-hover">
-							<thead>
-							<tr>
-								<th>Readers</th>
-								<th>Outputs</th>
-								<th><input type="checkbox" class="select_all" /> Select</th>
-							</tr>
-							</thead>
-							<tbody>
-							{% for set in fieldsets %}
-								{% for fields in set %}
-									<tr>
-										{% if forloop.counter == 1 %}
-										<td rowspan="{{ set.datalen }}">{{ set.legend }}</td>
-										{% endif %}
-										<td>{{ fields.label }}</td>
-										<td class="output_all">{{ fields }}</td>
-									</tr>
-								{% endfor %}
-							{% endfor %}
-							</tbody> 
-							</table>
-						</div>
+                            <table class="table table-bordered table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>Readers</th>
+                                        <th>Outputs</th>
+                                        <th>
+                                            <input type="checkbox" class="select_all" />
+                                            Select
+                                        </th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for set in fieldsets %}
+                                        {% for fields in set %}
+                                            <tr>
+                                                {% if forloop.counter == 1 %}<td rowspan="{{ set.datalen }}">{{ set.legend }}</td>{% endif %}
+                                                <td>{{ fields.label }}</td>
+                                                <td class="output_all">{{ fields }}</td>
+                                            </tr>
+                                        {% endfor %}
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
                     </div>
                 </div>
                 {#{% for hidden in form.hidden_fields %}{{ hidden }}{% endfor %}#}
@@ -43,8 +45,14 @@
                 <p>{{ form.hidden_fields.errors }}</p>
             </div>
             <div class="modal-footer">
-                <input type="submit" class="btn btn-primary" value="Save" {% if new_mlg == 0 and not perms.cardholder.change_mlgsettings %} disabled {% endif %}/>
-                <input type="button" class="btn btn-default" data-dismiss="modal" value="Cancel" />
+                <input type="submit"
+                       class="btn btn-primary"
+                       value="Save"
+                       {% if new_mlg == 0 and not perms.cardholder.change_mlgsettings %}disabled{% endif %} />
+                <input type="button"
+                       class="btn btn-default"
+                       data-dismiss="modal"
+                       value="Cancel" />
             </div>
         </form>
     </div>

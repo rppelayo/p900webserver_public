@@ -1,4 +1,5 @@
 # jQuery UI Touch Punch
+
 ## Touch Event Support for jQuery UI
 
 > **jQuery UI Touch Punch is a small hack that enables the use of touch events on sites using the jQuery UI user interface library.**
@@ -19,23 +20,25 @@ Just follow these simple steps to enable touch events in your jQuery UI app:
 
 1. Include jQuery and jQuery UI on your page.
 
-    ```html
-    <script src="http://code.jquery.com/jquery.min.js"></script>
-    <script src="http://code.jquery.com/ui/1.8.17/jquery-ui.min.js"></script>
-    ```
+   ```html
+   <script src="http://code.jquery.com/jquery.min.js"></script>
+   <script src="http://code.jquery.com/ui/1.8.17/jquery-ui.min.js"></script>
+   ```
 
 2. Include Touch Punch after jQuery UI and before its first use.
 
-    Please note that if you are using jQuery UI's components, Touch Punch must be included after jquery.ui.mouse.js, as Touch Punch modifies its behavior.
+   Please note that if you are using jQuery UI's components, Touch Punch must be included after jquery.ui.mouse.js, as Touch Punch modifies its behavior.
 
-    ```html
-    <script src="jquery.ui.touch-punch.min.js"></script>
-    ```
+   ```html
+   <script src="jquery.ui.touch-punch.min.js"></script>
+   ```
 
 3. There is no 3. Just use jQuery UI as expected and watch it work at the touch of a finger.
 
-    ```html
-    <script>$('#widget').draggable();</script>
-    ```
+   ```html
+   <script>
+     $("#widget").draggable();
+   </script>
+   ```
 
 _Tested on iPad, iPhone, Android and other touch-enabled mobile devices._

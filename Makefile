@@ -1,6 +1,6 @@
 format:
-	@echo "Formatting Python code with Black, excluding migrations, settings, and other non-code files/directories..."
-	@black . --exclude '/(migrations|settings.py|venv|__pycache__|\.git|db.sqlite3)'
+	@echo "Formatting Python code with Black, excluding migrations, and other non-code files/directories..."
+	@black . --exclude '/(migrations|venv|__pycache__|\.git|db.sqlite3)'
 	
 	@echo "Formatting HTML files with djlint..."
 	@if command -v djlint >/dev/null 2>&1; then \

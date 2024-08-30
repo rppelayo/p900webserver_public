@@ -1,5 +1,4 @@
-[jQuery Validation Plugin](http://jqueryvalidation.org/) - Form validation made easy
-================================
+# [jQuery Validation Plugin](http://jqueryvalidation.org/) - Form validation made easy
 
 [![Build Status](https://secure.travis-ci.org/jzaefferer/jquery-validation.png)](http://travis-ci.org/jzaefferer/jquery-validation)
 [![devDependency Status](https://david-dm.org/jzaefferer/jquery-validation/dev-status.png?theme=shields.io)](https://david-dm.org/jzaefferer/jquery-validation#info=devDependencies)
@@ -25,9 +24,9 @@ Prebuilt files can be downloaded from http://jqueryvalidation.org/
 
 The unreleased development files can be obtained by:
 
- 1. [Downloading](https://github.com/jzaefferer/jquery-validation/archive/master.zip) or Forking this repository
- 2. [Setup the build](CONTRIBUTING.md#build-setup)
- 3. Run `grunt` to create the built files in the "dist" directory
+1.  [Downloading](https://github.com/jzaefferer/jquery-validation/archive/master.zip) or Forking this repository
+2.  [Setup the build](CONTRIBUTING.md#build-setup)
+3.  Run `grunt` to create the built files in the "dist" directory
 
 ### Including it on your page
 
@@ -35,12 +34,12 @@ Include jQuery and the plugin on a page. Then select a form to validate and call
 
 ```html
 <form>
-	<input required>
+  <input required />
 </form>
 <script src="jquery.js"></script>
 <script src="jquery.validation.js"></script>
 <script>
-$("form").validate();
+  $("form").validate();
 </script>
 ```
 
@@ -58,5 +57,6 @@ For more information on how to setup a rules and customizations, [check the docu
 See the [Contributing Guide](CONTRIBUTING.md)
 
 ## License
+
 Copyright (c) 2013 Jörn Zaefferer
 Licensed under the MIT license.

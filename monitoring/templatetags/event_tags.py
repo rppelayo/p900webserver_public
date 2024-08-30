@@ -7,19 +7,20 @@ from django.http import HttpResponse
 
 register = template.Library()
 
+
 @register.simple_tag
 def int_to_hex(value):
     a = []
     for i in range(len(value)):
-        hex = format(value[i], 'x')
+        hex = format(value[i], "x")
         if len(hex) < 2:
-            hex = '0' + hex
+            hex = "0" + hex
         else:
             hex = hex
         a.append(hex)
-    b = ''.join(a).upper()
+    b = "".join(a).upper()
     if len(b) < 16:
-        return '0'*(16-len(b)) + b
+        return "0" * (16 - len(b)) + b
     else:
         return b
 
@@ -27,7 +28,9 @@ def int_to_hex(value):
 @register.filter()
 def cardholder_name(value):
     try:
-        ch_name = Cardholder.objects.get(card_id = CardholderCard.objects.get(csn = value).id).ch_name
+        ch_name = Cardholder.objects.get(
+            card_id=CardholderCard.objects.get(csn=value).id
+        ).ch_name
         return ch_name
     except:
         return value
@@ -35,51 +38,50 @@ def cardholder_name(value):
 
 @register.simple_tag
 def event_type(type, event_id, device_id):
-    
+
     eventsource = None
-    if type == 5:  # Card Event        
-        eventsource = 'Card'
-    elif type == 0:  # Controller Type          
-        eventsource = 'Controller'
-    elif type == 1:  # Reader             
-        eventsource = 'Reader'
-    elif type == 2:  # Input              
-        eventsource = 'Input'
-    elif type == 3:  # Output     
-        eventsource = 'Output'
+    if type == 5:  # Card Event
+        eventsource = "Card"
+    elif type == 0:  # Controller Type
+        eventsource = "Controller"
+    elif type == 1:  # Reader
+        eventsource = "Reader"
+    elif type == 2:  # Input
+        eventsource = "Input"
+    elif type == 3:  # Output
+        eventsource = "Output"
     elif type == 8 or type == 11:  # Module
-        eventsource = 'Module'
-    
+        eventsource = "Module"
+
     if eventsource is None:
-        return 'Not in Event List'
-    
-    
+        return "Not in Event List"
+
     try:
-        result = EventType.objects.get(event_code=event_id, event_source=eventsource, device_zone=device_id)
+        result = EventType.objects.get(
+            event_code=event_id, event_source=eventsource, device_zone=device_id
+        )
         return result
     except EventType.DoesNotExist:
-        return 'Not in Event List'
+        return "Not in Event List"
     except Exception as e:
-        return 'Not in Event List'
+        return "Not in Event List"
 
 
 @register.simple_tag
 def event_message(type, event_id, device_id):
-    
-
 
     try:
         if type in [1, 5]:
             device_id = 1
         event = event_type(type, event_id, device_id)
-        if event == 'Not in Event List' or event is None:
-            return 'Not in Event List'
-        
-        message = getattr(event, 'event_message', 'Not in Event List')
+        if event == "Not in Event List" or event is None:
+            return "Not in Event List"
+
+        message = getattr(event, "event_message", "Not in Event List")
 
         return message
     except Exception as e:
-        return 'Not in Event List'
+        return "Not in Event List"
 
 
 @register.simple_tag
@@ -87,19 +89,23 @@ def event_backcolor(type, event_id, device_id):
     try:
         if type in [1, 5]:
             device_id = 1
-        return EventCategories.objects.get(id = event_type(type, event_id, device_id).event_category_id_id).back_color
+        return EventCategories.objects.get(
+            id=event_type(type, event_id, device_id).event_category_id_id
+        ).back_color
     except:
-        return EventCategories.objects.get(id = 0).back_color
-    
+        return EventCategories.objects.get(id=0).back_color
+
 
 @register.simple_tag
 def event_iconcolor(type, event_id, device_id):
     try:
         if type in [1, 5]:
             device_id = 1
-        return EventCategories.objects.get(id = event_type(type, event_id, device_id).event_category_id_id).icon_color
+        return EventCategories.objects.get(
+            id=event_type(type, event_id, device_id).event_category_id_id
+        ).icon_color
     except:
-        return EventCategories.objects.get(id = 0).icon_color
+        return EventCategories.objects.get(id=0).icon_color
 
 
 @register.simple_tag
@@ -107,9 +113,11 @@ def event_iconname(type, event_id, device_id):
     try:
         if type in [1, 5]:
             device_id = 1
-        return EventCategories.objects.get(id = event_type(type, event_id, device_id).event_category_id_id).icon_name
+        return EventCategories.objects.get(
+            id=event_type(type, event_id, device_id).event_category_id_id
+        ).icon_name
     except:
-        return EventCategories.objects.get(id = 0).icon_name
+        return EventCategories.objects.get(id=0).icon_name
 
 
 @register.simple_tag
@@ -121,33 +129,34 @@ def device_tag(deviceno, type):
     elif type == 3:
         devicetype = DeviceOutputs
     elif type == 0:
-        return 'Controller'
+        return "Controller"
     elif type == 8 or type == 11:
         return f"Module {deviceno}"
     else:
-        return 'Device Type doesn\'t exist!'
-    
+        return "Device Type doesn't exist!"
+
     try:
         deviceobject = devicetype.objects.get(device_zone=deviceno)
         return deviceobject.name
     except:
-        return 'Device Type doesn\'t exist!'
+        return "Device Type doesn't exist!"
+
 
 @register.simple_tag
 def event_dt(d, m, y, h, min, s):
-    #DD/MM/YYYY HH:MM:SS
+    # DD/MM/YYYY HH:MM:SS
     dt = []
     for i in [d, m, h, min, s]:
         if len(str(i)) < 2:
-            dt.append('0' + str(i))
+            dt.append("0" + str(i))
         else:
             dt.append(str(i))
     if len(str(y)) < 4:
-        yr = '20' + str(y)
+        yr = "20" + str(y)
     else:
         yr = str(y)
     dt.insert(2, yr)
-    return ' '.join(['/'.join(dt[:3])] + [':'.join(dt[3:])])
+    return " ".join(["/".join(dt[:3])] + [":".join(dt[3:])])
 
 
 @register.filter()

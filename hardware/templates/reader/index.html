@@ -1,158 +1,213 @@
 ﻿<!DOCTYPE html>
 {% extends "base.html" %}
-
 {% load static %}
-
 {% block css %}
-<link href="{% static 'custom/ListviewGrid.css' %}" rel="stylesheet" type="text/css"/>
-<link rel="stylesheet" href="{%static 'custom/dashboard/kendo.common.min.css' %}" />
-<link rel="stylesheet" href="{%static 'custom/dashboard/kendo.default.min.css' %}" />
-<link rel="stylesheet" href="{%static 'custom/dashboard/kendo.default.mobile.min.css' %}" />
-<link rel="stylesheet" href="{%static 'custom/dashboard/kendo.common1.css' %}" />
+    <link href="{% static 'custom/ListviewGrid.css' %}"
+          rel="stylesheet"
+          type="text/css" />
+    <link rel="stylesheet"
+          href="{% static 'custom/dashboard/kendo.common.min.css' %}" />
+    <link rel="stylesheet"
+          href="{% static 'custom/dashboard/kendo.default.min.css' %}" />
+    <link rel="stylesheet"
+          href="{% static 'custom/dashboard/kendo.default.mobile.min.css' %}" />
+    <link rel="stylesheet"
+          href="{% static 'custom/dashboard/kendo.common1.css' %}" />
 {% endblock %}
-
-{% block hardware %} active open {% endblock %}
-
-{% block title %}
-<h3 class="page-title">Reader</h3>
-{% endblock %}
-
+{% block hardware %}active open{% endblock %}
+{% block title %}<h3 class="page-title">Reader</h3>{% endblock %}
 {% block path %}
-<li>
-    <i class="fa fa-wrench"></i>
-    <a href="#">Hardware</a>
-    <i class="fa fa-angle-right"></i>
-    <a href="#">Reader</a>
-</li>
+    <li>
+        <i class="fa fa-wrench"></i>
+        <a href="#">Hardware</a>
+        <i class="fa fa-angle-right"></i>
+        <a href="#">Reader</a>
+    </li>
 {% endblock %}
-
 {% block content %}
-<div class="row">
-    <div class="col-md-12">
-    	<div class="k-content" id="progressDiv" style="display: none;">
-	        <div id="progressBar" style="width: 100%;"></div>
-	    </div><br>
-        <div class="portlet box blue-hoki">
-            <div class="portlet-title">
-	            <div class="caption">Reader</div>
-	            <div class="actions">
-                	<button {% if not perms.hardware.change_devicereaders %} disabled {% endif %} class="btn btn-default tooltips import_config" data-placement="bottom" data-original-title="Import Reader Configuration" data-url="{% url 'hardware:import_config' 'reader' %}"><i class="fa fa-upload"></i>&nbsp;Import</button>
-                	<button {% if not perms.hardware.change_devicereaders %} disabled {% endif %} class="btn btn-default tooltips export_config" data-placement="bottom" data-original-title="Export Reader Configuration" data-url="{% url 'hardware:export_reader_config' %}"><i class="fa fa-download"></i>&nbsp;Export</button>
-                	<!--a href="/media/export_configuration/export_reader_configuration.txt" class="btn btn-primary" id="exportBtn" onclick=""><i class="fa fa-refresh"></i></a-->
-                </div>
+    <div class="row">
+        <div class="col-md-12">
+            <div class="k-content" id="progressDiv" style="display: none;">
+                <div id="progressBar" style="width: 100%;"></div>
             </div>
-            {% block form %}
-			<div class="portlet-body">
-				    	<div class="tab-pane active" id="tab_1_1_1">	
-				    		<br />		
+            <br>
+            <div class="portlet box blue-hoki">
+                <div class="portlet-title">
+                    <div class="caption">Reader</div>
+                    <div class="actions">
+                        <button {% if not perms.hardware.change_devicereaders %}disabled{% endif %}
+                                class="btn btn-default tooltips import_config"
+                                data-placement="bottom"
+                                data-original-title="Import Reader Configuration"
+                                data-url="{% url 'hardware:import_config' 'reader' %}">
+                            <i class="fa fa-upload"></i>&nbsp;Import
+                        </button>
+                        <button {% if not perms.hardware.change_devicereaders %}disabled{% endif %}
+                                class="btn btn-default tooltips export_config"
+                                data-placement="bottom"
+                                data-original-title="Export Reader Configuration"
+                                data-url="{% url 'hardware:export_reader_config' %}">
+                            <i class="fa fa-download"></i>&nbsp;Export
+                        </button>
+                        <!--a href="/media/export_configuration/export_reader_configuration.txt" class="btn btn-primary" id="exportBtn" onclick=""><i class="fa fa-refresh"></i></a -->
+                    </div>
+                </div>
+                {% block form %}
+                    <div class="portlet-body">
+                        <div class="tab-pane active" id="tab_1_1_1">
+                            <br />
                             <div class="row">
                                 <div class="col-md-4">
                                     <div class="input-group">
-                                        <input type="text" value="" placeholder="Search Reader..." id="txtReaderZone" class="form-control">
+                                        <input type="text"
+                                               value=""
+                                               placeholder="Search Reader..."
+                                               id="txtReaderZone"
+                                               class="form-control">
                                         <div class="input-group-btn">
-                                            <!--a href="#" class="btn btn-primary" id="info_reader" onclick=""><i class="fa fa-refresh"></i></a-->&nbsp;&nbsp;
+                                            <!--a href="#" class="btn btn-primary" id="info_reader" onclick=""><i class="fa fa-refresh"></i></a -->&nbsp;&nbsp;
                                         </div>
                                     </div>
                                 </div>
-						    </div>
+                            </div>
                             {% csrf_token %}
                             <br />
                             {% for a in readers %}
-                            <div class="row listview-block">                            	
-                                <div class="col-md-2 listview-btn">
-                                    <span class="label label-success">{{ a.reader_isolate }}</span>
-                                </div>                                                            
-                                <div class="col-md-3 listview-text">
-                                    <h4><b>{{ a.name }}</b></h4>			                       
-                                </div>
-                                {% if a.reader_mode == 1 %}
-                                <div class="col-md-3">
-                                    <div class="listview-info">
-                                        <h5><b>Zone & Mode</b></h5>
-			                            <span style="text-align: center" id="rz">{{ a.device_zone }} & Card</span>
+                                <div class="row listview-block">
+                                    <div class="col-md-2 listview-btn">
+                                        <span class="label label-success">{{ a.reader_isolate }}</span>
+                                    </div>
+                                    <div class="col-md-3 listview-text">
+                                        <h4>
+                                            <b>{{ a.name }}</b>
+                                        </h4>
+                                    </div>
+                                    {% if a.reader_mode == 1 %}
+                                        <div class="col-md-3">
+                                            <div class="listview-info">
+                                                <h5>
+                                                    <b>Zone & Mode</b>
+                                                </h5>
+                                                <span style="text-align: center" id="rz">{{ a.device_zone }} & Card</span>
+                                            </div>
+                                        </div>
+                                    {% elif a.reader_mode == 2 %}
+                                        <div class="col-md-3">
+                                            <div class="listview-info">
+                                                <h5>
+                                                    <b>Zone & Mode</b>
+                                                </h5>
+                                                <span style="text-align: center" id="rz">{{ a.device_zone }} & PinOnly</span>
+                                            </div>
+                                        </div>
+                                    {% elif a.reader_mode == 4 %}
+                                        <div class="col-md-3">
+                                            <div class="listview-info">
+                                                <h5>
+                                                    <b>Zone & Mode</b>
+                                                </h5>
+                                                <span style="text-align: center" id="rz">{{ a.device_zone }} & CardPin</span>
+                                            </div>
+                                        </div>
+                                    {% else %}
+                                        <div class="col-md-3">
+                                            <div class="listview-info">
+                                                <h5>
+                                                    <b>Zone & Mode</b>
+                                                </h5>
+                                                <span style="text-align: center" id="rz">{{ a.device_zone }}</span>
+                                            </div>
+                                        </div>
+                                    {% endif %}
+                                    <div class="col-md-2">
+                                        <div class="listview-info"
+                                             id="device_status_{{ a.device_zone }}"
+                                             style="text-align:center">
+                                            <h5>
+                                                <b>Status</b>
+                                            </h5>
+                                            {% if a.reader_status == 8 %}
+                                                <div id="osr_3" class="stat">
+                                                    <span><i class="fa fa-shield"></i></span>
+                                                    <p style="padding-top:5px">Arm</p>
+                                                </div>
+                                            {% elif a.reader_status == 16 %}
+                                                <div id="osr_2" class="stat">
+                                                    <span><i class="fa fa-shield" style="color:green"></i></span>
+                                                    <p style="padding-top:5px">Disarm</p>
+                                                </div>
+                                            {% elif a.reader_status == 32 %}
+                                                <div id="osr_2" class="stat">
+                                                    <span><i class="fa fa-unlock" style="color:green"></i></span>
+                                                    <p style="padding-top:5px">Unlock</p>
+                                                </div>
+                                            {% elif a.reader_status == 64 %}
+                                                <div id="osr_2" class="stat">
+                                                    <span><i class="fa fa-lock"></i></span>
+                                                    <p style="padding-top:5px">Lock</p>
+                                                </div>
+                                            {% else %}
+                                                <div id="osr_1" class="stat">
+                                                    <span><i class="fa fa-exclamation-circle"></i></span>
+                                                </div>
+                                            {% endif %}
+                                        </div>
+                                    </div>
+                                    <div class="col-md-2">
+                                        <div class="btn-group pull-right">
+                                            <button class="btn blue-hoki"
+                                                    data-placement="bottom"
+                                                    data-original-title="Edit Reader"
+                                                    onclick="location.href='{% url 'hardware:edit_reader' a.id %}'">
+                                                <i class="fa fa-edit"></i>
+                                            </button>
+                                            <button {% if not perms.hardware.change_devicereaders %}disabled{% endif %}
+                                                    class="btn blue-hoki dropdown-toggle"
+                                                    data-toggle="dropdown">
+                                                <i class="fa fa-magic"></i>&nbsp; <i class="fa fa-angle-down"></i>
+                                            </button>
+                                            <ul class="dropdown-menu"
+                                                id="reader-ctrl"
+                                                data-url="{% url 'hardware:arm_reader' a.device_zone %}">
+                                                {% csrf_token %}
+                                                <li>
+                                                    <a class="online-control" id="ARM"><i class="fa fa-shield" style="color:red"></i>Arm</a>
+                                                </li>
+                                                <li>
+                                                    <a class="online-control" id="DISARM"><i class="fa fa-shield" style="color:green"></i>Disarm</a>
+                                                </li>
+                                                <li>
+                                                    <a class="online-control" id="LOCK"><i class="fa fa-lock" style="color:red"></i>Always Lock</a>
+                                                </li>
+                                                <li>
+                                                    <a class="online-control" id="UNLOCK"><i class="fa fa-unlock" style="color:green"></i>Always Unlock</a>
+                                                </li>
+                                                <li>
+                                                    <a class="online-control" id="Access Granted"><i class="fa fa-check" style="color:green"></i>Grant Access</a>
+                                                </li>
+                                            </ul>
+                                            <!--button class="btn blue-hoki online-control-script" data-placement="bottom" data-original-title="Test" title="Execute Script Test" data-url="{#% url 'script_test' a.id %}"><i class="fa fa-angle-double-right"></i></button -->
+                                        </div>
                                     </div>
                                 </div>
-                                {% elif a.reader_mode == 2 %}
-                                <div class="col-md-3">
-                                    <div class="listview-info">
-                                        <h5><b>Zone & Mode</b></h5>
-			                            <span style="text-align: center" id="rz">{{ a.device_zone }} & PinOnly</span>
-                                    </div>
-                                </div>
-                                {% elif a.reader_mode == 4 %}
-                                <div class="col-md-3">
-                                    <div class="listview-info">
-                                        <h5><b>Zone & Mode</b></h5>
-			                            <span style="text-align: center" id="rz">{{ a.device_zone }} & CardPin</span>
-                                    </div>
-                                </div>
-                                {% else %}
-                                <div class="col-md-3">
-                                    <div class="listview-info">
-                                        <h5><b>Zone & Mode</b></h5>
-			                            <span style="text-align: center" id="rz">{{ a.device_zone }}</span>
-                                    </div>
-                                </div>
-                                 {% endif %}
-                                <div class="col-md-2">
-                                    <div class="listview-info" id="device_status_{{ a.device_zone }}" style="text-align:center">
-                                        <h5><b>Status</b></h5>
-                                        {% if a.reader_status == 8 %}
-                                        	<div id="osr_3" class="stat">
-                                         	 	<span><i class="fa fa-shield"></i></span>
-                                         	 	<p style="padding-top:5px">Arm</p>
-                                         	 </div>                                      
-                                        {% elif a.reader_status == 16 %}
-                                        	<div id="osr_2" class="stat">
-                                         	 	<span><i class="fa fa-shield" style="color:green"></i></span>
-                                         	 	<p style="padding-top:5px">Disarm</p>
-                                         	 </div>
-                                        {% elif a.reader_status == 32 %}
-                                        	<div id="osr_2" class="stat">
-                                         	 	<span><i class="fa fa-unlock" style="color:green"></i></span>
-                                         	 	<p style="padding-top:5px">Unlock</p>
-                                         	 </div>
-                                       	{% elif a.reader_status == 64 %}
-                                        	<div id="osr_2" class="stat">
-                                         	 	<span><i class="fa fa-lock"></i></span>
-                                         	 	<p style="padding-top:5px">Lock</p>
-                                         	 </div>
-                                         {% else %}
-                                        	<div id="osr_1" class="stat">
-			                                	<span><i class="fa fa-exclamation-circle"></i></span>
-                                        	</div>
-                                        {% endif %}
-                                    </div>
-                                </div>
-                                <div class="col-md-2">
-                                    <div class="btn-group pull-right">
-			                            <button class="btn blue-hoki" data-placement="bottom" data-original-title="Edit Reader" onclick="location.href='{% url 'hardware:edit_reader' a.id %}'"><i class="fa fa-edit"></i></button>
-                                        <button {% if not perms.hardware.change_devicereaders %} disabled {% endif %} class="btn blue-hoki dropdown-toggle" data-toggle="dropdown"><i class="fa fa-magic"></i>&nbsp; <i class="fa fa-angle-down"></i></button>
-                                        <ul class="dropdown-menu" id="reader-ctrl" data-url="{% url 'hardware:arm_reader' a.device_zone %}">{% csrf_token %}
-		                                    <li><a class="online-control" id="ARM"><i class="fa fa-shield" style="color:red"></i>Arm</a></li>
-		                                    <li><a class="online-control" id="DISARM"><i class="fa fa-shield" style="color:green"></i>Disarm</a></li>
-		                                    <li><a class="online-control" id="LOCK"><i class="fa fa-lock" style="color:red"></i>Always Lock</a></li>
-                                            <li><a class="online-control" id="UNLOCK"><i class="fa fa-unlock" style="color:green"></i>Always Unlock</a></li>
-                                            <li><a class="online-control" id="Access Granted"><i class="fa fa-check" style="color:green"></i>Grant Access</a></li>		
-	                                    </ul>
-	                                    <!--button class="btn blue-hoki online-control-script" data-placement="bottom" data-original-title="Test" title="Execute Script Test" data-url="{#% url 'script_test' a.id %}"><i class="fa fa-angle-double-right"></i></button-->
-                                    </div>
-                                </div>
-                            </div>
-                           	{% endfor %}
-						</div>		
-			</div>
-            {% endblock %}
-            <div class="modal fade" id="import-configuration-form" tabindex="-1" aria-hidden="true">{% include 'import/hardware_configuration_form.html' %}</div>
-		</div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                {% endblock %}
+                <div class="modal fade"
+                     id="import-configuration-form"
+                     tabindex="-1"
+                     aria-hidden="true">{% include 'import/hardware_configuration_form.html' %}</div>
+            </div>
+        </div>
     </div>
-</div>
 {% endblock %}
 {% block scripts %}
-<script type="text/javascript" src="{% static 'custom/dashboard/kendo.all.min.js' %}"></script>
+    <script type="text/javascript"
+            src="{% static 'custom/dashboard/kendo.all.min.js' %}"></script>
 {% endblock %}
 {% block pglvl_js %}
-<script type="text/javascript">
+    <script type="text/javascript">
     jQuery(document).ready(function () {
         //$('a#exportBtn').attr({target: '_blank', href  : 'http://localhost/directory/file.pdf'});
         $('a#exportBtn').attr({target: '_blank'});
@@ -324,5 +379,5 @@
             delete link;
         }
     });
-</script>
+    </script>
 {% endblock %}

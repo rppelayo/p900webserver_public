@@ -1,39 +1,41 @@
 ﻿<!DOCTYPE html>
 {% extends "base.html" %}
 {% load static %}
-
 {% block css %}
-    <link rel="stylesheet" href="{%static 'custom/custom.css' %}" />
-    <link rel="stylesheet" href="{%static 'custom/dashboard/kendo.common.min.css' %}" />
-    <link rel="stylesheet" href="{%static 'custom/dashboard/kendo.default.min.css' %}" />
-    <link rel="stylesheet" href="{%static 'custom/dashboard/kendo.default.mobile.min.css' %}" />
+    <link rel="stylesheet" href="{% static 'custom/custom.css' %}" />
+    <link rel="stylesheet"
+          href="{% static 'custom/dashboard/kendo.common.min.css' %}" />
+    <link rel="stylesheet"
+          href="{% static 'custom/dashboard/kendo.default.min.css' %}" />
+    <link rel="stylesheet"
+          href="{% static 'custom/dashboard/kendo.default.mobile.min.css' %}" />
 {% endblock %}
-
-{% block dashboard %} active open {% endblock %}
-
-{% block title %}
-<h3 class="page-title">Dashboard</h3>
-{% endblock %}
-
+{% block dashboard %}active open{% endblock %}
+{% block title %}<h3 class="page-title">Dashboard</h3>{% endblock %}
 {% block path %}
-<li>
-    <i class="fa fa-eye"></i>
-    <a href="#">Views</a>
-    <i class="fa fa-angle-right"></i>
-    <a href="#">Dashboard</a>
-</li>
+    <li>
+        <i class="fa fa-eye"></i>
+        <a href="#">Views</a>
+        <i class="fa fa-angle-right"></i>
+        <a href="#">Dashboard</a>
+    </li>
 {% endblock %}
-
 {% block content %}
-<div id="divDashboardChart" style="display:none;">
- 
- 	 <ul>
-  		<li class="dashlabel">Controller Time:&emsp;<span id="lblUpTimeVal" style="color:blue"></span></li>		
-  		<li class="dashlabel">Kernel Version:&emsp;<span>{{ versioninfo.kernal }}</span>API Version Number:&emsp;<span>{{ versioninfo.api }}</span>Web Server Version:&emsp;<span>{{ versioninfo.web_server }}</li>
-  		<li class="dashlabel">Host Name:&emsp;<span>{{ eth0data.hostname }}</span>IP Address:&emsp;<span>{{ eth0data.addr }}</span></li> 
-  		<li class="dashlabel">Is Client Connected:&emsp;<span id="clientID">{{ databaseinfo.clientstatus }}</span>Client IP Address:&emsp;<span id="clientipID">{{ databaseinfo.remoteip }}</span></li>  
-     </ul>
-
+    <div id="divDashboardChart" style="display:none;">
+        <ul>
+            <li class="dashlabel">
+                Controller Time:&emsp;<span id="lblUpTimeVal" style="color:blue"></span>
+            </li>
+            <li class="dashlabel">
+                Kernel Version:&emsp;<span>{{ versioninfo.kernal }}</span>API Version Number:&emsp;<span>{{ versioninfo.api }}</span>Web Server Version:&emsp;<span>{{ versioninfo.web_server }}
+            </li>
+            <li class="dashlabel">
+                Host Name:&emsp;<span>{{ eth0data.hostname }}</span>IP Address:&emsp;<span>{{ eth0data.addr }}</span>
+            </li>
+            <li class="dashlabel">
+                Is Client Connected:&emsp;<span id="clientID">{{ databaseinfo.clientstatus }}</span>Client IP Address:&emsp;<span id="clientipID">{{ databaseinfo.remoteip }}</span>
+            </li>
+        </ul>
         <!-- <div class="k-chart small-chart" id="chart"></div> -->
         <!-- div class="k-chart small-chart">
           <table class="history">
@@ -50,41 +52,64 @@
              <li>&emsp;&emsp;&emsp;&emsp;&emsp; <span id="lss-switch" style="padding-left:30px;"></span></li>           
            </ul>
        </div>-->
-       <div id="playlist">
-            <div id="playlist-title"><span>Database</span></div>
-            <ul id="sortable-basic">
-                <li class="sortable">Number of Cards <span id="cardID">{{ databaseinfo.totalNoOfCards }}</span></li>
-                <li class="sortable">Events to send Server <span id="eventID">{{ databaseinfo.eventbalance }}</span></li>
-                <li class="sortable">UAG <span>{{ databaseinfo.uag }}</span></li>
-                <li class="sortable">Schedule <span>{{ databaseinfo.schedule }}</span></li>
-                <li class="sortable">Holiday <span>{{ databaseinfo.holiday }}</span></li>
-                <li class="sortable">Group <span>{{ databaseinfo.group }}</span></li>
-                <li class="sortable">Event Action <span>{{ databaseinfo.ea }}</span></li>                   
-            </ul>
-        </div>
-       
-        <div class="k-chart small-chart" id="databasechart"></div>
-              
         <div id="playlist">
-            <div id="playlist-title"><span>System Mode</span></div>
+            <div id="playlist-title">
+                <span>Database</span>
+            </div>
             <ul id="sortable-basic">
-                <li class="sortable">Operation Mode <span id="operationmodeID">{{ databaseinfo.operationmode }}</span></li>
-                <li class="sortable">Default Factory Setting <span>{{ dipswitchinfo.defaultmode }}</span></li>
-                <li class="sortable">OSDP Reader <span>{{ dipswitchinfo.osdpmode }}</span></li>
-                <li class="sortable">LSS Mode <span>{{ dipswitchinfo.lssmode }}</span></li>
-                <li class="sortable">Test Mode <span>{{ dipswitchinfo.testmode }}</span></li>                              
+                <li class="sortable">
+                    Number of Cards <span id="cardID">{{ databaseinfo.totalNoOfCards }}</span>
+                </li>
+                <li class="sortable">
+                    Events to send Server <span id="eventID">{{ databaseinfo.eventbalance }}</span>
+                </li>
+                <li class="sortable">
+                    UAG <span>{{ databaseinfo.uag }}</span>
+                </li>
+                <li class="sortable">
+                    Schedule <span>{{ databaseinfo.schedule }}</span>
+                </li>
+                <li class="sortable">
+                    Holiday <span>{{ databaseinfo.holiday }}</span>
+                </li>
+                <li class="sortable">
+                    Group <span>{{ databaseinfo.group }}</span>
+                </li>
+                <li class="sortable">
+                    Event Action <span>{{ databaseinfo.ea }}</span>
+                </li>
             </ul>
         </div>
-     
-</div>
+        <div class="k-chart small-chart" id="databasechart"></div>
+        <div id="playlist">
+            <div id="playlist-title">
+                <span>System Mode</span>
+            </div>
+            <ul id="sortable-basic">
+                <li class="sortable">
+                    Operation Mode <span id="operationmodeID">{{ databaseinfo.operationmode }}</span>
+                </li>
+                <li class="sortable">
+                    Default Factory Setting <span>{{ dipswitchinfo.defaultmode }}</span>
+                </li>
+                <li class="sortable">
+                    OSDP Reader <span>{{ dipswitchinfo.osdpmode }}</span>
+                </li>
+                <li class="sortable">
+                    LSS Mode <span>{{ dipswitchinfo.lssmode }}</span>
+                </li>
+                <li class="sortable">
+                    Test Mode <span>{{ dipswitchinfo.testmode }}</span>
+                </li>
+            </ul>
+        </div>
+    </div>
 {% endblock %}
-
 {% block scripts %}
     <script src="{%static 'custom/dashboard/kendo.all.min.js' %}"></script>
 {% endblock %}
-
 {% block pglvl_js %}
-<style>
+    <style>
                 #playlist {
                     margin: 30px;
                     width: 300px;
@@ -140,8 +165,8 @@
     				white-space: nowrap;  
                     color: #FF4500;
                 }
-</style>
-<script type="text/javascript">
+    </style>
+    <script type="text/javascript">
     $(document).ready(function() {
   
       var e = document.getElementById('divDashboardChart');
@@ -249,6 +274,5 @@
           });
       }
     });
-  </script>
-  
+    </script>
 {% endblock %}

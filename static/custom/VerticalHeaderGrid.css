@@ -2,11 +2,11 @@
   padding-left: 17px;
 }
 
-#grid .k-grid-header tr:first{
+#grid .k-grid-header tr:first {
   height: 150px;
 }
 
-#grid .k-grid-header .k-header{
+#grid .k-grid-header .k-header {
   -webkit-transform: rotate(-90deg);
   -moz-transform: rotate(-90deg);
   -ms-transform: rotate(-90deg);

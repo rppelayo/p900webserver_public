@@ -1,5 +1,4 @@
-bootstrap-select
-================
+# bootstrap-select
 
 A custom select / multiselect for Bootstrap using button dropdown, designed to behave like regular Bootstrap selects;
 
@@ -24,7 +23,7 @@ Create your `<select>` with the `.selectpicker` class.
       <option>Ketchup</option>
       <option>Barbecue</option>
     </select>
-    
+
 Enable Bootstrap-Select via JavaScript:
 
     $('.selectpicker').selectpicker();
@@ -37,16 +36,16 @@ Checkout the [documentation](http://silviomoreto.github.com/bootstrap-select/) f
 
 ## CDN
 
-* https://cdnjs.cloudflare.com/ajax/libs/bootstrap-select/1.3.5/bootstrap-select.min.js
-* https://cdnjs.cloudflare.com/ajax/libs/bootstrap-select/1.3.5/bootstrap-select.min.css
+- https://cdnjs.cloudflare.com/ajax/libs/bootstrap-select/1.3.5/bootstrap-select.min.js
+- https://cdnjs.cloudflare.com/ajax/libs/bootstrap-select/1.3.5/bootstrap-select.min.css
 
 ## Bugs and feature requests
 
 Anyone and everyone is welcome to contribute. Please take a moment to
 review the [guidelines for contributing](CONTRIBUTING.md). Make sure you're using the latest version of bootstrap-select before submitting an issue.
 
-* [Bug reports](CONTRIBUTING.md#bugs)
-* [Feature requests](CONTRIBUTING.md#features)
+- [Bug reports](CONTRIBUTING.md#bugs)
+- [Feature requests](CONTRIBUTING.md#features)
 
 ## Copyright and license
 

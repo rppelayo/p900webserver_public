@@ -17,14 +17,13 @@
   line-height: 1.428571429;
   width: 100%;
   -webkit-box-sizing: border-box;
-     -moz-box-sizing: border-box;
-          box-sizing: border-box;
+  -moz-box-sizing: border-box;
+  box-sizing: border-box;
 }
 
 .tt-hint[disabled] {
   background-color: #fff !important;
 }
-
 
 .tt-dropdown-menu {
   min-width: 160px;
@@ -33,8 +32,8 @@
   background-color: #fff;
   border: 1px solid #ebebeb;
   -webkit-background-clip: padding-box;
-     -moz-background-clip: padding;
-          background-clip: padding-box;
+  -moz-background-clip: padding;
+  background-clip: padding-box;
   width: 100%;
   overflow-y: auto;
   max-height: 250px;
@@ -44,7 +43,7 @@
   margin: 5px 0;
   padding: 6px 12px;
   font-size: 18px;
-  font-weight: 700; 
+  font-weight: 700;
   border-bottom: 1px solid #eee;
 }
 
@@ -61,7 +60,6 @@
 .tt-suggestion.tt-cursor {
   cursor: pointer;
   background-color: #eee;
-
 }
 
 .tt-suggestion p {

@@ -220,8 +220,8 @@ Profile Page
   border-color: #e5eff6;
 }
 
-.profile .table-striped tbody > tr:nth-child(2n+1) > td,
-.profile .table-striped tbody > tr:nth-child(2n+1) > th {
+.profile .table-striped tbody > tr:nth-child(2n + 1) > td,
+.profile .table-striped tbody > tr:nth-child(2n + 1) > th {
   background: #fcfcfc;
 }
 

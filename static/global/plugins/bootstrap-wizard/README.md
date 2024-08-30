@@ -1,5 +1,4 @@
-Twitter Bootstrap Wizard
-============================
+# Twitter Bootstrap Wizard
 
 This Twitter Bootstrap plugin builds a wizard using a formatted tabbable structure. It allows to build a wizard functionality using buttons to go through the different wizard steps and using events allows to hook into each step individually.
 
@@ -7,41 +6,39 @@ This Twitter Bootstrap plugin builds a wizard using a formatted tabbable structu
 
 <a href='https://twitter.com/gabrielva' target='_blank'>Follow @gabrielva</a>
 
-Requirements
--------------
+## Requirements
 
-* Requires jQuery v1.3.2 or later
-* Bootstrap 2.2.x, 2.3.x, 3.0
+- Requires jQuery v1.3.2 or later
+- Bootstrap 2.2.x, 2.3.x, 3.0
 
-Code Examples
--------------
+## Code Examples
 
 ```javascript
 //basic wizard
-$(document).ready(function() {
-	$('#rootwizard').bootstrapWizard();
+$(document).ready(function () {
+  $("#rootwizard").bootstrapWizard();
 });
 ```
 
 ```javascript
 //wizard with options and events
-$(document).ready(function() {
-	$('#rootwizard').bootstrapWizard({
-		tabClass: 'nav nav-pills',
-		onNext: function(tab, navigation, index) {
-			alert('next');
-  		}
+$(document).ready(function () {
+  $("#rootwizard").bootstrapWizard({
+    tabClass: "nav nav-pills",
+    onNext: function (tab, navigation, index) {
+      alert("next");
+    },
   });
 });
 ```
 
 ```javascript
 //calling a method
-$('#rootwizard').bootstrapWizard('show',3);
+$("#rootwizard").bootstrapWizard("show", 3);
 ```
 
-Options
--------
+## Options
+
 <table class="table table-bordered table-striped">
 	<thead>
 		<tr>
@@ -79,8 +76,8 @@ Options
 	</tbody>	
 </table>
 
-Events
-------
+## Events
+
 <table class="table table-bordered table-striped">
 	<thead>
 		<tr>
@@ -128,8 +125,8 @@ Events
 	</tbody>	
 </table>
 
-Methods
--------
+## Methods
+
 <table class="table table-bordered table-striped">
 	<thead>
 		<tr>
@@ -204,8 +201,8 @@ Methods
 
 <p>&copy; <a href='http://vadimg.com' target="_blank">Vadim Vincent Gabriel</a> <a href='https://twitter.com/gabrielva' target='_blank'>Follow @gabrielva</a> 2012</p>
 
-License
-===============
+# License
+
 The MIT License (MIT)
 
 Copyright (c) 2013 - Vincent Gabriel & Jason Gill
@@ -227,5 +224,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
-
-

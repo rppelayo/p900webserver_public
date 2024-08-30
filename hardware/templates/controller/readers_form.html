@@ -1,217 +1,316 @@
 ﻿<!DOCTYPE html>
 {% extends 'controller/index.html' %}
-
 {% load static %}
-
 {% block css %}
-    <link rel="stylesheet" href="{%static 'custom/dashboard/kendo.common.min.css' %}" />
-    <link rel="stylesheet" href="{%static 'custom/dashboard/kendo.default.min.css' %}" />
-    <link rel="stylesheet" href="{%static 'custom/dashboard/kendo.default.mobile.min.css' %}" />
+    <link rel="stylesheet"
+          href="{% static 'custom/dashboard/kendo.common.min.css' %}" />
+    <link rel="stylesheet"
+          href="{% static 'custom/dashboard/kendo.default.min.css' %}" />
+    <link rel="stylesheet"
+          href="{% static 'custom/dashboard/kendo.default.mobile.min.css' %}" />
 {% endblock %}
-
 {% block content %}
-<fieldset>
-	<form name="formSetup" >
-		<h4><strong>Reader No: {{ device_data.value2 }}</strong></h4>
-		<table border="0" width="60%" id="tableReader" >
-			<tr bgcolor="#f1f0ee" >
-				<td id="id1" width="15%">Description</td>
-				<td width="25%"><input type="text" name="Description" id="Description" value="{{ device_data.value1 }}" maxlength="16" size="20" class = "textbox"></input></td>
-			
-				<td id="id3" width="15%">Normal / Isolated</td>
-				<td width="25%"><input type="text" name="NormalIsolate" id="NormalIsolate" value="NA" maxlength="16" size="20" class = "textbox"></input></td>			
-			</tr>
-			<tr>
-    			<td> <br> </td>
-			</tr>
-			<tr bgcolor="#FFFFFF" >
-				<td id="id4" width="15%">Reader Function</td>
-				<td width="25%"><input type="text" name="ReaderFunction" id="ReaderFunction" value="Access" maxlength="16" size="20" class = "textbox" readonly></input></td>
-			
-				<td id="id5" width="15%">Entry / Exit Reader</td>
-				<td width="25%"><input type="text" name="EntryExit" id="EntryExit" value="NA" maxlength="16" size="20" class = "textbox"></input></td>			
-			</tr>
-			<tr>
-    			<td> <br> </td> 
-			</tr>
-			<tr bgcolor="#f1f0ee" >
-				<td id="id6" width="15%">Arm Mode</td>
-				<td width="25%"><input type="text" name="Armmode" id="Armmode" value="NA" maxlength="16" size="20" class = "textbox"></input></td>				
-				<td id="id7" width="15%">Disarm Schedule ID & Name</td>
-				<td><select size="1" name="DisarmSchID" id="DisarmSchID" class = "textbox">	
-					{% if device_data.value7 == 0 %}
-                		<option disabled selected value> -- select ID -- </option>
-						{% endif %}           	                 	            							
-                	{% for entry in items %}                  		   
-                		{% if entry.id == device_data.value7 %}
-                		<option value="" selected="selected">{{ entry.id }} & {{ entry.name }}</option>   
-                		{% endif %}                		            		
-                   	 	<option value="{{ entry.id }}">{{ entry.id }} & {{ entry.name }}</option>
-                	{% endfor %}        			
-        			</select>
-				</td>								
-			</tr>
-			<tr>
-    			<td> <br> </td>
-			</tr>
-			<tr bgcolor="#FFFFFF">
-				<td id="id8">Door Unlock Timer(sec)</td>
-				<td><select size="1" name="DoorUnlockimer" id="DoorUnlockimer" class = "textbox">
-					{% for no in timerange %}  
-            			{% if no == device_data.value8 %}
-            				<option value="" selected="selected">{{ no }}</option>   
-            			{% endif %}                		            		
-               	 		<option value="{{ no }}">{{ no }}</option>
-            		{% endfor %}
-        			</select>       			        			
-				</td>
-				<td id="id9">Pre Alarm Timer(sec)</td>
-				<td><select size="1" name="PreAlarmTimer" id="PreAlarmTimer" class = "textbox">
-					{% for no in timerange %}  
-            			{% if no == device_data.value9 %}
-            				<option value="" selected="selected">{{ no }}</option>   
-            			{% endif %}                		            		
-               	 		<option value="{{ no }}">{{ no }}</option>
-            		{% endfor %}
-        			</select>       			        			
-				</td>
-			</tr>
-			<tr bgcolor="#FFFFFF">
-				<td id="id10">DOTL Timer (sec)</td>
-				<td><select size="1" name="DOTLTimer" id="DOTLTimer" class = "textbox">
-					{% for no in timerange %}  
-            			{% if no == device_data.value10 %}
-            				<option value="" selected="selected">{{ no }}</option>   
-            			{% endif %}                		            		
-               	 		<option value="{{ no }}">{{ no }}</option>
-            		{% endfor %}
-        			</select>       			        			
-				</td>				
-			</tr>
-			<tr>
-    			<td> <br> </td> 
-			</tr>
-			<tr bgcolor="#f1f0ee" >				
-				<td id="id11" width="15%">Exit Button Input No & Name</td>
-				<td><select size="1" name="ExitButton" id="ExitButton" class = "textbox">	
-					<option value="" >0</option>  					     	                 	            							
-                	{% for input in inputs %}   
-                		{% if input.id == device_data.value11 %}               		                 		            		
-                   	 	<option value="{{ input.id }}" selected="selected">{{ input.id }} & {{ input.name }}</option>
-                   	 	{% else %}
-                   	 		<option value="{{ input.id }}" >{{ input.id }} & {{ input.name }}</option>
-                   	 	{% endif %}
-                	{% endfor %}        			
-        			</select>
-				</td>
-				<td id="id12" width="15%">Door Contact Input No & Name</td>
-				<td><select size="1" name="DoorContact" id="DoorContact" class = "textbox">	
-					<option value="" >0</option>            	                 	            							
-                	{% for input in inputs %}   
-                		{% if input.id == device_data.value12 %}               		                 		            		
-                   	 	<option value="{{ input.id }}" selected="selected">{{ input.id }} & {{ input.name }}</option>
-                   	 	{% else %}
-                   	 		<option value="{{ input.id }}" >{{ input.id }} & {{ input.name }}</option>
-                   	 	{% endif %}
-                	{% endfor %}        	       			
-        			</select>
-				</td>
-			</tr>
-			<tr bgcolor="#f1f0ee" >				
-				<td id="id13" width="15%">Door Lock Ouput No & Name</td>
-				<td><select size="1" name="DoorLock" id="DoorLock" class = "textbox">	
-					<option value="" >0</option>           	                 	            							
-                	{% for output in outputs %}   
-                		{% if output.id == device_data.value13 %}               		                 		            		
-                   	 	<option value="{{ output.id }}" selected="selected">{{ output.id }} & {{ output.name }}</option>
-                   	 	{% else %}
-                   	 		<option value="{{ output.id }}" >{{ output.id }} & {{ output.name }}</option>
-                   	 	{% endif %}
-                	{% endfor %}         			
-        			</select>
-				</td>											
-			</tr>
-			<tr>
-    			<td> <br> </td>
-			</tr>
-			<tr bgcolor="#FFFFFF">
-				<td id="id14" width="15%">Access Mode</td>
-				<td width="25%"><input type="text" name="AccessMode" id="AccessMode" value="NA" maxlength="16" size="20" class = "textbox"></input></td>
-			
-				<td id="id15" width="15%">Pin Schedule ID & Name</td>
-				<td><select size="1" name="PinSchID" id="PinSchID" class = "textbox">	
-					{% if device_data.value15 == 0 %}
-                		<option disabled selected value> -- select ID -- </option>
-						{% endif %}           	                 	            							
-                	{% for entry in items %}                  		   
-                		{% if entry.id == device_data.value15 %}
-                		<option value="" selected="selected">{{ entry.id }} & {{ entry.name }}</option>   
-                		{% endif %}                		            		
-                   	 	<option value="{{ entry.id }}">{{ entry.id }} & {{ entry.name }}</option>
-                	{% endfor %}        			
-        			</select>
-				</td>	
-			</tr>
-			<tr>
-    			<td> <br> </td>
-			</tr>
-			<tr bgcolor="#f1f0ee">
-				<td id="id16" width="15%">Antipassback Mode</td>
-				<td width="25%"><input type="text" name="AntipassbackMode" id="AntipassbackMode" value="NA" maxlength="16" size="20" class = "textbox"></input></td>
-			
-				<td id="id17" width="15%">APB Reset Timer</td>
-				<td width="25%"><input type="text" name="APBReset" id="APBReset" value="0" maxlength="16" size="20" class = "textbox"></input></td>			
-			</tr>
-			<tr>
-    			<td> <br> </td>
-			</tr>
-			<tr bgcolor="#FFFFFF">
-				<td id="id18" width="15%">Number of Cards</td>				
-				<td><select size="1" name="NoofCards" id="NoofCards" class = "textbox">
-					<option value="{{ device_data.value18 }}" selected="selected">{{ device_data.value18 }}</option>												  
-					<option value="" >1</option> 
-					<option value="" >2</option>  
-					<option value="" >3</option>
-					<option value="" >4</option>       	                 	            							               	        			
-        			</select>
-				</td>
-				<td id="id19" width="15%">Is Toggle Mode</td>
-				<td width="25%"><input type="text" name="IsToggleMode" id="IsToggleMode" value="NA" maxlength="16" size="20" class = "textbox"></input></td>			
-			</tr>
-			<tr>
-    			<td> <br> </td>
-			</tr>
-			<tr bgcolor="#f1f0ee">
-				<td id="id20" width="15%">Door Interlock Output No & Name</td>
-				<td><select size="1" name="DoorInterlock" id="DoorInterlock" class = "textbox">												  
-					<option value="" >0</option>        	                 	            							
-                	{% for output in outputs %}   
-                		{% if output.id == device_data.value20 %}               		                 		            		
-                   	 	<option value="{{ output.id }}" selected="selected">{{ output.id }} & {{ output.name }}</option>
-                   	 	{% else %}
-                   	 		<option value="{{ output.id }}" >{{ output.id }} & {{ output.name }}</option>
-                   	 	{% endif %}
-                	{% endfor %}           			
-        			</select>
-				</td>
-			</tr>
-			<tr>
-    			<td> <br> </td>
-			</tr>
-		</table>
-		<p>	
-			<button class="k-button k-primary" id="save" style="margin-top: 1em; float: left;">Save</button>
-		</p>
-	</form>
+    <fieldset>
+        <form name="formSetup">
+            <h4>
+                <strong>Reader No: {{ device_data.value2 }}</strong>
+            </h4>
+            <table border="0" width="60%" id="tableReader">
+                <tr bgcolor="#f1f0ee">
+                    <td id="id1" width="15%">Description</td>
+                    <td width="25%">
+                        <input type="text"
+                               name="Description"
+                               id="Description"
+                               value="{{ device_data.value1 }}"
+                               maxlength="16"
+                               size="20"
+                               class="textbox">
+                    </input>
+                </td>
+                <td id="id3" width="15%">Normal / Isolated</td>
+                <td width="25%">
+                    <input type="text"
+                           name="NormalIsolate"
+                           id="NormalIsolate"
+                           value="NA"
+                           maxlength="16"
+                           size="20"
+                           class="textbox">
+                </input>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <br>
+            </td>
+        </tr>
+        <tr bgcolor="#FFFFFF">
+            <td id="id4" width="15%">Reader Function</td>
+            <td width="25%">
+                <input type="text"
+                       name="ReaderFunction"
+                       id="ReaderFunction"
+                       value="Access"
+                       maxlength="16"
+                       size="20"
+                       class="textbox"
+                       readonly>
+            </input>
+        </td>
+        <td id="id5" width="15%">Entry / Exit Reader</td>
+        <td width="25%">
+            <input type="text"
+                   name="EntryExit"
+                   id="EntryExit"
+                   value="NA"
+                   maxlength="16"
+                   size="20"
+                   class="textbox">
+        </input>
+    </td>
+</tr>
+<tr>
+    <td>
+        <br>
+    </td>
+</tr>
+<tr bgcolor="#f1f0ee">
+    <td id="id6" width="15%">Arm Mode</td>
+    <td width="25%">
+        <input type="text"
+               name="Armmode"
+               id="Armmode"
+               value="NA"
+               maxlength="16"
+               size="20"
+               class="textbox">
+    </input>
+</td>
+<td id="id7" width="15%">Disarm Schedule ID & Name</td>
+<td>
+    <select size="1" name="DisarmSchID" id="DisarmSchID" class = "textbox">
+        {% if device_data.value7 == 0 %}<option disabled selected value>-- select ID --</option>{% endif %}
+        {% for entry in items %}
+            {% if entry.id == device_data.value7 %}
+                <option value="" selected="selected">{{ entry.id }} & {{ entry.name }}</option>
+            {% endif %}
+            <option value="{{ entry.id }}">{{ entry.id }} & {{ entry.name }}</option>
+        {% endfor %}
+    </select>
+</td>
+</tr>
+<tr>
+    <td>
+        <br>
+    </td>
+</tr>
+<tr bgcolor="#FFFFFF">
+    <td id="id8">Door Unlock Timer(sec)</td>
+    <td>
+        <select size="1" name="DoorUnlockimer" id="DoorUnlockimer" class = "textbox">
+            {% for no in timerange %}
+                {% if no == device_data.value8 %}<option value="" selected="selected">{{ no }}</option>{% endif %}
+                <option value="{{ no }}">{{ no }}</option>
+            {% endfor %}
+        </select>
+    </td>
+    <td id="id9">Pre Alarm Timer(sec)</td>
+    <td>
+        <select size="1" name="PreAlarmTimer" id="PreAlarmTimer" class = "textbox">
+            {% for no in timerange %}
+                {% if no == device_data.value9 %}<option value="" selected="selected">{{ no }}</option>{% endif %}
+                <option value="{{ no }}">{{ no }}</option>
+            {% endfor %}
+        </select>
+    </td>
+</tr>
+<tr bgcolor="#FFFFFF">
+    <td id="id10">DOTL Timer (sec)</td>
+    <td>
+        <select size="1" name="DOTLTimer" id="DOTLTimer" class = "textbox">
+            {% for no in timerange %}
+                {% if no == device_data.value10 %}<option value="" selected="selected">{{ no }}</option>{% endif %}
+                <option value="{{ no }}">{{ no }}</option>
+            {% endfor %}
+        </select>
+    </td>
+</tr>
+<tr>
+    <td>
+        <br>
+    </td>
+</tr>
+<tr bgcolor="#f1f0ee">
+    <td id="id11" width="15%">Exit Button Input No & Name</td>
+    <td>
+        <select size="1" name="ExitButton" id="ExitButton" class = "textbox">
+            <option value="">0</option>
+            {% for input in inputs %}
+                {% if input.id == device_data.value11 %}
+                    <option value="{{ input.id }}" selected="selected">{{ input.id }} & {{ input.name }}</option>
+                {% else %}
+                    <option value="{{ input.id }}">{{ input.id }} & {{ input.name }}</option>
+                {% endif %}
+            {% endfor %}
+        </select>
+    </td>
+    <td id="id12" width="15%">Door Contact Input No & Name</td>
+    <td>
+        <select size="1" name="DoorContact" id="DoorContact" class = "textbox">
+            <option value="">0</option>
+            {% for input in inputs %}
+                {% if input.id == device_data.value12 %}
+                    <option value="{{ input.id }}" selected="selected">{{ input.id }} & {{ input.name }}</option>
+                {% else %}
+                    <option value="{{ input.id }}">{{ input.id }} & {{ input.name }}</option>
+                {% endif %}
+            {% endfor %}
+        </select>
+    </td>
+</tr>
+<tr bgcolor="#f1f0ee">
+    <td id="id13" width="15%">Door Lock Ouput No & Name</td>
+    <td>
+        <select size="1" name="DoorLock" id="DoorLock" class = "textbox">
+            <option value="">0</option>
+            {% for output in outputs %}
+                {% if output.id == device_data.value13 %}
+                    <option value="{{ output.id }}" selected="selected">{{ output.id }} & {{ output.name }}</option>
+                {% else %}
+                    <option value="{{ output.id }}">{{ output.id }} & {{ output.name }}</option>
+                {% endif %}
+            {% endfor %}
+        </select>
+    </td>
+</tr>
+<tr>
+    <td>
+        <br>
+    </td>
+</tr>
+<tr bgcolor="#FFFFFF">
+    <td id="id14" width="15%">Access Mode</td>
+    <td width="25%">
+        <input type="text"
+               name="AccessMode"
+               id="AccessMode"
+               value="NA"
+               maxlength="16"
+               size="20"
+               class="textbox">
+    </input>
+</td>
+<td id="id15" width="15%">Pin Schedule ID & Name</td>
+<td>
+    <select size="1" name="PinSchID" id="PinSchID" class = "textbox">
+        {% if device_data.value15 == 0 %}<option disabled selected value>-- select ID --</option>{% endif %}
+        {% for entry in items %}
+            {% if entry.id == device_data.value15 %}
+                <option value="" selected="selected">{{ entry.id }} & {{ entry.name }}</option>
+            {% endif %}
+            <option value="{{ entry.id }}">{{ entry.id }} & {{ entry.name }}</option>
+        {% endfor %}
+    </select>
+</td>
+</tr>
+<tr>
+    <td>
+        <br>
+    </td>
+</tr>
+<tr bgcolor="#f1f0ee">
+    <td id="id16" width="15%">Antipassback Mode</td>
+    <td width="25%">
+        <input type="text"
+               name="AntipassbackMode"
+               id="AntipassbackMode"
+               value="NA"
+               maxlength="16"
+               size="20"
+               class="textbox">
+    </input>
+</td>
+<td id="id17" width="15%">APB Reset Timer</td>
+<td width="25%">
+    <input type="text"
+           name="APBReset"
+           id="APBReset"
+           value="0"
+           maxlength="16"
+           size="20"
+           class="textbox">
+</input>
+</td>
+</tr>
+<tr>
+    <td>
+        <br>
+    </td>
+</tr>
+<tr bgcolor="#FFFFFF">
+    <td id="id18" width="15%">Number of Cards</td>
+    <td>
+        <select size="1" name="NoofCards" id="NoofCards" class = "textbox">
+            <option value="{{ device_data.value18 }}" selected="selected">{{ device_data.value18 }}</option>
+            <option value="">1</option>
+            <option value="">2</option>
+            <option value="">3</option>
+            <option value="">4</option>
+        </select>
+    </td>
+    <td id="id19" width="15%">Is Toggle Mode</td>
+    <td width="25%">
+        <input type="text"
+               name="IsToggleMode"
+               id="IsToggleMode"
+               value="NA"
+               maxlength="16"
+               size="20"
+               class="textbox">
+    </input>
+</td>
+</tr>
+<tr>
+    <td>
+        <br>
+    </td>
+</tr>
+<tr bgcolor="#f1f0ee">
+    <td id="id20" width="15%">Door Interlock Output No & Name</td>
+    <td>
+        <select size="1" name="DoorInterlock" id="DoorInterlock" class = "textbox">
+            <option value="">0</option>
+            {% for output in outputs %}
+                {% if output.id == device_data.value20 %}
+                    <option value="{{ output.id }}" selected="selected">{{ output.id }} & {{ output.name }}</option>
+                {% else %}
+                    <option value="{{ output.id }}">{{ output.id }} & {{ output.name }}</option>
+                {% endif %}
+            {% endfor %}
+        </select>
+    </td>
+</tr>
+<tr>
+    <td>
+        <br>
+    </td>
+</tr>
+</table>
+<p>
+    <button class="k-button k-primary"
+            id="save"
+            style="margin-top: 1em;
+                   float: left">Save</button>
+</p>
+</form>
 </fieldset>
 {% endblock %}
-
 {% block scripts %}
-<script src="{%static 'custom/dashboard/kendo.all.min.js' %}"></script>
+    <script src="{%static 'custom/dashboard/kendo.all.min.js' %}"></script>
 {% endblock %}
-
 {% block pglvl_js %}
-<script type="text/javascript">
+    <script type="text/javascript">
 $(document).ready(function() {
 	
     var id3_data = [
@@ -405,5 +504,5 @@ $(document).ready(function() {
         });
     });
 });
-</script>
+    </script>
 {% endblock %}

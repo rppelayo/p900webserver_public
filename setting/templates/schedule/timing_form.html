@@ -2,78 +2,93 @@
 {% extends 'schedule/index.html' %}
 {% load widget_tweaks %}
 {% load static %}
-
 <!-- {% block css %}
-<link href="{% static 'kendo/css/2014.2.903/kendo.common.min.css' %}" rel="stylesheet" type="text/css"/>
-<link href="{% static 'kendo/css/2014.2.903/kendo.default.min.css' %}" rel="stylesheet" type="text/css"/>
-<link href="{% static 'kendo/css/2014.2.903/kendo.default.mobile.min.css' %}" rel="stylesheet" type="text/css"/>
+<link href="{% static 'kendo/css/2014.2.903/kendo.common.min.css' %}" rel="stylesheet" type="text/css" />
+<link href="{% static 'kendo/css/2014.2.903/kendo.default.min.css' %}" rel="stylesheet" type="text/css" />
+<link href="{% static 'kendo/css/2014.2.903/kendo.default.mobile.min.css' %}" rel="stylesheet" type="text/css" />
 {% endblock %} -->
-
 {% block form %}
-<div class="portlet-title">
-    <div class="caption">{{ title }}</div>
-</div>
-<div class="portlet-body form">
-    <div id="alert_container"></div>
-    <form class="form-horizontal" method="post" action="">
-        {% csrf_token %}
-        <input type="hidden" name="schedule_name" value="{{ name }}"/>
-        <div class="form-body">
-            <h3 class="form-section">{{ name }}</h3>
-            <div class="row">
-                <div class="col-md-12">
-                <table class="table table-responsive">
-					<thead>
-					<tr>
-                        <th>Days</th>
-						<th>Start 1</th>
-						<th>End 1</th>
-                        <th>Start 2</th>
-						<th>End 2</th>
-                        <th>Start 3</th>
-						<th>End 3</th>
-                        <th>Start 4</th>
-						<th>End 4</th>
-                    </tr>
-				    </thead>
-					<tbody>
-                    {{ formset.management_form }}
-                    {% for form in formset %}
-                    <tr>
-                        <td>{{ form.day_of_week|attr:"style:width:100%"|attr:"disabled"|add_class:"form-control" }}</td>
-                        <td>{{ form.start_hr1|attr:"style:width:50%" }}{{ form.start_min1|attr:"style:width:50%" }}</td>
-                        <td>{{ form.end_hr1|attr:"style:width:50%" }}{{ form.end_min1|attr:"style:width:50%" }}</td>
-                        <td>{{ form.start_hr2|attr:"style:width:50%"|add_class:"timing_check" }}{{ form.start_min2|attr:"style:width:50%"|add_class:"timing_check" }}</td>
-                        <td>{{ form.end_hr2|attr:"style:width:50%"|add_class:"timing_check" }}{{ form.end_min2|attr:"style:width:50%"|add_class:"timing_check" }}</td>
-                        <td>{{ form.start_hr3|attr:"style:width:50%"|add_class:"timing_check" }}{{ form.start_min3|attr:"style:width:50%"|add_class:"timing_check" }}</td>
-                        <td>{{ form.end_hr3|attr:"style:width:50%"|add_class:"timing_check" }}{{ form.end_min3|attr:"style:width:50%"|add_class:"timing_check" }}</td>
-                        <td>{{ form.start_hr4|attr:"style:width:50%"|add_class:"timing_check" }}{{ form.start_min4|attr:"style:width:50%"|add_class:"timing_check" }}</td>
-                        <td>{{ form.end_hr4|attr:"style:width:50%"|add_class:"timing_check" }}{{ form.end_min4|attr:"style:width:50%"|add_class:"timing_check" }}</td>
-                    </tr>
-                    {% for hidden in form.hidden_fields %}{{ hidden }}{% endfor %}
-                    {% endfor %}
-                    </tbody>
-                </table>
-                    {% for form in formset %}
-                    {{ form.non_field_errors }}
-                    {% endfor %}
+    <div class="portlet-title">
+        <div class="caption">{{ title }}</div>
+    </div>
+    <div class="portlet-body form">
+        <div id="alert_container"></div>
+        <form class="form-horizontal" method="post" action="">
+            {% csrf_token %}
+            <input type="hidden" name="schedule_name" value="{{ name }}" />
+            <div class="form-body">
+                <h3 class="form-section">{{ name }}</h3>
+                <div class="row">
+                    <div class="col-md-12">
+                        <table class="table table-responsive">
+                            <thead>
+                                <tr>
+                                    <th>Days</th>
+                                    <th>Start 1</th>
+                                    <th>End 1</th>
+                                    <th>Start 2</th>
+                                    <th>End 2</th>
+                                    <th>Start 3</th>
+                                    <th>End 3</th>
+                                    <th>Start 4</th>
+                                    <th>End 4</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {{ formset.management_form }}
+                                {% for form in formset %}
+                                    <tr>
+                                        <td>{{ form.day_of_week|attr:"style:width:100%"|attr:"disabled"|add_class:"form-control" }}</td>
+                                        <td>{{ form.start_hr1|attr:"style:width:50%" }}{{ form.start_min1|attr:"style:width:50%" }}</td>
+                                        <td>{{ form.end_hr1|attr:"style:width:50%" }}{{ form.end_min1|attr:"style:width:50%" }}</td>
+                                        <td>
+                                            {{ form.start_hr2|attr:"style:width:50%"|add_class:"timing_check" }}{{ form.start_min2|attr:"style:width:50%"|add_class:"timing_check" }}
+                                        </td>
+                                        <td>
+                                            {{ form.end_hr2|attr:"style:width:50%"|add_class:"timing_check" }}{{ form.end_min2|attr:"style:width:50%"|add_class:"timing_check" }}
+                                        </td>
+                                        <td>
+                                            {{ form.start_hr3|attr:"style:width:50%"|add_class:"timing_check" }}{{ form.start_min3|attr:"style:width:50%"|add_class:"timing_check" }}
+                                        </td>
+                                        <td>
+                                            {{ form.end_hr3|attr:"style:width:50%"|add_class:"timing_check" }}{{ form.end_min3|attr:"style:width:50%"|add_class:"timing_check" }}
+                                        </td>
+                                        <td>
+                                            {{ form.start_hr4|attr:"style:width:50%"|add_class:"timing_check" }}{{ form.start_min4|attr:"style:width:50%"|add_class:"timing_check" }}
+                                        </td>
+                                        <td>
+                                            {{ form.end_hr4|attr:"style:width:50%"|add_class:"timing_check" }}{{ form.end_min4|attr:"style:width:50%"|add_class:"timing_check" }}
+                                        </td>
+                                    </tr>
+                                    {% for hidden in form.hidden_fields %}{{ hidden }}{% endfor %}
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                        {% for form in formset %}{{ form.non_field_errors }}{% endfor %}
+                    </div>
                 </div>
-			</div>
-        </div>
-        <div class="form-actions">
-            <div class="col-md-offset-10">
-                <button {% if new_schedule != 1 and not perms.setting.change_accessschedulestimings %} disabled {% endif %} type="submit" name="submit" class="btn blue">Save</button>&nbsp;
-                {% if new_schedule == 1 %}
-                <!--button class="btn del-schedule">Cancel</button-->
-                <button class="btn cancelbtn tooltips" id="{{ schedule.id }}" data-placement="bottom" data-url="{% url 'setting:cancel_schedule' schedule.id %}">Cancel</button> {% csrf_token %}
-                {% else %}
-                <button type="button" class="btn default" onclick="history.go(-1);">Cancel</button>
-                {% endif %}
             </div>
-        </div>
-    </form>
-
-    <!--<div id="scheduler"></div>
+            <div class="form-actions">
+                <div class="col-md-offset-10">
+                    <button {% if new_schedule != 1 and not perms.setting.change_accessschedulestimings %}disabled{% endif %}
+                            type="submit"
+                            name="submit"
+                            class="btn blue">Save</button>
+                    &nbsp;
+                    {% if new_schedule == 1 %}
+                        <!--button class="btn del-schedule">Cancel</button -->
+                        <button class="btn cancelbtn tooltips"
+                                id="{{ schedule.id }}"
+                                data-placement="bottom"
+                                data-url="{% url 'setting:cancel_schedule' schedule.id %}">Cancel</button>
+                        {% csrf_token %}
+                    {% else %}
+                        <button type="button" class="btn default" onclick="history.go(-1);">Cancel</button>
+                    {% endif %}
+                </div>
+            </div>
+        </form>
+        <!--<div id="scheduler"></div>
     <div class="col-md-12" style="text-align: right">
         <button class="btn green-seagreen" onclick="location.href='{% url 'setting:schedule_index' %}'">OK</button>
     </div>
@@ -81,17 +96,15 @@
     <input id="ScheduleIdTiming" type="hidden" value={{ schedule_id }} />
     <input id="timing_url" type="hidden" value="{% url 'setting:timing_json' schedule_id %}" />
     <input id="del_timing" type="hidden" value="{% url 'setting:del_timing' %}" /> -->
-</div>
+    </div>
 {% endblock %}
-
 {#{% block scripts %}
 <script src="{% static 'kendo/scripts/2014.2.903/kendo.all.min.js' %}" type="text/javascript"></script>
 <script src="{% static 'kendo/scripts/2014.2.903/kendo.timezones.min.js' %}" type="text/javascript"></script>
 <script src="{% static 'global/plugins/bootbox/bootbox.min.js' %}" type="text/javascript"></script>
 {% endblock %}#}
-
 {% block pglvl_js %}
-<!-- <style>
+    <!-- <style>
     .k-scheduler-toolbar {
         display: none;
     }
@@ -100,8 +113,8 @@
         background: red !important;
         cursor: no-drop;
     }
-</style> -->
-<script type="text/javascript">
+    </style> -->
+    <script type="text/javascript">
     jQuery(document).ready(function () {
     	
         $('.timing_check').on('change', function () {
@@ -410,13 +423,13 @@
     //        return true;
     //    }
     //});
-</script>
-<!-- <script type="text/x-kendo-template" id="schedulerTemplate">
+    </script>
+    <!-- <script type="text/x-kendo-template" id="schedulerTemplate">
     <div style="text-align:center">
-        From <input data-role="timepicker" name="start"/>&nbsp;&nbsp;&nbsp;
+        From <input data-role="timepicker" name="start" />&nbsp;&nbsp;&nbsp;
         To <input data-role="timepicker" name="end" />
         <input name="DayofWeek" type="hidden" required data-type="number" data-role="text" data-bind="value: DayofWeek" />
         <input name="ScheduleId" type="hidden" required data-type="number" data-role="text" data-bind="value: ScheduleId" />
     </div>
-</script> -->
+    </script> -->
 {% endblock %}
