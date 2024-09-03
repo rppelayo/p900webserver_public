@@ -1,6 +1,7 @@
 ## Version v3.0.23test20240830
 
 1. The module, reader, input, output zones are now populated correctly upon user login.
+2. Added logic to expire the earliest session when a valid user attempts to log in after reaching the maximum user limit.
 
 ## Version v3.0.23test20240828
 

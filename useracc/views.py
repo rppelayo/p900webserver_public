@@ -275,6 +275,7 @@ def login(request):
         ip = request.META.get("REMOTE_ADDR")
     max_users = 5
     web_server_version = settings.VERSION
+
     if request.method == "POST":
         form = AuthenticationForm(data=request.POST)
         if form.is_valid():
@@ -284,6 +285,7 @@ def login(request):
                     session__in=sessions.values_list("session_key", flat=True)
                 ).delete()
                 sessions.delete()
+
                 ip_adds = LoginUsers.objects.filter(ip_address=ip)
                 Session.objects.filter(
                     session_key__in=ip_adds.values_list("session", flat=True)
@@ -292,41 +294,41 @@ def login(request):
             except:
                 pass
 
-            if len(LoginUsers.objects.all()) >= max_users:
+            user = authenticate(
+                login_id=request.POST["login_id"], password=request.POST["password"]
+            )
+            if user is not None:
+
+                if len(LoginUsers.objects.all()) >= max_users:
+
+                    earliest_session = LoginUsers.objects.earliest(
+                        "session__expire_date"
+                    )
+                    Session.objects.filter(
+                        session_key=earliest_session.session
+                    ).delete()
+                    earliest_session.delete()
+
+                user_login(request, user)
+                login_log(request, "Login")
+                LoginUsers.objects.create(
+                    ip_address=ip,
+                    login_id=request.user,
+                    session=request.session.session_key,
+                )
+
+                scan_module(request)
+
+                return redirect("monitoring:dashboard_view")
+            else:
                 return render(
                     request,
                     "user/login.html",
                     {
                         "form": form,
-                        "err_msg": "There are only maximum %s users can login to this application!"
-                        % max_users,
+                        "err_msg": "The login ID or password you entered is incorrect.",
                     },
                 )
-            else:
-                user = authenticate(
-                    login_id=request.POST["login_id"], password=request.POST["password"]
-                )
-                if user is not None:
-                    user_login(request, user)
-                    login_log(request, "Login")
-                    LoginUsers.objects.create(
-                        ip_address=ip,
-                        login_id=request.user,
-                        session=request.session.session_key,
-                    )
-
-                    scan_module(request)
-
-                    return redirect("monitoring:dashboard_view")
-                else:
-                    return render(
-                        request,
-                        "user/login.html",
-                        {
-                            "form": form,
-                            "err_msg": "The login ID or password you entered is incorrect.",
-                        },
-                    )
     else:
         form = AuthenticationForm()
 

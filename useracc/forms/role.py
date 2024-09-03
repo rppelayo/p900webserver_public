@@ -8,46 +8,16 @@ import re
 
 
 class RoleForm(forms.ModelForm):
-    """
-    Form for adding a new role.
-    """
-
     class Meta:
         model = Group
-        # fields = ['name', 'description']
         fields = ["name"]
 
 
 class GroupProfileForm(forms.ModelForm):
-    # group_id = forms.CharField(widget = forms.HiddenInput(), required = False)
     class Meta:
         model = GroupProfile
-        # fields = ['description', 'group_id']
         fields = ["description"]
 
-
-# class PermissionForm(forms.ModelForm):
-#    #permlist = [1] + list(range(3, 8))
-#    can_view = forms.ModelMultipleChoiceField(queryset = Permission.objects.filter(name__contains = 'Can view').exclude(content_type_id__lte = 6), widget = forms.widgets.CheckboxSelectMultiple, required = False)
-#    can_add = forms.ModelMultipleChoiceField(queryset = Permission.objects.filter(name__contains = 'Can add').exclude(content_type_id__lte = 6), widget = forms.widgets.CheckboxSelectMultiple, required = False)
-#    can_change = forms.ModelMultipleChoiceField(queryset = Permission.objects.filter(name__contains = 'Can change').exclude(content_type_id__lte = 6), widget = forms.widgets.CheckboxSelectMultiple, required = False)
-#    can_delete = forms.ModelMultipleChoiceField(queryset = Permission.objects.filter(name__contains = 'Can delete').exclude(content_type_id__lte = 6), widget = forms.widgets.CheckboxSelectMultiple, required = False)
-
-#    class Meta:
-#        model = Group
-#        fields = ['can_view', 'can_add', 'can_change', 'can_delete']
-
-#    def save(self, commit = True):
-#        role_perm = super(PermissionForm, self).save(commit = False)
-#        perms = []
-#        for perm in ['can_add', 'can_change', 'can_delete', 'can_view']:
-#            perm = self.cleaned_data[perm]
-#            for i in range(len(perm)):
-#                perms.append(perm[i].id)
-#        role_perm.permissions = perms
-#        if commit:
-#            role_perm.save()
-#        return role_perm
 
 add = []
 change = []
@@ -85,14 +55,12 @@ class PermissionForm(forms.ModelForm):
         delete_list = all_list["delete_list"]
         change_list = all_list["change_list"]
 
-        # for a in Permission.objects.filter(name__contains = 'Can add').values_list('id', flat = True):
         for a in add_list:
             lbl = " ".join(
                 (
                     (Permission.objects.filter(id=a).get(name__contains="Can add")).name
                 ).split()[2:]
             )
-            # if lbl == "Cardholder's Card" or lbl == 'UAG' or lbl == 'UAG Schedule' or lbl == 'MLG Settings':
             if lbl in list(edit_modelname.keys()):
                 lbl = edit_modelname[str(lbl)]
                 locals()["add" + str(a)] = forms.BooleanField(required=False, label=lbl)
@@ -100,19 +68,15 @@ class PermissionForm(forms.ModelForm):
                 locals()["add" + str(a)] = forms.BooleanField(
                     required=False, label=lbl.title()
                 )
-            # locals()['add' + str(a)] = forms.BooleanField(required = False, label = ' '.join(((Permission.objects.filter(id = a).get(name__contains = 'Can add')).name).split()[2:]).title())
             add.append("add%d" % a)
 
-        # for c in Permission.objects.filter(name__contains = 'Can change').values_list('id', flat = True):
         for c in change_list:
             locals()["change" + str(c)] = forms.BooleanField(required=False, label="")
             change.append("change%d" % c)
-        # for d in Permission.objects.filter(name__contains = 'Can delete').values_list('id', flat = True):
         for d in delete_list:
             locals()["delete" + str(d)] = forms.BooleanField(required=False, label="")
             delete.append("delete%d" % d)
 
-        # for v in Permission.objects.filter(name__contains = 'Can view').values_list('id', flat = True):
         for v in view_list:
             locals()["view" + str(v)] = forms.BooleanField(required=False, label="")
             view.append("view%d" % v)
@@ -124,23 +88,14 @@ class PermissionForm(forms.ModelForm):
         model = Group
 
         fields = add + change + delete + view
-        # fieldsets = (
-        #    ('Add', {'fields': add}),
-        #    ('Change', {'fields': change})
-        #    )
 
     def save(self, commit=True):
         role_perm = super(PermissionForm, self).save(commit=False)
         permissions = []
-        # print(self.Meta.fields)
         for field in self.Meta.fields:
             field_data = self.cleaned_data[field]
             if field_data == True:
                 permissions.append(int((re.findall(r"\d+", field))[0]))
-                # print(field)
-                # print(permissions)
-        #    if perm == True:
-        #        print(perm)
         role_perm.permissions = permissions
         if commit:
             role_perm.save()
@@ -175,7 +130,6 @@ class FieldSet(object):
                 "destinatedreader",
             ]
         ).values_list("id", flat=True)
-        # app_label = Permission.objects.filter(content_type_id__app_label = self.legend.lower()).exclude(content_type_id__in = [68, 69, 70])
         app_label = Permission.objects.filter(
             content_type_id__app_label=self.legend.lower()
         ).exclude(content_type_id__in=exclude_list)
