@@ -6,7 +6,8 @@ from django.contrib import messages
 from django.conf import settings
 from django.views.decorators.csrf import csrf_exempt
 
-
+import os
+import re
 from os import system
 from psycopg2._json import json
 import socket, subprocess, time
@@ -86,12 +87,6 @@ ACCESSLIMIT_INFO_BYTES = 8
 LIFTASSIGNMENT_FILE_NAME = "/root/settings/liftReaderOutputAssignment.bin"
 LIFTASSIGNMENT_INFO_BYTES = 176 + 8
 MASTERBOARDTYPE_FILE_NAME = "/root/settings/masterboardType.bin"
-
-FILE_UpgradeFlag = "/root/upload/UpgradePending"
-FILE_P900Master = "/root/upload/p900master.zip"
-FILE_P900MasterMD5 = "/root/upload/p900master.zip.md5"
-FILE_P900Webserver = "/root/upload/p900webserver.zip"
-FILE_P900WebserverMD5 = "/root/upload/p900webserver.zip.md5"
 
 FILE_SYSTEM_CONFIG = "/root/systemConfig.ini"
 
@@ -3341,10 +3336,10 @@ def firmware_upgrade(request):
 
             if upgrade_error == "":
                 try:
-                    os.mknod("/root/upload/UpgradePending")
+                    os.mknod("/root/upload/upgrade_pending")
                     upgrade_msg = "File uploaded successfully. P900 Upgrade will start after few seconds."
                 except:
-                    print("UpgradePending.txt file exists")
+                    print("upgrade_pending.txt file exists")
 
             log_change(request, FirmwareForm, None, None)
     else:
@@ -3379,34 +3374,46 @@ def checkMD5(file, fileMD5):
 
 
 def upgradeP900():
+    FILE_P900MASTER = None
+    FILE_P900MASTER_MD5 = None
+    FILE_P900WEBSERVER = None
+    FILE_P900WEBSERVER_MD5 = None
     is_master = False
     is_webserver = False
-    is_master = False
-    valid_master = False
-    valid_webserver = False
     error_msg = ""
 
-    if (
-        os.path.isfile(FILE_P900Webserver) == True
-        and os.path.isfile(FILE_P900WebserverMD5) == True
-    ):
-        valid_webserver = checkMD5(FILE_P900Webserver, FILE_P900WebserverMD5)
-        if valid_webserver:
-            is_webserver = True
-        else:
-            error_msg = "P900 Upgrade Webserver fail: md5 doesn't match."
-            return error_msg
+    master_zip_pattern = re.compile(r".*p900master.*\.zip$")
+    master_md5_pattern = re.compile(r".*p900master.*\.md5$")
+    webserver_zip_pattern = re.compile(r".*p900webserver.*\.zip$")
+    webserver_md5_pattern = re.compile(r".*p900webserver.*\.md5$")
 
-    if (
-        os.path.isfile(FILE_P900Master) == True
-        and os.path.isfile(FILE_P900MasterMD5) == True
-    ):
-        valid_master = checkMD5(FILE_P900Master, FILE_P900MasterMD5)
-        if valid_master:
-            is_master = True
-        else:
-            error_msg = "P900 Upgrade Master fail: md5 doesn't match."
-            return error_msg
+    for file in os.listdir("/root/upload"):
+        if master_zip_pattern.match(file):
+            FILE_P900MASTER = os.path.join("/root/upload", file)
+        elif master_md5_pattern.match(file):
+            FILE_P900MASTER_MD5 = os.path.join("/root/upload", file)
+        elif webserver_zip_pattern.match(file):
+            FILE_P900WEBSERVER = os.path.join("/root/upload", file)
+        elif webserver_md5_pattern.match(file):
+            FILE_P900WEBSERVER_MD5 = os.path.join("/root/upload", file)
+
+    if not FILE_P900WEBSERVER or not FILE_P900WEBSERVER_MD5:
+        error_msg = "P900 Upgrade fail: Missing p900webserver .zip or .md5 file."
+        return error_msg
+
+    if not FILE_P900MASTER or not FILE_P900MASTER_MD5:
+        error_msg = "P900 Upgrade fail: Missing p900master .zip or .md5 file."
+        return error_msg
+
+    if not checkMD5(FILE_P900WEBSERVER, FILE_P900WEBSERVER_MD5):
+        error_msg = "P900 Upgrade Webserver fail: MD5 doesn't match."
+        return error_msg
+    is_webserver = True
+
+    if not checkMD5(FILE_P900MASTER, FILE_P900MASTER_MD5):
+        error_msg = "P900 Upgrade Master fail: MD5 doesn't match."
+        return error_msg
+    is_master = True
 
     if is_master == False and is_webserver == False:
         error_msg = "P900 Upgrade fail: Please upload both MD5 file and archive file, and ensure files' name are correct."
