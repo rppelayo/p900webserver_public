@@ -1,3 +1,8 @@
+## Version v3.0.23test2
+
+1. Changed the controller event for the Ethernet event codes from 22, 23, 24, 25 to 2B, 2C, 2D, 2E.
+2. Added three new input event types: 91, 92, and 93.
+
 ## Version v3.0.23test1
 
 1. Added support for including version or other information in the upgrade file name for p900master and p900webserver.
