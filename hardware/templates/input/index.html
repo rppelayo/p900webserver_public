@@ -107,12 +107,12 @@
                                             {% elif b.input_status == 3 %}
                                                 <div id="osr_2" class="stat">
                                                     <span><i class="fa fa-eye-slash"></i></span>
-                                                    <p style="padding-top:5px">Open</p>
+                                                    <p style="padding-top:5px">{{ b.input_mode }} Open Circuit</p>
                                                 </div>
                                             {% elif b.input_status == 4 %}
                                                 <div id="osr_2" class="stat">
                                                     <span><i class="fa fa-eye-slash"></i></span>
-                                                    <p style="padding-top:5px">Short</p>
+                                                    <p style="padding-top:5px">{{ b.input_mode }} Short Circuit</p>
                                                 </div>
                                             {% else %}
                                                 <div id="osr_1" class="stat">
