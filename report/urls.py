@@ -1,7 +1,6 @@
 from django.conf.urls import url
 from report import views
 
-# from wkhtmltopdf.views import PDFTemplateView
 
 urlpatterns = [
     url(r"^uag/$", views.uag_report, name="uag_report"),
@@ -16,8 +15,6 @@ urlpatterns = [
         views.rpt_header,
         name="rpt_header",
     ),
-    # url(r'^pdf/uag$', views.uag_pdf, name = 'uag_pdf'),
-    # url(r'^pdf/audit', views.audit_pdf, name = 'audit_pdf'),
     url(r"^pdf/matrix$", views.matrix_pdf, name="matrix_pdf"),
     url(r"^script_audit/$", views.script_audit_report, name="script_audit_report"),
     url(r"^api_audit/$", views.api_audit_report, name="api_audit_report"),
