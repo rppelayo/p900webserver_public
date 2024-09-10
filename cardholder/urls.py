@@ -16,7 +16,6 @@ urlpatterns = [
     url(r"^cards/edit/(?P<pk>\d+)$", views.edit_card, name="edit_card"),
     url(r"^cards/delete/(?P<pk>\d+)$", views.del_card, name="del_card"),
     url(r"^uag/$", views.uag_index, name="uag_index"),
-    # url(r'^uag/new$', views.new_uag, name = 'new_uag'),
     url(r"^uag/edit/(?P<pk>\d+)$", views.edit_uag, name="edit_uag"),
     url(r"^uag/delete/(?P<pk>\d+)$", views.delete_uag, name="delete_uag"),
     url(r"^uag/schedule/(?P<pk>\d+)$", views.uag_schedule, name="uag_schedule"),

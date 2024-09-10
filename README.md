@@ -1,5 +1,9 @@
 # Change Log
 
+## Version v3.0.23test4
+
+- Added auto refresh for the module page.
+
 ## Version v3.0.23test3
 
 - Added input mode for "Open" and "Short" input status on input index page.

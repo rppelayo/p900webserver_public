@@ -1,7 +1,6 @@
 from django.conf.urls import url
 from general import views
 
-# from .views import ListEventTypeView
 
 urlpatterns = [
     url(r"^eventtype/$", views.eventtype_index, name="eventtype_index"),
