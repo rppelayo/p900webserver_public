@@ -1,8 +1,13 @@
 # Change Log
 
-## Version v3.0.23test2
+## Version v3.0.23test3
 
 - Added input mode for "Open" and "Short" input status on input index page.
+
+## Version v3.0.23test2
+
+- Changed the controller event for the Ethernet event codes from 22, 23, 24, 25 to 2B, 2C, 2D, 2E.
+- Added three new input event types: 91, 92, and 93.
 
 ## Version v3.0.23test1
 
