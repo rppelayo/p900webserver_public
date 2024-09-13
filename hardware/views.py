@@ -3397,25 +3397,28 @@ def upgradeP900():
         elif webserver_md5_pattern.match(file):
             FILE_P900WEBSERVER_MD5 = os.path.join("/root/upload", file)
 
-    if not FILE_P900WEBSERVER or not FILE_P900WEBSERVER_MD5:
-        error_msg = "P900 Upgrade fail: Missing p900webserver .zip or .md5 file."
+    if (
+        not FILE_P900WEBSERVER
+        and not FILE_P900WEBSERVER_MD5
+        and not FILE_P900MASTER
+        and not FILE_P900MASTER_MD5
+    ):
+        error_msg = "P900 Upgrade fail: Missing p900webserver .zip and .md5 file, and/or p900master .zip and .md5 file."
         return error_msg
 
-    if not FILE_P900MASTER or not FILE_P900MASTER_MD5:
-        error_msg = "P900 Upgrade fail: Missing p900master .zip or .md5 file."
-        return error_msg
+    if FILE_P900WEBSERVER and FILE_P900WEBSERVER_MD5:
+        if not checkMD5(FILE_P900WEBSERVER, FILE_P900WEBSERVER_MD5):
+            error_msg = "P900 Upgrade Webserver fail: MD5 doesn't match."
+            return error_msg
+        is_webserver = True
 
-    if not checkMD5(FILE_P900WEBSERVER, FILE_P900WEBSERVER_MD5):
-        error_msg = "P900 Upgrade Webserver fail: MD5 doesn't match."
-        return error_msg
-    is_webserver = True
+    if FILE_P900MASTER and FILE_P900MASTER_MD5:
+        if not checkMD5(FILE_P900MASTER, FILE_P900MASTER_MD5):
+            error_msg = "P900 Upgrade Master fail: MD5 doesn't match."
+            return error_msg
+        is_master = True
 
-    if not checkMD5(FILE_P900MASTER, FILE_P900MASTER_MD5):
-        error_msg = "P900 Upgrade Master fail: MD5 doesn't match."
-        return error_msg
-    is_master = True
-
-    if is_master == False and is_webserver == False:
+    if not is_master and not is_webserver:
         error_msg = "P900 Upgrade fail: Please upload both MD5 file and archive file, and ensure files' name are correct."
 
     return error_msg
