@@ -25,7 +25,7 @@ format_all:
 
 format:
 	@echo "Formatting changed Python code with Black, excluding migrations, and other non-code files/directories..."
-	@CHANGED_PY_FILES=$$(git diff --name-only --diff-filter=ACMRTUXB HEAD | grep -E '\.py$$' | grep -v 'venv/'); \
+	@CHANGED_PY_FILES=$$(git diff --name-only --diff-filter=ACMRTUXB HEAD | grep -E '\.py$$' | grep -v 'venv/'; git ls-files --others --exclude-standard | grep -E '\.py$$' | grep -v 'venv/'); \
 	if [ -n "$$CHANGED_PY_FILES" ]; then \
 		echo "$$CHANGED_PY_FILES" | xargs black --exclude '/(migrations|venv|__pycache__|\.git|db.sqlite3)'; \
 	else \
@@ -34,7 +34,7 @@ format:
 
 	@echo "Formatting changed HTML files with djlint..."
 	@if command -v djlint >/dev/null 2>&1; then \
-		CHANGED_HTML_FILES=$$(git diff --name-only --diff-filter=ACMRTUXB HEAD | grep -E '\.html$$' | grep -v 'venv/'); \
+		CHANGED_HTML_FILES=$$(git diff --name-only --diff-filter=ACMRTUXB HEAD | grep -E '\.html$$' | grep -v 'venv/'; git ls-files --others --exclude-standard | grep -E '\.html$$' | grep -v 'venv/'); \
 		if [ -n "$$CHANGED_HTML_FILES" ]; then \
 			echo "$$CHANGED_HTML_FILES" | xargs djlint --reformat; \
 		else \
@@ -45,7 +45,7 @@ format:
 	fi
 
 	@if command -v prettier >/dev/null 2>&1; then \
-		CHANGED_CSS_FILES=$$(git diff --name-only --diff-filter=ACMRTUXB HEAD | grep -E '\.css$$' | grep -v 'venv/'); \
+		CHANGED_CSS_FILES=$$(git diff --name-only --diff-filter=ACMRTUXB HEAD | grep -E '\.css$$' | grep -v 'venv/'; git ls-files --others --exclude-standard | grep -E '\.css$$' | grep -v 'venv/'); \
 		if [ -n "$$CHANGED_CSS_FILES" ]; then \
 			echo "Formatting changed CSS files with Prettier..."; \
 			echo "$$CHANGED_CSS_FILES" | xargs prettier --write; \
@@ -57,7 +57,7 @@ format:
 	fi
 
 	@if command -v prettier >/dev/null 2>&1; then \
-		CHANGED_MD_FILES=$$(git diff --name-only --diff-filter=ACMRTUXB HEAD | grep -E '\.md$$' | grep -v 'venv/'); \
+		CHANGED_MD_FILES=$$(git diff --name-only --diff-filter=ACMRTUXB HEAD | grep -E '\.md$$' | grep -v 'venv/'; git ls-files --others --exclude-standard | grep -E '\.md$$' | grep -v 'venv/'); \
 		if [ -n "$$CHANGED_MD_FILES" ]; then \
 			echo "Formatting changed Markdown files with Prettier..."; \
 			echo "$$CHANGED_MD_FILES" | xargs prettier --write; \

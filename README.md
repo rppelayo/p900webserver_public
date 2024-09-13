@@ -3,6 +3,7 @@
 ## Version v3.0.23test5
 
 - Added handling missing p900 upgrade files.
+- Added import_script.
 
 ## Version v3.0.23test4
 
