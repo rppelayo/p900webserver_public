@@ -11,22 +11,16 @@
 ## Version v3.0.23test3
 
 - Added input mode for "Open" and "Short" input status on input index page.
-
-## Version v3.0.23test2
-
 - Changed the controller event for the Ethernet event codes from 22, 23, 24, 25 to 2B, 2C, 2D, 2E.
 - Added three new input event types: 91, 92, and 93.
-
-## Version v3.0.23test1
-
 - Added support for including version or other information in the upgrade file name for p900master and p900webserver.
 
-## Version v3.0.23test20240830
+## Version v3.0.23test2
 
 - The module, reader, input, output zones are now populated correctly upon user login.
 - Added logic to expire the earliest session when a valid user attempts to log in after reaching the maximum user limit.
 
-## Version v3.0.23test20240828
+## Version v3.0.23test1
 
 - V5 board support, 15 slave modules, 448 inputs, 352 outputs, 128 readers.
 - Modified the webserver communication protocol to expand the number of slave modules, readers, inputs, and outputs.
