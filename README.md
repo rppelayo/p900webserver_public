@@ -1,5 +1,9 @@
 # Change Log
 
+## Version v3.0.23test5
+
+- Added handling missing p900 upgrade files.
+
 ## Version v3.0.23test4
 
 - Added auto refresh for the module page.
