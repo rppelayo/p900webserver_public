@@ -196,7 +196,61 @@
 {% block pglvl_js %}
     <script type="text/javascript">
     jQuery(document).ready(function () {
-       
+        var updateInterval = 6000;
+        var maxInterval = 6000;
+        var minInterval = 1000;
+        var noEventCounter = 0;
+
+        function adjustInterval() {
+            if (noEventCounter >= 3 && updateInterval < maxInterval) {
+                updateInterval += 1000;
+            } else if (updateInterval > minInterval) {
+                updateInterval = minInterval;
+            }
+        }
+
+        function refreshOutputStatus() {
+            var url = $('#refresh_output_status_url').val();
+            $.ajax({
+                url: url,
+                type: 'GET',
+                dataType: 'json',
+                success: function (data) {
+                    noEventCounter = 0;
+                    adjustInterval();
+                    updateOutputStatus(data);
+                },
+                error: function (xhr, textStatus, errorThrown) {
+                    noEventCounter++;
+                    adjustInterval();
+                    console.log('Error refreshing output status:', textStatus, errorThrown);
+                }
+            });
+
+            clearInterval(intervalId);
+            intervalId = setInterval(refreshOutputStatus, updateInterval);
+        }
+
+        function updateOutputStatus(data) {
+            $.each(data, function (index, status) {
+                var zone = status.zone;
+                var outputStatus = status.output_status;
+                $('#device_status_' + zone).html('<span style="text-align: center">' + zone + ' & ' + outputStatus + '</span>');
+                switch (outputStatus) {
+                    case 'Activated':
+                        $('#device_currstatus_' + zone).html('<span><i class="fa fa-lightbulb-o" style="color:red"></i></span><p>ACTIVATED</p>');
+                        break;
+                    case 'Deactivated':
+                        $('#device_currstatus_' + zone).html('<span><i class="fa fa-lightbulb-o"></i></span><p>DEACTIVATED</p>');
+                        break;
+                    default:
+                        $('#device_currstatus_' + zone).html('<p>Unknown Status</p>');
+                }
+            });
+        }
+
+        var intervalId = setInterval(refreshOutputStatus, updateInterval);
+
         $("#txtOutputZone").on("keyup", function () {
             var id = $(this).val();
             $.each($('#tab_1_1_3 .listview-block'), function () {
@@ -208,16 +262,15 @@
         });
 
         $(document).on("click", ".online-control", function () {
-        	
             var online_ctrl = this.id;
-            var url = $(this).closest('ul').data("url");          
+            var url = $(this).closest('ul').data("url");
             var content = $(this).closest('div .tab-pane').prop('id');
-        
+
             $.ajax({
                 data: { 
-                		csrfmiddlewaretoken: $('input[name=csrfmiddlewaretoken]').val(),             
-                		online_ctrl: online_ctrl 
-                	},               
+                    csrfmiddlewaretoken: $('input[name=csrfmiddlewaretoken]').val(),
+                    online_ctrl: online_ctrl 
+                },
                 type: "POST",
                 url: url,
                 success: function (data) {
@@ -237,70 +290,59 @@
                             $('#device_status_' + url.substring(url.lastIndexOf('/') + 1)).html(output_status);
                         },
                         error: function (data) {
-                            //$('#' + content).load(location.href + ' #' + content);
-                            //console.log("Server error!");
+                            console.log("Error fetching output status");
                         }
-                    })
-                    //if (data) {
-                    //    output_status = '<h5><b>Status</b></h5><span><i class="fa fa-eye"></i></span><p>ACTIVATED</p>'
-                    //} else {
-                    //    output_status = '<h5><b>Status</b></h5><span><i class="fa fa-eye-slash"></i></span><p>DEACTIVATED</p>'
-                    //}
-                    //$('#device_status_' + url.substring(url.lastIndexOf('/') + 1)).html(output_status);
+                    });
                 },
                 error: function (data) {
-                    //$('#' + content).load(location.href + ' #' + content);
-                    //console.log("Server error!");
+                    console.log("Error sending control request");
                 }
-            })
+            });
         });
-        
+
         $('.import_config').on('click', function (e) {
-	        e.preventDefault();
-	        var url = $(this).data("url");
-	       	$("#import-configuration-form").load(url, function () {
+            e.preventDefault();
+            var url = $(this).data("url");
+            $("#import-configuration-form").load(url, function () {
                 $(this).modal('show');
                 $(".form-content").prop("action", url);
             });
-	    });
-        
+        });
+
         $('.export_config').on('click', function (e) {
-	        e.preventDefault();
-	        var pb = $("#progressBar").kendoProgressBar({
-	            min: 0,
-	            max: 100,
-	            type: "value",
-	            animation: {
-	                duration: 400
-	            }
-	        }).data("kendoProgressBar");
-	        
-	        $("#progressDiv").show();
-	        pb.value(false);
-	        var url = $(this).data("url");
+            e.preventDefault();
+            var pb = $("#progressBar").kendoProgressBar({
+                min: 0,
+                max: 100,
+                type: "value",
+                animation: {
+                    duration: 400
+                }
+            }).data("kendoProgressBar");
+
+            $("#progressDiv").show();
+            pb.value(false);
+            var url = $(this).data("url");
             $.ajax({
-            	data: { 
-            		csrfmiddlewaretoken: $('input[name=csrfmiddlewaretoken]').val(), 
-            	}, 
+                data: { 
+                    csrfmiddlewaretoken: $('input[name=csrfmiddlewaretoken]').val(),
+                },
                 type: "POST",
                 url: url,
                 success: function (data) {
-                    console.log(data);
-					var link = document.createElement("a");
-            		link.download = 'output_configuration.json';
-            		link.href = '/media/export_configuration/output_configuration.json';
-            		document.body.appendChild(link);
-            		link.click();
-            		document.body.removeChild(link);
-            		delete link;
-            		$("#progressDiv").hide();
+                    var link = document.createElement("a");
+                    link.download = 'output_configuration.json';
+                    link.href = '/media/export_configuration/output_configuration.json';
+                    document.body.appendChild(link);
+                    link.click();
+                    document.body.removeChild(link);
+                    $("#progressDiv").hide();
                 },
                 error: function (response) {
-                    console.log("Error export configuration");
-                },
-                //async: false
-            })
-	    });
+                    console.log("Error exporting configuration");
+                }
+            });
+        });
     });
     </script>
 {% endblock %}
