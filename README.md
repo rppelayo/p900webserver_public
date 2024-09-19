@@ -1,5 +1,10 @@
 # Change Log
 
+## Version v3.0.23test6
+
+- Added preventing duplicate input/output entries.
+- Added auto refresh for the input/output page.
+
 ## Version v3.0.23test5
 
 - Added handling missing p900 upgrade files.
