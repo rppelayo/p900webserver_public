@@ -739,9 +739,9 @@ def input_index(request):
                         for i in range(32):
                             board_config.append(
                                 DeviceInputs(
-                                    id=id_value,
-                                    name=name_value,
-                                    device_zone=device_zone_value,
+                                    id=193 + i,
+                                    name=f"Input {193 + i}",
+                                    device_zone=193 + i,
                                     alarm_eventact=1,
                                     restore_eventact=1,
                                     fault_eventact=1,
@@ -764,9 +764,9 @@ def input_index(request):
                         for i in range(8):
                             board_config.append(
                                 DeviceInputs(
-                                    id=id_value,
-                                    name=name_value,
-                                    device_zone=device_zone_value,
+                                    id=193 + i,
+                                    name=f"Input {193 + i}",
+                                    device_zone=193 + i,
                                     alarm_eventact=1,
                                     restore_eventact=1,
                                     fault_eventact=1,
@@ -790,9 +790,9 @@ def input_index(request):
                         for i in range(32):
                             board_config.append(
                                 DeviceInputs(
-                                    id=id_value,
-                                    name=name_value,
-                                    device_zone=device_zone_value,
+                                    id=225 + i,
+                                    name=f"Input {225 + i}",
+                                    device_zone=225 + i,
                                     alarm_eventact=1,
                                     restore_eventact=1,
                                     fault_eventact=1,
@@ -815,9 +815,9 @@ def input_index(request):
                         for i in range(8):
                             board_config.append(
                                 DeviceInputs(
-                                    id=id_value,
-                                    name=name_value,
-                                    device_zone=device_zone_value,
+                                    id=225 + i,
+                                    name=f"Input {225 + i}",
+                                    device_zone=225 + i,
                                     alarm_eventact=1,
                                     restore_eventact=1,
                                     fault_eventact=1,
@@ -841,9 +841,9 @@ def input_index(request):
                         for i in range(32):
                             board_config.append(
                                 DeviceInputs(
-                                    id=id_value,
-                                    name=name_value,
-                                    device_zone=device_zone_value,
+                                    id=257 + i,
+                                    name=f"Input {257 + i}",
+                                    device_zone=257 + i,
                                     alarm_eventact=1,
                                     restore_eventact=1,
                                     fault_eventact=1,
@@ -866,9 +866,9 @@ def input_index(request):
                         for i in range(8):
                             board_config.append(
                                 DeviceInputs(
-                                    id=id_value,
-                                    name=name_value,
-                                    device_zone=device_zone_value,
+                                    id=257 + i,
+                                    name=f"Input {257 + i}",
+                                    device_zone=257 + i,
                                     alarm_eventact=1,
                                     restore_eventact=1,
                                     fault_eventact=1,
@@ -893,9 +893,9 @@ def input_index(request):
                         for i in range(32):
                             board_config.append(
                                 DeviceInputs(
-                                    id=id_value,
-                                    name=name_value,
-                                    device_zone=device_zone_value,
+                                    id=289 + i,
+                                    name=f"Input {289 + i}",
+                                    device_zone=289 + i,
                                     alarm_eventact=1,
                                     restore_eventact=1,
                                     fault_eventact=1,
@@ -918,9 +918,9 @@ def input_index(request):
                         for i in range(8):
                             board_config.append(
                                 DeviceInputs(
-                                    id=id_value,
-                                    name=name_value,
-                                    device_zone=device_zone_value,
+                                    id=289 + i,
+                                    name=f"Input {289 + i}",
+                                    device_zone=289 + i,
                                     alarm_eventact=1,
                                     restore_eventact=1,
                                     fault_eventact=1,
@@ -945,9 +945,9 @@ def input_index(request):
                         for i in range(32):
                             board_config.append(
                                 DeviceInputs(
-                                    id=id_value,
-                                    name=name_value,
-                                    device_zone=device_zone_value,
+                                    id=321 + i,
+                                    name=f"Input {321 + i}",
+                                    device_zone=321 + i,
                                     alarm_eventact=1,
                                     restore_eventact=1,
                                     fault_eventact=1,
@@ -970,9 +970,9 @@ def input_index(request):
                         for i in range(8):
                             board_config.append(
                                 DeviceInputs(
-                                    id=id_value,
-                                    name=name_value,
-                                    device_zone=device_zone_value,
+                                    id=321 + i,
+                                    name=f"Input {321 + i}",
+                                    device_zone=321 + i,
                                     alarm_eventact=1,
                                     restore_eventact=1,
                                     fault_eventact=1,
@@ -997,9 +997,9 @@ def input_index(request):
                         for i in range(32):
                             board_config.append(
                                 DeviceInputs(
-                                    id=id_value,
-                                    name=name_value,
-                                    device_zone=device_zone_value,
+                                    id=353 + i,
+                                    name=f"Input {353 + i}",
+                                    device_zone=353 + i,
                                     alarm_eventact=1,
                                     restore_eventact=1,
                                     fault_eventact=1,
@@ -1022,9 +1022,9 @@ def input_index(request):
                         for i in range(8):
                             board_config.append(
                                 DeviceInputs(
-                                    id=id_value,
-                                    name=name_value,
-                                    device_zone=device_zone_value,
+                                    id=353 + i,
+                                    name=f"Input {353 + i}",
+                                    device_zone=353 + i,
                                     alarm_eventact=1,
                                     restore_eventact=1,
                                     fault_eventact=1,
@@ -1049,9 +1049,9 @@ def input_index(request):
                         for i in range(32):
                             board_config.append(
                                 DeviceInputs(
-                                    id=id_value,
-                                    name=name_value,
-                                    device_zone=device_zone_value,
+                                    id=385 + i,
+                                    name=f"Input {385 + i}",
+                                    device_zone=385 + i,
                                     alarm_eventact=1,
                                     restore_eventact=1,
                                     fault_eventact=1,
@@ -1074,9 +1074,9 @@ def input_index(request):
                         for i in range(8):
                             board_config.append(
                                 DeviceInputs(
-                                    id=id_value,
-                                    name=name_value,
-                                    device_zone=device_zone_value,
+                                    id=385 + i,
+                                    name=f"Input {385 + i}",
+                                    device_zone=385 + i,
                                     alarm_eventact=1,
                                     restore_eventact=1,
                                     fault_eventact=1,
@@ -1101,9 +1101,9 @@ def input_index(request):
                         for i in range(32):
                             board_config.append(
                                 DeviceInputs(
-                                    id=id_value,
-                                    name=name_value,
-                                    device_zone=device_zone_value,
+                                    id=417 + i,
+                                    name=f"Input {417 + i}",
+                                    device_zone=417 + i,
                                     alarm_eventact=1,
                                     restore_eventact=1,
                                     fault_eventact=1,
@@ -1126,9 +1126,9 @@ def input_index(request):
                         for i in range(8):
                             board_config.append(
                                 DeviceInputs(
-                                    id=id_value,
-                                    name=name_value,
-                                    device_zone=device_zone_value,
+                                    id=417 + i,
+                                    name=f"Input {417 + i}",
+                                    device_zone=417 + i,
                                     alarm_eventact=1,
                                     restore_eventact=1,
                                     fault_eventact=1,
