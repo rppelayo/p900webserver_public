@@ -1,5 +1,9 @@
 # P900 V5 Webserver Change Log
 
+## Version v3.0.23test7
+
+- Fixed output deactivate icon to black color.
+
 ## Version v3.0.23test6
 
 - Added preventing duplicate input/output entries.

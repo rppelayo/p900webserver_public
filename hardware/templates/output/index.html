@@ -140,7 +140,7 @@
                                             </h5>
                                             {% if c.output_status == 1 %}
                                                 <div id="osr_3" class="stat">
-                                                    <span><i class="fa fa-lightbulb-o"></i></span>
+                                                    <span><i class="fa fa-lightbulb-o" style="color:red"></i></span>
                                                     <p style="padding-top:5px">Activated</p>
                                                 </div>
                                             {% else %}
@@ -171,7 +171,7 @@
                                                     <a class="online-control" id="Activated"><i class="fa fa-lightbulb-o" style="color:red"></i>Activate</a>
                                                 </li>
                                                 <li>
-                                                    <a class="online-control" id="Deactivated"><i class="fa fa-lightbulb-o"></i>Deactivate</a>
+                                                    <a class="online-control" id="Deactivated"><i class="fa fa-lightbulb-o" style="color:black"></i>Deactivate</a>
                                                 </li>
                                             </ul>
                                         </div>
@@ -241,7 +241,7 @@
                         $('#device_currstatus_' + zone).html('<span><i class="fa fa-lightbulb-o" style="color:red"></i></span><p>ACTIVATED</p>');
                         break;
                     case 'Deactivated':
-                        $('#device_currstatus_' + zone).html('<span><i class="fa fa-lightbulb-o"></i></span><p>DEACTIVATED</p>');
+                        $('#device_currstatus_' + zone).html('<span><i class="fa fa-lightbulb-o" style="color:black"></i></span><p>DEACTIVATED</p>');
                         break;
                     default:
                         $('#device_currstatus_' + zone).html('<p>Unknown Status</p>');
@@ -285,7 +285,7 @@
                             if (data) {
                                 output_status = '<h5><b>Status</b></h5><span><i class="fa fa-lightbulb-o" style="color:red"></i></span><p style="padding-top:5px">ACTIVATED</p>'
                             } else {
-                                output_status = '<h5><b>Status</b></h5><span><i class="fa fa-lightbulb-o"></i></span><p style="padding-top:5px">DEACTIVATED</p>'
+                                output_status = '<h5><b>Status</b></h5><span><i class="fa fa-lightbulb-o" style="color:black"></i></span><p style="padding-top:5px">DEACTIVATED</p>'
                             }
                             $('#device_status_' + url.substring(url.lastIndexOf('/') + 1)).html(output_status);
                         },
