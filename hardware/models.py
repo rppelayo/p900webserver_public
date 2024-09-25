@@ -356,23 +356,22 @@ class ModuleConfig(models.Model):
     status = models.IntegerField(
         "Online", null=True, blank=True
     )  # 1 Byte, 0 = disconnected, 1= connected
-    module_id = models.CharField("Module ID", max_length=50, blank=True)  # 16 Bytes
+    module_id = models.CharField("Module ID", max_length=50, null=True, blank=True)  # 16 Bytes
     group_no = models.IntegerField(
         "Group No.", null=True, blank=True
     )  # 1 Byte,  1 = P918, 2 = P920, 3 = P930, 4 = P940, 0 = Master
     is_isolate = models.IntegerField(
         "Isolate", null=True, blank=True
     )  # 1 Byte, 0 = Not isolate, 1 = isolated
-    description = models.CharField("Description", max_length=40, blank=True)
-    bom_rev = models.CharField("BOM Revision", max_length=15, blank=True)  # [Vx.xx]
+    description = models.CharField("Description", max_length=40, null=True, blank=True)
+    bom_rev = models.CharField("BOM Revision", max_length=15, null=True, blank=True)  # [Vx.xx]
     test_date = models.CharField(
-        "Board Testing Date", max_length=15, blank=True
+        "Board Testing Date", max_length=15, null=True, blank=True
     )  # [DDMMYYYY]
     serial_no = models.CharField(
-        "Serial Number", max_length=15, blank=True
+        "Serial Number", max_length=15, null=True, blank=True
     )  # [P9xx00000]
-    model_no = models.CharField("Model Number", max_length=15, blank=True)  # [P9xx]
-    # is_register = models.NullBooleanField("Is Register")
+    model_no = models.CharField("Model Number", max_length=15, null=True, blank=True)  # [P9xx]
 
     def __str__(self):
         return self.module_id
