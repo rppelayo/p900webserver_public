@@ -3660,6 +3660,10 @@ def firmware_upgrade(request):
 
             if upgrade_error == "":
                 try:
+                    os.mknod("/root/upload/UpgradePending")
+                except:
+                    pass
+                try:
                     os.mknod("/root/upload/upgrade_pending")
                     upgrade_msg = "File uploaded successfully. P900 Upgrade will start after few seconds."
                 except:
