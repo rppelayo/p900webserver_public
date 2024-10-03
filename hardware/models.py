@@ -5,66 +5,14 @@ from script.models import Script
 from django.conf import settings
 from django.core.files.storage import FileSystemStorage
 
-# from django.apps import apps
-# Create your models here.
-
-# Guidance = apps.get_model('setting', 'Guidance')
-# AccessSchedules = apps.get_model('setting', 'AccessSchedules')
 
 firmware_storage = FileSystemStorage(location=settings.FIRMWARE_UPGRADE_STORAGE_ROOT)
 
 
 class DeviceInputs(models.Model):
-
-    # region Input Choices
-
-    # inputstatus_choices = (
-    #    (0, 'None'),
-    #    (5, 'Deactivated'),
-    #    (6, 'Activated'),
-    #    (7, 'Fault OC'),
-    #    (8, 'Fault SC'),
-    # )
-    # inputmode_choices = (
-    #    (0, 'None'),
-    #    (1, 'Arm'),
-    #    (2, 'Disarm'),
-    #    (3, 'Disarm By Schedule'),
-    # )
-    # switch_choices = (
-    #    (0, 'Normal Close'),
-    #    (1, 'Normal Open'),
-    # )
-    # isolate_choice = (
-    #                  (0, 'Normal'),
-    #                  (1, 'Normal'),
-    #                  (2, 'Isolate'),
-    # )
-    # supervision_choice = (
-    #                  (0, 'No'),
-    #                  (1, 'Yes'),
-    # )
-    # schedule_choice = [(i,i) for i in range(129)]
-    # delay_choice = [(i,i) for i in range(256)]
-
-    # online_choices = (
-    #    (1, 'Arm'),
-    #    (2, 'Disarm'),
-    # )
-    # endregion
-
     id = models.AutoField(primary_key=True)
     name = models.CharField("Name", max_length=50)
     device_zone = models.SmallIntegerField(null=True, blank=True)
-    # input_update = models.SmallIntegerField(null = True, blank = True)
-    # input_status = models.SmallIntegerField(choices = inputstatus_choices, null = True, blank = True)
-    # is_isolate = models.SmallIntegerField('Isolate', choices = isolate_choice, null = True, blank = True)
-    # security_mode = models.SmallIntegerField('Arm Mode', choices = inputmode_choices, null = True, blank = True)
-    # off_sec_schedule = models.SmallIntegerField('Disarm Schedule', choices = schedule_choice, null = True, blank = True)
-    # input_trigger_delay = models.SmallIntegerField('Arm/Disarm Delay (Sec)', choices = delay_choice, null = True, blank = True)
-    # switch_selection = models.SmallIntegerField('Switch Selection', choices = switch_choices, null = True, blank = True)
-    # line_supervision = models.SmallIntegerField(choices = supervision_choice, null = True, blank = True)
-    # input_online_control = models.SmallIntegerField(choices = online_choices, null = True, blank = True)
     alarm_eventact = models.IntegerField("Alarm Activated", null=True, blank=True)
     restore_eventact = models.IntegerField("Restore", null=True, blank=True)
     fault_eventact = models.IntegerField("Fault", null=True, blank=True)
@@ -107,15 +55,6 @@ class DeviceOutputs(models.Model):
     id = models.AutoField(primary_key=True)
     name = models.CharField("Name", max_length=50)
     device_zone = models.SmallIntegerField(null=True, blank=True)
-    # output_update = models.SmallIntegerField(null = True, blank = True)
-    # output_status = models.SmallIntegerField(choices = outputstatus_choices, null = True, blank = True)
-    # is_isolate = models.SmallIntegerField('Isolate', choices = isolate_choice, null = True, blank = True)
-    # trigger_method = models.SmallIntegerField('Activate Method', choices = trigger_choices, null = True, blank = True)
-    # output_pulse_duration = models.SmallIntegerField('Pulse Duration', choices = time_choice, null = True, blank = True)
-    # cycle_on_time = models.SmallIntegerField('Cycle On', choices = time_choice, null = True, blank = True)
-    # cycle_off_time = models.SmallIntegerField('Cycle Off', choices = time_choice, null = True, blank = True)
-    # activate_schedule = models.SmallIntegerField('Activate Schedule', choices = time_choice, null = True, blank = True)
-    # output_online_control = models.SmallIntegerField(choices = outputstatus_choices, null = True, blank = True)
     is_active = models.BooleanField(default=False)
 
     def __str__(self):
@@ -194,27 +133,6 @@ class DeviceReaders(models.Model):
     id = models.AutoField(primary_key=True)
     name = models.CharField("Reader Name", max_length=50)
     device_zone = models.SmallIntegerField("Zone", null=True, blank=True)
-    # reader_update = models.SmallIntegerField(null = True, blank = True)
-    # reader_status = models.SmallIntegerField(choices = rdmode_choices, null = True, blank = True)
-    # is_isolate = models.SmallIntegerField('Isolate', choices = isolate_choice, null = True, blank = True)
-    # reader_function = models.SmallIntegerField('Reader Function', choices = rdfunc_choices, null = True, blank = True)
-    # reader_type = models.SmallIntegerField('Reader Type', choices = rdtype_choices, null = True, blank = True)
-    # security_mode = models.SmallIntegerField('Arm Mode', choices = rdmode_choices, null = True, blank = True)
-    # off_sec_schedule = models.SmallIntegerField("Disarm Schedule", choices = schedule_choice, null = True, blank = True)
-    # door_unlock_timer = models.SmallIntegerField('Door Unlock Timer(Sec)', choices = time_choice, null = True, blank = True)
-    # pre_alarm_timer = models.SmallIntegerField('Pre Alarm Timer(Sec)', choices = time_choice, null = True, blank = True)
-    # dotl = models.SmallIntegerField('DOLT Timer(Sec)', choices = time_choice, null = True, blank = True)
-    # exit_button_input = models.SmallIntegerField('Exit Button Input', choices = input_choice, null = True, blank = True)
-    # door_contact_input = models.SmallIntegerField('Door Contact Input', choices = input_choice, null = True, blank = True)
-    # door_lock_output = models.SmallIntegerField('Door Lock Output', choices = output_choice, null = True, blank = True)
-    # pin_mode = models.SmallIntegerField('AccessMode', choices = pinmode_choices, null = True, blank = True)
-    # pin_schedule_id = models.SmallIntegerField('PIN Schedule ID', choices = schedule_choice, null = True, blank = True)
-    # ap_entry_exit = models.SmallIntegerField('Entry/Exit Reader', choices = ap_choices, null = True, blank = True)
-    # ap_mode = models.SmallIntegerField('Antipassback Mode', choices = apmode_choices, null = True, blank = True)
-    # number_of_card = models.SmallIntegerField('Number of Card(s)', choices = cardno_choice, null = True, blank = True)
-    # toggle_mode = models.SmallIntegerField(choices = toggle_choice, null = True, blank = True)
-    # interlock_output = models.SmallIntegerField(choices = output_choice, null = True, blank = True)
-    # reader_online_control = models.SmallIntegerField(choices = online_choices, null = True, blank = True)
     grant_eventact = models.IntegerField("Access Grant", null=True, blank=True)
     deny_eventact = models.IntegerField("Access Denied", null=True, blank=True)
     guard_tour_eventact = models.IntegerField("Guard Tour", null=True, blank=True)
@@ -304,7 +222,12 @@ class EventAction(models.Model):
     send_host_event = models.BooleanField("Send Host Event")
     send_terminal_event = models.BooleanField("Send Terminal Event")
     script_id = models.ForeignKey(
-        Script, verbose_name="Script ID", null=True, blank=True
+        Script,
+        to_field="script_id",
+        verbose_name="Script ID",
+        null=True,
+        blank=True,
+        on_delete=models.SET_NULL,
     )
 
     def __str__(self):
@@ -318,18 +241,6 @@ class SystemMode(models.Model):
 
     def __str__(self):
         return self.mode
-
-
-# class SystemAddr(models.Model):
-#    id = models.AutoField(primary_key = True)
-#    hostname = models.CharField(max_length = 20, null=True, blank=True)
-#    ip_addr = models.CharField(max_length = 20, null=True, blank=True, unique=True)
-#    gw_addr = models.CharField(max_length = 20, null=True, blank=True, unique=True)
-#    net_mask = models.CharField(max_length = 20, null=True, blank=True)
-#    mac_addr = models.CharField(max_length = 20, null=True, blank=True)
-
-#    def __str__(self):
-#        return self.ip_addr
 
 
 class CardFormat(models.Model):
@@ -356,7 +267,9 @@ class ModuleConfig(models.Model):
     status = models.IntegerField(
         "Online", null=True, blank=True
     )  # 1 Byte, 0 = disconnected, 1= connected
-    module_id = models.CharField("Module ID", max_length=50, null=True, blank=True)  # 16 Bytes
+    module_id = models.CharField(
+        "Module ID", max_length=50, null=True, blank=True
+    )  # 16 Bytes
     group_no = models.IntegerField(
         "Group No.", null=True, blank=True
     )  # 1 Byte,  1 = P918, 2 = P920, 3 = P930, 4 = P940, 0 = Master
@@ -364,27 +277,21 @@ class ModuleConfig(models.Model):
         "Isolate", null=True, blank=True
     )  # 1 Byte, 0 = Not isolate, 1 = isolated
     description = models.CharField("Description", max_length=40, null=True, blank=True)
-    bom_rev = models.CharField("BOM Revision", max_length=15, null=True, blank=True)  # [Vx.xx]
+    bom_rev = models.CharField(
+        "BOM Revision", max_length=15, null=True, blank=True
+    )  # [Vx.xx]
     test_date = models.CharField(
         "Board Testing Date", max_length=15, null=True, blank=True
     )  # [DDMMYYYY]
     serial_no = models.CharField(
         "Serial Number", max_length=15, null=True, blank=True
     )  # [P9xx00000]
-    model_no = models.CharField("Model Number", max_length=15, null=True, blank=True)  # [P9xx]
+    model_no = models.CharField(
+        "Model Number", max_length=15, null=True, blank=True
+    )  # [P9xx]
 
     def __str__(self):
         return self.module_id
-
-
-# class ModuleConfig(models.Model):
-#    address = models.IntegerField('Address', null = True, blank = True)    # 1 Byte
-#    is_isolate = models.IntegerField('Isolate', null = True, blank = True)    # 1 Byte, 0 = Not isolate, 1 = isolated
-#    description = models.CharField('Description', max_length = 40, blank = True, unique = True)
-#    register_module = models.OneToOneField(Unregister_Module, verbose_name = 'Register Module', null = True, blank = True)
-
-#    def __str__(self):
-#        return '{0}: {1}'.format(self.address, self.description)
 
 
 class R385config(models.Model):
@@ -464,7 +371,6 @@ class Communication(models.Model):
 
 class Firmware(models.Model):
     name = models.CharField(max_length=255, blank=True)
-    # path = models.FileField(upload_to = 'firmware')
     path = models.FileField(storage=firmware_storage)
     uploaded_at = models.DateTimeField(auto_now_add=True)
 

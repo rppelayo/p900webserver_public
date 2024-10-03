@@ -143,9 +143,9 @@ REST_FRAMEWORK = {
     "TEST_REQUEST_DEFAULT_FORMAT": "json",
 }
 
-FIRMWARE_UPGRADE_STORAGE_ROOT = "/root/upload"
+FIRMWARE_UPGRADE_STORAGE_ROOT = "/root/upload/"
 
-SCRIPT_UPLOAD_STORAGE = "/root/p900webserver/script/import"
+SCRIPT_UPLOAD_STORAGE = "/root/p900webserver/script/import/"
 
 MAJOR_VERSION = 3
 MINOR_VERSION = 0
