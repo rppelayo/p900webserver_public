@@ -4,12 +4,12 @@ from django.core.files.storage import FileSystemStorage
 from django.utils import timezone
 
 import_storage = FileSystemStorage(location=settings.SCRIPT_UPLOAD_STORAGE)
-# Create your models here.
-class Script(models.Model):
-    name = models.CharField(max_length=255, unique=True)
-    # script_path = models.FileField(upload_to = 'script')
-    script_path = models.FileField(storage=import_storage)
 
+
+class Script(models.Model):
+    name = models.CharField("Script Name", max_length=255, unique=True)
+    script_path = models.FileField(storage=import_storage)
+    script_id = models.IntegerField("Script ID", unique=True)
     uploaded_at = models.DateTimeField(auto_now_add=True)
 
     def __str__(self):
