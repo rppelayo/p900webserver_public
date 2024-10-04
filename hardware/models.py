@@ -29,29 +29,6 @@ class DeviceInputs(models.Model):
 
 class DeviceOutputs(models.Model):
 
-    # region Output Choices
-
-    # trigger_choices = (
-    #    (0, 'Disable'),
-    #    (1, 'Latched'),
-    #    (2, 'Toggle'),
-    #    (3, 'Pulse'),
-    #    (4, 'Cycle'),
-    #    (5, 'Activate By Schedule'),
-    #    (6, 'Door Lock'),
-    # )
-    # outputstatus_choices = (
-    #    (0, 'Deactivated'),
-    #    (1, 'Activated'),
-    # )
-    # isolate_choice = (
-    #                  (0, 'Normal'),
-    #                  (1, 'Normal'),
-    #                  (2, 'Isolate'),
-    # )
-    # time_choice = [(i,i) for i in range(256)]
-    # endregion
-
     id = models.AutoField(primary_key=True)
     name = models.CharField("Name", max_length=50)
     device_zone = models.SmallIntegerField(null=True, blank=True)
@@ -62,73 +39,6 @@ class DeviceOutputs(models.Model):
 
 
 class DeviceReaders(models.Model):
-
-    # region Reader Choices
-
-    # rdfunc_choices = (
-    #    (0, 'Access'),
-    #    (1, 'Access'),
-    #    (2, 'Carpark'),
-    #    (3, 'Multidoor'),
-    # )
-    # rdtype_choices = (
-    #    (0, 'Card'),
-    #    (1, 'Card'),
-    #    (2, 'AFR877'),
-    #    (3, 'AFR8620'),
-    #    (4, 'AFR8630'),
-    # )
-    # rdmode_choices = (
-    #    (1, 'Arm'),
-    #    (2, 'Unlock'),
-    #    (3, 'Lock'),
-    #    (4, 'Disarm By Schedule'),
-    #    (5, 'Disarm'),
-    # )
-    # pinmode_choices = (
-    #    (1, 'Card Only'),
-    #    (2, 'Pin Only'),
-    #    (3, 'Card & PIN'),
-    # )
-    # ap_choices = (
-    #    (0, 'Entry'),
-    #    (1, 'Entry'),
-    #    (2, 'Exit'),
-    # )
-    # apmode_choices = (
-    #    (0, 'Disable'),
-    #    (1, 'Soft'),
-    #    (2, 'Hard'),
-    # )
-    # isolate_choice = (
-    #                  (0, 'Normal'),
-    #                  (1, 'Normal'),
-    #                  (2, 'Isolate'),
-    # )
-    # toggle_choice = (
-    #                  (0, 'OFF'),
-    #                  (1, 'ON'),
-    # )
-    # input_choice = [(i,i) for i in range(25)]
-    # output_choice = [(i,i) for i in range(13)]
-    # cardno_choice = (
-    #                  (1, 1),
-    #                  (2, 2),
-    #                  (3, 3),
-    #                  (4, 4),
-    # )
-    # time_choice = [(i,i) for i in range(256)]
-
-    # online_choices = (
-    #    (0x31, 'UNLOCK'),
-    #    (0x32, 'LOCK'),
-    #    (0x33, 'ARM'),
-    #    (0x34, 'Access Granted'),
-    #    (0x35, 'DISARM'),
-    # )
-
-    # schedule_choice = [(i,i) for i in range(129)]
-    # endregion
 
     id = models.AutoField(primary_key=True)
     name = models.CharField("Reader Name", max_length=50)
@@ -263,32 +173,18 @@ class CardFormat(models.Model):
 
 
 class ModuleConfig(models.Model):
-    address = models.IntegerField("Address", null=True, blank=True)  # 1 Byte
-    status = models.IntegerField(
-        "Online", null=True, blank=True
-    )  # 1 Byte, 0 = disconnected, 1= connected
-    module_id = models.CharField(
-        "Module ID", max_length=50, null=True, blank=True
-    )  # 16 Bytes
-    group_no = models.IntegerField(
-        "Group No.", null=True, blank=True
-    )  # 1 Byte,  1 = P918, 2 = P920, 3 = P930, 4 = P940, 0 = Master
-    is_isolate = models.IntegerField(
-        "Isolate", null=True, blank=True
-    )  # 1 Byte, 0 = Not isolate, 1 = isolated
+    address = models.IntegerField("Address", null=True, blank=True)
+    status = models.IntegerField("Online", null=True, blank=True)
+    module_id = models.CharField("Module ID", max_length=50, null=True, blank=True)
+    group_no = models.IntegerField("Group No.", null=True, blank=True)
+    is_isolate = models.IntegerField("Isolate", null=True, blank=True)
     description = models.CharField("Description", max_length=40, null=True, blank=True)
-    bom_rev = models.CharField(
-        "BOM Revision", max_length=15, null=True, blank=True
-    )  # [Vx.xx]
+    bom_rev = models.CharField("BOM Revision", max_length=15, null=True, blank=True)
     test_date = models.CharField(
         "Board Testing Date", max_length=15, null=True, blank=True
-    )  # [DDMMYYYY]
-    serial_no = models.CharField(
-        "Serial Number", max_length=15, null=True, blank=True
-    )  # [P9xx00000]
-    model_no = models.CharField(
-        "Model Number", max_length=15, null=True, blank=True
-    )  # [P9xx]
+    )
+    serial_no = models.CharField("Serial Number", max_length=15, null=True, blank=True)
+    model_no = models.CharField("Model Number", max_length=15, null=True, blank=True)
 
     def __str__(self):
         return self.module_id
