@@ -1,7 +1,5 @@
 from django.db import models
 
-# Create your models here.
-
 
 class Holiday(models.Model):
     holiday_id = models.AutoField(primary_key=True)
@@ -18,7 +16,6 @@ class Holiday(models.Model):
 class AccessSchedules(models.Model):
     id = models.AutoField(primary_key=True)
     name = models.CharField(max_length=50)
-    # schedule_type = models.IntegerField()
 
     def __str__(self):
         return self.name
@@ -42,14 +39,13 @@ class AccessSchedulesTimingsManager(models.Manager):
 
             result_list = []
             for row in cursor.fetchall():
-                # p = self.model(schedule_id = row[0])
                 p = row[0]
                 result_list.append(p)
         return result_list
 
 
 class AccessSchedulesTimings(models.Model):
-    Week_Day_Choices = (
+    WEEK_DAY_CHOICES = (
         (1, "Monday"),
         (2, "Tuesday"),
         (3, "Wednesday"),
@@ -60,33 +56,32 @@ class AccessSchedulesTimings(models.Model):
         (8, "Holiday"),
     )
 
-    Hour_choices = [(x, "0" + str(x)) for x in range(0, 10)] + [
+    HOUR_CHOICES = [(x, "0" + str(x)) for x in range(0, 10)] + [
         (x, x) for x in range(10, 24)
     ]
-    Min_choices = [(x, "0" + str(x)) for x in range(0, 10)] + [
+    MIN_CHOICES = [(x, "0" + str(x)) for x in range(0, 10)] + [
         (x, x) for x in range(10, 60)
     ]
 
     objects = AccessSchedulesTimingsManager()
-    # schedule_id = models.ForeignKey(AccessSchedules)
     schedule_id = models.IntegerField()
-    day_of_week = models.IntegerField(null=True, blank=True, choices=Week_Day_Choices)
-    start_hr1 = models.IntegerField(null=True, blank=True, choices=Hour_choices)
-    start_hr2 = models.IntegerField(null=True, blank=True, choices=Hour_choices)
-    start_hr3 = models.IntegerField(null=True, blank=True, choices=Hour_choices)
-    start_hr4 = models.IntegerField(null=True, blank=True, choices=Hour_choices)
-    start_min1 = models.IntegerField(null=True, blank=True, choices=Min_choices)
-    start_min2 = models.IntegerField(null=True, blank=True, choices=Min_choices)
-    start_min3 = models.IntegerField(null=True, blank=True, choices=Min_choices)
-    start_min4 = models.IntegerField(null=True, blank=True, choices=Min_choices)
-    end_hr1 = models.IntegerField(null=True, blank=True, choices=Hour_choices)
-    end_hr2 = models.IntegerField(null=True, blank=True, choices=Hour_choices)
-    end_hr3 = models.IntegerField(null=True, blank=True, choices=Hour_choices)
-    end_hr4 = models.IntegerField(null=True, blank=True, choices=Hour_choices)
-    end_min1 = models.IntegerField(null=True, blank=True, choices=Min_choices)
-    end_min2 = models.IntegerField(null=True, blank=True, choices=Min_choices)
-    end_min3 = models.IntegerField(null=True, blank=True, choices=Min_choices)
-    end_min4 = models.IntegerField(null=True, blank=True, choices=Min_choices)
+    day_of_week = models.IntegerField(null=True, blank=True, choices=WEEK_DAY_CHOICES)
+    start_hr1 = models.IntegerField(null=True, blank=True, choices=HOUR_CHOICES)
+    start_hr2 = models.IntegerField(null=True, blank=True, choices=HOUR_CHOICES)
+    start_hr3 = models.IntegerField(null=True, blank=True, choices=HOUR_CHOICES)
+    start_hr4 = models.IntegerField(null=True, blank=True, choices=HOUR_CHOICES)
+    start_min1 = models.IntegerField(null=True, blank=True, choices=MIN_CHOICES)
+    start_min2 = models.IntegerField(null=True, blank=True, choices=MIN_CHOICES)
+    start_min3 = models.IntegerField(null=True, blank=True, choices=MIN_CHOICES)
+    start_min4 = models.IntegerField(null=True, blank=True, choices=MIN_CHOICES)
+    end_hr1 = models.IntegerField(null=True, blank=True, choices=HOUR_CHOICES)
+    end_hr2 = models.IntegerField(null=True, blank=True, choices=HOUR_CHOICES)
+    end_hr3 = models.IntegerField(null=True, blank=True, choices=HOUR_CHOICES)
+    end_hr4 = models.IntegerField(null=True, blank=True, choices=HOUR_CHOICES)
+    end_min1 = models.IntegerField(null=True, blank=True, choices=MIN_CHOICES)
+    end_min2 = models.IntegerField(null=True, blank=True, choices=MIN_CHOICES)
+    end_min3 = models.IntegerField(null=True, blank=True, choices=MIN_CHOICES)
+    end_min4 = models.IntegerField(null=True, blank=True, choices=MIN_CHOICES)
 
 
 class Guidance(models.Model):

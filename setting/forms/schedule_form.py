@@ -25,45 +25,45 @@ class DelScheduleForm(forms.ModelForm):
 
         if commit:
             schedule.save()
-            # print('SAVE SCHEDULE')
+
         return schedule
 
 
 class ScheduleTimingForm(forms.ModelForm):
     schedule_id = forms.IntegerField(widget=forms.widgets.HiddenInput)
-    # day_of_week = forms.CharField()
+
     start_hr1 = forms.ChoiceField(
-        choices=AccessSchedulesTimings.Hour_choices, initial=0
+        choices=AccessSchedulesTimings.HOUR_CHOICES, initial=0
     )
     start_hr2 = forms.ChoiceField(
-        choices=AccessSchedulesTimings.Hour_choices, initial=0
+        choices=AccessSchedulesTimings.HOUR_CHOICES, initial=0
     )
     start_hr3 = forms.ChoiceField(
-        choices=AccessSchedulesTimings.Hour_choices, initial=0
+        choices=AccessSchedulesTimings.HOUR_CHOICES, initial=0
     )
     start_hr4 = forms.ChoiceField(
-        choices=AccessSchedulesTimings.Hour_choices, initial=0
+        choices=AccessSchedulesTimings.HOUR_CHOICES, initial=0
     )
-    end_hr1 = forms.ChoiceField(choices=AccessSchedulesTimings.Hour_choices, initial=0)
-    end_hr2 = forms.ChoiceField(choices=AccessSchedulesTimings.Hour_choices, initial=0)
-    end_hr3 = forms.ChoiceField(choices=AccessSchedulesTimings.Hour_choices, initial=0)
-    end_hr4 = forms.ChoiceField(choices=AccessSchedulesTimings.Hour_choices, initial=0)
+    end_hr1 = forms.ChoiceField(choices=AccessSchedulesTimings.HOUR_CHOICES, initial=0)
+    end_hr2 = forms.ChoiceField(choices=AccessSchedulesTimings.HOUR_CHOICES, initial=0)
+    end_hr3 = forms.ChoiceField(choices=AccessSchedulesTimings.HOUR_CHOICES, initial=0)
+    end_hr4 = forms.ChoiceField(choices=AccessSchedulesTimings.HOUR_CHOICES, initial=0)
     start_min1 = forms.ChoiceField(
-        choices=AccessSchedulesTimings.Min_choices, initial=0
+        choices=AccessSchedulesTimings.MIN_CHOICES, initial=0
     )
     start_min2 = forms.ChoiceField(
-        choices=AccessSchedulesTimings.Min_choices, initial=0
+        choices=AccessSchedulesTimings.MIN_CHOICES, initial=0
     )
     start_min3 = forms.ChoiceField(
-        choices=AccessSchedulesTimings.Min_choices, initial=0
+        choices=AccessSchedulesTimings.MIN_CHOICES, initial=0
     )
     start_min4 = forms.ChoiceField(
-        choices=AccessSchedulesTimings.Min_choices, initial=0
+        choices=AccessSchedulesTimings.MIN_CHOICES, initial=0
     )
-    end_min1 = forms.ChoiceField(choices=AccessSchedulesTimings.Min_choices, initial=0)
-    end_min2 = forms.ChoiceField(choices=AccessSchedulesTimings.Min_choices, initial=0)
-    end_min3 = forms.ChoiceField(choices=AccessSchedulesTimings.Min_choices, initial=0)
-    end_min4 = forms.ChoiceField(choices=AccessSchedulesTimings.Min_choices, initial=0)
+    end_min1 = forms.ChoiceField(choices=AccessSchedulesTimings.MIN_CHOICES, initial=0)
+    end_min2 = forms.ChoiceField(choices=AccessSchedulesTimings.MIN_CHOICES, initial=0)
+    end_min3 = forms.ChoiceField(choices=AccessSchedulesTimings.MIN_CHOICES, initial=0)
+    end_min4 = forms.ChoiceField(choices=AccessSchedulesTimings.MIN_CHOICES, initial=0)
 
     class Meta:
         model = AccessSchedulesTimings
@@ -88,7 +88,6 @@ class ScheduleTimingForm(forms.ModelForm):
         em3 = self.cleaned_data["end_min3"]
         em4 = self.cleaned_data["end_min4"]
 
-        # print(sh2.__class__)
         if (
             int(sh1) > int(eh1)
             or int(sh2) > int(eh2)
