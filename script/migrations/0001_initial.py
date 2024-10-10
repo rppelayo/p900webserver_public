@@ -100,6 +100,12 @@ class Migration(migrations.Migration):
                     models.IntegerField(unique=True, verbose_name="Script ID"),
                 ),
                 ("uploaded_at", models.DateTimeField(auto_now_add=True)),
+                (
+                    "execution_time",
+                    models.DurationField(
+                        blank=True, null=True, verbose_name="Execution Time (Sec)"
+                    ),
+                ),
             ],
         ),
         migrations.CreateModel(
