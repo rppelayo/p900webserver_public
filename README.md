@@ -3,6 +3,7 @@
 ## Version v3.0.23test8
 
 - Added script_id field to the Script model.
+- Added execution_time field to the Script model.
 - Improved the migrations.
 
 ## Version v3.0.23test7

@@ -11,6 +11,7 @@ class Script(models.Model):
     script_path = models.FileField(storage=import_storage)
     script_id = models.IntegerField("Script ID", unique=True)
     uploaded_at = models.DateTimeField(auto_now_add=True)
+    execution_time = models.DurationField("Execution Time (Sec)", null=True, blank=True)
 
     def __str__(self):
         return self.name
