@@ -9,7 +9,7 @@ def add_inputs(apps, schema_editor):
     DeviceInputs.objects.bulk_create(new_inputs)
 
 
-def delete_inputs(apps, schema_editor):
+def remove_inputs(apps, schema_editor):
     DeviceInputs = apps.get_model("hardware", "DeviceInputs")
     DeviceInputs.objects.all().delete()
 
@@ -22,7 +22,7 @@ def add_outputs(apps, schema_editor):
     DeviceOutputs.objects.bulk_create(new_outputs)
 
 
-def delete_outputs(apps, schema_editor):
+def remove_outputs(apps, schema_editor):
     DeviceOutputs = apps.get_model("hardware", "DeviceOutputs")
     DeviceOutputs.objects.all().delete()
 
@@ -35,7 +35,7 @@ def add_readers(apps, schema_editor):
     DeviceReaders.objects.bulk_create(new_readers)
 
 
-def delete_readers(apps, schema_editor):
+def remove_readers(apps, schema_editor):
     DeviceReaders = apps.get_model("hardware", "DeviceReaders")
     DeviceReaders.objects.all().delete()
 
@@ -57,7 +57,7 @@ def add_systemmodes(apps, schema_editor):
     )
 
 
-def delete_systemmodes(apps, schema_editor):
+def remove_systemmodes(apps, schema_editor):
     SystemMode = apps.get_model("hardware", "SystemMode")
     SystemMode.objects.all().delete()
 
@@ -135,7 +135,7 @@ def add_cardformats(apps, schema_editor):
     )
 
 
-def delete_cardformats(apps, schema_editor):
+def remove_cardformats(apps, schema_editor):
     CardFormat = apps.get_model("hardware", "CardFormat")
     CardFormat.objects.all().delete()
 
@@ -181,7 +181,7 @@ def add_r385default(apps, schema_editor):
     )
 
 
-def delete_r385default(apps, schema_editor):
+def remove_r385default(apps, schema_editor):
     R385Default = apps.get_model("hardware", "R385Default")
     R385Default.objects.all().delete()
 
@@ -192,7 +192,7 @@ def add_modules(apps, schema_editor):
     ModuleConfig.objects.bulk_create(new_modules)
 
 
-def delete_modules(apps, schema_editor):
+def remove_modules(apps, schema_editor):
     ModuleConfig = apps.get_model("hardware", "ModuleConfig")
     ModuleConfig.objects.all().delete()
 
@@ -215,7 +215,7 @@ def add_groups(apps, schema_editor):
     )
 
 
-def delete_groups(apps, schema_editor):
+def remove_groups(apps, schema_editor):
     ControllerGroups = apps.get_model("hardware", "ControllerGroups")
     ControllerGroups.objects.all().delete()
 
@@ -227,12 +227,12 @@ class Migration(migrations.Migration):
     ]
 
     operations = [
-        migrations.RunPython(add_inputs, delete_inputs),
-        migrations.RunPython(add_outputs, delete_outputs),
-        migrations.RunPython(add_readers, delete_readers),
-        migrations.RunPython(add_systemmodes, delete_systemmodes),
-        migrations.RunPython(add_cardformats, delete_cardformats),
-        migrations.RunPython(add_r385default, delete_r385default),
-        migrations.RunPython(add_modules, delete_modules),
-        migrations.RunPython(add_groups, delete_groups),
+        migrations.RunPython(add_inputs, remove_inputs),
+        migrations.RunPython(add_outputs, remove_outputs),
+        migrations.RunPython(add_readers, remove_readers),
+        migrations.RunPython(add_systemmodes, remove_systemmodes),
+        migrations.RunPython(add_cardformats, remove_cardformats),
+        migrations.RunPython(add_r385default, remove_r385default),
+        migrations.RunPython(add_modules, remove_modules),
+        migrations.RunPython(add_groups, remove_groups),
     ]
