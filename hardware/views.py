@@ -2700,6 +2700,37 @@ def communication_index(request):
             filename, "NETWORK", "TcpHashType", str(data.get("type_of_hashing"))
         )
 
+        update_system_config_file(
+            filename,
+            "ROLLER_SHUTTER",
+            "roller_shutter_enabled",
+            "ENABLE" if data.get("roller_shutter_enabled") else "DISABLE",
+        )
+        update_system_config_file(
+            filename,
+            "ROLLER_SHUTTER",
+            "roller_shutter_countdown_seconds",
+            str(data.get("roller_shutter_countdown_seconds")),
+        )
+        update_system_config_file(
+            filename,
+            "ROLLER_SHUTTER",
+            "roller_shutter_top_input_zone_number",
+            str(data.get("roller_shutter_top_input_zone_number")),
+        )
+        update_system_config_file(
+            filename,
+            "ROLLER_SHUTTER",
+            "roller_shutter_bottom_input_zone_number",
+            str(data.get("roller_shutter_bottom_input_zone_number")),
+        )
+        update_system_config_file(
+            filename,
+            "ROLLER_SHUTTER",
+            "roller_shutter_trigger_output_zone_number",
+            str(data.get("roller_shutter_trigger_output_zone_number")),
+        )
+
         subprocess.call("/etc/init.d/S40network restart", shell=True)
 
         return JsonResponse({"status": "success"})
@@ -2785,6 +2816,30 @@ def communication_index(request):
         }
         type_of_hashing = tcp_hash_type_dict[config.get("NETWORK", "TcpHashType")]
 
+        roller_shutter_enabled_dict = {"ENABLE": 1, "DISABLE": 0}
+        roller_shutter_enabled = roller_shutter_enabled_dict[
+            config.get("ROLLER_SHUTTER", "roller_shutter_enabled")
+        ]
+        roller_shutter_countdown_seconds = config.get(
+            "ROLLER_SHUTTER", "roller_shutter_countdown_seconds"
+        )
+        roller_shutter_top_input_zone_number = config.get(
+            "ROLLER_SHUTTER", "roller_shutter_top_input_zone_number"
+        )
+        roller_shutter_bottom_input_zone_number = config.get(
+            "ROLLER_SHUTTER", "roller_shutter_bottom_input_zone_number"
+        )
+        roller_shutter_trigger_output_zone_number = config.get(
+            "ROLLER_SHUTTER", "roller_shutter_trigger_output_zone_number"
+        )
+        roller_shutter_data = {
+            "roller_shutter_enabled": roller_shutter_enabled,
+            "roller_shutter_countdown_seconds": roller_shutter_countdown_seconds,
+            "roller_shutter_top_input_zone_number": roller_shutter_top_input_zone_number,
+            "roller_shutter_bottom_input_zone_number": roller_shutter_bottom_input_zone_number,
+            "roller_shutter_trigger_output_zone_number": roller_shutter_trigger_output_zone_number,
+        }
+
         ethhost = socket.gethostname()
         logname = "root"
 
@@ -2799,6 +2854,7 @@ def communication_index(request):
             "canbus1": canbus1,
             "sam": sam,
             "type_of_hashing": type_of_hashing,
+            "roller_shutter_data": roller_shutter_data,
             "ethhost": ethhost,
             "logname": logname,
         }

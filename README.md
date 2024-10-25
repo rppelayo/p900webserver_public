@@ -1,5 +1,9 @@
 # P900 V5 Webserver Change Log
 
+## Version v3.0.23t9
+
+- Added configuration for rollershuttle detection.
+
 ## Version v3.0.23test8
 
 - Added script_id field to the Script model.
