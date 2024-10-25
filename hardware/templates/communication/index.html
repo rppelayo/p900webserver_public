@@ -265,12 +265,49 @@
                     </select>
                 </div>
             </div>
+            <!-- Roller Shutter field -->
+            <div class="form-group">
+                <div class="col-md-12">
+                    <h3 class="form-subtitle">Roller Shutter</h3>
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="col-md-3 control-label">Roller Shutter Detection</label>
+                <div class="col-md-4">
+                    <input id="roller_shutter_enabled" class="make-switch" type="checkbox" name="roller_shutter_enabled" value={{ roller_shutter_data.roller_shutter_enabled }} {% if roller_shutter_data.roller_shutter_enabled == 1 %}checked{% endif %} />
+                    <p class="help-block">{{ form.help_text }}</p>
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="control-label col-md-3">Countdown Seconds</label>
+                <div class="col-md-4">
+                    <input id="roller_shutter_countdown_seconds" class="form-control" type="text" name="roller_shutter_countdown_seconds" value={{ roller_shutter_data.roller_shutter_countdown_seconds }} />
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="control-label col-md-3">Top Input Zone Number</label>
+                <div class="col-md-4">
+                    <input id="roller_shutter_top_input_zone_number" class="form-control" type="text" name="roller_shutter_top_input_zone_number" value={{ roller_shutter_data.roller_shutter_top_input_zone_number }} />
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="control-label col-md-3">Bottom Input Zone Number</label>
+                <div class="col-md-4">
+                    <input id="roller_shutter_bottom_input_zone_number" class="form-control" type="text" name="roller_shutter_bottom_input_zone_number" value={{ roller_shutter_data.roller_shutter_bottom_input_zone_number }} />
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="control-label col-md-3">Trigger Output Zone Number</label>
+                <div class="col-md-4">
+                    <input id="roller_shutter_trigger_output_zone_number" class="form-control" type="text" name="roller_shutter_trigger_output_zone_number" value={{ roller_shutter_data.roller_shutter_trigger_output_zone_number }} />
+                </div>
+            </div>
             <div class="form-actions">
                 <div class="col-md-offset-9">
                     <div class="form-group">
                         <button type="submit"
                                 class="btn blue"
-                                onclick="save_eth0()"
+                                onclick="save_eth0(); document.getElementById('myForm').dispatchEvent(new Event('submit'));"
                                 {% if not perms.hardware.change_communication %}disabled{% endif %}>Save</button>
                         <button type="button" class="btn default" onclick="history.go(-1);">Cancel</button>
                     </div>
@@ -316,8 +353,12 @@
           'canbus1': document.getElementById('canbus1').checked,
           'canbus2': document.getElementById('canbus2').checked,
           'on_board_sam': document.getElementById('on_board_sam').checked,
-          'type_of_hashing': document.getElementById('type_of_hashing').value
-
+          'type_of_hashing': document.getElementById('type_of_hashing').value,
+          'roller_shutter_enabled': document.getElementById('roller_shutter_enabled').checked,
+          'roller_shutter_countdown_seconds': document.getElementById('roller_shutter_countdown_seconds').value,
+          'roller_shutter_top_input_zone_number': document.getElementById('roller_shutter_top_input_zone_number').value,
+          'roller_shutter_bottom_input_zone_number': document.getElementById('roller_shutter_bottom_input_zone_number').value,
+          'roller_shutter_trigger_output_zone_number': document.getElementById('roller_shutter_trigger_output_zone_number').value
       }
 
       fetch('{% url 'hardware:communication_index' %}', {
@@ -328,7 +369,7 @@
     });
     </script>
     <script>
-  const checkboxIds = ['direct_to_cloud', 'dual_network_port', 'canbus1', 'canbus2', 'on_board_sam'];
+  const checkboxIds = ['direct_to_cloud', 'dual_network_port', 'canbus1', 'canbus2', 'on_board_sam', 'roller_shutter_enabled'];
 
   checkboxIds.forEach(id => {
     let checkbox = document.getElementById(id);
@@ -400,6 +441,25 @@
       // Trigger the change event to set the initial value
       $('#on_board_sam').change();
   });
+    </script>
+    <script>
+        $(document).ready(function() {
+            $('#roller_shutter_enabled').change(function() {
+                if($(this).is(":checked")) {
+                    $('#roller_shutter_countdown_seconds').parent().parent().show();
+                    $('#roller_shutter_top_input_zone_number').parent().parent().show();
+                    $('#roller_shutter_bottom_input_zone_number').parent().parent().show();
+                    $('#roller_shutter_trigger_output_zone_number').parent().parent().show();
+                } else {
+                    $('#roller_shutter_countdown_seconds').parent().parent().hide();
+                    $('#roller_shutter_top_input_zone_number').parent().parent().hide();
+                    $('#roller_shutter_bottom_input_zone_number').parent().parent().hide();
+                    $('#roller_shutter_trigger_output_zone_number').parent().parent().hide();
+                }
+            });
+            // Trigger the change event to hide the fields initially if checkbox is not checked
+            $('#roller_shutter_enabled').change();
+        });
     </script>
 {% endblock %}
 {% block pglvl_js %}
@@ -627,7 +687,6 @@ function reboot_start() {
         }
 
     }, 1000);
-    //setTimeout("location.reload(true);",60000);
 }
     </script>
 {% endblock %}
