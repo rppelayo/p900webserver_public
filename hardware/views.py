@@ -2518,7 +2518,6 @@ def datetime_index(request):
 
 
 def datetime_json(request):
-    #     if request.POST.has_key('client_response'):
     date_time = request.POST.getlist("datetime_value[]")
 
     try:
@@ -3448,96 +3447,84 @@ def module_details(request, pk):
 
 
 def update_module(request):
-
     modules = json.loads(request.POST.get("modules"))
     modules_id = [m["module_id"] for m in modules]
+
     if len(modules_id) != len(set(modules_id)):
         return HttpResponse(status=204)
-    else:
-        for i in modules:
-            m = ModuleConfig.objects.get(module_id=i["module_id"])
-            i.update(
-                {
+
+    existing_modules = {
+        m.module_id: m for m in ModuleConfig.objects.filter(module_id__in=modules_id)
+    }
+
+    relocation_map = {}
+
+    for i in modules:
+        module_id = i["module_id"]
+        new_address = i.get("address")
+
+        if module_id in existing_modules:
+            m = existing_modules[module_id]
+            if m.address != new_address:
+                relocation_map[new_address] = {
                     "status": m.status,
+                    "is_isolate": m.is_isolate,
+                    "description": m.description,
                     "bom_rev": m.bom_rev,
                     "test_date": m.test_date,
                     "serial_no": m.serial_no,
                     "model_no": m.model_no,
+                    "module_id": module_id,
                 }
-            )
-        unregister_modules = list(
-            ModuleConfig.objects.exclude(module_id__in=modules_id)
-            .exclude(module_id="")
-            .values()
-        )
-        ModuleConfig.objects.filter(address__range=[129, 143]).update(
-            status=0,
-            module_id="",
-            is_isolate=0,
-            description="",
-            bom_rev="",
-            test_date="",
-            serial_no="",
-            model_no="",
-        )
-        ModuleConfig.objects.filter(address=0).delete()
-        for i in modules:
-            ModuleConfig.objects.filter(id=i["id"]).update(
-                status=i["status"],
-                module_id=i["module_id"],
-                is_isolate=i["is_isolate"],
-                bom_rev=i["bom_rev"],
-                test_date=i["test_date"],
-                serial_no=i["serial_no"],
-                model_no=i["model_no"],
-                description=i["description"],
-            )
-        for i in unregister_modules:
-            ModuleConfig.objects.create(
-                id=ModuleConfig.objects.count() + 1,
-                address=0,
-                status=i["status"],
-                module_id=i["module_id"],
-                is_isolate=i["is_isolate"],
-                bom_rev=i["bom_rev"],
-                test_date=i["test_date"],
-                serial_no=i["serial_no"],
-                model_no=i["model_no"],
-            )
+                if not ModuleConfig.objects.filter(
+                    address=m.address, module_id=module_id
+                ).exists():
+                    relocation_map[m.address] = {"module_id": "", "status": 0}
 
-        all_modules = list(ModuleConfig.objects.exclude(module_id="").values())
-        try:
-            sock_udp = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+    for address, data in relocation_map.items():
+        ModuleConfig.objects.filter(address=address).update(**data)
 
-            for i in range(len(all_modules)):
-                module_id = all_modules[i]["module_id"]
-                is_isolate = (
-                    all_modules[i]["is_isolate"] if all_modules[i]["is_isolate"] else 0
-                )
-                send_byte = (
-                    [0x80, 0x1A, 0x74, 0x03, len(all_modules), i + 1]
-                    + list(
-                        reversed(
-                            [
-                                int(module_id[i : i + 2], 16)
-                                for i in range(0, len(module_id), 2)
-                            ]
-                        )
+    for i in modules:
+        ModuleConfig.objects.filter(id=i["id"]).update(
+            status=i["status"],
+            module_id=i["module_id"],
+            is_isolate=i["is_isolate"],
+            bom_rev=i["bom_rev"],
+            test_date=i["test_date"],
+            serial_no=i["serial_no"],
+            model_no=i["model_no"],
+            description=i["description"],
+        )
+
+    all_modules = list(ModuleConfig.objects.exclude(module_id="").values())
+    try:
+        sock_udp = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+        for idx, mod in enumerate(all_modules):
+            module_id = mod["module_id"]
+            is_isolate = mod.get("is_isolate", 0)
+            send_byte = (
+                [0x80, 0x1A, 0x74, 0x03, len(all_modules), idx + 1]
+                + list(
+                    reversed(
+                        [
+                            int(module_id[i : i + 2], 16)
+                            for i in range(0, len(module_id), 2)
+                        ]
                     )
-                    + [all_modules[i]["address"], is_isolate]
                 )
-                send_byte = calc_checksum(send_byte)
-                send_byte = bytearray(send_byte)
-                sock_udp.sendto(send_byte, (UDPHOST, UDPPORT))
-            sock_udp.close()
-        except:
-            pass
+                + [mod["address"], is_isolate]
+            )
+            send_byte = calc_checksum(send_byte)
+            sock_udp.sendto(bytearray(send_byte), (UDPHOST, UDPPORT))
+        sock_udp.close()
+    except:
+        pass
 
-        readControllerType()
-        return HttpResponse(
-            json.dumps(list(ModuleConfig.objects.exclude(module_id="").values())),
-            content_type="application/json",
-        )
+    readControllerType()
+    return HttpResponse(
+        json.dumps(list(ModuleConfig.objects.exclude(module_id="").values())),
+        content_type="application/json",
+    )
 
 
 @permission_required("hardware.delete_moduleconfig", raise_exception=True)
