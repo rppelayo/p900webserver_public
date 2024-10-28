@@ -342,13 +342,9 @@
                 type: 'GET',
                 dataType: 'json',
                 success: function (data) {
-                    noEventCounter = 0;
-                    adjustInterval();
                     loadModule(data);
                 },
                 error: function (xhr, textStatus, errorThrown) {
-                    noEventCounter++;
-                    adjustInterval();
                     console.log('Error scanning modules:', textStatus, errorThrown);
                 }
             });
