@@ -196,61 +196,6 @@
 {% block pglvl_js %}
     <script type="text/javascript">
     jQuery(document).ready(function () {
-        var updateInterval = 6000;
-        var maxInterval = 6000;
-        var minInterval = 1000;
-        var noEventCounter = 0;
-
-        function adjustInterval() {
-            if (noEventCounter >= 3 && updateInterval < maxInterval) {
-                updateInterval += 1000;
-            } else if (updateInterval > minInterval) {
-                updateInterval = minInterval;
-            }
-        }
-
-        function refreshOutputStatus() {
-            var url = $('#refresh_output_status_url').val();
-            $.ajax({
-                url: url,
-                type: 'GET',
-                dataType: 'json',
-                success: function (data) {
-                    noEventCounter = 0;
-                    adjustInterval();
-                    updateOutputStatus(data);
-                },
-                error: function (xhr, textStatus, errorThrown) {
-                    noEventCounter++;
-                    adjustInterval();
-                    console.log('Error refreshing output status:', textStatus, errorThrown);
-                }
-            });
-
-            clearInterval(intervalId);
-            intervalId = setInterval(refreshOutputStatus, updateInterval);
-        }
-
-        function updateOutputStatus(data) {
-            $.each(data, function (index, status) {
-                var zone = status.zone;
-                var outputStatus = status.output_status;
-                $('#device_status_' + zone).html('<span style="text-align: center">' + zone + ' & ' + outputStatus + '</span>');
-                switch (outputStatus) {
-                    case 'Activated':
-                        $('#device_currstatus_' + zone).html('<span><i class="fa fa-lightbulb-o" style="color:red"></i></span><p>ACTIVATED</p>');
-                        break;
-                    case 'Deactivated':
-                        $('#device_currstatus_' + zone).html('<span><i class="fa fa-lightbulb-o" style="color:black"></i></span><p>DEACTIVATED</p>');
-                        break;
-                    default:
-                        $('#device_currstatus_' + zone).html('<p>Unknown Status</p>');
-                }
-            });
-        }
-
-        var intervalId = setInterval(refreshOutputStatus, updateInterval);
-
         $("#txtOutputZone").on("keyup", function () {
             var id = $(this).val();
             $.each($('#tab_1_1_3 .listview-block'), function () {
