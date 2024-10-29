@@ -3450,53 +3450,56 @@ def update_module(request):
     modules = json.loads(request.POST.get("modules"))
     modules_id = [m["module_id"] for m in modules]
 
-    if len(modules_id) != len(set(modules_id)):
-        return HttpResponse(status=204)
+    relocation_check = {}
 
     existing_modules = {
         m.module_id: m for m in ModuleConfig.objects.filter(module_id__in=modules_id)
     }
 
+    for mod in modules:
+        module_id = mod["module_id"]
+        new_address = mod.get("address")
+        current_address = existing_modules.get(module_id).address if module_id in existing_modules else None
+
+        if new_address != current_address:
+            if module_id in relocation_check:
+                if relocation_check[module_id] != new_address:
+                    return JsonResponse(
+                        {"error": f"Cannot relocate the same module ID {module_id} to multiple addresses in one operation."},
+                        status=400,
+                    )
+            else:
+                relocation_check[module_id] = new_address
+
     relocation_map = {}
+    for mod in modules:
+        module_id = mod["module_id"]
+        new_address = mod.get("address")
+        current_address = existing_modules.get(module_id).address if module_id in existing_modules else None
 
-    for i in modules:
-        module_id = i["module_id"]
-        new_address = i.get("address")
-
-        if module_id in existing_modules:
+        if module_id in existing_modules and current_address != new_address:
             m = existing_modules[module_id]
-            if m.address != new_address:
-                relocation_map[new_address] = {
-                    "status": m.status,
-                    "is_isolate": m.is_isolate,
-                    "description": m.description,
-                    "bom_rev": m.bom_rev,
-                    "test_date": m.test_date,
-                    "serial_no": m.serial_no,
-                    "model_no": m.model_no,
-                    "module_id": module_id,
-                }
-                if not ModuleConfig.objects.filter(
-                    address=m.address, module_id=module_id
-                ).exists():
-                    relocation_map[m.address] = {"module_id": "", "status": 0}
+
+            relocation_map[new_address] = {
+                "status": m.status,
+                "is_isolate": m.is_isolate,
+                "description": m.description,
+                "bom_rev": m.bom_rev,
+                "test_date": m.test_date,
+                "serial_no": m.serial_no,
+                "model_no": m.model_no,
+                "module_id": module_id,
+            }
+            relocation_map[current_address] = {
+                "module_id": "", "status": 0, "is_isolate": 0, "description": None,
+                "bom_rev": "", "test_date": "", "serial_no": "", "model_no": ""
+            }
 
     for address, data in relocation_map.items():
         ModuleConfig.objects.filter(address=address).update(**data)
 
-    for i in modules:
-        ModuleConfig.objects.filter(id=i["id"]).update(
-            status=i["status"],
-            module_id=i["module_id"],
-            is_isolate=i["is_isolate"],
-            bom_rev=i["bom_rev"],
-            test_date=i["test_date"],
-            serial_no=i["serial_no"],
-            model_no=i["model_no"],
-            description=i["description"],
-        )
-
     all_modules = list(ModuleConfig.objects.exclude(module_id="").values())
+
     try:
         sock_udp = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
         for idx, mod in enumerate(all_modules):
@@ -3517,14 +3520,11 @@ def update_module(request):
             send_byte = calc_checksum(send_byte)
             sock_udp.sendto(bytearray(send_byte), (UDPHOST, UDPPORT))
         sock_udp.close()
-    except:
-        pass
+    except Exception as e:
+        print(f"UDP send error: {e}")
 
     readControllerType()
-    return HttpResponse(
-        json.dumps(list(ModuleConfig.objects.exclude(module_id="").values())),
-        content_type="application/json",
-    )
+    return JsonResponse(all_modules, safe=False)
 
 
 @permission_required("hardware.delete_moduleconfig", raise_exception=True)

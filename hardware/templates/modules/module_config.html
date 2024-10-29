@@ -513,11 +513,13 @@
     };	
 	
     function saveChanges(model) {
-        var modules = []
+        var modules = [];
+
         $('.modules_table').find('tbody > tr').each(function () {
-            obj = {}
+            var obj = {};
             var module_id = $(this).find('select :selected').val();
-            if (module_id != 'None') {
+            
+            if (module_id !== 'None') {
                 obj['id'] = parseInt($(this).find('.module_no').parent().text());
                 obj['address'] = parseInt($(this).find('.module_no').val());
                 obj['description'] = $(this).find('.module_desc').val();
@@ -525,18 +527,21 @@
                 obj['module_id'] = module_id;
                 modules.push(obj);
             }
-        })
+        });
+
         $.ajax({
             url: $('#module_update_url').val(),
             type: 'POST',
-            data: { csrfmiddlewaretoken: $('input[name=csrfmiddlewaretoken]').val(), modules: JSON.stringify(modules) },
+            data: { 
+                csrfmiddlewaretoken: $('input[name=csrfmiddlewaretoken]').val(), 
+                modules: JSON.stringify(modules) 
+            },
             success: function (data, status, xhr) {
-                
-                console.log(xhr.status)
+                console.log(xhr.status);
                 if (data) {
                     Metronic.alert({
                         type: "success",
-                        message: " Changes are saved successfully!",
+                        message: "Changes are saved successfully!",
                         reset: ":checked",
                         closeInSeconds: 5,
                         icon: "check"
@@ -545,14 +550,25 @@
                 } else {
                     Metronic.alert({
                         type: "danger",
-                        message: " Cannot choose the same module ID!",
+                        message: "An error occurred. Please try again.",
                         reset: ":checked",
                         closeInSeconds: 5,
                         icon: "warning"
                     });
                 }
+            },
+            error: function (xhr, status, error) {
+                console.error("Error Details:", status, error, xhr.responseText);
+                Metronic.alert({
+                    type: "danger",
+                    message: "An error occurred. Please try again.",
+                    reset: ":checked",
+                    closeInSeconds: 5,
+                    icon: "warning"
+                });
             }
-        })
-    };
+        });
+    }
+
     </script>
 {% endblock %}
