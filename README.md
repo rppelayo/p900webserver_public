@@ -1,5 +1,9 @@
 # P900 V5 Webserver Change Log
 
+## Version v3.0.23t10
+
+- Added replace slave module feature.
+
 ## Version v3.0.23t9
 
 - Added configuration for rollershuttle detection.
