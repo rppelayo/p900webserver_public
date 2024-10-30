@@ -266,40 +266,42 @@
                 </div>
             </div>
             <!-- Roller Shutter field -->
-            <div class="form-group">
-                <div class="col-md-12">
-                    <h3 class="form-subtitle">Roller Shutter</h3>
+            <div style="display: none;">
+                <div class="form-group">
+                    <div class="col-md-12">
+                        <h3 class="form-subtitle">Roller Shutter</h3>
+                    </div>
                 </div>
-            </div>
-            <div class="form-group">
-                <label class="col-md-3 control-label">Roller Shutter Detection</label>
-                <div class="col-md-4">
-                    <input id="roller_shutter_enabled" class="make-switch" type="checkbox" name="roller_shutter_enabled" value={{ roller_shutter_data.roller_shutter_enabled }} {% if roller_shutter_data.roller_shutter_enabled == 1 %}checked{% endif %} />
-                    <p class="help-block">{{ form.help_text }}</p>
+                <div class="form-group">
+                    <label class="col-md-3 control-label">Roller Shutter Detection</label>
+                    <div class="col-md-4">
+                        <input id="roller_shutter_enabled" class="make-switch" type="checkbox" name="roller_shutter_enabled" value={{ roller_shutter_data.roller_shutter_enabled }} {% if roller_shutter_data.roller_shutter_enabled == 1 %}checked{% endif %} />
+                        <p class="help-block">{{ form.help_text }}</p>
+                    </div>
                 </div>
-            </div>
-            <div class="form-group">
-                <label class="control-label col-md-3">Countdown Seconds</label>
-                <div class="col-md-4">
-                    <input id="roller_shutter_countdown_seconds" class="form-control" type="text" name="roller_shutter_countdown_seconds" value={{ roller_shutter_data.roller_shutter_countdown_seconds }} />
+                <div class="form-group">
+                    <label class="control-label col-md-3">Countdown Seconds</label>
+                    <div class="col-md-4">
+                        <input id="roller_shutter_countdown_seconds" class="form-control" type="text" name="roller_shutter_countdown_seconds" value={{ roller_shutter_data.roller_shutter_countdown_seconds }} />
+                    </div>
                 </div>
-            </div>
-            <div class="form-group">
-                <label class="control-label col-md-3">Top Input Zone Number</label>
-                <div class="col-md-4">
-                    <input id="roller_shutter_top_input_zone_number" class="form-control" type="text" name="roller_shutter_top_input_zone_number" value={{ roller_shutter_data.roller_shutter_top_input_zone_number }} />
+                <div class="form-group">
+                    <label class="control-label col-md-3">Top Input Zone Number</label>
+                    <div class="col-md-4">
+                        <input id="roller_shutter_top_input_zone_number" class="form-control" type="text" name="roller_shutter_top_input_zone_number" value={{ roller_shutter_data.roller_shutter_top_input_zone_number }} />
+                    </div>
                 </div>
-            </div>
-            <div class="form-group">
-                <label class="control-label col-md-3">Bottom Input Zone Number</label>
-                <div class="col-md-4">
-                    <input id="roller_shutter_bottom_input_zone_number" class="form-control" type="text" name="roller_shutter_bottom_input_zone_number" value={{ roller_shutter_data.roller_shutter_bottom_input_zone_number }} />
+                <div class="form-group">
+                    <label class="control-label col-md-3">Bottom Input Zone Number</label>
+                    <div class="col-md-4">
+                        <input id="roller_shutter_bottom_input_zone_number" class="form-control" type="text" name="roller_shutter_bottom_input_zone_number" value={{ roller_shutter_data.roller_shutter_bottom_input_zone_number }} />
+                    </div>
                 </div>
-            </div>
-            <div class="form-group">
-                <label class="control-label col-md-3">Trigger Output Zone Number</label>
-                <div class="col-md-4">
-                    <input id="roller_shutter_trigger_output_zone_number" class="form-control" type="text" name="roller_shutter_trigger_output_zone_number" value={{ roller_shutter_data.roller_shutter_trigger_output_zone_number }} />
+                <div class="form-group">
+                    <label class="control-label col-md-3">Trigger Output Zone Number</label>
+                    <div class="col-md-4">
+                        <input id="roller_shutter_trigger_output_zone_number" class="form-control" type="text" name="roller_shutter_trigger_output_zone_number" value={{ roller_shutter_data.roller_shutter_trigger_output_zone_number }} />
+                    </div>
                 </div>
             </div>
             <div class="form-actions">
