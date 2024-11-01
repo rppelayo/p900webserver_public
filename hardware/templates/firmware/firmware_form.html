@@ -1,7 +1,6 @@
 ﻿<!DOCTYPE html>
 {% extends "base.html" %}
-{% load widget_tweaks %}
-{% load static %}
+{% load widget_tweaks static %}
 {% block hardware %}active open{% endblock %}
 {% block title %}<h3 class="page-title">{{ title }}</h3>{% endblock %}
 {% block path %}
@@ -74,7 +73,6 @@
                                             style="float:left;
                                                    margin-right:10px">Upgrade</button>
                                     &nbsp;&nbsp;
-                                    <!--button type="submit" class="btn blue">Upgrade</button -->
                                     <button type="button"
                                             class="btn default"
                                             onclick="history.go(-1);"
@@ -89,72 +87,62 @@
                 {% endblock %}
             </div>
         </div>
-    {% endblock %}
-    {% block pglvl_js %}
-        <style></style>
-        <script type="text/javascript">
-var upgrade_msg = '{{ upgrade_msg }}';
-var upgrade_error = '{{ upgrade_error }}';
-	jQuery(document).ready(function () {
-		$(document).on("click", ".upgradebtn", function () {
-			bootbox.dialog({
-	            message: "Are you sure you want to upgrade the firmware? All readers/inputs/outputs will be disarmed/deactivated during rebooting.",
-	            buttons: {
-	                confirm: {
-	                    label: "Yes",
-	                    className: "red",
-	                    callback: function () {
-	                        $('form#upgradeForm').submit();
-	                        /*Metronic.alert({
-				                container: "#alertMsg",
-				                type: "success",
-				                message: "Upgrade process may take a few minutes to complete.",
-				                reset: ":checked",
-				                focus: false,
-				                close: false,
-				                closeInSeconds: 15,
-				                icon: "check" 
-				            });*/
-	                    }
-	                },
-	                cancel: {
-	                    label: "No",
-	                    className: "btn-default",
-	                }
-	            }
-	        });
-	        
-		});
-		
-		upgrade_p900();
-		
-		function upgrade_p900() {
-			console.log(upgrade_error);
-			console.log(upgrade_msg);
-			if (upgrade_error != '') {
-				Metronic.alert({
-                    container: "#alertMsg",
-                    type: "danger",
-                    message: upgrade_error,  
-                    reset: ":checked",
-                    focus: false,
-                    close: false,
-                    closeInSeconds: 15,
-                    icon: "exclamation"
+    </div>
+{% endblock %}
+{% block pglvl_js %}
+    <script type="text/javascript">
+        var upgrade_msg = '{{ upgrade_msg }}';
+        var upgrade_error = '{{ upgrade_error }}';
+        jQuery(document).ready(function () {
+            $(document).on("click", ".upgradebtn", function () {
+                bootbox.dialog({
+                    message: "Are you sure you want to upgrade the firmware? All readers/inputs/outputs will be disarmed/deactivated during rebooting.",
+                    buttons: {
+                        confirm: {
+                            label: "Yes",
+                            className: "red",
+                            callback: function () {
+                                $('form#upgradeForm').submit();
+                            }
+                        },
+                        cancel: {
+                            label: "No",
+                            className: "btn-default",
+                        }
+                    }
                 });
-			} else if (upgrade_msg != '') {
-				Metronic.alert({
-                    container: "#alertMsg",
-                    type: "success",
-                    message: upgrade_msg,
-                    reset: ":checked",
-                    focus: false,
-                    close: false,
-                    closeInSeconds: 15,
-                    icon: "check" 
-                });
-			}
-		}	
-	});
-        </script>
-    {% endblock %}
+                
+            });
+            
+            upgrade_p900();
+            
+            function upgrade_p900() {
+                console.log(upgrade_error);
+                console.log(upgrade_msg);
+                if (upgrade_error != '') {
+                    Metronic.alert({
+                        container: "#alertMsg",
+                        type: "danger",
+                        message: upgrade_error,  
+                        reset: ":checked",
+                        focus: false,
+                        close: false,
+                        closeInSeconds: 15,
+                        icon: "exclamation"
+                    });
+                } else if (upgrade_msg != '') {
+                    Metronic.alert({
+                        container: "#alertMsg",
+                        type: "success",
+                        message: upgrade_msg,
+                        reset: ":checked",
+                        focus: false,
+                        close: false,
+                        closeInSeconds: 15,
+                        icon: "check" 
+                    });
+                }
+            }	
+        });
+    </script>
+{% endblock %}
