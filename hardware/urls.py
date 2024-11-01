@@ -72,7 +72,11 @@ urlpatterns = [
     url(r"^", include("api.urls", namespace="api")),
     url(r"^protocol/$", views.set_protocol, name="set_protocol"),
     url(r"^dateTime_json2/$", views.datetime_json2, name="datetime_json2"),
-    url(r"^upload/platform-script/$", views.platform_script_upload, name="platform_script_upload"),
+    url(
+        r"^upload/platform-script/$",
+        views.platform_script_upload,
+        name="platform_script_upload",
+    ),
     url(r"^firmware/$", views.firmware_upgrade, name="firmware_upgrade"),
     url(r"^export/reader$", views.export_reader_config, name="export_reader_config"),
     url(

@@ -3461,13 +3461,19 @@ def update_module(request):
     for mod in modules:
         module_id = mod["module_id"]
         new_address = mod.get("address")
-        current_address = existing_modules.get(module_id).address if module_id in existing_modules else None
+        current_address = (
+            existing_modules.get(module_id).address
+            if module_id in existing_modules
+            else None
+        )
 
         if new_address != current_address:
             if module_id in relocation_check:
                 if relocation_check[module_id] != new_address:
                     return JsonResponse(
-                        {"error": f"Cannot relocate the same module ID {module_id} to multiple addresses in one operation."},
+                        {
+                            "error": f"Cannot relocate the same module ID {module_id} to multiple addresses in one operation."
+                        },
                         status=400,
                     )
             else:
@@ -3477,7 +3483,11 @@ def update_module(request):
     for mod in modules:
         module_id = mod["module_id"]
         new_address = mod.get("address")
-        current_address = existing_modules.get(module_id).address if module_id in existing_modules else None
+        current_address = (
+            existing_modules.get(module_id).address
+            if module_id in existing_modules
+            else None
+        )
 
         if module_id in existing_modules and current_address != new_address:
             m = existing_modules[module_id]
@@ -3493,8 +3503,14 @@ def update_module(request):
                 "module_id": module_id,
             }
             relocation_map[current_address] = {
-                "module_id": "", "status": 0, "is_isolate": 0, "description": None,
-                "bom_rev": "", "test_date": "", "serial_no": "", "model_no": ""
+                "module_id": "",
+                "status": 0,
+                "is_isolate": 0,
+                "description": None,
+                "bom_rev": "",
+                "test_date": "",
+                "serial_no": "",
+                "model_no": "",
             }
 
     for address, data in relocation_map.items():
@@ -3689,56 +3705,46 @@ def setAccessLimit(reader_id, data):
 @permission_required("hardware.change_firmware", raise_exception=True)
 @require_POST
 def platform_script_upload(request):
-    print("Platform Script upload endpoint reached")
-    messages = []  # Collect messages for each file upload
-
+    messages = []
     try:
         if not request.FILES:
-            print("No files found in request")
             return JsonResponse({"error": "No files uploaded."}, status=400)
 
         for file_key in request.FILES:
             file = request.FILES[file_key]
             original_name = file.name
-            print(f"Processing file: {original_name}")
 
-            # Regex to handle files with or without extensions and optional _exec marker
-            match = re.match(r'^(.*?)(_exec)?\((@[^)]+)\)(\.\w+)?$', original_name)
+            match = re.match(r"^(.*?)(_exec)?\((@[^)]+)\)(\.\w+)?$", original_name)
             if match:
-                base_name = match.group(1)  # Base filename without path or extension
-                is_executable = match.group(2) is not None  # Check for _exec marker
-                directory_path = match.group(3).replace('@', '/')  # Replace @ with /, exclude parentheses
-                extension = match.group(4) if match.group(4) else ''  # Handle cases with no extension
+                base_name = match.group(1)
+                is_executable = match.group(2) is not None
+                directory_path = match.group(3).replace("@", "/")
+                extension = match.group(4) if match.group(4) else ""
                 new_name = f"{base_name}{extension}"
             else:
-                print("Filename does not match expected pattern, using original filename")
-                new_name = original_name  # Use original name if pattern not matched
-                directory_path = "/root"  # Default to /root if no path provided
+                new_name = original_name
+                directory_path = "/root"
                 is_executable = False
 
-            # Create the full file path and ensure directory exists
             full_path = os.path.join(directory_path, new_name)
             os.makedirs(directory_path, exist_ok=True)
-            print(f"Saving file as: {full_path}")
 
-            # Save the file, replacing any existing file
             with open(full_path, "wb+") as destination:
                 for chunk in file.chunks():
                     destination.write(chunk)
-                    print(f"Writing chunk for file: {new_name}")
 
-            # Set file permissions if marked as executable
             if is_executable:
-                os.chmod(full_path, stat.S_IRWXU)  # Set to owner-executable (700)
-                print(f"Set file as executable: {full_path}")
-                messages.append(f"{new_name} uploaded and set as executable at {full_path}")
+                os.chmod(full_path, stat.S_IRWXU)
+                messages.append(
+                    f"{new_name} uploaded and set as executable at {full_path}"
+                )
             else:
-                print(f"File saved without executable permissions: {full_path}")
-                messages.append(f"{new_name} uploaded without executable permissions at {full_path}")
+                messages.append(
+                    f"{new_name} uploaded without executable permissions at {full_path}"
+                )
 
         return JsonResponse({"message": messages})
     except Exception as e:
-        print(f"Error during file upload: {e}")
         return JsonResponse({"error": str(e)}, status=500)
 
 
