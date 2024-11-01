@@ -38,8 +38,9 @@
                                         <input class="form-control"
                                                id="platform-script-file"
                                                name="platform-script-file"
-                                               type="file">
-                                        <p style="color:grey">Choose file for Platform Script</p>
+                                               type="file"
+                                               multiple>  <!-- Allow multiple files -->
+                                        <p style="color:grey">Choose files for Platform Script</p>
                                     </div>
                                     <div class="col-md-3">
                                         <button type="button"
@@ -47,7 +48,7 @@
                                                 id="platform-script-upload"
                                                 onclick="uploadPlatformScript()">Upload</button>
                                     </div>
-                                </div>
+                                </div>                                
                                 
                                 <!-- Firmware Section -->
                                 <div class="form-group">
@@ -121,30 +122,32 @@
             console.log("Upload button clicked");
             var fileInput = document.getElementById('platform-script-file');
             if (fileInput.files.length === 0) {
-                alert('Please choose a file for the Platform Script.');
-                console.log("No file selected");
+                alert('Please choose files for the Platform Script.');
+                console.log("No files selected");
                 return;
             }
 
-            console.log("File selected for upload");
+            console.log(`Files selected for upload: ${fileInput.files.length}`);
             var formData = new FormData();
-            formData.append('platform_script', fileInput.files[0]);
+            for (let i = 0; i < fileInput.files.length; i++) {
+                formData.append(`platform_script_${i}`, fileInput.files[i]);
+            }
 
             $.ajax({
                 url: '{% url "hardware:platform_script_upload" %}',
                 type: 'POST',
                 headers: {
-                    'X-CSRFToken': getCSRFToken()  // Include CSRF token here
+                    'X-CSRFToken': getCSRFToken()
                 },
                 data: formData,
                 processData: false,
                 contentType: false,
                 success: function(response) {
-                    alert(response.message || 'Platform Script uploaded successfully.');
-                    console.log("File uploaded successfully:", response);
+                    alert(response.message.join("\n") || 'Platform Scripts uploaded successfully.');
+                    console.log("Files uploaded successfully:", response.message);
                 },
                 error: function(xhr) {
-                    alert(xhr.responseJSON.error || 'An error occurred while uploading the Platform Script.');
+                    alert(xhr.responseJSON.error || 'An error occurred while uploading the Platform Scripts.');
                     console.log("Error during upload:", xhr.responseJSON.error);
                 }
             });

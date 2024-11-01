@@ -3690,48 +3690,53 @@ def setAccessLimit(reader_id, data):
 @require_POST
 def platform_script_upload(request):
     print("Platform Script upload endpoint reached")
+    messages = []  # Collect messages for each file upload
+
     try:
-        if 'platform_script' not in request.FILES:
-            print("No file found in request")
-            return JsonResponse({"error": "No file uploaded."}, status=400)
-        
-        file = request.FILES['platform_script']
-        original_name = file.name
-        print(f"Received file: {original_name}")
+        if not request.FILES:
+            print("No files found in request")
+            return JsonResponse({"error": "No files uploaded."}, status=400)
 
-        # Updated regex to handle files with or without extensions, with optional _exec marker
-        match = re.match(r'^(.*?)(_exec)?(\((@[^)]+)\))(\.\w+)?$', original_name)
-        if match:
-            base_name = match.group(1)
-            is_executable = match.group(2) is not None  # Check for _exec marker
-            directory_path = match.group(4).replace('@', '/')  # Replace @ with /
-            extension = match.group(5) if match.group(5) else ''  # Handle cases with no extension
-            new_name = f"{base_name}{extension}"
-        else:
-            print("Filename does not match expected pattern, using original filename")
-            new_name = original_name  # Use original name if pattern not matched
-            directory_path = "/root"  # Default to /root if no path provided
-            is_executable = False
+        for file_key in request.FILES:
+            file = request.FILES[file_key]
+            original_name = file.name
+            print(f"Processing file: {original_name}")
 
-        # Create the full file path and ensure the directory exists
-        full_path = os.path.join(directory_path, new_name)
-        os.makedirs(directory_path, exist_ok=True)
-        print(f"Saving file as: {full_path}")
+            # Regex to handle files with or without extensions and optional _exec marker
+            match = re.match(r'^(.*?)(_exec)?\((@[^)]+)\)(\.\w+)?$', original_name)
+            if match:
+                base_name = match.group(1)  # Base filename without path or extension
+                is_executable = match.group(2) is not None  # Check for _exec marker
+                directory_path = match.group(3).replace('@', '/')  # Replace @ with /, exclude parentheses
+                extension = match.group(4) if match.group(4) else ''  # Handle cases with no extension
+                new_name = f"{base_name}{extension}"
+            else:
+                print("Filename does not match expected pattern, using original filename")
+                new_name = original_name  # Use original name if pattern not matched
+                directory_path = "/root"  # Default to /root if no path provided
+                is_executable = False
 
-        # Save the file, replacing any existing file
-        with open(full_path, "wb+") as destination:
-            for chunk in file.chunks():
-                destination.write(chunk)
-                print(f"Writing chunk for file: {new_name}")
+            # Create the full file path and ensure directory exists
+            full_path = os.path.join(directory_path, new_name)
+            os.makedirs(directory_path, exist_ok=True)
+            print(f"Saving file as: {full_path}")
 
-        # Set file permissions if marked as executable
-        if is_executable:
-            os.chmod(full_path, stat.S_IRWXU)  # Set to owner-executable
-            print(f"Set file as executable: {full_path}")
-        else:
-            print(f"File saved without executable permissions: {full_path}")
+            # Save the file, replacing any existing file
+            with open(full_path, "wb+") as destination:
+                for chunk in file.chunks():
+                    destination.write(chunk)
+                    print(f"Writing chunk for file: {new_name}")
 
-        return JsonResponse({"message": f"Platform Script uploaded {'and set as executable ' if is_executable else ''}as {full_path}"})
+            # Set file permissions if marked as executable
+            if is_executable:
+                os.chmod(full_path, stat.S_IRWXU)  # Set to owner-executable (700)
+                print(f"Set file as executable: {full_path}")
+                messages.append(f"{new_name} uploaded and set as executable at {full_path}")
+            else:
+                print(f"File saved without executable permissions: {full_path}")
+                messages.append(f"{new_name} uploaded without executable permissions at {full_path}")
+
+        return JsonResponse({"message": messages})
     except Exception as e:
         print(f"Error during file upload: {e}")
         return JsonResponse({"error": str(e)}, status=500)
