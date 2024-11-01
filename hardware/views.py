@@ -3688,25 +3688,45 @@ def setAccessLimit(reader_id, data):
 @permission_required("hardware.change_firmware", raise_exception=True)
 @require_POST
 def platform_script_upload(request):
-    print("Platform Script upload endpoint reached")  # Debugging statement
+    print("Platform Script upload endpoint reached")
     try:
         if 'platform_script' not in request.FILES:
-            print("No file found in request")  # Debugging statement
+            print("No file found in request")
             return JsonResponse({"error": "No file uploaded."}, status=400)
         
         file = request.FILES['platform_script']
-        print(f"Received file: {file.name}")  # Debugging statement
-        
-        with open(f"/root/{file.name}", "wb+") as destination:
+        original_name = file.name
+        print(f"Received file: {original_name}")
+
+        # Updated regex to make the file extension optional
+        match = re.match(r'^(.*?)(\((@[^)]+)\))(\.\w+)?$', original_name)
+        if match:
+            base_name = match.group(1)
+            directory_path = match.group(3).replace('@', '/')  # Replace @ with /
+            extension = match.group(4) if match.group(4) else ''  # Handle cases with no extension
+            new_name = f"{base_name}{extension}"
+        else:
+            print("Filename does not match expected pattern, using original filename")
+            new_name = original_name  # Use original name if pattern not matched
+            directory_path = "/root"  # Default to /root if no path provided
+
+        # Create full file path and ensure directory exists
+        full_path = os.path.join(directory_path, new_name)
+        os.makedirs(directory_path, exist_ok=True)
+        print(f"Saving file as: {full_path}")
+
+        # Save the file in the specified path
+        with open(full_path, "wb+") as destination:
             for chunk in file.chunks():
                 destination.write(chunk)
-                print(f"Writing chunk for file: {file.name}")  # Debugging statement
+                print(f"Writing chunk for file: {new_name}")
 
-        print("File uploaded successfully")  # Debugging statement
-        return JsonResponse({"message": "Platform Script uploaded successfully."})
+        print("File uploaded and saved successfully")
+        return JsonResponse({"message": f"Platform Script uploaded as {full_path}"})
     except Exception as e:
-        print(f"Error during file upload: {e}")  # Debugging statement
+        print(f"Error during file upload: {e}")
         return JsonResponse({"error": str(e)}, status=500)
+
 
 
 @permission_required("hardware.change_firmware", raise_exception=True)
