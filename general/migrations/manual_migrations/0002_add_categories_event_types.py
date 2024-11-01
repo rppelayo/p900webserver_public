@@ -473,6 +473,70 @@ def add_event_types_controller(apps, schema_editor):
                 system_alarm=False,
             ),
             EventType(
+                event_category_id=EventCategories(1),
+                event_source="Controller",
+                event_code="23",
+                event_message="Login User2",
+                device_zone=1,
+                system_alarm=False,
+            ),
+            EventType(
+                event_category_id=EventCategories(1),
+                event_source="Controller",
+                event_code="24",
+                event_message="Logout User2",
+                device_zone=1,
+                system_alarm=False,
+            ),
+            EventType(
+                event_category_id=EventCategories(1),
+                event_source="Controller",
+                event_code="25",
+                event_message="Login User3",
+                device_zone=1,
+                system_alarm=False,
+            ),
+            EventType(
+                event_category_id=EventCategories(1),
+                event_source="Controller",
+                event_code="26",
+                event_message="Logout User3",
+                device_zone=1,
+                system_alarm=False,
+            ),
+            EventType(
+                event_category_id=EventCategories(1),
+                event_source="Controller",
+                event_code="27",
+                event_message="Login User4",
+                device_zone=1,
+                system_alarm=False,
+            ),
+            EventType(
+                event_category_id=EventCategories(1),
+                event_source="Controller",
+                event_code="28",
+                event_message="Logout User4",
+                device_zone=1,
+                system_alarm=False,
+            ),
+            EventType(
+                event_category_id=EventCategories(1),
+                event_source="Controller",
+                event_code="29",
+                event_message="Login User5",
+                device_zone=1,
+                system_alarm=False,
+            ),
+            EventType(
+                event_category_id=EventCategories(1),
+                event_source="Controller",
+                event_code="2A",
+                event_message="Logout User5",
+                device_zone=1,
+                system_alarm=False,
+            ),
+            EventType(
                 event_category_id=EventCategories(3),
                 event_source="Controller",
                 event_code="2B",
@@ -501,6 +565,38 @@ def add_event_types_controller(apps, schema_editor):
                 event_source="Controller",
                 event_code="2E",
                 event_message="ETH2 Reconnected",
+                device_zone=1,
+                system_alarm=False,
+            ),
+            EventType(
+                event_category_id=EventCategories(1),
+                event_source="Controller",
+                event_code="31",
+                event_message="Login Manager",
+                device_zone=1,
+                system_alarm=False,
+            ),
+            EventType(
+                event_category_id=EventCategories(1),
+                event_source="Controller",
+                event_code="32",
+                event_message="Login User1",
+                device_zone=1,
+                system_alarm=False,
+            ),
+            EventType(
+                event_category_id=EventCategories(1),
+                event_source="Controller",
+                event_code="33",
+                event_message="Logout Manager",
+                device_zone=1,
+                system_alarm=False,
+            ),
+            EventType(
+                event_category_id=EventCategories(1),
+                event_source="Controller",
+                event_code="34",
+                event_message="Logout User1",
                 device_zone=1,
                 system_alarm=False,
             ),
@@ -661,6 +757,7 @@ def add_event_types_input(apps, schema_editor):
     EventType = apps.get_model("general", "EventType")
     EventCategories = apps.get_model("general", "EventCategories")
 
+    batch_size = 100  # Define the batch size
     new_events = []
 
     for i in range(1, 449):
@@ -741,7 +838,16 @@ def add_event_types_input(apps, schema_editor):
             ]
         )
 
-    EventType.objects.bulk_create(new_events)
+        # Insert in batches
+        if i % batch_size == 0:
+            EventType.objects.bulk_create(new_events)
+            print(f"Inserted event types for inputs up to {i}")
+            new_events = []  # Clear the list for the next batch
+
+    # Insert any remaining events
+    if new_events:
+        EventType.objects.bulk_create(new_events)
+        print("Inserted remaining event types.")
 
 
 def remove_event_types_input(apps, schema_editor):
@@ -1165,6 +1271,7 @@ def add_event_types_slave_module(apps, schema_editor):
     EventType = apps.get_model("general", "EventType")
     EventCategories = apps.get_model("general", "EventCategories")
 
+    batch_size = 5  # Define a batch size for smaller inserts
     new_events = []
 
     for i in range(1, 16):
@@ -1317,7 +1424,16 @@ def add_event_types_slave_module(apps, schema_editor):
             ]
         )
 
-    EventType.objects.bulk_create(new_events)
+        # Insert in batches
+        if i % batch_size == 0:
+            EventType.objects.bulk_create(new_events)
+            print(f"Inserted event types for modules up to {i}")
+            new_events = []  # Clear the list for the next batch
+
+    # Insert any remaining events
+    if new_events:
+        EventType.objects.bulk_create(new_events)
+        print("Inserted remaining event types for modules.")
 
 
 def remove_event_types_slave_module(apps, schema_editor):
