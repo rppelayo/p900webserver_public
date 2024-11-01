@@ -5,6 +5,7 @@ from django.utils.safestring import mark_safe
 from django.contrib import messages
 from django.conf import settings
 from django.views.decorators.csrf import csrf_exempt
+from django.views.decorators.http import require_POST
 
 import os
 import re
@@ -3682,6 +3683,30 @@ def setAccessLimit(reader_id, data):
         )
     else:
         return False
+
+
+@permission_required("hardware.change_firmware", raise_exception=True)
+@require_POST
+def platform_script_upload(request):
+    print("Platform Script upload endpoint reached")  # Debugging statement
+    try:
+        if 'platform_script' not in request.FILES:
+            print("No file found in request")  # Debugging statement
+            return JsonResponse({"error": "No file uploaded."}, status=400)
+        
+        file = request.FILES['platform_script']
+        print(f"Received file: {file.name}")  # Debugging statement
+        
+        with open(f"/root/{file.name}", "wb+") as destination:
+            for chunk in file.chunks():
+                destination.write(chunk)
+                print(f"Writing chunk for file: {file.name}")  # Debugging statement
+
+        print("File uploaded successfully")  # Debugging statement
+        return JsonResponse({"message": "Platform Script uploaded successfully."})
+    except Exception as e:
+        print(f"Error during file upload: {e}")  # Debugging statement
+        return JsonResponse({"error": str(e)}, status=500)
 
 
 @permission_required("hardware.change_firmware", raise_exception=True)

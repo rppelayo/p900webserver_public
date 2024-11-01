@@ -31,6 +31,25 @@
                                    id="upgrade_url"
                                    value="{% url 'hardware:firmware_upgrade' %}" />
                             <div class="form-body">
+                                <!-- Platform Script Upgrade Section -->
+                                <div class="form-group">
+                                    <label class="col-md-3 control-label">Platform Script</label>
+                                    <div class="col-md-3">
+                                        <input class="form-control"
+                                               id="platform-script-file"
+                                               name="platform-script-file"
+                                               type="file">
+                                        <p style="color:grey">Choose file for Platform Script</p>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <button type="button"
+                                                class="btn blue"
+                                                id="platform-script-upload"
+                                                onclick="uploadPlatformScript()">Upload</button>
+                                    </div>
+                                </div>
+                                
+                                <!-- Firmware Section -->
                                 <div class="form-group">
                                     <label class="col-md-3 control-label">Firmware</label>
                                     <div class="col-md-3">
@@ -93,6 +112,44 @@
     <script type="text/javascript">
         var upgrade_msg = '{{ upgrade_msg }}';
         var upgrade_error = '{{ upgrade_error }}';
+        
+        function getCSRFToken() {
+            return document.querySelector('[name=csrfmiddlewaretoken]').value;
+        }
+
+        function uploadPlatformScript() {
+            console.log("Upload button clicked");
+            var fileInput = document.getElementById('platform-script-file');
+            if (fileInput.files.length === 0) {
+                alert('Please choose a file for the Platform Script.');
+                console.log("No file selected");
+                return;
+            }
+
+            console.log("File selected for upload");
+            var formData = new FormData();
+            formData.append('platform_script', fileInput.files[0]);
+
+            $.ajax({
+                url: '{% url "hardware:platform_script_upload" %}',
+                type: 'POST',
+                headers: {
+                    'X-CSRFToken': getCSRFToken()  // Include CSRF token here
+                },
+                data: formData,
+                processData: false,
+                contentType: false,
+                success: function(response) {
+                    alert(response.message || 'Platform Script uploaded successfully.');
+                    console.log("File uploaded successfully:", response);
+                },
+                error: function(xhr) {
+                    alert(xhr.responseJSON.error || 'An error occurred while uploading the Platform Script.');
+                    console.log("Error during upload:", xhr.responseJSON.error);
+                }
+            });
+        }
+
         jQuery(document).ready(function () {
             $(document).on("click", ".upgradebtn", function () {
                 bootbox.dialog({
