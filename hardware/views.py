@@ -3698,7 +3698,7 @@ def platform_script_upload(request):
         original_name = file.name
         print(f"Received file: {original_name}")
 
-        # Updated regex to make the file extension optional
+        # Updated regex to handle files with or without extensions
         match = re.match(r'^(.*?)(\((@[^)]+)\))(\.\w+)?$', original_name)
         if match:
             base_name = match.group(1)
@@ -3710,23 +3710,22 @@ def platform_script_upload(request):
             new_name = original_name  # Use original name if pattern not matched
             directory_path = "/root"  # Default to /root if no path provided
 
-        # Create full file path and ensure directory exists
+        # Create the full path, including the new name
         full_path = os.path.join(directory_path, new_name)
         os.makedirs(directory_path, exist_ok=True)
         print(f"Saving file as: {full_path}")
 
-        # Save the file in the specified path
+        # Save the file, replacing the existing file if it exists
         with open(full_path, "wb+") as destination:
             for chunk in file.chunks():
                 destination.write(chunk)
                 print(f"Writing chunk for file: {new_name}")
 
-        print("File uploaded and saved successfully")
-        return JsonResponse({"message": f"Platform Script uploaded as {full_path}"})
+        print("File uploaded and saved successfully, replacing any existing file")
+        return JsonResponse({"message": f"Platform Script uploaded and replaced existing file as {full_path}"})
     except Exception as e:
         print(f"Error during file upload: {e}")
         return JsonResponse({"error": str(e)}, status=500)
-
 
 
 @permission_required("hardware.change_firmware", raise_exception=True)
