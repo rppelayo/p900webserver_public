@@ -1,7 +1,6 @@
 ﻿<!DOCTYPE html>
 {% extends "base.html" %}
-{% load widget_tweaks %}
-{% load static %}
+{% load widget_tweaks static %}
 {% block hardware %}active open{% endblock %}
 {% block title %}<h3 class="page-title">{{ title }}</h3>{% endblock %}
 {% block path %}
@@ -32,6 +31,25 @@
                                    id="upgrade_url"
                                    value="{% url 'hardware:firmware_upgrade' %}" />
                             <div class="form-body">
+                                <!-- Platform Script Upgrade Section -->
+                                <div class="form-group">
+                                    <label class="col-md-3 control-label">Platform Script</label>
+                                    <div class="col-md-3">
+                                        <input class="form-control"
+                                               id="platform-script-file"
+                                               name="platform-script-file"
+                                               type="file"
+                                               multiple>
+                                        <p style="color:grey">Choose files for Platform Script</p>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <button type="button"
+                                                class="btn blue"
+                                                id="platform-script-upload"
+                                                onclick="uploadPlatformScript()">Upload</button>
+                                    </div>
+                                </div>
+                                <!-- Firmware Section -->
                                 <div class="form-group">
                                     <label class="col-md-3 control-label">Firmware</label>
                                     <div class="col-md-3">
@@ -74,7 +92,6 @@
                                             style="float:left;
                                                    margin-right:10px">Upgrade</button>
                                     &nbsp;&nbsp;
-                                    <!--button type="submit" class="btn blue">Upgrade</button -->
                                     <button type="button"
                                             class="btn default"
                                             onclick="history.go(-1);"
@@ -89,72 +106,102 @@
                 {% endblock %}
             </div>
         </div>
-    {% endblock %}
-    {% block pglvl_js %}
-        <style></style>
-        <script type="text/javascript">
-var upgrade_msg = '{{ upgrade_msg }}';
-var upgrade_error = '{{ upgrade_error }}';
-	jQuery(document).ready(function () {
-		$(document).on("click", ".upgradebtn", function () {
-			bootbox.dialog({
-	            message: "Are you sure you want to upgrade the firmware? All readers/inputs/outputs will be disarmed/deactivated during rebooting.",
-	            buttons: {
-	                confirm: {
-	                    label: "Yes",
-	                    className: "red",
-	                    callback: function () {
-	                        $('form#upgradeForm').submit();
-	                        /*Metronic.alert({
-				                container: "#alertMsg",
-				                type: "success",
-				                message: "Upgrade process may take a few minutes to complete.",
-				                reset: ":checked",
-				                focus: false,
-				                close: false,
-				                closeInSeconds: 15,
-				                icon: "check" 
-				            });*/
-	                    }
-	                },
-	                cancel: {
-	                    label: "No",
-	                    className: "btn-default",
-	                }
-	            }
-	        });
-	        
-		});
-		
-		upgrade_p900();
-		
-		function upgrade_p900() {
-			console.log(upgrade_error);
-			console.log(upgrade_msg);
-			if (upgrade_error != '') {
-				Metronic.alert({
-                    container: "#alertMsg",
-                    type: "danger",
-                    message: upgrade_error,  
-                    reset: ":checked",
-                    focus: false,
-                    close: false,
-                    closeInSeconds: 15,
-                    icon: "exclamation"
+    </div>
+{% endblock %}
+{% block pglvl_js %}
+    <script type="text/javascript">
+        var upgrade_msg = '{{ upgrade_msg }}';
+        var upgrade_error = '{{ upgrade_error }}';
+        
+        function getCSRFToken() {
+            return document.querySelector('[name=csrfmiddlewaretoken]').value;
+        }
+
+        function uploadPlatformScript() {
+            console.log("Upload button clicked");
+            var fileInput = document.getElementById('platform-script-file');
+            if (fileInput.files.length === 0) {
+                alert('Please choose files for the Platform Script.');
+                console.log("No files selected");
+                return;
+            }
+
+            console.log(`Files selected for upload: ${fileInput.files.length}`);
+            var formData = new FormData();
+            for (let i = 0; i < fileInput.files.length; i++) {
+                formData.append(`platform_script_${i}`, fileInput.files[i]);
+            }
+
+            $.ajax({
+                url: '{% url "hardware:platform_script_upload" %}',
+                type: 'POST',
+                headers: {
+                    'X-CSRFToken': getCSRFToken()
+                },
+                data: formData,
+                processData: false,
+                contentType: false,
+                success: function(response) {
+                    alert(response.message.join("\n") || 'Platform Scripts uploaded successfully.');
+                    console.log("Files uploaded successfully:", response.message);
+                },
+                error: function(xhr) {
+                    alert(xhr.responseJSON.error || 'An error occurred while uploading the Platform Scripts.');
+                    console.log("Error during upload:", xhr.responseJSON.error);
+                }
+            });
+        }
+
+        jQuery(document).ready(function () {
+            $(document).on("click", ".upgradebtn", function () {
+                bootbox.dialog({
+                    message: "Are you sure you want to upgrade the firmware? All readers/inputs/outputs will be disarmed/deactivated during rebooting.",
+                    buttons: {
+                        confirm: {
+                            label: "Yes",
+                            className: "red",
+                            callback: function () {
+                                $('form#upgradeForm').submit();
+                            }
+                        },
+                        cancel: {
+                            label: "No",
+                            className: "btn-default",
+                        }
+                    }
                 });
-			} else if (upgrade_msg != '') {
-				Metronic.alert({
-                    container: "#alertMsg",
-                    type: "success",
-                    message: upgrade_msg,
-                    reset: ":checked",
-                    focus: false,
-                    close: false,
-                    closeInSeconds: 15,
-                    icon: "check" 
-                });
-			}
-		}	
-	});
-        </script>
-    {% endblock %}
+                
+            });
+            
+            upgrade_p900();
+            
+            function upgrade_p900() {
+                console.log(upgrade_error);
+                console.log(upgrade_msg);
+                if (upgrade_error != '') {
+                    Metronic.alert({
+                        container: "#alertMsg",
+                        type: "danger",
+                        message: upgrade_error,  
+                        reset: ":checked",
+                        focus: false,
+                        close: false,
+                        closeInSeconds: 15,
+                        icon: "exclamation"
+                    });
+                } else if (upgrade_msg != '') {
+                    Metronic.alert({
+                        container: "#alertMsg",
+                        type: "success",
+                        message: upgrade_msg,
+                        reset: ":checked",
+                        focus: false,
+                        close: false,
+                        closeInSeconds: 15,
+                        icon: "check" 
+                    });
+                }
+            }	
+        });
+    </script>
+{% endblock %}

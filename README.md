@@ -1,5 +1,9 @@
 # P900 V5 Webserver Change Log
 
+## Version v3.0.23t11
+
+- Added uploading of platform files.
+
 ## Version v3.0.23t10
 
 - Added replace slave module feature.

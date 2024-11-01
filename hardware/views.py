@@ -5,9 +5,11 @@ from django.utils.safestring import mark_safe
 from django.contrib import messages
 from django.conf import settings
 from django.views.decorators.csrf import csrf_exempt
+from django.views.decorators.http import require_POST
 
 import os
 import re
+import stat
 from os import system
 from psycopg2._json import json
 import socket, subprocess, time
@@ -3459,13 +3461,19 @@ def update_module(request):
     for mod in modules:
         module_id = mod["module_id"]
         new_address = mod.get("address")
-        current_address = existing_modules.get(module_id).address if module_id in existing_modules else None
+        current_address = (
+            existing_modules.get(module_id).address
+            if module_id in existing_modules
+            else None
+        )
 
         if new_address != current_address:
             if module_id in relocation_check:
                 if relocation_check[module_id] != new_address:
                     return JsonResponse(
-                        {"error": f"Cannot relocate the same module ID {module_id} to multiple addresses in one operation."},
+                        {
+                            "error": f"Cannot relocate the same module ID {module_id} to multiple addresses in one operation."
+                        },
                         status=400,
                     )
             else:
@@ -3475,7 +3483,11 @@ def update_module(request):
     for mod in modules:
         module_id = mod["module_id"]
         new_address = mod.get("address")
-        current_address = existing_modules.get(module_id).address if module_id in existing_modules else None
+        current_address = (
+            existing_modules.get(module_id).address
+            if module_id in existing_modules
+            else None
+        )
 
         if module_id in existing_modules and current_address != new_address:
             m = existing_modules[module_id]
@@ -3491,8 +3503,14 @@ def update_module(request):
                 "module_id": module_id,
             }
             relocation_map[current_address] = {
-                "module_id": "", "status": 0, "is_isolate": 0, "description": None,
-                "bom_rev": "", "test_date": "", "serial_no": "", "model_no": ""
+                "module_id": "",
+                "status": 0,
+                "is_isolate": 0,
+                "description": None,
+                "bom_rev": "",
+                "test_date": "",
+                "serial_no": "",
+                "model_no": "",
             }
 
     for address, data in relocation_map.items():
@@ -3682,6 +3700,52 @@ def setAccessLimit(reader_id, data):
         )
     else:
         return False
+
+
+@permission_required("hardware.change_firmware", raise_exception=True)
+@require_POST
+def platform_script_upload(request):
+    messages = []
+    try:
+        if not request.FILES:
+            return JsonResponse({"error": "No files uploaded."}, status=400)
+
+        for file_key in request.FILES:
+            file = request.FILES[file_key]
+            original_name = file.name
+
+            match = re.match(r"^(.*?)(_exec)?\((@[^)]+)\)(\.\w+)?$", original_name)
+            if match:
+                base_name = match.group(1)
+                is_executable = match.group(2) is not None
+                directory_path = match.group(3).replace("@", "/")
+                extension = match.group(4) if match.group(4) else ""
+                new_name = f"{base_name}{extension}"
+            else:
+                new_name = original_name
+                directory_path = "/root"
+                is_executable = False
+
+            full_path = os.path.join(directory_path, new_name)
+            os.makedirs(directory_path, exist_ok=True)
+
+            with open(full_path, "wb+") as destination:
+                for chunk in file.chunks():
+                    destination.write(chunk)
+
+            if is_executable:
+                os.chmod(full_path, stat.S_IRWXU)
+                messages.append(
+                    f"{new_name} uploaded and set as executable at {full_path}"
+                )
+            else:
+                messages.append(
+                    f"{new_name} uploaded without executable permissions at {full_path}"
+                )
+
+        return JsonResponse({"message": messages})
+    except Exception as e:
+        return JsonResponse({"error": str(e)}, status=500)
 
 
 @permission_required("hardware.change_firmware", raise_exception=True)
