@@ -136,10 +136,15 @@ def remove_categories(apps, schema_editor):
 def add_event_types_card(apps, schema_editor):
     EventType = apps.get_model("general", "EventType")
     EventCategories = apps.get_model("general", "EventCategories")
+    category1 = EventCategories.objects.get(pk=1)
+    category2 = EventCategories.objects.get(pk=2)
+    category3 = EventCategories.objects.get(pk=3)
+    category4 = EventCategories.objects.get(pk=4)
+
     EventType.objects.bulk_create(
         [
             EventType(
-                event_category_id=EventCategories(1),
+                event_category_id=category1,
                 event_source="Card",
                 event_code="01",
                 event_message="Access Granted",
@@ -147,7 +152,7 @@ def add_event_types_card(apps, schema_editor):
                 system_alarm=False,
             ),
             EventType(
-                event_category_id=EventCategories(3),
+                event_category_id=category3,
                 event_source="Card",
                 event_code="02",
                 event_message="Access Denied",
@@ -155,7 +160,7 @@ def add_event_types_card(apps, schema_editor):
                 system_alarm=False,
             ),
             EventType(
-                event_category_id=EventCategories(2),
+                event_category_id=category2,
                 event_source="Card",
                 event_code="03",
                 event_message="Antipassback",
@@ -163,7 +168,7 @@ def add_event_types_card(apps, schema_editor):
                 system_alarm=True,
             ),
             EventType(
-                event_category_id=EventCategories(3),
+                event_category_id=category3,
                 event_source="Card",
                 event_code="04",
                 event_message="Invalid Access",
@@ -171,7 +176,7 @@ def add_event_types_card(apps, schema_editor):
                 system_alarm=False,
             ),
             EventType(
-                event_category_id=EventCategories(3),
+                event_category_id=category3,
                 event_source="Card",
                 event_code="05",
                 event_message="Invalid Card",
@@ -179,7 +184,7 @@ def add_event_types_card(apps, schema_editor):
                 system_alarm=False,
             ),
             EventType(
-                event_category_id=EventCategories(3),
+                event_category_id=category3,
                 event_source="Card",
                 event_code="06",
                 event_message="Invalid PIN",
@@ -187,7 +192,7 @@ def add_event_types_card(apps, schema_editor):
                 system_alarm=False,
             ),
             EventType(
-                event_category_id=EventCategories(4),
+                event_category_id=category4,
                 event_source="Card",
                 event_code="0B",
                 event_message="Guide Tour",
@@ -195,7 +200,7 @@ def add_event_types_card(apps, schema_editor):
                 system_alarm=False,
             ),
             EventType(
-                event_category_id=EventCategories(1),
+                event_category_id=category1,
                 event_source="Card",
                 event_code="0C",
                 event_message="Always Open",
@@ -203,7 +208,7 @@ def add_event_types_card(apps, schema_editor):
                 system_alarm=False,
             ),
             EventType(
-                event_category_id=EventCategories(1),
+                event_category_id=category1,
                 event_source="Card",
                 event_code="0D",
                 event_message="Always Closed",
@@ -211,7 +216,7 @@ def add_event_types_card(apps, schema_editor):
                 system_alarm=False,
             ),
             EventType(
-                event_category_id=EventCategories(2),
+                event_category_id=category2,
                 event_source="Card",
                 event_code="0F",
                 event_message="Pin Duress",
@@ -219,7 +224,7 @@ def add_event_types_card(apps, schema_editor):
                 system_alarm=True,
             ),
             EventType(
-                event_category_id=EventCategories(1),
+                event_category_id=category1,
                 event_source="Card",
                 event_code="18",
                 event_message="Multi Door",
@@ -227,7 +232,7 @@ def add_event_types_card(apps, schema_editor):
                 system_alarm=False,
             ),
             EventType(
-                event_category_id=EventCategories(1),
+                event_category_id=category1,
                 event_source="Card",
                 event_code="59",
                 event_message="Multi Card Access Grant",
@@ -235,7 +240,7 @@ def add_event_types_card(apps, schema_editor):
                 system_alarm=False,
             ),
             EventType(
-                event_category_id=EventCategories(3),
+                event_category_id=category3,
                 event_source="Card",
                 event_code="5A",
                 event_message="Multi Card Time Out",
@@ -243,7 +248,7 @@ def add_event_types_card(apps, schema_editor):
                 system_alarm=False,
             ),
             EventType(
-                event_category_id=EventCategories(3),
+                event_category_id=category3,
                 event_source="Card",
                 event_code="5B",
                 event_message="Multi Card Access Denied Other",
@@ -251,7 +256,7 @@ def add_event_types_card(apps, schema_editor):
                 system_alarm=False,
             ),
             EventType(
-                event_category_id=EventCategories(3),
+                event_category_id=category3,
                 event_source="Card",
                 event_code="5C",
                 event_message="Multi Card Access Denied",
@@ -259,7 +264,7 @@ def add_event_types_card(apps, schema_editor):
                 system_alarm=False,
             ),
             EventType(
-                event_category_id=EventCategories(1),
+                event_category_id=category1,
                 event_source="Card",
                 event_code="60",
                 event_message="InsAccGranted",
@@ -267,7 +272,7 @@ def add_event_types_card(apps, schema_editor):
                 system_alarm=False,
             ),
             EventType(
-                event_category_id=EventCategories(1),
+                event_category_id=category1,
                 event_source="Card",
                 event_code="61",
                 event_message="InsAddCard",
@@ -275,7 +280,7 @@ def add_event_types_card(apps, schema_editor):
                 system_alarm=False,
             ),
             EventType(
-                event_category_id=EventCategories(1),
+                event_category_id=category1,
                 event_source="Card",
                 event_code="62",
                 event_message="InsUpdateCard",
@@ -283,7 +288,7 @@ def add_event_types_card(apps, schema_editor):
                 system_alarm=False,
             ),
             EventType(
-                event_category_id=EventCategories(1),
+                event_category_id=category1,
                 event_source="Card",
                 event_code="63",
                 event_message="InsPinUpdated",
@@ -291,7 +296,7 @@ def add_event_types_card(apps, schema_editor):
                 system_alarm=False,
             ),
             EventType(
-                event_category_id=EventCategories(1),
+                event_category_id=category1,
                 event_source="Card",
                 event_code="64",
                 event_message="InsPinUpdatedFail",
@@ -299,7 +304,7 @@ def add_event_types_card(apps, schema_editor):
                 system_alarm=False,
             ),
             EventType(
-                event_category_id=EventCategories(1),
+                event_category_id=category1,
                 event_source="Card",
                 event_code="81",
                 event_message="AG(PinOnly)",
@@ -307,7 +312,7 @@ def add_event_types_card(apps, schema_editor):
                 system_alarm=False,
             ),
             EventType(
-                event_category_id=EventCategories(1),
+                event_category_id=category1,
                 event_source="Card",
                 event_code="82",
                 event_message="AD(PinOnly)",
@@ -315,7 +320,7 @@ def add_event_types_card(apps, schema_editor):
                 system_alarm=False,
             ),
             EventType(
-                event_category_id=EventCategories(2),
+                event_category_id=category2,
                 event_source="Card",
                 event_code="83",
                 event_message="APB(PinOnly)",
@@ -323,7 +328,7 @@ def add_event_types_card(apps, schema_editor):
                 system_alarm=True,
             ),
             EventType(
-                event_category_id=EventCategories(3),
+                event_category_id=category3,
                 event_source="Card",
                 event_code="84",
                 event_message="IA(PinOnly)",
@@ -331,7 +336,7 @@ def add_event_types_card(apps, schema_editor):
                 system_alarm=False,
             ),
             EventType(
-                event_category_id=EventCategories(3),
+                event_category_id=category3,
                 event_source="Card",
                 event_code="85",
                 event_message="IC(PinOnly)",
@@ -339,7 +344,7 @@ def add_event_types_card(apps, schema_editor):
                 system_alarm=False,
             ),
             EventType(
-                event_category_id=EventCategories(3),
+                event_category_id=category3,
                 event_source="Card",
                 event_code="86",
                 event_message="PI(PinOnly)",
@@ -347,7 +352,7 @@ def add_event_types_card(apps, schema_editor):
                 system_alarm=False,
             ),
             EventType(
-                event_category_id=EventCategories(4),
+                event_category_id=category4,
                 event_source="Card",
                 event_code="8B",
                 event_message="GT(PinOnly)",
@@ -355,7 +360,7 @@ def add_event_types_card(apps, schema_editor):
                 system_alarm=False,
             ),
             EventType(
-                event_category_id=EventCategories(1),
+                event_category_id=category1,
                 event_source="Card",
                 event_code="8C",
                 event_message="AC(PinOnly)",
@@ -363,7 +368,7 @@ def add_event_types_card(apps, schema_editor):
                 system_alarm=False,
             ),
             EventType(
-                event_category_id=EventCategories(1),
+                event_category_id=category1,
                 event_source="Card",
                 event_code="8D",
                 event_message="AO(PinOnly)",
@@ -382,10 +387,14 @@ def remove_event_types_card(apps, schema_editor):
 def add_event_types_controller(apps, schema_editor):
     EventType = apps.get_model("general", "EventType")
     EventCategories = apps.get_model("general", "EventCategories")
+    category1 = EventCategories.objects.get(pk=1)
+    category2 = EventCategories.objects.get(pk=2)
+    category3 = EventCategories.objects.get(pk=3)
+
     EventType.objects.bulk_create(
         [
             EventType(
-                event_category_id=EventCategories(1),
+                event_category_id=category1,
                 event_source="Controller",
                 event_code="11",
                 event_message="NormalPower+BatteryChargeMode",
@@ -393,7 +402,7 @@ def add_event_types_controller(apps, schema_editor):
                 system_alarm=False,
             ),
             EventType(
-                event_category_id=EventCategories(1),
+                event_category_id=category1,
                 event_source="Controller",
                 event_code="12",
                 event_message="LowPower+NoBatteryChargeMode",
@@ -401,7 +410,7 @@ def add_event_types_controller(apps, schema_editor):
                 system_alarm=False,
             ),
             EventType(
-                event_category_id=EventCategories(1),
+                event_category_id=category1,
                 event_source="Controller",
                 event_code="13",
                 event_message="POE+NoBatteryChargeMode",
@@ -409,7 +418,7 @@ def add_event_types_controller(apps, schema_editor):
                 system_alarm=False,
             ),
             EventType(
-                event_category_id=EventCategories(1),
+                event_category_id=category1,
                 event_source="Controller",
                 event_code="14",
                 event_message="ACU Battery Fail",
@@ -417,7 +426,7 @@ def add_event_types_controller(apps, schema_editor):
                 system_alarm=False,
             ),
             EventType(
-                event_category_id=EventCategories(1),
+                event_category_id=category1,
                 event_source="Controller",
                 event_code="15",
                 event_message="ACU Battery Off",
@@ -425,7 +434,7 @@ def add_event_types_controller(apps, schema_editor):
                 system_alarm=False,
             ),
             EventType(
-                event_category_id=EventCategories(1),
+                event_category_id=category1,
                 event_source="Controller",
                 event_code="16",
                 event_message="SAM Not Inserted",
@@ -433,7 +442,7 @@ def add_event_types_controller(apps, schema_editor):
                 system_alarm=False,
             ),
             EventType(
-                event_category_id=EventCategories(1),
+                event_category_id=category1,
                 event_source="Controller",
                 event_code="17",
                 event_message="SAM OK",
@@ -441,7 +450,7 @@ def add_event_types_controller(apps, schema_editor):
                 system_alarm=False,
             ),
             EventType(
-                event_category_id=EventCategories(3),
+                event_category_id=category3,
                 event_source="Controller",
                 event_code="18",
                 event_message="SAM Error",
@@ -449,7 +458,7 @@ def add_event_types_controller(apps, schema_editor):
                 system_alarm=False,
             ),
             EventType(
-                event_category_id=EventCategories(1),
+                event_category_id=category1,
                 event_source="Controller",
                 event_code="19",
                 event_message="TCP/IP Connection Disconnected",
@@ -457,7 +466,7 @@ def add_event_types_controller(apps, schema_editor):
                 system_alarm=False,
             ),
             EventType(
-                event_category_id=EventCategories(1),
+                event_category_id=category1,
                 event_source="Controller",
                 event_code="20",
                 event_message="Power Reset OFF",
@@ -465,7 +474,7 @@ def add_event_types_controller(apps, schema_editor):
                 system_alarm=False,
             ),
             EventType(
-                event_category_id=EventCategories(1),
+                event_category_id=category1,
                 event_source="Controller",
                 event_code="21",
                 event_message="Power Reset ON",
@@ -473,7 +482,71 @@ def add_event_types_controller(apps, schema_editor):
                 system_alarm=False,
             ),
             EventType(
-                event_category_id=EventCategories(3),
+                event_category_id=category1,
+                event_source="Controller",
+                event_code="23",
+                event_message="Login User2",
+                device_zone=1,
+                system_alarm=False,
+            ),
+            EventType(
+                event_category_id=category1,
+                event_source="Controller",
+                event_code="24",
+                event_message="Logout User2",
+                device_zone=1,
+                system_alarm=False,
+            ),
+            EventType(
+                event_category_id=category1,
+                event_source="Controller",
+                event_code="25",
+                event_message="Login User3",
+                device_zone=1,
+                system_alarm=False,
+            ),
+            EventType(
+                event_category_id=category1,
+                event_source="Controller",
+                event_code="26",
+                event_message="Logout User3",
+                device_zone=1,
+                system_alarm=False,
+            ),
+            EventType(
+                event_category_id=category1,
+                event_source="Controller",
+                event_code="27",
+                event_message="Login User4",
+                device_zone=1,
+                system_alarm=False,
+            ),
+            EventType(
+                event_category_id=category1,
+                event_source="Controller",
+                event_code="28",
+                event_message="Logout User4",
+                device_zone=1,
+                system_alarm=False,
+            ),
+            EventType(
+                event_category_id=category1,
+                event_source="Controller",
+                event_code="29",
+                event_message="Login User5",
+                device_zone=1,
+                system_alarm=False,
+            ),
+            EventType(
+                event_category_id=category1,
+                event_source="Controller",
+                event_code="2A",
+                event_message="Logout User5",
+                device_zone=1,
+                system_alarm=False,
+            ),
+            EventType(
+                event_category_id=category3,
                 event_source="Controller",
                 event_code="2B",
                 event_message="ETH1 Disconnected",
@@ -481,7 +554,7 @@ def add_event_types_controller(apps, schema_editor):
                 system_alarm=False,
             ),
             EventType(
-                event_category_id=EventCategories(3),
+                event_category_id=category3,
                 event_source="Controller",
                 event_code="2C",
                 event_message="ETH2 Disconnected",
@@ -489,7 +562,7 @@ def add_event_types_controller(apps, schema_editor):
                 system_alarm=False,
             ),
             EventType(
-                event_category_id=EventCategories(1),
+                event_category_id=category1,
                 event_source="Controller",
                 event_code="2D",
                 event_message="ETH1 Reconnected",
@@ -497,7 +570,7 @@ def add_event_types_controller(apps, schema_editor):
                 system_alarm=False,
             ),
             EventType(
-                event_category_id=EventCategories(1),
+                event_category_id=category1,
                 event_source="Controller",
                 event_code="2E",
                 event_message="ETH2 Reconnected",
@@ -505,7 +578,39 @@ def add_event_types_controller(apps, schema_editor):
                 system_alarm=False,
             ),
             EventType(
-                event_category_id=EventCategories(1),
+                event_category_id=category1,
+                event_source="Controller",
+                event_code="31",
+                event_message="Login Manager",
+                device_zone=1,
+                system_alarm=False,
+            ),
+            EventType(
+                event_category_id=category1,
+                event_source="Controller",
+                event_code="32",
+                event_message="Login User1",
+                device_zone=1,
+                system_alarm=False,
+            ),
+            EventType(
+                event_category_id=category1,
+                event_source="Controller",
+                event_code="33",
+                event_message="Logout Manager",
+                device_zone=1,
+                system_alarm=False,
+            ),
+            EventType(
+                event_category_id=category1,
+                event_source="Controller",
+                event_code="34",
+                event_message="Logout User1",
+                device_zone=1,
+                system_alarm=False,
+            ),
+            EventType(
+                event_category_id=category1,
                 event_source="Controller",
                 event_code="39",
                 event_message="ACU Fire Alarm Restored",
@@ -513,7 +618,7 @@ def add_event_types_controller(apps, schema_editor):
                 system_alarm=False,
             ),
             EventType(
-                event_category_id=EventCategories(2),
+                event_category_id=category2,
                 event_source="Controller",
                 event_code="3A",
                 event_message="ACU Fire Alarm Activated",
@@ -521,7 +626,7 @@ def add_event_types_controller(apps, schema_editor):
                 system_alarm=True,
             ),
             EventType(
-                event_category_id=EventCategories(1),
+                event_category_id=category1,
                 event_source="Controller",
                 event_code="3B",
                 event_message="ACU Battery Normal",
@@ -529,7 +634,7 @@ def add_event_types_controller(apps, schema_editor):
                 system_alarm=False,
             ),
             EventType(
-                event_category_id=EventCategories(2),
+                event_category_id=category2,
                 event_source="Controller",
                 event_code="3C",
                 event_message="ACU Battery Low",
@@ -537,7 +642,7 @@ def add_event_types_controller(apps, schema_editor):
                 system_alarm=True,
             ),
             EventType(
-                event_category_id=EventCategories(1),
+                event_category_id=category1,
                 event_source="Controller",
                 event_code="3D",
                 event_message="ACU AC Fail Restored",
@@ -545,7 +650,7 @@ def add_event_types_controller(apps, schema_editor):
                 system_alarm=False,
             ),
             EventType(
-                event_category_id=EventCategories(2),
+                event_category_id=category2,
                 event_source="Controller",
                 event_code="3E",
                 event_message="ACU AC Fail Activated",
@@ -553,7 +658,7 @@ def add_event_types_controller(apps, schema_editor):
                 system_alarm=True,
             ),
             EventType(
-                event_category_id=EventCategories(1),
+                event_category_id=category1,
                 event_source="Controller",
                 event_code="3F",
                 event_message="User Alarm Ack",
@@ -561,7 +666,7 @@ def add_event_types_controller(apps, schema_editor):
                 system_alarm=False,
             ),
             EventType(
-                event_category_id=EventCategories(1),
+                event_category_id=category1,
                 event_source="Controller",
                 event_code="40",
                 event_message="User Alarm Reset",
@@ -569,7 +674,7 @@ def add_event_types_controller(apps, schema_editor):
                 system_alarm=False,
             ),
             EventType(
-                event_category_id=EventCategories(2),
+                event_category_id=category2,
                 event_source="Controller",
                 event_code="42",
                 event_message="ACU Tamper Activated",
@@ -577,7 +682,7 @@ def add_event_types_controller(apps, schema_editor):
                 system_alarm=True,
             ),
             EventType(
-                event_category_id=EventCategories(1),
+                event_category_id=category1,
                 event_source="Controller",
                 event_code="43",
                 event_message="ACU Tamper Restored",
@@ -585,7 +690,7 @@ def add_event_types_controller(apps, schema_editor):
                 system_alarm=False,
             ),
             EventType(
-                event_category_id=EventCategories(3),
+                event_category_id=category3,
                 event_source="Controller",
                 event_code="51",
                 event_message="GEA Send Failure",
@@ -593,7 +698,7 @@ def add_event_types_controller(apps, schema_editor):
                 system_alarm=False,
             ),
             EventType(
-                event_category_id=EventCategories(1),
+                event_category_id=category1,
                 event_source="Controller",
                 event_code="52",
                 event_message="CGI Protection ON",
@@ -601,7 +706,7 @@ def add_event_types_controller(apps, schema_editor):
                 system_alarm=False,
             ),
             EventType(
-                event_category_id=EventCategories(1),
+                event_category_id=category1,
                 event_source="Controller",
                 event_code="53",
                 event_message="CGI Protection OFF",
@@ -609,7 +714,7 @@ def add_event_types_controller(apps, schema_editor):
                 system_alarm=False,
             ),
             EventType(
-                event_category_id=EventCategories(1),
+                event_category_id=category1,
                 event_source="Controller",
                 event_code="99",
                 event_message="ACU EA Ack",
@@ -617,7 +722,7 @@ def add_event_types_controller(apps, schema_editor):
                 system_alarm=False,
             ),
             EventType(
-                event_category_id=EventCategories(1),
+                event_category_id=category1,
                 event_source="Controller",
                 event_code="9A",
                 event_message="ACU EA Reset",
@@ -625,7 +730,7 @@ def add_event_types_controller(apps, schema_editor):
                 system_alarm=False,
             ),
             EventType(
-                event_category_id=EventCategories(1),
+                event_category_id=category1,
                 event_source="Controller",
                 event_code="9B",
                 event_message="ACU EA Fire Activated",
@@ -633,7 +738,7 @@ def add_event_types_controller(apps, schema_editor):
                 system_alarm=False,
             ),
             EventType(
-                event_category_id=EventCategories(1),
+                event_category_id=category1,
                 event_source="Controller",
                 event_code="9C",
                 event_message="ACU EA Tamper",
@@ -641,7 +746,7 @@ def add_event_types_controller(apps, schema_editor):
                 system_alarm=False,
             ),
             EventType(
-                event_category_id=EventCategories(1),
+                event_category_id=category1,
                 event_source="Controller",
                 event_code="9D",
                 event_message="ACU EA Fire Restored",
@@ -660,14 +765,19 @@ def remove_event_types_controller(apps, schema_editor):
 def add_event_types_input(apps, schema_editor):
     EventType = apps.get_model("general", "EventType")
     EventCategories = apps.get_model("general", "EventCategories")
+    category1 = EventCategories.objects.get(pk=1)
+    category2 = EventCategories.objects.get(pk=2)
+    category3 = EventCategories.objects.get(pk=3)
 
+    batch_size = 300
     new_events = []
 
     for i in range(1, 449):
+
         new_events.extend(
             [
                 EventType(
-                    event_category_id=EventCategories(2),
+                    event_category_id=category2,
                     event_source="Input",
                     event_code="11",
                     event_message=f"Input {i} Activated",
@@ -675,7 +785,7 @@ def add_event_types_input(apps, schema_editor):
                     system_alarm=True,
                 ),
                 EventType(
-                    event_category_id=EventCategories(1),
+                    event_category_id=category1,
                     event_source="Input",
                     event_code="21",
                     event_message=f"Input {i} Restored",
@@ -683,7 +793,7 @@ def add_event_types_input(apps, schema_editor):
                     system_alarm=False,
                 ),
                 EventType(
-                    event_category_id=EventCategories(3),
+                    event_category_id=category3,
                     event_source="Input",
                     event_code="49",
                     event_message=f"Input {i} OC Activated",
@@ -691,7 +801,7 @@ def add_event_types_input(apps, schema_editor):
                     system_alarm=False,
                 ),
                 EventType(
-                    event_category_id=EventCategories(3),
+                    event_category_id=category3,
                     event_source="Input",
                     event_code="51",
                     event_message=f"Input {i} SC Activated",
@@ -699,7 +809,7 @@ def add_event_types_input(apps, schema_editor):
                     system_alarm=False,
                 ),
                 EventType(
-                    event_category_id=EventCategories(1),
+                    event_category_id=category1,
                     event_source="Input",
                     event_code="79",
                     event_message=f"Input {i} OC Restored",
@@ -707,7 +817,7 @@ def add_event_types_input(apps, schema_editor):
                     system_alarm=False,
                 ),
                 EventType(
-                    event_category_id=EventCategories(1),
+                    event_category_id=category1,
                     event_source="Input",
                     event_code="81",
                     event_message=f"Input {i} SC Restored",
@@ -715,7 +825,7 @@ def add_event_types_input(apps, schema_editor):
                     system_alarm=False,
                 ),
                 EventType(
-                    event_category_id=EventCategories(1),
+                    event_category_id=category1,
                     event_source="Input",
                     event_code="91",
                     event_message=f"Event Action Input {i} Fault",
@@ -723,7 +833,7 @@ def add_event_types_input(apps, schema_editor):
                     system_alarm=False,
                 ),
                 EventType(
-                    event_category_id=EventCategories(2),
+                    event_category_id=category2,
                     event_source="Input",
                     event_code="92",
                     event_message=f"Event Action Input {i} Activated",
@@ -731,7 +841,7 @@ def add_event_types_input(apps, schema_editor):
                     system_alarm=False,
                 ),
                 EventType(
-                    event_category_id=EventCategories(1),
+                    event_category_id=category1,
                     event_source="Input",
                     event_code="93",
                     event_message=f"Event Action Input {i} Restored",
@@ -741,7 +851,12 @@ def add_event_types_input(apps, schema_editor):
             ]
         )
 
-    EventType.objects.bulk_create(new_events)
+        if i % batch_size == 0:
+            EventType.objects.bulk_create(new_events)
+            new_events = []
+
+    if new_events:
+        EventType.objects.bulk_create(new_events)
 
 
 def remove_event_types_input(apps, schema_editor):
@@ -752,10 +867,12 @@ def remove_event_types_input(apps, schema_editor):
 def add_event_types_output(apps, schema_editor):
     EventType = apps.get_model("general", "EventType")
     EventCategories = apps.get_model("general", "EventCategories")
+    category1 = EventCategories.objects.get(pk=1)
+
     EventType.objects.bulk_create(
         [
             EventType(
-                event_category_id=EventCategories(1),
+                event_category_id=category1,
                 event_source="Output",
                 event_code="94",
                 event_message="Output Activate(EventAction)",
@@ -763,7 +880,7 @@ def add_event_types_output(apps, schema_editor):
                 system_alarm=False,
             ),
             EventType(
-                event_category_id=EventCategories(1),
+                event_category_id=category1,
                 event_source="Output",
                 event_code="95",
                 event_message="Output Deactivate(EventAction)",
@@ -782,10 +899,14 @@ def remove_event_types_output(apps, schema_editor):
 def add_event_types_reader(apps, schema_editor):
     EventType = apps.get_model("general", "EventType")
     EventCategories = apps.get_model("general", "EventCategories")
+    category1 = EventCategories.objects.get(pk=1)
+    category2 = EventCategories.objects.get(pk=2)
+    category3 = EventCategories.objects.get(pk=3)
+
     EventType.objects.bulk_create(
         [
             EventType(
-                event_category_id=EventCategories(1),
+                event_category_id=category1,
                 event_source="Reader",
                 event_code="01",
                 event_message="Access Granted",
@@ -793,7 +914,7 @@ def add_event_types_reader(apps, schema_editor):
                 system_alarm=False,
             ),
             EventType(
-                event_category_id=EventCategories(1),
+                event_category_id=category1,
                 event_source="Reader",
                 event_code="06",
                 event_message="Invalid PIN",
@@ -801,7 +922,7 @@ def add_event_types_reader(apps, schema_editor):
                 system_alarm=False,
             ),
             EventType(
-                event_category_id=EventCategories(1),
+                event_category_id=category1,
                 event_source="Reader",
                 event_code="0C",
                 event_message="Reader Unlock",
@@ -809,7 +930,7 @@ def add_event_types_reader(apps, schema_editor):
                 system_alarm=False,
             ),
             EventType(
-                event_category_id=EventCategories(1),
+                event_category_id=category1,
                 event_source="Reader",
                 event_code="0D",
                 event_message="Reader Lock",
@@ -817,7 +938,7 @@ def add_event_types_reader(apps, schema_editor):
                 system_alarm=False,
             ),
             EventType(
-                event_category_id=EventCategories(2),
+                event_category_id=category2,
                 event_source="Reader",
                 event_code="0F",
                 event_message="Pin Duress",
@@ -825,7 +946,7 @@ def add_event_types_reader(apps, schema_editor):
                 system_alarm=True,
             ),
             EventType(
-                event_category_id=EventCategories(2),
+                event_category_id=category2,
                 event_source="Reader",
                 event_code="10",
                 event_message="Reader Tamper Activated",
@@ -833,7 +954,7 @@ def add_event_types_reader(apps, schema_editor):
                 system_alarm=True,
             ),
             EventType(
-                event_category_id=EventCategories(2),
+                event_category_id=category2,
                 event_source="Reader",
                 event_code="17",
                 event_message="DOTL Activated",
@@ -841,7 +962,7 @@ def add_event_types_reader(apps, schema_editor):
                 system_alarm=True,
             ),
             EventType(
-                event_category_id=EventCategories(2),
+                event_category_id=category2,
                 event_source="Reader",
                 event_code="18",
                 event_message="Door Force Open Activated",
@@ -849,7 +970,7 @@ def add_event_types_reader(apps, schema_editor):
                 system_alarm=True,
             ),
             EventType(
-                event_category_id=EventCategories(1),
+                event_category_id=category1,
                 event_source="Reader",
                 event_code="19",
                 event_message="Exit Button Activated",
@@ -857,7 +978,7 @@ def add_event_types_reader(apps, schema_editor):
                 system_alarm=False,
             ),
             EventType(
-                event_category_id=EventCategories(3),
+                event_category_id=category3,
                 event_source="Reader",
                 event_code="1A",
                 event_message="Door Contact OC Activated",
@@ -865,7 +986,7 @@ def add_event_types_reader(apps, schema_editor):
                 system_alarm=False,
             ),
             EventType(
-                event_category_id=EventCategories(3),
+                event_category_id=category3,
                 event_source="Reader",
                 event_code="1B",
                 event_message="Door Contact SC Activated",
@@ -873,7 +994,7 @@ def add_event_types_reader(apps, schema_editor):
                 system_alarm=False,
             ),
             EventType(
-                event_category_id=EventCategories(3),
+                event_category_id=category3,
                 event_source="Reader",
                 event_code="1D",
                 event_message="Exit Button OC Buttton",
@@ -881,7 +1002,7 @@ def add_event_types_reader(apps, schema_editor):
                 system_alarm=False,
             ),
             EventType(
-                event_category_id=EventCategories(3),
+                event_category_id=category3,
                 event_source="Reader",
                 event_code="1E",
                 event_message="Exit Button SC Activated",
@@ -889,7 +1010,7 @@ def add_event_types_reader(apps, schema_editor):
                 system_alarm=False,
             ),
             EventType(
-                event_category_id=EventCategories(1),
+                event_category_id=category1,
                 event_source="Reader",
                 event_code="25",
                 event_message="Reader Tamper Restored",
@@ -897,7 +1018,7 @@ def add_event_types_reader(apps, schema_editor):
                 system_alarm=False,
             ),
             EventType(
-                event_category_id=EventCategories(1),
+                event_category_id=category1,
                 event_source="Reader",
                 event_code="27",
                 event_message="DOLT Restored",
@@ -905,7 +1026,7 @@ def add_event_types_reader(apps, schema_editor):
                 system_alarm=False,
             ),
             EventType(
-                event_category_id=EventCategories(1),
+                event_category_id=category1,
                 event_source="Reader",
                 event_code="28",
                 event_message="Door Force Restored",
@@ -913,7 +1034,7 @@ def add_event_types_reader(apps, schema_editor):
                 system_alarm=False,
             ),
             EventType(
-                event_category_id=EventCategories(1),
+                event_category_id=category1,
                 event_source="Reader",
                 event_code="29",
                 event_message="Exit Button  Restored",
@@ -921,7 +1042,7 @@ def add_event_types_reader(apps, schema_editor):
                 system_alarm=False,
             ),
             EventType(
-                event_category_id=EventCategories(1),
+                event_category_id=category1,
                 event_source="Reader",
                 event_code="2A",
                 event_message="Door Contact OC Restored",
@@ -929,7 +1050,7 @@ def add_event_types_reader(apps, schema_editor):
                 system_alarm=False,
             ),
             EventType(
-                event_category_id=EventCategories(1),
+                event_category_id=category1,
                 event_source="Reader",
                 event_code="2B",
                 event_message="Door Contact SC Restored",
@@ -937,7 +1058,7 @@ def add_event_types_reader(apps, schema_editor):
                 system_alarm=False,
             ),
             EventType(
-                event_category_id=EventCategories(1),
+                event_category_id=category1,
                 event_source="Reader",
                 event_code="2D",
                 event_message="Exit Button OC Restored",
@@ -945,7 +1066,7 @@ def add_event_types_reader(apps, schema_editor):
                 system_alarm=False,
             ),
             EventType(
-                event_category_id=EventCategories(1),
+                event_category_id=category1,
                 event_source="Reader",
                 event_code="2E",
                 event_message="Exit Button SC  Restored",
@@ -953,7 +1074,7 @@ def add_event_types_reader(apps, schema_editor):
                 system_alarm=False,
             ),
             EventType(
-                event_category_id=EventCategories(1),
+                event_category_id=category1,
                 event_source="Reader",
                 event_code="36",
                 event_message="Disarm",
@@ -961,7 +1082,7 @@ def add_event_types_reader(apps, schema_editor):
                 system_alarm=False,
             ),
             EventType(
-                event_category_id=EventCategories(1),
+                event_category_id=category1,
                 event_source="Reader",
                 event_code="37",
                 event_message="Arm",
@@ -969,7 +1090,7 @@ def add_event_types_reader(apps, schema_editor):
                 system_alarm=False,
             ),
             EventType(
-                event_category_id=EventCategories(1),
+                event_category_id=category1,
                 event_source="Reader",
                 event_code="42",
                 event_message="Mutual Authentication Enabled",
@@ -977,7 +1098,7 @@ def add_event_types_reader(apps, schema_editor):
                 system_alarm=False,
             ),
             EventType(
-                event_category_id=EventCategories(1),
+                event_category_id=category1,
                 event_source="Reader",
                 event_code="43",
                 event_message="Mutual Authentication SoftMode",
@@ -985,7 +1106,7 @@ def add_event_types_reader(apps, schema_editor):
                 system_alarm=False,
             ),
             EventType(
-                event_category_id=EventCategories(1),
+                event_category_id=category1,
                 event_source="Reader",
                 event_code="44",
                 event_message="Mutual Authentication Disabled",
@@ -993,7 +1114,7 @@ def add_event_types_reader(apps, schema_editor):
                 system_alarm=False,
             ),
             EventType(
-                event_category_id=EventCategories(2),
+                event_category_id=category2,
                 event_source="Reader",
                 event_code="45",
                 event_message="Battery Low",
@@ -1001,7 +1122,7 @@ def add_event_types_reader(apps, schema_editor):
                 system_alarm=True,
             ),
             EventType(
-                event_category_id=EventCategories(3),
+                event_category_id=category3,
                 event_source="Reader",
                 event_code="46",
                 event_message="Event Action Invalid",
@@ -1009,7 +1130,7 @@ def add_event_types_reader(apps, schema_editor):
                 system_alarm=False,
             ),
             EventType(
-                event_category_id=EventCategories(1),
+                event_category_id=category1,
                 event_source="Reader",
                 event_code="71",
                 event_message="Reader OK",
@@ -1017,7 +1138,7 @@ def add_event_types_reader(apps, schema_editor):
                 system_alarm=False,
             ),
             EventType(
-                event_category_id=EventCategories(3),
+                event_category_id=category3,
                 event_source="Reader",
                 event_code="72",
                 event_message="Reader Fail",
@@ -1025,7 +1146,7 @@ def add_event_types_reader(apps, schema_editor):
                 system_alarm=False,
             ),
             EventType(
-                event_category_id=EventCategories(1),
+                event_category_id=category1,
                 event_source="Reader",
                 event_code="73",
                 event_message="Reader Code Program",
@@ -1033,7 +1154,7 @@ def add_event_types_reader(apps, schema_editor):
                 system_alarm=False,
             ),
             EventType(
-                event_category_id=EventCategories(1),
+                event_category_id=category1,
                 event_source="Reader",
                 event_code="74",
                 event_message="Door Sensor Lock",
@@ -1041,7 +1162,7 @@ def add_event_types_reader(apps, schema_editor):
                 system_alarm=False,
             ),
             EventType(
-                event_category_id=EventCategories(1),
+                event_category_id=category1,
                 event_source="Reader",
                 event_code="75",
                 event_message="Door Sensor Unlock",
@@ -1049,7 +1170,7 @@ def add_event_types_reader(apps, schema_editor):
                 system_alarm=False,
             ),
             EventType(
-                event_category_id=EventCategories(2),
+                event_category_id=category2,
                 event_source="Reader",
                 event_code="76",
                 event_message="Prealarm Activated",
@@ -1057,7 +1178,7 @@ def add_event_types_reader(apps, schema_editor):
                 system_alarm=True,
             ),
             EventType(
-                event_category_id=EventCategories(1),
+                event_category_id=category1,
                 event_source="Reader",
                 event_code="77",
                 event_message="Prealarm Restored",
@@ -1065,7 +1186,7 @@ def add_event_types_reader(apps, schema_editor):
                 system_alarm=False,
             ),
             EventType(
-                event_category_id=EventCategories(1),
+                event_category_id=category1,
                 event_source="Reader",
                 event_code="8A",
                 event_message="GuardTour(EventAction)",
@@ -1073,7 +1194,7 @@ def add_event_types_reader(apps, schema_editor):
                 system_alarm=False,
             ),
             EventType(
-                event_category_id=EventCategories(1),
+                event_category_id=category1,
                 event_source="Reader",
                 event_code="8B",
                 event_message="Engineering(EventAction)",
@@ -1081,7 +1202,7 @@ def add_event_types_reader(apps, schema_editor):
                 system_alarm=False,
             ),
             EventType(
-                event_category_id=EventCategories(1),
+                event_category_id=category1,
                 event_source="Reader",
                 event_code="8C",
                 event_message="VIP(EventAction)",
@@ -1089,7 +1210,7 @@ def add_event_types_reader(apps, schema_editor):
                 system_alarm=False,
             ),
             EventType(
-                event_category_id=EventCategories(1),
+                event_category_id=category1,
                 event_source="Reader",
                 event_code="8D",
                 event_message="Management(EventAction)",
@@ -1097,7 +1218,7 @@ def add_event_types_reader(apps, schema_editor):
                 system_alarm=False,
             ),
             EventType(
-                event_category_id=EventCategories(1),
+                event_category_id=category1,
                 event_source="Reader",
                 event_code="8E",
                 event_message="AccessGrant(EventAction)",
@@ -1105,7 +1226,7 @@ def add_event_types_reader(apps, schema_editor):
                 system_alarm=False,
             ),
             EventType(
-                event_category_id=EventCategories(1),
+                event_category_id=category1,
                 event_source="Reader",
                 event_code="90",
                 event_message="AccessDeny(EventAction)",
@@ -1113,7 +1234,7 @@ def add_event_types_reader(apps, schema_editor):
                 system_alarm=False,
             ),
             EventType(
-                event_category_id=EventCategories(1),
+                event_category_id=category1,
                 event_source="Reader",
                 event_code="96",
                 event_message="DOTL Action(EventAction)",
@@ -1121,7 +1242,7 @@ def add_event_types_reader(apps, schema_editor):
                 system_alarm=False,
             ),
             EventType(
-                event_category_id=EventCategories(1),
+                event_category_id=category1,
                 event_source="Reader",
                 event_code="97",
                 event_message="Door Force Open(EventAction)",
@@ -1129,7 +1250,7 @@ def add_event_types_reader(apps, schema_editor):
                 system_alarm=False,
             ),
             EventType(
-                event_category_id=EventCategories(1),
+                event_category_id=category1,
                 event_source="Reader",
                 event_code="99",
                 event_message="DOTL Restored(EventAction)",
@@ -1137,7 +1258,7 @@ def add_event_types_reader(apps, schema_editor):
                 system_alarm=False,
             ),
             EventType(
-                event_category_id=EventCategories(1),
+                event_category_id=category1,
                 event_source="Reader",
                 event_code="9A",
                 event_message="DFO Restored(EventAction)",
@@ -1145,7 +1266,7 @@ def add_event_types_reader(apps, schema_editor):
                 system_alarm=False,
             ),
             EventType(
-                event_category_id=EventCategories(1),
+                event_category_id=category1,
                 event_source="Reader",
                 event_code="9B",
                 event_message="GrantAccess(EventAction)",
@@ -1164,14 +1285,18 @@ def remove_event_types_reader(apps, schema_editor):
 def add_event_types_slave_module(apps, schema_editor):
     EventType = apps.get_model("general", "EventType")
     EventCategories = apps.get_model("general", "EventCategories")
+    category1 = EventCategories.objects.get(pk=1)
+    category2 = EventCategories.objects.get(pk=2)
+    category3 = EventCategories.objects.get(pk=3)
 
+    batch_size = 5
     new_events = []
 
     for i in range(1, 16):
         new_events.extend(
             [
                 EventType(
-                    event_category_id=EventCategories(1),
+                    event_category_id=category1,
                     event_source="Module",
                     event_code="21",
                     event_message=f"Module {i} Online",
@@ -1179,7 +1304,7 @@ def add_event_types_slave_module(apps, schema_editor):
                     system_alarm=False,
                 ),
                 EventType(
-                    event_category_id=EventCategories(1),
+                    event_category_id=category1,
                     event_source="Module",
                     event_code="22",
                     event_message=f"Module {i} Offline",
@@ -1187,7 +1312,7 @@ def add_event_types_slave_module(apps, schema_editor):
                     system_alarm=False,
                 ),
                 EventType(
-                    event_category_id=EventCategories(2),
+                    event_category_id=category2,
                     event_source="Module",
                     event_code="23",
                     event_message=f"Module {i} AC Fail Activated",
@@ -1195,7 +1320,7 @@ def add_event_types_slave_module(apps, schema_editor):
                     system_alarm=True,
                 ),
                 EventType(
-                    event_category_id=EventCategories(1),
+                    event_category_id=category1,
                     event_source="Module",
                     event_code="24",
                     event_message=f"Module {i} AC Fail Restored",
@@ -1203,7 +1328,7 @@ def add_event_types_slave_module(apps, schema_editor):
                     system_alarm=False,
                 ),
                 EventType(
-                    event_category_id=EventCategories(2),
+                    event_category_id=category2,
                     event_source="Module",
                     event_code="25",
                     event_message=f"Module {i} Battery Low",
@@ -1211,7 +1336,7 @@ def add_event_types_slave_module(apps, schema_editor):
                     system_alarm=True,
                 ),
                 EventType(
-                    event_category_id=EventCategories(1),
+                    event_category_id=category1,
                     event_source="Module",
                     event_code="26",
                     event_message=f"Module {i} Battery Normal",
@@ -1219,7 +1344,7 @@ def add_event_types_slave_module(apps, schema_editor):
                     system_alarm=False,
                 ),
                 EventType(
-                    event_category_id=EventCategories(1),
+                    event_category_id=category1,
                     event_source="Module",
                     event_code="27",
                     event_message=f"Module {i} NormalPower+BatteryChargeMode",
@@ -1227,7 +1352,7 @@ def add_event_types_slave_module(apps, schema_editor):
                     system_alarm=False,
                 ),
                 EventType(
-                    event_category_id=EventCategories(1),
+                    event_category_id=category1,
                     event_source="Module",
                     event_code="28",
                     event_message=f"Module {i} LowPower+NoBatteryChargeMode",
@@ -1235,7 +1360,7 @@ def add_event_types_slave_module(apps, schema_editor):
                     system_alarm=False,
                 ),
                 EventType(
-                    event_category_id=EventCategories(2),
+                    event_category_id=category2,
                     event_source="Module",
                     event_code="31",
                     event_message=f"Module {i} Fire Activated",
@@ -1243,7 +1368,7 @@ def add_event_types_slave_module(apps, schema_editor):
                     system_alarm=True,
                 ),
                 EventType(
-                    event_category_id=EventCategories(1),
+                    event_category_id=category1,
                     event_source="Module",
                     event_code="32",
                     event_message=f"Module {i} Fire Restored",
@@ -1251,7 +1376,7 @@ def add_event_types_slave_module(apps, schema_editor):
                     system_alarm=False,
                 ),
                 EventType(
-                    event_category_id=EventCategories(2),
+                    event_category_id=category2,
                     event_source="Module",
                     event_code="33",
                     event_message=f"Module {i} Tamper Activated",
@@ -1259,7 +1384,7 @@ def add_event_types_slave_module(apps, schema_editor):
                     system_alarm=True,
                 ),
                 EventType(
-                    event_category_id=EventCategories(1),
+                    event_category_id=category1,
                     event_source="Module",
                     event_code="34",
                     event_message=f"Module {i} Tamper Restored",
@@ -1267,7 +1392,7 @@ def add_event_types_slave_module(apps, schema_editor):
                     system_alarm=False,
                 ),
                 EventType(
-                    event_category_id=EventCategories(2),
+                    event_category_id=category2,
                     event_source="Module",
                     event_code="35",
                     event_message=f"Module {i} Battery Fail",
@@ -1275,7 +1400,7 @@ def add_event_types_slave_module(apps, schema_editor):
                     system_alarm=True,
                 ),
                 EventType(
-                    event_category_id=EventCategories(2),
+                    event_category_id=category2,
                     event_source="Module",
                     event_code="36",
                     event_message=f"Module {i} Battery Off",
@@ -1283,7 +1408,7 @@ def add_event_types_slave_module(apps, schema_editor):
                     system_alarm=True,
                 ),
                 EventType(
-                    event_category_id=EventCategories(3),
+                    event_category_id=category3,
                     event_source="Module",
                     event_code="41",
                     event_message=f"Module {i} CAN1 Disconnected",
@@ -1291,7 +1416,7 @@ def add_event_types_slave_module(apps, schema_editor):
                     system_alarm=False,
                 ),
                 EventType(
-                    event_category_id=EventCategories(3),
+                    event_category_id=category3,
                     event_source="Module",
                     event_code="42",
                     event_message=f"Module {i} CAN2 Disconnected",
@@ -1299,7 +1424,7 @@ def add_event_types_slave_module(apps, schema_editor):
                     system_alarm=False,
                 ),
                 EventType(
-                    event_category_id=EventCategories(1),
+                    event_category_id=category1,
                     event_source="Module",
                     event_code="43",
                     event_message=f"Module {i} CAN1 Reconnected",
@@ -1307,7 +1432,7 @@ def add_event_types_slave_module(apps, schema_editor):
                     system_alarm=False,
                 ),
                 EventType(
-                    event_category_id=EventCategories(1),
+                    event_category_id=category1,
                     event_source="Module",
                     event_code="44",
                     event_message=f"Module {i} CAN2 Reconnected",
@@ -1317,7 +1442,12 @@ def add_event_types_slave_module(apps, schema_editor):
             ]
         )
 
-    EventType.objects.bulk_create(new_events)
+        if i % batch_size == 0:
+            EventType.objects.bulk_create(new_events)
+            new_events = []
+
+    if new_events:
+        EventType.objects.bulk_create(new_events)
 
 
 def remove_event_types_slave_module(apps, schema_editor):
@@ -1328,10 +1458,12 @@ def remove_event_types_slave_module(apps, schema_editor):
 def add_event_types_audit(apps, schema_editor):
     EventType = apps.get_model("general", "EventType")
     EventCategories = apps.get_model("general", "EventCategories")
+    category1 = EventCategories.objects.get(pk=1)
+
     EventType.objects.bulk_create(
         [
             EventType(
-                event_category_id=EventCategories(1),
+                event_category_id=category1,
                 event_source="Audit",
                 event_code="31",
                 event_message="Login ADMIN",
@@ -1339,7 +1471,7 @@ def add_event_types_audit(apps, schema_editor):
                 system_alarm=False,
             ),
             EventType(
-                event_category_id=EventCategories(1),
+                event_category_id=category1,
                 event_source="Audit",
                 event_code="32",
                 event_message="Login USER",
@@ -1347,7 +1479,7 @@ def add_event_types_audit(apps, schema_editor):
                 system_alarm=False,
             ),
             EventType(
-                event_category_id=EventCategories(1),
+                event_category_id=category1,
                 event_source="Audit",
                 event_code="33",
                 event_message="Logout ADMIN",
@@ -1355,7 +1487,7 @@ def add_event_types_audit(apps, schema_editor):
                 system_alarm=False,
             ),
             EventType(
-                event_category_id=EventCategories(1),
+                event_category_id=category1,
                 event_source="Audit",
                 event_code="34",
                 event_message="Logout USER",
@@ -1378,26 +1510,66 @@ class Migration(migrations.Migration):
     ]
 
     operations = [
-        migrations.RunPython(add_categories, reverse_code=remove_categories),
         migrations.RunPython(
-            add_event_types_card, reverse_code=remove_event_types_card
+            lambda apps, schema_editor: print("Starting add_categories")
+            or add_categories(apps, schema_editor),
+            reverse_code=lambda apps, schema_editor: print("Reversing add_categories")
+            or remove_categories(apps, schema_editor),
         ),
         migrations.RunPython(
-            add_event_types_controller, reverse_code=remove_event_types_controller
+            lambda apps, schema_editor: print("Starting add_event_types_card")
+            or add_event_types_card(apps, schema_editor),
+            reverse_code=lambda apps, schema_editor: print(
+                "Reversing add_event_types_card"
+            )
+            or remove_event_types_card(apps, schema_editor),
         ),
         migrations.RunPython(
-            add_event_types_input, reverse_code=remove_event_types_input
+            lambda apps, schema_editor: print("Starting add_event_types_controller")
+            or add_event_types_controller(apps, schema_editor),
+            reverse_code=lambda apps, schema_editor: print(
+                "Reversing add_event_types_controller"
+            )
+            or remove_event_types_controller(apps, schema_editor),
         ),
         migrations.RunPython(
-            add_event_types_output, reverse_code=remove_event_types_output
+            lambda apps, schema_editor: print("Starting add_event_types_input")
+            or add_event_types_input(apps, schema_editor),
+            reverse_code=lambda apps, schema_editor: print(
+                "Reversing add_event_types_input"
+            )
+            or remove_event_types_input(apps, schema_editor),
         ),
         migrations.RunPython(
-            add_event_types_reader, reverse_code=remove_event_types_reader
+            lambda apps, schema_editor: print("Starting add_event_types_output")
+            or add_event_types_output(apps, schema_editor),
+            reverse_code=lambda apps, schema_editor: print(
+                "Reversing add_event_types_output"
+            )
+            or remove_event_types_output(apps, schema_editor),
         ),
         migrations.RunPython(
-            add_event_types_slave_module, reverse_code=remove_event_types_slave_module
+            lambda apps, schema_editor: print("Starting add_event_types_reader")
+            or add_event_types_reader(apps, schema_editor),
+            reverse_code=lambda apps, schema_editor: print(
+                "Reversing add_event_types_reader"
+            )
+            or remove_event_types_reader(apps, schema_editor),
         ),
         migrations.RunPython(
-            add_event_types_audit, reverse_code=remove_event_types_audit
+            lambda apps, schema_editor: print("Starting add_event_types_slave_module")
+            or add_event_types_slave_module(apps, schema_editor),
+            reverse_code=lambda apps, schema_editor: print(
+                "Reversing add_event_types_slave_module"
+            )
+            or remove_event_types_slave_module(apps, schema_editor),
+        ),
+        migrations.RunPython(
+            lambda apps, schema_editor: print("Starting add_event_types_audit")
+            or add_event_types_audit(apps, schema_editor),
+            reverse_code=lambda apps, schema_editor: print(
+                "Reversing add_event_types_audit"
+            )
+            or remove_event_types_audit(apps, schema_editor),
         ),
     ]
