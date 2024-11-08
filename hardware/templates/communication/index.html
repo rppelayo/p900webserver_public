@@ -314,15 +314,16 @@
                         <button type="button" class="btn default" onclick="history.go(-1);">Cancel</button>
                     </div>
                     <div class="form-group">
-                        <button type="button" class="btn btn-orange" onclick="systemReboot()">Reboot</button>
-                        &nbsp; <span style="font-size: 12px;">* Reboot is required for changes to take effect.</span>
-                    </div>
+                        <button type="button" class="btn btn-orange" onclick="restart_network()">Restart Network</button>
+                        &nbsp; <span id="network-message" style="font-size: 12px;">
+                        * Network restart is required for changes to take effect. The page will be redirected to the new IP address shortly. Please refresh after 20-30 seconds to load the page properly.
+                    </span>
                 </div>
-                <div id="message" style="margin-top: 20px;"></div>
-                <!-- Placeholder for the message -->
             </div>
-        </form>
-    </div>
+            <div id="message" style="margin-top: 20px;"></div>
+        </div>
+    </form>
+</div>
 </div>
 {% endblock %}
 {% block scripts %}
@@ -649,6 +650,37 @@ function setScriptSetting() {
                //alert(xhr.status + ": " + xhr.responseText);
          }                                             
 	}); 
+}
+
+async function restart_network() {
+    const newIp = document.getElementById("ip_address_lan1").value;
+    const port = "8000";
+    const redirectDelay = 3000;
+
+    function executeCommand(command) {
+        return new Promise((resolve) => {
+            setTimeout(() => {
+                try {
+                    require('child_process').execSync(command);
+                } catch (error) {
+                    console.error(`Error executing command: ${command}`, error);
+                }
+                resolve();
+            }, 100);
+        });
+    }
+
+    try {
+        await executeCommand("modprobe -r bonding");
+        await executeCommand("modprobe bonding");
+        await executeCommand("/etc/init.d/S40network restart");
+
+        setTimeout(() => {
+            window.location.href = `http://${newIp}:${port}/`;
+        }, redirectDelay);
+    } catch (error) {
+        console.error("Network restart process failed:", error);
+    }
 }
 
 function systemReboot() {
