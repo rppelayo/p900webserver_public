@@ -1,5 +1,9 @@
 # P900 V5 Webserver Change Log
 
+## Version v3.0.23t13
+
+- Improved network restart flow with immediate redirection upon availability.
+
 ## Version v3.0.23t12
 
 - Added network restart and redirection to the new IP address after IP change.
