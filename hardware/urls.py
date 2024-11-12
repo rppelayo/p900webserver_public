@@ -56,6 +56,7 @@ urlpatterns = [
     url(r"^dateTime_json/$", views.datetime_json, name="datetime_json"),
     url(r"^dateTime_update/$", views.dateTime_update, name="dateTime_update"),
     url(r"^communication/$", views.communication_index, name="communication_index"),
+    url(r"^restart_network/$", views.restart_network, name="restart_network"),
     url(r"^eth0setting/$", views.eth0setting, name="eth0setting"),
     url(r"^eth1setting/$", views.eth1setting, name="eth1setting"),
     url(r"^modules/$", views.module_config, name="module_config"),

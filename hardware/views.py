@@ -2862,6 +2862,16 @@ def communication_index(request):
         return render(request, "communication/index.html", context)
 
 
+def restart_network(request):
+    try:
+        subprocess.run(["modprobe", "-r", "bonding"], check=True)
+        subprocess.run(["modprobe", "bonding"], check=True)
+        subprocess.run(["/etc/init.d/S40network", "restart"], check=True)
+        return JsonResponse({"status": "success", "message": "Network restarted successfully"})
+    except subprocess.CalledProcessError as e:
+        return JsonResponse({"status": "error", "message": str(e)}, status=500)
+
+
 def readReaderType():
     protocol = 0
 
