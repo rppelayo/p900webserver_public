@@ -44,4 +44,7 @@ urlpatterns += [
         name="check_transaction",
     ),
     url(r"^addevent/", views.AddEventView.as_view(), name="add_event"),
+    url(r"^login/", views.api_login, name="api_login"),
+    url(r"^logout/", views.api_logout, name="api_logout"),
+    url(r"^loginstatus/", views.api_loginstatus, name="api_loginstatus"),
 ]
