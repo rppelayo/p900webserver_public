@@ -1,6 +1,17 @@
 from django.shortcuts import get_object_or_404, render, redirect, HttpResponse
 from general.models import EventType
 from django.contrib.auth.decorators import permission_required
+from django.views.decorators.csrf import csrf_exempt
+from django.contrib.auth import authenticate, login, logout, get_user_model
+from django.http import JsonResponse
+from useracc.models import LoginUsers
+from useracc.views import (
+    cleanup_expired_sessions,
+    remove_existing_user_sessions,
+    add_login_event,
+    add_logout_event,
+    get_client_ip,
+)
 from os import path
 from django.conf import settings
 from django.utils import timezone
@@ -952,3 +963,76 @@ def getAccessLimit(reader_id):
         return settings_read(ACCESSLIMIT_FILE_NAME, reader_id, ACCESSLIMIT_INFO_BYTES)
     else:
         return ""
+
+
+@csrf_exempt
+def api_login(request):
+    ip = get_client_ip(request)
+    # limit this api for local requests only (e.g. Navikey)
+    if ip != "127.0.0.1":
+        return JsonResponse(
+            {"status": "failed", "message": "Access denied: Local requests only"},
+            status=403,
+        )
+
+    if request.method == "POST":
+        username = request.POST.get("username")
+        password = request.POST.get("password")
+        user = authenticate(username=username, password=password)
+        if user is not None:
+            cleanup_expired_sessions()
+            remove_existing_user_sessions(ip)
+            login(request, user)
+            add_login_event(request, user, ip)
+            return JsonResponse(
+                {
+                    "status": "success",
+                    "message": "Login successful",
+                    "session_token": request.session.session_key,
+                }
+            )
+        else:
+            return JsonResponse({"status": "failed", "message": "Invalid credentials"})
+
+    return JsonResponse(
+        {"status": "failed", "message": "Only POST requests are allowed"}
+    )
+
+
+@csrf_exempt
+def api_logout(request):
+    if request.method == "POST":
+        session_token = request.META.get("HTTP_SESSION_TOKEN")
+        login_record = LoginUsers.objects.filter(session=session_token).first()
+        if login_record:
+            User = get_user_model()
+            try:
+                request.user = User.objects.get(login_id=login_record.login_id)
+            except User.DoesNotExist:
+                return JsonResponse(
+                    {"status": "failed", "message": "User does not exist"}
+                )
+            add_logout_event(request)
+            login_record.delete()
+            logout(request)
+            return JsonResponse({"status": "success", "message": "Logout successful"})
+        else:
+            return JsonResponse(
+                {
+                    "status": "failed",
+                    "message": "Invalid session token or user not logged in",
+                }
+            )
+
+    return JsonResponse(
+        {"status": "failed", "message": "Only POST requests are allowed"}
+    )
+
+
+@csrf_exempt
+def api_loginstatus(request):
+    session_token = request.META.get("HTTP_SESSION_TOKEN")
+    if LoginUsers.objects.filter(session=session_token).exists():
+        return JsonResponse({"status": "success", "message": "User is logged in"})
+    else:
+        return JsonResponse({"status": "failed", "message": "User is not logged in"})

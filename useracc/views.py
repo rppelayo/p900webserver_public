@@ -13,8 +13,12 @@ from django.shortcuts import get_object_or_404, render, redirect, HttpResponse
 from django.utils import timezone
 from django.contrib.auth.signals import user_logged_in
 from django.conf import settings
+from django.core.exceptions import ObjectDoesNotExist
+from monitoring.views import calc_checksum
 
 import re
+import time
+import socket
 
 from .forms import (
     NewUserForm,
@@ -29,7 +33,10 @@ from .forms import (
 from .models import Users, Role, LoginUsers, GroupProfile
 from report.audit_log import log_addition, log_change, log_deletion, login_log
 from hardware.views import scan_module
+from monitoring.models import Event
 
+UDPHOST = "localhost"
+UDPPORT = 50001
 
 @permission_required("useracc.view_users", raise_exception=True)
 def user_index(request):
@@ -267,60 +274,28 @@ def role_permissions(request, pk):
     return render(request, "role_permission/permission_form.html", context)
 
 
-def login(request):
+# region Login and Logout
+def get_client_ip(request):
     x_forwarded_for = request.META.get("HTTP_X_FORWARDED_FOR")
-    if x_forwarded_for:
-        ip = x_forwarded_for.split(",")[0]
-    else:
-        ip = request.META.get("REMOTE_ADDR")
+    return (
+        x_forwarded_for.split(",")[0]
+        if x_forwarded_for
+        else request.META.get("REMOTE_ADDR")
+    )
+
+
+def login(request):
+    ip = get_client_ip(request)
     max_users = 5
     web_server_version = settings.VERSION
 
     if request.method == "POST":
         form = AuthenticationForm(data=request.POST)
         if form.is_valid():
-            try:
-                sessions = Session.objects.filter(expire_date__lt=timezone.now())
-                LoginUsers.objects.filter(
-                    session__in=sessions.values_list("session_key", flat=True)
-                ).delete()
-                sessions.delete()
-
-                ip_adds = LoginUsers.objects.filter(ip_address=ip)
-                Session.objects.filter(
-                    session_key__in=ip_adds.values_list("session", flat=True)
-                ).delete()
-                ip_adds.delete()
-            except:
-                pass
-
             user = authenticate(
                 login_id=request.POST["login_id"], password=request.POST["password"]
             )
-            if user is not None:
-
-                if len(LoginUsers.objects.all()) >= max_users:
-
-                    earliest_session = LoginUsers.objects.earliest(
-                        "session__expire_date"
-                    )
-                    Session.objects.filter(
-                        session_key=earliest_session.session
-                    ).delete()
-                    earliest_session.delete()
-
-                user_login(request, user)
-                login_log(request, "Login")
-                LoginUsers.objects.create(
-                    ip_address=ip,
-                    login_id=request.user,
-                    session=request.session.session_key,
-                )
-
-                scan_module(request)
-
-                return redirect("monitoring:dashboard_view")
-            else:
+            if user is None:
                 return render(
                     request,
                     "user/login.html",
@@ -329,6 +304,34 @@ def login(request):
                         "err_msg": "The login ID or password you entered is incorrect.",
                     },
                 )
+
+            try:
+                cleanup_expired_sessions()
+                remove_existing_user_sessions(ip)
+
+                if LoginUsers.objects.count() >= max_users:
+                    return render(
+                        request,
+                        "user/login.html",
+                        {
+                            "form": form,
+                            "err_msg": f"Maximum {max_users} users can login to this application!",
+                        },
+                    )
+
+                user_login(request, user)
+                add_login_event(request, user, ip)
+                scan_module(request)
+                return redirect("monitoring:dashboard_view")
+
+            except Exception as e:
+                print(f"Error during login: {e}")
+                return render(
+                    request,
+                    "user/login.html",
+                    {"form": form, "err_msg": "An error occurred."},
+                )
+
     else:
         form = AuthenticationForm()
 
@@ -339,21 +342,125 @@ def login(request):
     )
 
 
-def logout(request):
-    x_forwarded_for = request.META.get("HTTP_X_FORWARDED_FOR")
-    if x_forwarded_for:
-        ip = x_forwarded_for.split(",")[0]
-    else:
-        ip = request.META.get("REMOTE_ADDR")
-    session = request.session.session_key
-    login_log(request, "Logout")
-    user_logout(request)
+def cleanup_expired_sessions():
+    sessions = Session.objects.filter(expire_date__lt=timezone.now())
+    LoginUsers.objects.filter(
+        session__in=sessions.values_list("session_key", flat=True)
+    ).delete()
+    sessions.delete()
+
+
+def remove_existing_user_sessions(ip):
+    ip_adds = LoginUsers.objects.filter(ip_address=ip)
+    Session.objects.filter(
+        session_key__in=ip_adds.values_list("session", flat=True)
+    ).delete()
+    ip_adds.delete()
+
+
+def add_login_event(request, user, ip):
+    login_log(request, "Login")
+    LoginUsers.objects.create(
+        ip_address=ip, login_id=user, session=request.session.session_key
+    )
+
     try:
-        LoginUsers.objects.get(session=session).delete()
+        latest_event_pk = Event.objects.latest("id").pk
+    except ObjectDoesNotExist:
+        latest_event_pk = 0
+
+    login_event_codes = {
+        "manager": 0x31,
+        "user1": 0x32,
+        "user2": 0x23,
+        "user3": 0x25,
+        "user4": 0x27,
+        "user5": 0x29,
+    }
+
+    login_id = getattr(request.user, "login_id", None)
+    event_code = login_event_codes.get(login_id, 0xFF)
+
+    send_byte = [
+        0x80,
+        0x09,
+        0x78,
+        0x60,
+        0x00,
+        0x00,
+        event_code,
+    ]
+    send_byte = calc_checksum(send_byte)
+    send_byte = bytearray(send_byte)
+    print(f"send_byte: {send_byte}")
+    try:
+        sock_udp = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+    except socket.error:
+        print("Failed to create socket")
+        return HttpResponse(status=204)
+    try:
+        sock_udp.sendto(send_byte, (UDPHOST, UDPPORT))
+        sock_udp.close()
+        time.sleep(2)
     except:
         pass
 
+
+def logout(request):
+    session = request.session.session_key
+
+    try:
+        add_logout_event(request)
+        LoginUsers.objects.filter(session=session).delete()
+    except Exception as e:
+        print(f"Error during logout: {e}")
+
+    user_logout(request)
     return redirect("useracc:login")
+
+
+def add_logout_event(request):
+    login_log(request, "Logout")
+    try:
+        latest_event_pk = Event.objects.latest("id").pk
+    except ObjectDoesNotExist:
+        latest_event_pk = 0
+
+    logout_event_codes = {
+        "manager": 0x33,
+        "user1": 0x34,
+        "user2": 0x24,
+        "user3": 0x26,
+        "user4": 0x28,
+        "user5": 0x2A,
+    }
+
+    login_id = getattr(request.user, "login_id", None)
+    event_code = logout_event_codes.get(login_id, 0xFF)
+
+    send_byte = [
+        0x80,
+        0x09,
+        0x78,
+        0x60,
+        0x00,
+        0x00,
+        event_code,
+    ]
+    send_byte = calc_checksum(send_byte)
+    send_byte = bytearray(send_byte)
+    print(f"send_byte: {send_byte}")
+    try:
+        sock_udp = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+    except socket.error:
+        print("Failed to create socket")
+        return HttpResponse(status=204)
+    try:
+        sock_udp.sendto(send_byte, (UDPHOST, UDPPORT))
+        sock_udp.close()
+        time.sleep(2)
+    except Exception as e:
+        print(f"Error sending UDP packet during logout: {e}")
 
 
 def logout_other_devices(user, request, **kwargs):
