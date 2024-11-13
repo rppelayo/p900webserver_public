@@ -38,6 +38,7 @@ from monitoring.models import Event
 UDPHOST = "localhost"
 UDPPORT = 50001
 
+
 @permission_required("useracc.view_users", raise_exception=True)
 def user_index(request):
     title = "Users"

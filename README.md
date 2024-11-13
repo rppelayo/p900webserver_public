@@ -1,5 +1,9 @@
 # P900 V5 Webserver Change Log
 
+## Version v3.0.23t14
+
+- Implement login/logout APIs for navikey.
+
 ## Version v3.0.23t13
 
 - Improved network restart flow with immediate redirection upon availability.
