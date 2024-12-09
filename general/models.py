@@ -38,6 +38,7 @@ class EventType(models.Model):
         ("AlarmInput", "AlarmInput"),
         ("Debug", "Debug"),
         ("Card", "Card"),
+        ("Audit", "Audit"),
     )
 
     id = models.AutoField(primary_key=True)
