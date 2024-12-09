@@ -20,4 +20,9 @@ urlpatterns = [
     ),
     url(r"^delete_role/(?P<pk>\d+)$", views.delete_role, name="delete_role"),
     url(r"^api-auth/", include("rest_framework.urls", namespace="rest_framework")),
+    url(
+        r"^enable-disable/(?P<pk>[a-f0-9\-]+)/$",
+        views.enable_disable_user,
+        name="enable_disable_user",
+    ),
 ]
