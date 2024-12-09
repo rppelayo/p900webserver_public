@@ -3,6 +3,7 @@ from useracc.models import Users, Role
 from django.contrib.auth.models import Group
 from django.core.validators import MinValueValidator
 from setting.settings import pin_write, pin_read
+from django.contrib.auth.forms import PasswordChangeForm as BasePasswordChangeForm
 
 # from useracc.views import NAVIKEYPIN_FILE_NAME, NAVIKEYPIN_INFO_BYTES
 # from useracc.views import getNavikeyPin
