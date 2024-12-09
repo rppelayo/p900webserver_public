@@ -139,10 +139,19 @@ def delete_user(request, pk):
 def edit_pw(request, pk):
     title = "Change Password"
     act_url = "/users/edit_password/" + pk
-    user = get_object_or_404(Users, pk=pk)
+    target_user = get_object_or_404(
+        Users, pk=pk
+    )  # The user whose password is being changed
+    current_user = request.user  # The logged-in user performing the action
     if request.method == "POST":
-        form = PasswordChangeForm(user=user, data=request.POST)
+        form = CustomPasswordChangeForm(
+            user=target_user,
+            current_user=current_user,
+            target_user=target_user,
+            data=request.POST,
+        )
         if form.is_valid():
+            # print(form.user)
             form.save()
             update_session_auth_hash(request, form.user)
             log_change(request, form, None, user)
@@ -150,7 +159,9 @@ def edit_pw(request, pk):
         else:
             return HttpResponse(status=204)
     else:
-        form = PasswordChangeForm(user=user)
+        form = CustomPasswordChangeForm(
+            user=target_user, current_user=current_user, target_user=target_user
+        )
     context = {"form": form, "title": title, "act_url": act_url}
     return render(request, "modal_form.html", context)
 
