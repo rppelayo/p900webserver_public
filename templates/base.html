@@ -170,11 +170,6 @@
                                         <a href="{% url 'useracc:user_index' %}">Users</a>
                                     </li>
                                 {% endif %}
-                                {% if perms.useracc.view_role %}
-                                    <li>
-                                        <a href="{% url 'useracc:permission_index' %}">Roles & Permissions</a>
-                                    </li>
-                                {% endif %}
                             </ul>
                         </li>
                         <!-- SETTINGS MENU -->
