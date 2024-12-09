@@ -71,11 +71,12 @@ def new_user(request):
 def edit_user(request, pk):
     user = get_object_or_404(Users, pk=pk)
     title = "Edit User %s" % user
-    user_role = Users.objects.get(id=pk).groups.values_list("id", flat=True)
+    user_role = user.groups.values_list("id", flat=True)
     is_superuser = user.is_superuser
     disabled_field = ""
     readonly_field = ""
-    if is_superuser == True:
+
+    if is_superuser:
         disabled_field = "disabled"
         readonly_field = "readonly"
 
@@ -84,37 +85,46 @@ def edit_user(request, pk):
     else:
         user_role = user_role[0]
 
-    pin_rd = ""
-    with open("/root/settings/navikeypin.bin", "r") as infile:
-        pin_rd = infile.read(6)
-
-    navikey_pin = ""
-    if pin_rd != "":
-        navikey_pin = str(pin_rd)
-    else:
-        print("length of data_rd =", 0)
-
-    if is_superuser == True:
+    # Determine which form to use for the superuser and regular user
+    if is_superuser:
         form = EditSuperuserForm(request.POST or None, instance=user)
     else:
         form = EditUserForm(
             request.POST or None, instance=user, initial={"groups": user_role}
         )
-    index_temp = "user/index.html"
 
+    # Handle form validation
     if form.is_valid():
         old_obj = Users.objects.get(pk=user.pk)
-        new_obj = form.save()
+        new_obj = form.save(commit=False)
+
+        # Check if a new password is entered
+        password = form.cleaned_data.get("password")
+        if password:
+            # Set the new password if provided
+            new_obj.set_password(password)
+
+        # Save the updated user information (including password if it was changed)
+        new_obj.save()
+
+        # If the password was changed, update the session hash to prevent logout
+        if password:
+            update_session_auth_hash(request, new_obj)
+
+        # Log the change (optional)
         log_change(request, form, old_obj, new_obj)
+
         return redirect("useracc:user_index")
+
     context = {
         "title": title,
         "form": form,
-        "index_temp": index_temp,
+        "index_temp": "user/index.html",
         "disabled_field": disabled_field,
         "readonly_field": readonly_field,
         "is_superuser": is_superuser,
     }
+
     return render(request, "user/user_form.html", context)
 
 
