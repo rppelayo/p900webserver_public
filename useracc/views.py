@@ -483,3 +483,15 @@ def logout_other_devices(user, request, **kwargs):
     profile.session = request.session.session_key
     profile.ip_address = request.META.get("REMOTE_ADDR")
     profile.save()
+
+
+def enable_disable_user(request, pk):
+    user = get_object_or_404(Users, pk=pk)
+
+    user.is_active = not user.is_active
+    user.save()
+
+    action = "enabled" if user.is_active else "disabled"
+    return JsonResponse(
+        {"status": "success", "message": f"User {user.login_id} {action}"}
+    )
