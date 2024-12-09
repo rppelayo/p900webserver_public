@@ -95,7 +95,7 @@ def event_message(type, event_id, device_id):
             return message + "" + module
         # elif type == 1 and event_id in reader_event:
         # return message + '' + module
-        if event_id == "FD":
+        elif event_id == "FD":
             message = "Login " + str(log_event.cardid).title()
             return message
         elif event_id == "FE":
