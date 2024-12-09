@@ -139,7 +139,7 @@
         <!-- END LOGIN -->
         <!-- BEGIN COPYRIGHT -->
         <div class="copyright">
-            &copy; 2020 ASIS Technologies Pte. Ltd. All Rights Reserved.
+            &copy; <span id="currentYear"></span> ASIS Technologies Pte. Ltd. All Rights Reserved.
             <br>
             P900.web version {{ web_server_version }}
         </div>
@@ -190,14 +190,9 @@
 		Login.init();
     });
         </script>
-        <!-- <style>
-    .backstretch img {
-        opacity: 0.5;
-    }
-    .login .content {
-        background: rgba(154, 206, 235, .4);
-    }
-        </style> -->
+        <script>
+            document.getElementById("currentYear").textContent = new Date().getFullYear();
+        </script>
         <!-- END JAVASCRIPTS -->
     </body>
     <!-- END BODY -->
