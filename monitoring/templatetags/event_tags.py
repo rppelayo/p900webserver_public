@@ -40,17 +40,19 @@ def cardholder_name(value):
 def event_type(type, event_id, device_id):
 
     eventsource = None
-    if type == 5:  # Card Event
+    if type == 5:
         eventsource = "Card"
-    elif type == 0:  # Controller Type
+    elif type == 0:
         eventsource = "Controller"
-    elif type == 1:  # Reader
+    elif type == 1:
         eventsource = "Reader"
-    elif type == 2:  # Input
+    elif type == 2:
         eventsource = "Input"
-    elif type == 3:  # Output
+    elif type == 3:
         eventsource = "Output"
-    elif type == 8 or type == 11:  # Module
+    elif type == 7:
+        eventsource = "Audit"
+    elif type == 8 or type == 11:
         eventsource = "Module"
 
     if eventsource is None:
