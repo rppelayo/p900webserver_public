@@ -47,15 +47,18 @@
                                         <td>
                                             <span class="iconBox"
                                                   id="iconbox_1"
-                                                  style="background-color:{% event_backcolor a.devicetype a.eventid a.deviceid %};
-                                                         color:{% event_iconcolor a.devicetype a.eventid a.deviceid %}"><i id="icon_1"
+                                                  style="background-color:{% event_backcolor a.devicetype a.eventid %};
+                                                         color:{% event_iconcolor a.devicetype a.eventid %}"><i id="icon_1"
    style="font-size:20pt"
-   class="fa {% event_iconname a.devicetype a.eventid a.deviceid %}"></i></span>
+   class="fa {% event_iconname a.devicetype a.eventid %}"></i></span>
                                         </td>
+                                        <!--td>{{ a.event_time|date:"Y-m-d " }}{{ a.event_time|date:"H:i:s" }}</td -->
                                         <td>{{ a.event_time }}</td>
                                         <td>{% device_tag a.deviceid a.devicetype %}</td>
                                         <td>{% event_message a.devicetype a.eventid a.deviceid %}</td>
-                                        <td>{{ a.cardid|cardholder_name }}</td>
+                                        <td>
+                                            {% if a.devicetype != 7 %}{{ a.cardid|cardholder_name }}{% endif %}
+                                        </td>
                                     </tr>
                                 {% endfor %}
                             </tbody>
