@@ -263,54 +263,41 @@ def event_test(request):
 # region Event
 @permission_required("monitoring.view_event", raise_exception=True)
 def event_view(request):
-    from monitoring.models import Event
     global latest_eventid
     event = []
     try:
-        # Create UDP socket
         sock_udp = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
     except socket.error:
         return HttpResponse(status=204)
 
+    send_byte = [0x80, 0x07, 0x78, 0x21, 0x00]
+    send_byte = calc_checksum(send_byte)
+    send_byte = bytearray(send_byte)
+
     try:
-        send_byte = [0x80, 0x07, 0x78, 0x21, 0x00]
-        send_byte = calc_checksum(send_byte)
-        send_byte = bytearray(send_byte)
-
-        # Debugging Event
-        print(f"Debugging Event 1: {Event.objects.all()}")
-
-        # Send UDP message and receive response
         sock_udp.sendto(send_byte, (UDPHOST, UDPPORT))
         recvdata = recv_timeout(sock_udp)
         command = recvdata[3]
         subcommand = recvdata[4]
         if command != 33 or subcommand != 1:
             return HttpResponse(status=204)
-
         record_event = int.from_bytes(recvdata[5 : 5 + 4], "big", signed=False)
         total_event = int.from_bytes(recvdata[9 : 9 + 4], "big", signed=False)
         if total_event:
             latest_eventid = record_event
             if total_event >= MAX_EVENT:
                 if record_event >= MAX_DISPLAYEVENT:
-                    print(f"Debugging Event 2: {Event.objects.all()}")
                     event = Event.objects.filter(
                         id__range=((record_event - MAX_DISPLAYEVENT) + 1, record_event)
                     )[::-1]
                 else:
-                    print(f"Debugging Event 3: {Event.objects.all()}")
                     event = Event.objects.filter(id__range=(1, record_event))[::-1]
-                    print(f"Debugging Event 4: {Event.objects.all()}")
                     event_ext = Event.objects.order_by("-id")[
                         : (MAX_DISPLAYEVENT - record_event)
                     ]
                     event.extend(event_ext)
             else:
-                print(f"Debugging Event 5: {Event.objects.all()}")
                 event = Event.objects.order_by("-id")[:MAX_DISPLAYEVENT]
-
-            # Paginate the events
             paginator = Paginator(event, 20)
             page = request.GET.get("page")
             try:
@@ -343,12 +330,6 @@ def event_view(request):
         }
         sock_udp.close()
         return render(request, "event/index.html", context)
-
-    except NameError as e:
-        print(f"NameError encountered: {e}")
-        sock_udp.close()
-        return HttpResponse(status=204)
-
     except Exception as e:
         print(f"Unhandled exception in event_view: {e}")
         sock_udp.close()

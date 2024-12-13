@@ -71,41 +71,19 @@ def event_type(type, event_id, device_id):
 
 @register.simple_tag
 def event_message(type, event_id, device_id):
-    module = " (Module-%d)" % device_id
-    controller_event = [
-        "3A",
-        "3B",
-        "3C",
-        "3D",
-        "3E",
-        "39",
-        "14",
-        "15",
-        "42",
-        "43",
-    ]  # type == 0
-    # reader_event = ['16', '26'] #type == 1
-
-    log_event = Event.objects.filter(eventid="FE").order_by("-id").first()
 
     try:
-        message = event_type(type, event_id).event_message
-        if type == 0 and device_id == 0:  # master
-            return message
-        elif type == 0 and event_id in controller_event:
-            return message + "" + module
-        # elif type == 1 and event_id in reader_event:
-        # return message + '' + module
-        elif event_id == "FD":
-            message = "Login " + str(log_event.cardid).title()
-            return message
-        elif event_id == "FE":
-            message = "Logout " + str(log_event.cardid).title()
-            return message
-        else:
-            return message
-    except:
-        return event_type(type, event_id)
+        if type in [1, 5]:
+            device_id = 1
+        event = event_type(type, event_id, device_id)
+        if event == "Not in Event List" or event is None:
+            return "Not in Event List"
+
+        message = getattr(event, "event_message", "Not in Event List")
+
+        return message
+    except Exception as e:
+        return "Not in Event List"
 
 
 @register.simple_tag
