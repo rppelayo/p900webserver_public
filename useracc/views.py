@@ -71,11 +71,12 @@ def new_user(request):
 def edit_user(request, pk):
     user = get_object_or_404(Users, pk=pk)
     title = "Edit User %s" % user
-    user_role = Users.objects.get(id=pk).groups.values_list("id", flat=True)
+    user_role = user.groups.values_list("id", flat=True)
     is_superuser = user.is_superuser
     disabled_field = ""
     readonly_field = ""
-    if is_superuser == True:
+
+    if is_superuser:
         disabled_field = "disabled"
         readonly_field = "readonly"
 
@@ -84,37 +85,46 @@ def edit_user(request, pk):
     else:
         user_role = user_role[0]
 
-    pin_rd = ""
-    with open("/root/settings/navikeypin.bin", "r") as infile:
-        pin_rd = infile.read(6)
-
-    navikey_pin = ""
-    if pin_rd != "":
-        navikey_pin = str(pin_rd)
-    else:
-        print("length of data_rd =", 0)
-
-    if is_superuser == True:
+    # Determine which form to use for the superuser and regular user
+    if is_superuser:
         form = EditSuperuserForm(request.POST or None, instance=user)
     else:
         form = EditUserForm(
             request.POST or None, instance=user, initial={"groups": user_role}
         )
-    index_temp = "user/index.html"
 
+    # Handle form validation
     if form.is_valid():
         old_obj = Users.objects.get(pk=user.pk)
-        new_obj = form.save()
+        new_obj = form.save(commit=False)
+
+        # Check if a new password is entered
+        password = form.cleaned_data.get("password")
+        if password:
+            # Set the new password if provided
+            new_obj.set_password(password)
+
+        # Save the updated user information (including password if it was changed)
+        new_obj.save()
+
+        # If the password was changed, update the session hash to prevent logout
+        if password:
+            update_session_auth_hash(request, new_obj)
+
+        # Log the change (optional)
         log_change(request, form, old_obj, new_obj)
+
         return redirect("useracc:user_index")
+
     context = {
         "title": title,
         "form": form,
-        "index_temp": index_temp,
+        "index_temp": "user/index.html",
         "disabled_field": disabled_field,
         "readonly_field": readonly_field,
         "is_superuser": is_superuser,
     }
+
     return render(request, "user/user_form.html", context)
 
 
@@ -129,10 +139,19 @@ def delete_user(request, pk):
 def edit_pw(request, pk):
     title = "Change Password"
     act_url = "/users/edit_password/" + pk
-    user = get_object_or_404(Users, pk=pk)
+    target_user = get_object_or_404(
+        Users, pk=pk
+    )  # The user whose password is being changed
+    current_user = request.user  # The logged-in user performing the action
     if request.method == "POST":
-        form = PasswordChangeForm(user=user, data=request.POST)
+        form = CustomPasswordChangeForm(
+            user=target_user,
+            current_user=current_user,
+            target_user=target_user,
+            data=request.POST,
+        )
         if form.is_valid():
+            # print(form.user)
             form.save()
             update_session_auth_hash(request, form.user)
             log_change(request, form, None, user)
@@ -140,7 +159,9 @@ def edit_pw(request, pk):
         else:
             return HttpResponse(status=204)
     else:
-        form = PasswordChangeForm(user=user)
+        form = CustomPasswordChangeForm(
+            user=target_user, current_user=current_user, target_user=target_user
+        )
     context = {"form": form, "title": title, "act_url": act_url}
     return render(request, "modal_form.html", context)
 
@@ -473,3 +494,15 @@ def logout_other_devices(user, request, **kwargs):
     profile.session = request.session.session_key
     profile.ip_address = request.META.get("REMOTE_ADDR")
     profile.save()
+
+
+def enable_disable_user(request, pk):
+    user = get_object_or_404(Users, pk=pk)
+
+    user.is_active = not user.is_active
+    user.save()
+
+    action = "enabled" if user.is_active else "disabled"
+    return JsonResponse(
+        {"status": "success", "message": f"User {user.login_id} {action}"}
+    )

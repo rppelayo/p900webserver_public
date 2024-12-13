@@ -33,6 +33,7 @@ class Users(AbstractBaseUser, PermissionsMixin):
     locked = models.BooleanField(default=False)
     login_retry = models.SmallIntegerField(null=True)
     created_on = models.DateTimeField(auto_now_add=True, null=True)
+    is_active = models.BooleanField(default=True)
 
     USERNAME_FIELD = "login_id"
     objects = UserManager()

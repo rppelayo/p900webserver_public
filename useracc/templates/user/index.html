@@ -1,4 +1,5 @@
-﻿<!DOCTYPE html>
+﻿
+<!DOCTYPE html>
 {% extends "base.html" %}
 {% load static %}
 {% block useracc %}active open{% endblock %}
@@ -17,16 +18,9 @@
             <div class="portlet box blue-hoki">
                 <div class="portlet-title">
                     <div class="caption">{{ title }}</div>
-                    <div class="actions">
-                        <button {% if not perms.useracc.add_users %}disabled{% endif %}
-                                class="btn btn-default tooltips"
-                                data-placement="bottom"
-                                data-original-title="Add new user"
-                                id="new_user"
-                                onclick="location.href='{% url 'useracc:new_user' %}'">
-                            <i class="fa fa-plus"></i>&nbsp;New
-                        </button>
-                    </div>
+                    <!-- <div class="actions">
+                    <button {% if not perms.useracc.add_users %}disabled{% endif %} class="btn btn-default tooltips" data-placement="bottom" data-original-title="Add new user" id="new_user" onclick="location.href='{% url 'useracc:new_user' %}'"><i class="fa fa-plus"></i>&nbsp;New</button>
+                </div> -->
                 </div>
                 {% block form %}
                     <div class="portlet-body">
@@ -40,50 +34,66 @@
                                     <tr>
                                         <!--th>Photo</th -->
                                         <th>Login ID</th>
-                                        <th>Role</th>
+                                        <th>Name</th>
                                         <th>Last Login</th>
                                         <th></th>
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    {% for a in users %}
+                                    {% if curr_user.login_id == 'manager' %}
+                                        {% for a in users %}
+                                            <tr>
+                                                <td>{{ a.login_id }}</td>
+                                                <td>{{ a.name }}</td>
+                                                <td>{{ a.last_login }}</td>
+                                                <td>
+                                                    {% if a.login_id != 'manager' %}
+                                                        <button class="btn btn-warning pull-right tooltips enable-disable-btn"
+                                                                data-url="{% url 'useracc:enable_disable_user' a.id %}"
+                                                                data-login-id="{{ a.login_id }}"
+                                                                data-original-title="{% if a.is_active %}Disable user{% else %}Enable user{% endif %}">
+                                                            <i class="fa {% if not a.is_active %}fa-lock{% else %}fa-unlock{% endif %}"></i>
+                                                        </button>
+                                                    {% endif %}
+                                                    <button {% if not perms.useracc.change_users %}disabled{% endif %}
+                                                            class="btn blue-madison pull-right tooltips"
+                                                            data-placement="bottom"
+                                                            data-original-title="Edit User"
+                                                            onclick="location.href='{% url 'useracc:edit_user' a.id %}'">
+                                                        <i class="fa fa-pencil"></i>
+                                                    </button>
+                                                    <button {% if a != curr_user and not perms.useracc.change_users %}disabled{% endif %}
+                                                            class="btn blue-madison pull-right tooltips modalbtn"
+                                                            data-placement="bottom"
+                                                            data-original-title="Change Password"
+                                                            data-toggle="modal"
+                                                            data-target="#modal"
+                                                            data-url="{% url 'useracc:edit_pw' a.id %}">
+                                                        <i class="fa fa-key"></i>
+                                                    </button>
+                                                </td>
+                                            </tr>
+                                        {% endfor %}
+                                    {% else %}
                                         <tr>
-                                            <!--td><img style="width:80px;
-            height:80px"
-     src="{% static 'images\Unknown-person.gif' %}" /></td -->
-                                            <td>{{ a.login_id }}</td>
+                                            <td>{{ curr_user.login_id }}</td>
                                             <td>
-                                                {% for b in a.groups.all %}{{ b.name }}{% endfor %}
+                                                {% for b in curr_user.groups.all %}{{ b.name }}{% endfor %}
                                             </td>
-                                            <td>{{ a.last_login }}</td>
+                                            <td>{{ curr_user.last_login }}</td>
                                             <td>
-                                                <button {% if a.is_superuser == True or not perms.useracc.delete_users %}disabled{% endif %}
-                                                        class="btn red pull-right tooltips dltbtn"
-                                                        data-placement="bottom"
-                                                        data-original-title="Delete User"
-                                                        id="{{ a.id }}"
-                                                        data-url="{% url 'useracc:delete_user' a.id %}">
-                                                    <i class="fa fa-trash-o"></i>
-                                                </button>
                                                 <button {% if not perms.useracc.change_users %}disabled{% endif %}
-                                                        class="btn blue-madison pull-right tooltips"
-                                                        data-placement="bottom"
-                                                        data-original-title="Edit User"
-                                                        onclick="location.href='{% url 'useracc:edit_user' a.id %}'">
-                                                    <i class="fa fa-pencil"></i>
-                                                </button>
-                                                <button {% if a != curr_user and not perms.useracc.change_users %}disabled{% endif %}
                                                         class="btn blue-madison pull-right tooltips modalbtn"
                                                         data-placement="bottom"
                                                         data-original-title="Change Password"
                                                         data-toggle="modal"
                                                         data-target="#modal"
-                                                        data-url="{% url 'useracc:edit_pw' a.id %}">
+                                                        data-url="{% url 'useracc:edit_pw' curr_user.id %}">
                                                     <i class="fa fa-key"></i>
                                                 </button>
                                             </td>
                                         </tr>
-                                    {% endfor %}
+                                    {% endif %}
                                 </tbody>
                             </table>
                         </div>
@@ -95,4 +105,44 @@
 {% endblock %}
 {% block scripts %}
     <script src="{% static 'scripts/actions.js' %}" type="text/javascript"></script>
+    <script>
+$(document).ready(function() {
+    $('.enable-disable-btn').on('click', function() {
+        // Get the button and its data attributes
+        const button = $(this);
+        const loginId = button.data('login-id');
+        const icon = button.find('i');
+        const url = button.data('url');
+        const isActive = button.find('i').hasClass('fa-unlock');  // Check the icon to see current state (active/inactive)
+        
+        // Perform AJAX request to enable/disable user
+        $.ajax({
+            url: url,
+            type: 'POST',
+            data: {
+                csrfmiddlewaretoken: '{{ csrf_token }}',  // CSRF token for security
+            },
+            success: function(response) {
+                /// Toggle the icon and button text based on new state
+            	if (isActive) {
+                		icon.removeClass('fa-unlock').addClass('fa-lock');  // Change icon to unlocked
+                		button.prepend(icon); // Add the icon back before the text
+			button.tooltip('hide').attr('data-original-title', 'Enable user').tooltip('show');
+            	} else {
+                		icon.removeClass('fa-lock').addClass('fa-unlock');  // Change icon to locked
+                		button.prepend(icon); // Add the icon back before the text
+			button.tooltip('hide').attr('data-original-title', 'Disable user').tooltip('show');
+            	}
+
+            	// Optionally show success message from the server
+            	console.log(response.message);            
+	   },
+            error: function(xhr, status, error) {
+                alert('An error occurred: ' + error);
+            }
+        });
+    });
+});
+
+    </script>
 {% endblock %}

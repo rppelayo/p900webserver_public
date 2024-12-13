@@ -20,7 +20,7 @@ from .forms import (
     KonvaFloorplanSectorForm,
     KonvaFloorplanCommandForm,
 )
-from .models import Event, FloorPlans, Alarm, KonvaFloorPlans
+from .models import FloorPlans, Alarm, KonvaFloorPlans
 from .templatetags import event_tags
 from cardholder.models import CardholderCard
 from general.models import EventType
@@ -252,6 +252,7 @@ def calc_checksum(list_data):
 
 
 def event_test(request):
+    from monitoring.models import Event
     event = Event.objects.order_by("-id")[:50]
     context = {
         "event": event,
@@ -260,8 +261,6 @@ def event_test(request):
 
 
 # region Event
-
-
 @permission_required("monitoring.view_event", raise_exception=True)
 def event_view(request):
     global latest_eventid
@@ -331,7 +330,8 @@ def event_view(request):
         }
         sock_udp.close()
         return render(request, "event/index.html", context)
-    except:
+    except Exception as e:
+        print(f"Unhandled exception in event_view: {e}")
         sock_udp.close()
         return HttpResponse(status=204)
 
@@ -364,7 +364,7 @@ def event_update(request):
                 latest_eventid += 1
                 if latest_eventid > MAX_EVENT:
                     latest_eventid = 1
-
+            from monitoring.models import Event
             event = Event.objects.get(pk=latest_eventid)
 
             event_data = {
@@ -488,7 +488,7 @@ def reset_all(request):
 def scheduler_alert_update():
     try:
         first_alarm = Alarm.objects.filter(id=0)
-        # event_codes = Alarm.objects.values_list('event_code', flat = True)
+        from monitoring.models import Event
         events = Event.objects.filter(
             event_time__gt=first_alarm[0].event_time
         ).order_by("event_time")
@@ -1176,6 +1176,7 @@ def konva_dev_prop(request):
 
 
 def konva_dev_info(request):
+    from monitoring.models import Event
     type = request.GET.get("devicetype")
     deviceid = request.GET.get("deviceid")
     dev_status = request.GET.get("status")
@@ -1358,6 +1359,7 @@ def eventtype_contains(type, event_id):
 
 
 def getEventLatest():
+    from monitoring.models import Event
     global latest_eventid
     global latest_event
     event = []

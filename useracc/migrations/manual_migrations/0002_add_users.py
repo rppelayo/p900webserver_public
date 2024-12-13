@@ -24,31 +24,31 @@ def add_users(apps, schema_editor):
         {
             "login_id": "user1",
             "idletime_logout": 0,
-            "is_superuser": False,
+            "is_superuser": True,
             "password": make_password("user1"),
         },
         {
             "login_id": "user2",
             "idletime_logout": 0,
-            "is_superuser": False,
+            "is_superuser": True,
             "password": make_password("user2"),
         },
         {
             "login_id": "user3",
             "idletime_logout": 0,
-            "is_superuser": False,
+            "is_superuser": True,
             "password": make_password("user3"),
         },
         {
             "login_id": "user4",
             "idletime_logout": 0,
-            "is_superuser": False,
+            "is_superuser": True,
             "password": make_password("user4"),
         },
         {
             "login_id": "user5",
             "idletime_logout": 0,
-            "is_superuser": False,
+            "is_superuser": True,
             "password": make_password("user5"),
         },
     ]

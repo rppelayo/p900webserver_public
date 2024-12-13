@@ -16,21 +16,13 @@
                     <div class="col-md-4">{{ form.name|add_class:"form-control" }}</div>
                 </div>
                 <div class="form-group">
-                    <label class="col-md-3 control-label">{{ form.groups.label }}</label>
-                    <div class="col-md-4">{{ form.groups|add_class:"form-control"|attr:disabled_field }}</div>
+                    <label class="col-md-3 control-label">{{ form.password1.label }}</label>
+                    <div class="col-md-4">{{ form.password1|add_class:"form-control" }}</div>
                 </div>
                 <div class="form-group">
-                    <label class="col-md-3 control-label">{{ form.idletime_logout.label }}</label>
-                    <div class="col-md-4">{{ form.idletime_logout|add_class:"form-control" }} {{ form.idletime_logout.help_text }}</div>
+                    <label class="col-md-3 control-label">{{ form.password2.label }}</label>
+                    <div class="col-md-4">{{ form.password2|add_class:"form-control" }}</div>
                 </div>
-                {% if is_superuser %}
-                    <div class="form-group">
-                        <label class="col-md-3 control-label">Navikey PIN</label>
-                        <div class="col-md-9">
-                            {{ form.navikey_pin|add_class:"form-control"|attr:"title:'PIN is numerical 6 digit. Cannot more or less than 6 digit.'" }}{{ form.navikey_pin.errors }}
-                        </div>
-                    </div>
-                {% endif %}
                 {% for hidden in form.hidden_fields %}{{ hidden }}{% endfor %}
                 <p>{{ form.errors }}</p>
                 <p>{{ form.non_field_errors }}</p>
@@ -60,8 +52,8 @@
         $("#myForm").on("submit", function () {
             $('#id_groups').prop('disabled', false);
         });
-        
-        $('#id_navikey_pin').dPassword();
+
+       // $('#id_navikey_pin').dPassword();
     });
     </script>
 {% endblock %}

@@ -170,11 +170,6 @@
                                         <a href="{% url 'useracc:user_index' %}">Users</a>
                                     </li>
                                 {% endif %}
-                                {% if perms.useracc.view_role %}
-                                    <li>
-                                        <a href="{% url 'useracc:permission_index' %}">Roles & Permissions</a>
-                                    </li>
-                                {% endif %}
                             </ul>
                         </li>
                         <!-- SETTINGS MENU -->
@@ -520,7 +515,9 @@
         <!-- END CONTAINER -->
         <!-- BEGIN FOOTER -->
         <div class="page-footer">
-            <div class="page-footer-inner">2024 &#169; ASIS Technologies Pte Ltd - version 1.0.22</div>
+            <div class="page-footer-inner">
+                <span id="currentYear"></span> &#169; ASIS Technologies Pte Ltd
+            </div>
             <div class="page-footer-tools">
                 <span class="go-top">
                     <i class="fa fa-angle-up"></i>
@@ -572,6 +569,9 @@
         <script src="{% static 'scripts/pages/layoutToastr.js' %}"></script>
         <script src="{% static 'scripts/pages/session-idletimeout.js' %}"></script>
         <script src="{% static 'scripts/alert.js' %}"></script>
+        <script>
+            document.getElementById("currentYear").textContent = new Date().getFullYear();
+        </script>
         <script type="text/javascript">
         var validNavigation = false;
         jQuery(document).ready(function() {
