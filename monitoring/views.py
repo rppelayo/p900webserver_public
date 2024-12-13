@@ -263,6 +263,7 @@ def event_test(request):
 # region Event
 @permission_required("monitoring.view_event", raise_exception=True)
 def event_view(request):
+    from monitoring.models import Event
     global latest_eventid
     event = []
     try:
