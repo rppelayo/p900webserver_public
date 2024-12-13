@@ -69,6 +69,7 @@ def event_type(type, event_id, device_id):
         return "Not in Event List"
 
 
+@register.simple_tag
 def event_message(type, event_id, device_id):
     module = " (Module-%d)" % device_id
     controller_event = [
