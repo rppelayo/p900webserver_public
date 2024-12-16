@@ -9,6 +9,7 @@ from report.audit_log import log_addition, log_change, log_deletion
 
 # region Event Type
 
+
 # Event type list page
 @permission_required("general.view_eventtype", raise_exception=True)
 def eventtype_index(request):
@@ -66,6 +67,7 @@ def security_index(request):
 
 
 # region Event Categories
+
 
 # Event categories list page
 @permission_required("general.view_eventcategories", raise_exception=True)

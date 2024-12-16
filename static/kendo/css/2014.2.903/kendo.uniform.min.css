@@ -187,7 +187,11 @@ textarea.k-textbox:hover,
   background-image: url("textures/highlight.png");
   background-image:
     none,
-    -webkit-linear-gradient(top, rgba(0, 0, 0, 0.01) 0, rgba(0, 0, 0, 0.08) 100%);
+    -webkit-linear-gradient(
+        top,
+        rgba(0, 0, 0, 0.01) 0,
+        rgba(0, 0, 0, 0.08) 100%
+      );
   background-image:
     none,
     -moz-linear-gradient(top, rgba(0, 0, 0, 0.01) 0, rgba(0, 0, 0, 0.08) 100%);
@@ -403,7 +407,11 @@ html .km-pane-wrapper .k-header {
   background-image: url("textures/highlight.png");
   background-image:
     none,
-    -webkit-linear-gradient(top, rgba(0, 0, 0, 0.01) 0, rgba(0, 0, 0, 0.08) 100%);
+    -webkit-linear-gradient(
+        top,
+        rgba(0, 0, 0, 0.01) 0,
+        rgba(0, 0, 0, 0.08) 100%
+      );
   background-image:
     none,
     -moz-linear-gradient(top, rgba(0, 0, 0, 0.01) 0, rgba(0, 0, 0, 0.08) 100%);
@@ -578,7 +586,11 @@ div.k-filebrowser-dropzone em,
   background-image: url("textures/highlight.png");
   background-image:
     none,
-    -webkit-linear-gradient(top, rgba(0, 0, 0, 0.01) 0, rgba(0, 0, 0, 0.06) 100%);
+    -webkit-linear-gradient(
+        top,
+        rgba(0, 0, 0, 0.01) 0,
+        rgba(0, 0, 0, 0.06) 100%
+      );
   background-image:
     none,
     -moz-linear-gradient(top, rgba(0, 0, 0, 0.01) 0, rgba(0, 0, 0, 0.06) 100%);
@@ -610,7 +622,11 @@ div.k-filebrowser-dropzone em,
   background-image: url("textures/highlight.png");
   background-image:
     none,
-    -webkit-linear-gradient(top, rgba(0, 0, 0, 0.13) 0, rgba(0, 0, 0, 0.08) 100%);
+    -webkit-linear-gradient(
+        top,
+        rgba(0, 0, 0, 0.13) 0,
+        rgba(0, 0, 0, 0.08) 100%
+      );
   background-image:
     none,
     -moz-linear-gradient(top, rgba(0, 0, 0, 0.13) 0, rgba(0, 0, 0, 0.08) 100%);
@@ -645,7 +661,11 @@ div.k-filebrowser-dropzone em {
   background-image: url("textures/highlight.png");
   background-image:
     none,
-    -webkit-linear-gradient(top, rgba(0, 0, 0, 0.01) 0, rgba(0, 0, 0, 0.06) 100%);
+    -webkit-linear-gradient(
+        top,
+        rgba(0, 0, 0, 0.01) 0,
+        rgba(0, 0, 0, 0.06) 100%
+      );
   background-image:
     none,
     -moz-linear-gradient(top, rgba(0, 0, 0, 0.01) 0, rgba(0, 0, 0, 0.06) 100%);
@@ -1298,7 +1318,11 @@ html .km-pane-wrapper .km-widget,
   background-image: url("textures/highlight.png");
   background-image:
     none,
-    -webkit-linear-gradient(top, rgba(0, 0, 0, 0.01) 0, rgba(0, 0, 0, 0.08) 100%);
+    -webkit-linear-gradient(
+        top,
+        rgba(0, 0, 0, 0.01) 0,
+        rgba(0, 0, 0, 0.08) 100%
+      );
   background-image:
     none,
     -moz-linear-gradient(top, rgba(0, 0, 0, 0.01) 0, rgba(0, 0, 0, 0.08) 100%);
@@ -1319,7 +1343,11 @@ html .km-pane-wrapper .km-widget,
   background-image: url("textures/highlight.png");
   background-image:
     none,
-    -webkit-linear-gradient(top, rgba(0, 0, 0, 0.01) 0, rgba(0, 0, 0, 0.06) 100%);
+    -webkit-linear-gradient(
+        top,
+        rgba(0, 0, 0, 0.01) 0,
+        rgba(0, 0, 0, 0.06) 100%
+      );
   background-image:
     none,
     -moz-linear-gradient(top, rgba(0, 0, 0, 0.01) 0, rgba(0, 0, 0, 0.06) 100%);
@@ -1346,7 +1374,11 @@ html .km-pane-wrapper .km-widget,
   background-image: url("textures/highlight.png");
   background-image:
     none,
-    -webkit-linear-gradient(top, rgba(0, 0, 0, 0.01) 0, rgba(0, 0, 0, 0.06) 100%);
+    -webkit-linear-gradient(
+        top,
+        rgba(0, 0, 0, 0.01) 0,
+        rgba(0, 0, 0, 0.06) 100%
+      );
   background-image:
     none,
     -moz-linear-gradient(top, rgba(0, 0, 0, 0.01) 0, rgba(0, 0, 0, 0.06) 100%);

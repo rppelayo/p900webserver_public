@@ -4035,51 +4035,59 @@ html .km-ios .km-tabstrip .km-button:active:last-child {
       color-stop(0, rgba(255, 255, 255, 0)),
       color-stop(1, rgba(255, 255, 255, 0.18))
     ),
-    -webkit-gradient(linear, 0 50%, 100% 50%, color-stop(0, rgba(0, 0, 0, 0.6)), color-stop(0.03, rgba(0, 0, 0, 0)), color-stop(0.97, rgba(0, 0, 0, 0)), color-stop(1, rgba(0, 0, 0, 0.6)));
+    -webkit-gradient(
+        linear,
+        0 50%,
+        100% 50%,
+        color-stop(0, rgba(0, 0, 0, 0.6)),
+        color-stop(0.03, rgba(0, 0, 0, 0)),
+        color-stop(0.97, rgba(0, 0, 0, 0)),
+        color-stop(1, rgba(0, 0, 0, 0.6))
+      );
   background-image:
     -webkit-linear-gradient(
       top,
       rgba(255, 255, 255, 0),
       rgba(255, 255, 255, 0.18)
     ),
-    -webkit-linear-gradient(left, rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0) 3%, rgba(
-            0,
-            0,
-            0,
-            0
-          )
-          97%, rgba(0, 0, 0, 0.6));
+    -webkit-linear-gradient(
+        left,
+        rgba(0, 0, 0, 0.6),
+        rgba(0, 0, 0, 0) 3%,
+        rgba(0, 0, 0, 0) 97%,
+        rgba(0, 0, 0, 0.6)
+      );
   background-image:
     -moz-linear-gradient(
       top,
       rgba(255, 255, 255, 0),
       rgba(255, 255, 255, 0.18)
     ),
-    -moz-linear-gradient(left, rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0) 3%, rgba(
-            0,
-            0,
-            0,
-            0
-          )
-          97%, rgba(0, 0, 0, 0.6));
+    -moz-linear-gradient(
+        left,
+        rgba(0, 0, 0, 0.6),
+        rgba(0, 0, 0, 0) 3%,
+        rgba(0, 0, 0, 0) 97%,
+        rgba(0, 0, 0, 0.6)
+      );
   background-image:
     -ms-linear-gradient(top, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.18)),
-    -ms-linear-gradient(left, rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0) 3%, rgba(
-            0,
-            0,
-            0,
-            0
-          )
-          97%, rgba(0, 0, 0, 0.6));
+    -ms-linear-gradient(
+        left,
+        rgba(0, 0, 0, 0.6),
+        rgba(0, 0, 0, 0) 3%,
+        rgba(0, 0, 0, 0) 97%,
+        rgba(0, 0, 0, 0.6)
+      );
   background-image:
     -o-linear-gradient(top, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.18)),
-    -o-linear-gradient(left, rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0) 3%, rgba(
-            0,
-            0,
-            0,
-            0
-          )
-          97%, rgba(0, 0, 0, 0.6));
+    -o-linear-gradient(
+        left,
+        rgba(0, 0, 0, 0.6),
+        rgba(0, 0, 0, 0) 3%,
+        rgba(0, 0, 0, 0) 97%,
+        rgba(0, 0, 0, 0.6)
+      );
 }
 .km-ios .km-listinset > li:first-child,
 .km-ios .km-listgroupinset .km-list > li:first-child {
@@ -4396,7 +4404,13 @@ html .km-ios .km-tabstrip .km-button:active:last-child {
       color-stop(0.9, rgba(0, 0, 0, 0)),
       color-stop(1, rgba(0, 0, 0, 0.4))
     ),
-    -webkit-gradient(linear, 50% 0, 50% 100%, color-stop(0, #2a5db2), color-stop(1, #6da9f7));
+    -webkit-gradient(
+        linear,
+        50% 0,
+        50% 100%,
+        color-stop(0, #2a5db2),
+        color-stop(1, #6da9f7)
+      );
   background-image:
     -webkit-linear-gradient(
       top,
@@ -4445,7 +4459,13 @@ html .km-ios .km-tabstrip .km-button:active:last-child {
       color-stop(0.9, rgba(0, 0, 0, 0)),
       color-stop(1, rgba(0, 0, 0, 0.4))
     ),
-    -webkit-gradient(linear, 50% 0, 50% 100%, color-stop(0, #dbdbdb), color-stop(1, #fff));
+    -webkit-gradient(
+        linear,
+        50% 0,
+        50% 100%,
+        color-stop(0, #dbdbdb),
+        color-stop(1, #fff)
+      );
   background-image:
     -webkit-linear-gradient(
       top,

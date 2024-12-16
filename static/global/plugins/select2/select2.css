@@ -263,7 +263,13 @@ Version: 3.4.6 Timestamp: Sat Mar 22 22:30:15 EDT 2014
   background: #fff url("select2-spinner.gif") no-repeat 100%;
   background:
     url("select2-spinner.gif") no-repeat 100%,
-    -webkit-gradient(linear, left bottom, left top, color-stop(0.85, #fff), color-stop(0.99, #eee));
+    -webkit-gradient(
+        linear,
+        left bottom,
+        left top,
+        color-stop(0.85, #fff),
+        color-stop(0.99, #eee)
+      );
   background:
     url("select2-spinner.gif") no-repeat 100%,
     -webkit-linear-gradient(center bottom, #fff 85%, #eee 99%);

@@ -2364,9 +2364,11 @@ def update_eventact(request):
                 int(data.get("ArmDisarmDelay")) if data.get("ArmDisarmDelay") else 0,
                 int(data.get("LineSupervision")) if data.get("LineSupervision") else 0,
                 int(data.get("alarm_eventact")) if data.get("alarm_eventact") else 0,
-                int(data.get("restore_eventact"))
-                if data.get("restore_eventact")
-                else 0,
+                (
+                    int(data.get("restore_eventact"))
+                    if data.get("restore_eventact")
+                    else 0
+                ),
                 int(data.get("fault_eventact")) if data.get("fault_eventact") else 0,
             ]
 
@@ -3238,6 +3240,66 @@ def set_protocol(request):
         print("error write system config")
         pass
     return HttpResponse(status=204)
+
+
+def check_ibss_status(request):
+    ip = request.POST.get("ip")
+    port = request.POST.get("port")
+    current_step = request.POST.get("step")
+
+    def check_internet():
+        result = subprocess.run(["nc", "-w", "2", "-z", "8.8.8.8", "53"], check=False)
+        if result.returncode == 0:
+            time.sleep(1)
+            return JsonResponse({"step": "ibss"})
+        else:
+            return JsonResponse({"step": "internet_fail"})
+
+    def check_ibss():
+        result = subprocess.run(["nc", "-w", "2", "-z", ip, port], check=False)
+        if result.returncode == 0:
+            time.sleep(1)
+            return JsonResponse({"step": "auth"})
+        else:
+            return JsonResponse({"step": "ibss_offline"})
+
+    def check_auth():
+        with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as sock:
+            sock.settimeout(3)
+            try:
+                sock.connect((ip, int(port)))
+                mac = getmac("eth0")
+                mac_bytes = bytes.fromhex(mac.replace(":", ""))
+                max_attempts = 12
+                for attempt in range(max_attempts):
+                    packet = b"\x80\x7D" + (attempt + 1).to_bytes(1, "big") + mac_bytes
+                    checksum = sum(packet).to_bytes(2, "big")
+                    packet += bytes([byte & 0x7F for byte in checksum])
+                    sock.sendall(packet)
+                    try:
+                        response = sock.recv(5)
+                        if response:
+                            return JsonResponse({"step": "auth_success"})
+                    except socket.timeout:
+                        continue
+                return JsonResponse({"step": "auth_fail"})
+            except socket.timeout:
+                return JsonResponse({"step": "timeout"})
+            except Exception as e:
+                return JsonResponse({"step": "error"})
+
+    step_function_map = {
+        "internet": check_internet,
+        "ibss": check_ibss,
+        "auth": check_auth,
+    }
+
+    try:
+        return step_function_map.get(
+            current_step, lambda: JsonResponse({"step": "invalid_step"})
+        )()
+    except Exception as e:
+        return JsonResponse({"step": "error"})
 
 
 def set_pythonscript(request):

@@ -45,6 +45,7 @@ from hardware.views import (
 HOLIDAY_FILE_NAME = "/root/settings/holiday.bin"
 HOLIDAY_INFO_BYTES = 360
 
+
 # Holiday index page
 @permission_required("setting.view_holiday", raise_exception=True)
 def holiday_index(request):
@@ -214,6 +215,7 @@ def save_holidaybin():
 # endregion
 
 # region Schedule
+
 
 # Schedule index page
 @permission_required("setting.view_accessschedules", raise_exception=True)
@@ -586,6 +588,7 @@ def del_timing(request):
 
 # region Guidance
 
+
 # Guidance index page
 @permission_required("setting.view_guidance", raise_exception=True)
 def guidance_index(request):
@@ -639,12 +642,14 @@ def delete_guidance(request, pk):
 
 # region Trigger
 
+
 # Event trigger index page
 def trigger_index(request):
     return render(request, "event_trigger/index.html")
 
 
 # endregion
+
 
 # region import export setting
 def import_config(request, setting_type):

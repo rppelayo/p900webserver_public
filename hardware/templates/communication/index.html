@@ -89,13 +89,18 @@
                 <div class="form-group">
                     <label class="control-label col-md-3">IBSSweb Server IP Address</label>
                     <div class="col-md-4">
-                        <input id="ibss_ip_address" class="form-control" type="text" name="ibss_ip_address" value={{ direct_to_cloud_data.ibss_ip_address }} />
+                        <input id="ibss_ip_address" class="form-control" type="text" name="ibss_ip_address" placeholder="Enter IP Address" value={{ direct_to_cloud_data.ibss_ip_address }} />
                     </div>
                 </div>
                 <div class="form-group">
                     <label class="control-label col-md-3">IBSSweb Server Port</label>
                     <div class="col-md-4">
-                        <input id="ibss_port" class="form-control" type="text" name="ibss_port" value={{ direct_to_cloud_data.ibss_port }} />
+                        <input id="ibss_port" class="form-control" type="text" name="ibss_port" placeholder="Enter Port" value={{ direct_to_cloud_data.ibss_port }} />
+                    </div>
+                </div>
+                <div class="form-group">
+                    <div class="col-md-4 col-md-offset-3">
+                        <span id="ibss_status"></span>
                     </div>
                 </div>
                 <!-- Network field -->
@@ -400,15 +405,139 @@
           if($(this).is(":checked")) {
               $('#ibss_ip_address').parent().parent().show();
               $('#ibss_port').parent().parent().show();
+              $('#ibss_status').parent().parent().show();
           } else {
               $('#ibss_ip_address').parent().parent().hide();
               $('#ibss_port').parent().parent().hide();
+              $('#ibss_status').parent().parent().hide();
           }
       });
   
       // Trigger the change event to hide the fields initially if checkbox is not checked
       $('#direct_to_cloud').change();
   });
+    </script>
+    <script>
+    function checkIBSSStatus(ip, port, step = 'internet') {
+      const statusElement = document.getElementById('ibss_status');
+      $.ajax({
+        url: "/hardware/ibssstatus/",
+        type: "POST",
+        dataType: "json",
+        data: {
+          'ip': ip,
+          'port': port,
+          'step': step,
+          csrfmiddlewaretoken: '{{ csrf_token }}'
+        },
+        success: function(data) {
+          // Define a dictionary to map steps to corresponding actions
+          const stepActionMap = {
+            'ibss': function() {
+              statusElement.textContent = "Internet connection is OK. Checking IBSS status...";
+              statusElement.style.color = "black";
+              checkIBSSStatus(ip, port, 'ibss');
+            },
+            'internet_fail': function() {
+              statusElement.textContent = "No internet connection.";
+              statusElement.style.color = "red";
+            },
+            'auth': function() {
+              statusElement.textContent = "Internet connection is OK. IBSS server is online. Authenticating...";
+              statusElement.style.color = "black";
+              checkIBSSStatus(ip, port, 'auth');
+            },
+            'ibss_offline': function() {
+              statusElement.textContent = "Internet connection is OK. IBSS server is offline or unreachable.";
+              statusElement.style.color = "red";
+            },
+            'auth_success': function() {
+              statusElement.textContent = "Authentication successful!";
+              statusElement.style.color = "green";
+            },
+            'auth_fail': function() {
+              statusElement.textContent = "Internet connection is OK. IBSS server is online. Authentication failed.";
+              statusElement.style.color = "red";
+            },
+            'timeout': function() {
+              statusElement.textContent = "Connection timed out.";
+              statusElement.style.color = "red";
+            },
+            'error': function() {
+              statusElement.textContent = "Error checking server status [Code:3]";
+              statusElement.style.color = "red";
+            },
+            'invalid_step': function() {
+              statusElement.textContent = "Error checking server status [Code:4]";
+              statusElement.style.color = "red";
+            }
+          };
+  
+          // Execute the action based on the step received from the backend
+          if (stepActionMap[data.step]) {
+            stepActionMap[data.step]();
+          } else {
+            // Handle an unknown step if it's not defined in the stepActionMap
+            statusElement.textContent = "Error checking server status [Code:2]";
+            statusElement.style.color = "red";
+          }
+        },
+        error: function(xhr, errmsg, err) {
+          statusElement.textContent = "Error checking server status [Code:1]";
+          statusElement.style.color = "red";
+        }
+      });
+    }
+  
+    function isValidIP(ip) {
+      const ipRegex = /^(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)$/;
+      return ipRegex.test(ip);
+    }
+  
+    function isValidPort(port) {
+      const portNumber = parseInt(port, 10);
+      return portNumber >= 1 && portNumber <= 65535;
+    }
+  
+    function updateIBSSStatus(ip, port) {
+      const statusElement = document.getElementById('ibss_status');
+  
+      if (!isValidIP(ip)) {
+        statusElement.textContent = "IP format is invalid or unsupported";
+        statusElement.style.color = "red";
+        return;
+      }
+  
+      if (!isValidPort(port)) {
+        statusElement.textContent = "Port is invalid";
+        statusElement.style.color = "red";
+        return;
+      }
+  
+      statusElement.textContent = "Checking Internet connection...";
+      statusElement.style.color = "black";
+      checkIBSSStatus(ip, port);
+    }
+  
+    let prevIBSSIP = '';
+    let prevIBSSPort = '';
+    document.getElementById('ibss_ip_address').addEventListener('blur', function() {
+      const ip = this.value;
+      const port = document.getElementById('ibss_port').value;
+      if (ip !== prevIBSSIP) {
+        prevIBSSIP = ip;
+        updateIBSSStatus(ip, port);
+      }
+    });
+  
+    document.getElementById('ibss_port').addEventListener('blur', function() {
+      const port = this.value;
+      const ip = document.getElementById('ibss_ip_address').value;
+      if (port !== prevIBSSPort) {
+        prevIBSSPort = port;
+        updateIBSSStatus(ip, port);
+      }
+    });
     </script>
     <script>
   $(document).ready(function() {
