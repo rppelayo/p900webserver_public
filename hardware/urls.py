@@ -72,6 +72,7 @@ urlpatterns = [
     url(r"^update_r385/$", views.update_r385, name="update_r385"),
     url(r"^", include("api.urls", namespace="api")),
     url(r"^protocol/$", views.set_protocol, name="set_protocol"),
+    url(r'^ibssstatus/$', views.check_ibss_status, name = 'check_ibss_status'),
     url(r"^dateTime_json2/$", views.datetime_json2, name="datetime_json2"),
     url(
         r"^upload/platform-script/$",
