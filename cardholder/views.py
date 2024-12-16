@@ -451,6 +451,7 @@ def del_card(request, pk):
 
 # region User Access Group
 
+
 # Uag index page
 @permission_required("cardholder.view_uag", raise_exception=True)
 def uag_index(request):
@@ -1023,6 +1024,7 @@ def department_uag(request):
 
 
 # endregion
+
 
 # Export/import setting
 def import_config(request, type):

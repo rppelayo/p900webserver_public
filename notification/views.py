@@ -11,6 +11,7 @@ from report.audit_log import log_addition, log_change, log_deletion
 
 # region Notification
 
+
 # Notifications index page
 @permission_required("notification.view_notifications", raise_exception=True)
 def notice_index(request):

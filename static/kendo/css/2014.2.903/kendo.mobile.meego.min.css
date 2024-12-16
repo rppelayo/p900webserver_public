@@ -3960,7 +3960,13 @@ body:before {
       color-stop(0.9, rgba(0, 0, 0, 0)),
       color-stop(1, rgba(0, 0, 0, 0.4))
     ),
-    -webkit-gradient(linear, 50% 0, 50% 100%, color-stop(0, #dbdbdb), color-stop(1, #fff));
+    -webkit-gradient(
+        linear,
+        50% 0,
+        50% 100%,
+        color-stop(0, #dbdbdb),
+        color-stop(1, #fff)
+      );
   background-image:
     -webkit-linear-gradient(
       top,

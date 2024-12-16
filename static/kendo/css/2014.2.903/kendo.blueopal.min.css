@@ -187,26 +187,25 @@ textarea.k-textbox:hover,
   background-image: url("textures/highlight.png");
   background-image:
     none,
-    -webkit-linear-gradient(top, rgba(255, 255, 255, 0.45) 0, rgba(
-            255,
-            255,
-            255,
-            0
-          )
-          100%);
+    -webkit-linear-gradient(
+        top,
+        rgba(255, 255, 255, 0.45) 0,
+        rgba(255, 255, 255, 0) 100%
+      );
   background-image:
     none,
-    -moz-linear-gradient(top, rgba(255, 255, 255, 0.45) 0, rgba(
-            255,
-            255,
-            255,
-            0
-          )
-          100%);
+    -moz-linear-gradient(
+        top,
+        rgba(255, 255, 255, 0.45) 0,
+        rgba(255, 255, 255, 0) 100%
+      );
   background-image:
     none,
-    -o-linear-gradient(top, rgba(255, 255, 255, 0.45) 0, rgba(255, 255, 255, 0)
-          100%);
+    -o-linear-gradient(
+        top,
+        rgba(255, 255, 255, 0.45) 0,
+        rgba(255, 255, 255, 0) 100%
+      );
   background-image: none,
     linear-gradient(
       to bottom,
@@ -420,26 +419,25 @@ html .km-pane-wrapper .k-header {
   background-image: url("textures/highlight.png");
   background-image:
     none,
-    -webkit-linear-gradient(top, rgba(255, 255, 255, 0.45) 0, rgba(
-            255,
-            255,
-            255,
-            0
-          )
-          100%);
+    -webkit-linear-gradient(
+        top,
+        rgba(255, 255, 255, 0.45) 0,
+        rgba(255, 255, 255, 0) 100%
+      );
   background-image:
     none,
-    -moz-linear-gradient(top, rgba(255, 255, 255, 0.45) 0, rgba(
-            255,
-            255,
-            255,
-            0
-          )
-          100%);
+    -moz-linear-gradient(
+        top,
+        rgba(255, 255, 255, 0.45) 0,
+        rgba(255, 255, 255, 0) 100%
+      );
   background-image:
     none,
-    -o-linear-gradient(top, rgba(255, 255, 255, 0.45) 0, rgba(255, 255, 255, 0)
-          100%);
+    -o-linear-gradient(
+        top,
+        rgba(255, 255, 255, 0.45) 0,
+        rgba(255, 255, 255, 0) 100%
+      );
   background-image: none,
     linear-gradient(
       to bottom,
@@ -620,21 +618,25 @@ div.k-filebrowser-dropzone em,
   background-image: url("textures/highlight.png");
   background-image:
     none,
-    -webkit-linear-gradient(top, rgba(255, 255, 255, 0.4) 0, rgba(
-            255,
-            255,
-            255,
-            0
-          )
-          100%);
+    -webkit-linear-gradient(
+        top,
+        rgba(255, 255, 255, 0.4) 0,
+        rgba(255, 255, 255, 0) 100%
+      );
   background-image:
     none,
-    -moz-linear-gradient(top, rgba(255, 255, 255, 0.4) 0, rgba(255, 255, 255, 0)
-          100%);
+    -moz-linear-gradient(
+        top,
+        rgba(255, 255, 255, 0.4) 0,
+        rgba(255, 255, 255, 0) 100%
+      );
   background-image:
     none,
-    -o-linear-gradient(top, rgba(255, 255, 255, 0.4) 0, rgba(255, 255, 255, 0)
-          100%);
+    -o-linear-gradient(
+        top,
+        rgba(255, 255, 255, 0.4) 0,
+        rgba(255, 255, 255, 0) 100%
+      );
   background-image: none,
     linear-gradient(
       to bottom,
@@ -664,26 +666,25 @@ div.k-filebrowser-dropzone em,
   background-image: url("textures/highlight.png");
   background-image:
     none,
-    -webkit-linear-gradient(top, rgba(255, 255, 255, 0) 0, rgba(
-            255,
-            255,
-            255,
-            0.23
-          )
-          100%);
+    -webkit-linear-gradient(
+        top,
+        rgba(255, 255, 255, 0) 0,
+        rgba(255, 255, 255, 0.23) 100%
+      );
   background-image:
     none,
-    -moz-linear-gradient(top, rgba(255, 255, 255, 0) 0, rgba(
-            255,
-            255,
-            255,
-            0.23
-          )
-          100%);
+    -moz-linear-gradient(
+        top,
+        rgba(255, 255, 255, 0) 0,
+        rgba(255, 255, 255, 0.23) 100%
+      );
   background-image:
     none,
-    -o-linear-gradient(top, rgba(255, 255, 255, 0) 0, rgba(255, 255, 255, 0.23)
-          100%);
+    -o-linear-gradient(
+        top,
+        rgba(255, 255, 255, 0) 0,
+        rgba(255, 255, 255, 0.23) 100%
+      );
   background-image: none,
     linear-gradient(
       to bottom,
@@ -716,21 +717,25 @@ div.k-filebrowser-dropzone em {
   background-image: url("textures/highlight.png");
   background-image:
     none,
-    -webkit-linear-gradient(top, rgba(255, 255, 255, 0.4) 0, rgba(
-            255,
-            255,
-            255,
-            0
-          )
-          100%);
+    -webkit-linear-gradient(
+        top,
+        rgba(255, 255, 255, 0.4) 0,
+        rgba(255, 255, 255, 0) 100%
+      );
   background-image:
     none,
-    -moz-linear-gradient(top, rgba(255, 255, 255, 0.4) 0, rgba(255, 255, 255, 0)
-          100%);
+    -moz-linear-gradient(
+        top,
+        rgba(255, 255, 255, 0.4) 0,
+        rgba(255, 255, 255, 0) 100%
+      );
   background-image:
     none,
-    -o-linear-gradient(top, rgba(255, 255, 255, 0.4) 0, rgba(255, 255, 255, 0)
-          100%);
+    -o-linear-gradient(
+        top,
+        rgba(255, 255, 255, 0.4) 0,
+        rgba(255, 255, 255, 0) 100%
+      );
   background-image: none,
     linear-gradient(
       to bottom,
@@ -1377,26 +1382,25 @@ html .km-pane-wrapper .km-widget,
   background-image: url("textures/highlight.png");
   background-image:
     none,
-    -webkit-linear-gradient(top, rgba(255, 255, 255, 0.45) 0, rgba(
-            255,
-            255,
-            255,
-            0
-          )
-          100%);
+    -webkit-linear-gradient(
+        top,
+        rgba(255, 255, 255, 0.45) 0,
+        rgba(255, 255, 255, 0) 100%
+      );
   background-image:
     none,
-    -moz-linear-gradient(top, rgba(255, 255, 255, 0.45) 0, rgba(
-            255,
-            255,
-            255,
-            0
-          )
-          100%);
+    -moz-linear-gradient(
+        top,
+        rgba(255, 255, 255, 0.45) 0,
+        rgba(255, 255, 255, 0) 100%
+      );
   background-image:
     none,
-    -o-linear-gradient(top, rgba(255, 255, 255, 0.45) 0, rgba(255, 255, 255, 0)
-          100%);
+    -o-linear-gradient(
+        top,
+        rgba(255, 255, 255, 0.45) 0,
+        rgba(255, 255, 255, 0) 100%
+      );
   background-image: none,
     linear-gradient(
       to bottom,
@@ -1415,21 +1419,25 @@ html .km-pane-wrapper .km-widget,
   background-image: url("textures/highlight.png");
   background-image:
     none,
-    -webkit-linear-gradient(top, rgba(255, 255, 255, 0.4) 0, rgba(
-            255,
-            255,
-            255,
-            0
-          )
-          100%);
+    -webkit-linear-gradient(
+        top,
+        rgba(255, 255, 255, 0.4) 0,
+        rgba(255, 255, 255, 0) 100%
+      );
   background-image:
     none,
-    -moz-linear-gradient(top, rgba(255, 255, 255, 0.4) 0, rgba(255, 255, 255, 0)
-          100%);
+    -moz-linear-gradient(
+        top,
+        rgba(255, 255, 255, 0.4) 0,
+        rgba(255, 255, 255, 0) 100%
+      );
   background-image:
     none,
-    -o-linear-gradient(top, rgba(255, 255, 255, 0.4) 0, rgba(255, 255, 255, 0)
-          100%);
+    -o-linear-gradient(
+        top,
+        rgba(255, 255, 255, 0.4) 0,
+        rgba(255, 255, 255, 0) 100%
+      );
   background-image: none,
     linear-gradient(
       to bottom,
@@ -1454,21 +1462,25 @@ html .km-pane-wrapper .km-widget,
   background-image: url("textures/highlight.png");
   background-image:
     none,
-    -webkit-linear-gradient(top, rgba(255, 255, 255, 0.4) 0, rgba(
-            255,
-            255,
-            255,
-            0
-          )
-          100%);
+    -webkit-linear-gradient(
+        top,
+        rgba(255, 255, 255, 0.4) 0,
+        rgba(255, 255, 255, 0) 100%
+      );
   background-image:
     none,
-    -moz-linear-gradient(top, rgba(255, 255, 255, 0.4) 0, rgba(255, 255, 255, 0)
-          100%);
+    -moz-linear-gradient(
+        top,
+        rgba(255, 255, 255, 0.4) 0,
+        rgba(255, 255, 255, 0) 100%
+      );
   background-image:
     none,
-    -o-linear-gradient(top, rgba(255, 255, 255, 0.4) 0, rgba(255, 255, 255, 0)
-          100%);
+    -o-linear-gradient(
+        top,
+        rgba(255, 255, 255, 0.4) 0,
+        rgba(255, 255, 255, 0) 100%
+      );
   background-image: none,
     linear-gradient(
       to bottom,

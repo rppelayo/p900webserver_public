@@ -36,12 +36,12 @@ class UploadHandler(webapp2.RequestHandler):
     def initialize(self, request, response):
         super(UploadHandler, self).initialize(request, response)
         self.response.headers["Access-Control-Allow-Origin"] = "*"
-        self.response.headers[
-            "Access-Control-Allow-Methods"
-        ] = "OPTIONS, HEAD, GET, POST, PUT, DELETE"
-        self.response.headers[
-            "Access-Control-Allow-Headers"
-        ] = "Content-Type, Content-Range, Content-Disposition"
+        self.response.headers["Access-Control-Allow-Methods"] = (
+            "OPTIONS, HEAD, GET, POST, PUT, DELETE"
+        )
+        self.response.headers["Access-Control-Allow-Headers"] = (
+            "Content-Type, Content-Range, Content-Disposition"
+        )
 
     def validate(self, file):
         if file["size"] < MIN_FILE_SIZE:

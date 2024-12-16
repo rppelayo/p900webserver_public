@@ -569,9 +569,7 @@
         <script src="{% static 'scripts/pages/layoutToastr.js' %}"></script>
         <script src="{% static 'scripts/pages/session-idletimeout.js' %}"></script>
         <script src="{% static 'scripts/alert.js' %}"></script>
-        <script>
-            document.getElementById("currentYear").textContent = new Date().getFullYear();
-        </script>
+        <script>document.getElementById("currentYear").textContent = new Date().getFullYear();</script>
         <script type="text/javascript">
         var validNavigation = false;
         jQuery(document).ready(function() {
@@ -703,8 +701,7 @@
         }
         
         </script>
-        {% block pglvl_js %}
-        {% endblock %}
+        {% block pglvl_js %}{% endblock %}
         <!-- END JAVASCRIPTS -->
     </body>
     <!-- END BODY -->
