@@ -1,5 +1,9 @@
 # P900 V5 Webserver Change Log
 
+## Version v3.0.23t16
+
+- Added Direct-to-Cloud diagnostics.
+
 ## Version v3.0.23t15
 
 - Added user management.
