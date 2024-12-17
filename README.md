@@ -1,5 +1,9 @@
 # P900 V5 Webserver Change Log
 
+## Version v3.0.23t17
+
+- Fixed internal server error when enable/disable user.
+
 ## Version v3.0.23t16
 
 - Added Direct-to-Cloud diagnostics.
