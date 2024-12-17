@@ -1,5 +1,9 @@
 # P900 V5 Webserver Change Log
 
+## Version v3.0.23t18
+
+- Added dynamic update of the ip address, gateway, and subnet mask in the hardware communication page.
+
 ## Version v3.0.23t17
 
 - Fixed internal server error when enable/disable user.
