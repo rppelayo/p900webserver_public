@@ -125,19 +125,19 @@
                 <div class="form-group">
                     <label class="control-label col-md-3">IP Address (LAN1)</label>
                     <div class="col-md-4">
-                        <input id="ip_address_lan1" class="form-control" type="text" name="ip_address_lan1" value={{ eth0data.ip_address_lan1 }} />
+                        <input id="ip_address_lan1" class="form-control" type="text" name="ip_address_lan1" value={{ eth0data.ip_address_lan1 }} oninput="sync_ip_address('ip_address_lan1', 'ip_address_lan2')" />
                     </div>
                 </div>
                 <div class="form-group">
                     <label class="control-label col-md-3">Gateway (LAN1)</label>
                     <div class="col-md-4">
-                        <input id="gateway_lan1" class="form-control" type="text" name="gateway_lan1" value={{ eth0data.gateway_lan1 }} />
+                        <input id="gateway_lan1" class="form-control" type="text" name="gateway_lan1" value={{ eth0data.gateway_lan1 }} oninput="sync_gateway('gateway_lan1', 'gateway_lan2')" />
                     </div>
                 </div>
                 <div class="form-group">
                     <label class="control-label col-md-3">Subnet Mask (LAN1)</label>
                     <div class="col-md-4">
-                        <input id="subnet_mask_lan1" class="form-control" type="text" name="subnet_mask_lan1" value={{ eth0data.subnet_mask_lan1 }} />
+                        <input id="subnet_mask_lan1" class="form-control" type="text" name="subnet_mask_lan1" value={{ eth0data.subnet_mask_lan1 }} oninput="sync_subnet_mask('subnet_mask_lan1', 'subnet_mask_lan2')" />
                     </div>
                 </div>
                 <div class="form-group">
@@ -155,19 +155,19 @@
                 <div class="form-group">
                     <label class="control-label col-md-3">IP Address (LAN2)</label>
                     <div class="col-md-4">
-                        <input id="ip_address_lan2" class="form-control" type="text" name="ip_address_lan2" value={{ eth1data.ip_address_lan2 }} />
+                        <input id="ip_address_lan2" class="form-control" type="text" name="ip_address_lan2" value={{ eth1data.ip_address_lan2 }} oninput="sync_ip_address('ip_address_lan2', 'ip_address_lan1')" />
                     </div>
                 </div>
                 <div class="form-group">
                     <label class="control-label col-md-3">Gateway (LAN2)</label>
                     <div class="col-md-4">
-                        <input id="gateway_lan2" class="form-control" type="text" name="gateway_lan2" value={{ eth1data.gateway_lan2 }} />
+                        <input id="gateway_lan2" class="form-control" type="text" name="gateway_lan2" value={{ eth1data.gateway_lan2 }} oninput="sync_gateway('gateway_lan2', 'gateway_lan1')" />
                     </div>
                 </div>
                 <div class="form-group">
                     <label class="control-label col-md-3">Subnet Mask (LAN2)</label>
                     <div class="col-md-4">
-                        <input id="subnet_mask_lan2" class="form-control" type="text" name="subnet_mask_lan2" value={{ eth1data.subnet_mask_lan2 }} />
+                        <input id="subnet_mask_lan2" class="form-control" type="text" name="subnet_mask_lan2" value={{ eth1data.subnet_mask_lan2 }} oninput="sync_subnet_mask('subnet_mask_lan2', 'subnet_mask_lan1')" />
                     </div>
                 </div>
                 <div class="form-group">
@@ -903,5 +903,19 @@ function reboot_start() {
 
     }, 1000);
 }
+    </script>
+    <script>
+    function sync_ip_address(sourceId, targetId) {
+        const sourceValue = document.getElementById(sourceId).value;
+        document.getElementById(targetId).value = sourceValue;
+    }
+    function sync_gateway(sourceId, targetId) {
+        const sourceValue = document.getElementById(sourceId).value;
+        document.getElementById(targetId).value = sourceValue;
+    }
+    function sync_subnet_mask(sourceId, targetId) {
+        const sourceValue = document.getElementById(sourceId).value;
+        document.getElementById(targetId).value = sourceValue;
+    }
     </script>
 {% endblock %}
