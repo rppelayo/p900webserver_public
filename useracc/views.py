@@ -14,6 +14,8 @@ from django.utils import timezone
 from django.contrib.auth.signals import user_logged_in
 from django.conf import settings
 from django.core.exceptions import ObjectDoesNotExist
+from django.http import JsonResponse
+
 from monitoring.views import calc_checksum
 
 import re
