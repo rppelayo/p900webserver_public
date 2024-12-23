@@ -323,6 +323,9 @@
                         &nbsp; <span id="network-message" style="font-size: 12px;">
                     * Network restart is required for changes to take effect. The page will automatically redirect to the new IP address as soon as the network is ready. Please allow up to 70 seconds for the process to complete.</span>
                 </div>
+                <div class="form-group">
+                    <button type="button" class="btn btn-orange" onclick="systemReboot(event)">Reboot</button>
+                </div>
             </div>
         </div>
         <div id="message" style="margin-top: 20px;"></div>
@@ -864,30 +867,95 @@ function getCookie(name) {
     return cookieValue;
 }
 
-function systemReboot() {
-    var reboot = 0;
+async function checkNetworkAvailability(newIp, port, countdownTotal, delay, removeCountdown) {
+    for (let i = 0; i < countdownTotal / (delay / 1000); i++) {
+        await new Promise((resolve) => setTimeout(resolve, delay));
+        try {
+            const response = await fetch(`http://${newIp}:${port}/`, { mode: 'no-cors' });
+            if (response) {
+                removeCountdown();
+                window.location.href = `http://${newIp}:${port}/`;
+                return;
+            }
+        } catch (error) {
+            console.log("Waiting for network to be available...");
+        }
+    }
+    alert("Network check failed. Please try reloading manually.");
+}
 
+function showCountdown(countdownTotal) {
+    const countdownModal = document.createElement("div");
+    countdownModal.style.position = "fixed";
+    countdownModal.style.top = "0";
+    countdownModal.style.left = "0";
+    countdownModal.style.width = "100%";
+    countdownModal.style.height = "100%";
+    countdownModal.style.backgroundColor = "rgba(0, 0, 0, 0.8)";
+    countdownModal.style.color = "#fff";
+    countdownModal.style.display = "flex";
+    countdownModal.style.alignItems = "center";
+    countdownModal.style.justifyContent = "center";
+    countdownModal.style.fontSize = "2em";
+    countdownModal.id = "countdownModal";
+
+    const countdownText = document.createElement("p");
+    countdownText.id = "countdownText";
+    countdownModal.appendChild(countdownText);
+    document.body.appendChild(countdownModal);
+
+    let countdown = countdownTotal;
+    const countdownInterval = setInterval(() => {
+        countdownText.textContent = `Redirecting in ${countdown} seconds...`;
+        countdown--;
+        if (countdown < 0) {
+            clearInterval(countdownInterval);
+        }
+    }, 1000);
+
+    return () => {
+        clearInterval(countdownInterval);
+        document.body.removeChild(countdownModal);
+    };
+}
+
+function doSystemReboot(newIp, port, countdownTotal, delay, initialDelay) {
+    if (event) event.preventDefault();
     bootbox.confirm({
-	    message: "Are you sure you want to reboot the controller? All readers/inputs/outputs will be disarmed/deactivated during rebooting.",
-	    buttons: {
-	        confirm: {
-	            label: 'Yes',
-	            className: 'btn-success'
-	        },
-	        cancel: {
-	            label: 'No',
-	            className: 'btn-danger'
-	        }
-	    },
-	    callback: function (result) {
-	    	if (result == true) {
-	    		updateProtocol(1);        
-	    	}
-	        console.log('This was logged in the callback: ' + result);
-	    }	
+        message: "Are you sure you want to reboot the controller? All readers/inputs/outputs will be disarmed/deactivated during rebooting.",
+        buttons: {
+            confirm: {
+                label: 'Yes',
+                className: 'btn-success'
+            },
+            cancel: {
+                label: 'No',
+                className: 'btn-danger'
+            }
+        },
+        callback: function (result) {
+            if (result === true) {
+                const removeCountdown = showCountdown(countdownTotal);
 
-	});
-} 
+                updateProtocol(1);
+
+                setTimeout(() => {
+                    checkNetworkAvailability(newIp, port, countdownTotal, delay, removeCountdown);
+                }, initialDelay);
+            }
+        }
+    });
+}
+
+function systemReboot(event) {
+    const newIp = document.getElementById("ip_address_lan1").value;
+    const port = "8000";
+    const countdownTotal = 80;
+    const delay = 3000;
+    const initialDelay = 20000;
+
+    doSystemReboot(newIp, port, countdownTotal, delay, initialDelay);
+}
 
 function reboot_start() {
     start_no = 60;

@@ -1,5 +1,9 @@
 # P900 V5 Webserver Change Log
 
+## Version v3.0.23t19
+
+- Added reboot button.
+
 ## Version v3.0.23t18
 
 - Added dynamic update of the ip address, gateway, and subnet mask in the hardware communication page.
