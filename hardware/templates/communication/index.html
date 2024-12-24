@@ -329,6 +329,9 @@
                 <div class="form-group">
                     <button type="button" class="btn red" onclick="systemFactoryReset(event)">Factory Reset</button>
                 </div>
+                <div class="form-group">
+                    <button type="button" class="btn red" onclick="systemInitDB(event)">Initialize DB</button>
+                </div>
             </div>
         </div>
         <div id="message" style="margin-top: 20px;"></div>
@@ -998,6 +1001,47 @@ function systemFactoryReset(event) {
                 doSystemFactoryReset(newIp, port, countdownTotal, delay, initialDelay);
             }
             console.log('This was logged in the callback: ' + result);
+        }
+    });
+}
+
+async function doSystemInitDB(newIp, port, countdownTotal, delay, initialDelay) {
+    try {
+        const removeCountdown = showCountdown(countdownTotal);
+
+        doSystemAction(2);
+
+        setTimeout(() => {
+            checkNetworkAvailability(newIp, port, countdownTotal, delay, removeCountdown);
+        }, initialDelay);
+    } catch (error) {
+        console.error("Database initialization and network redirection failed:", error);
+    }
+}
+
+function systemInitDB(event) {
+    const newIp = document.getElementById("ip_address_lan1").value;
+    const port = "8000";
+    const countdownTotal = 150;
+    const delay = 3000;
+    const initialDelay = 20000;
+
+    bootbox.confirm({
+        message: "Are you sure you want to initialize the database and reboot? All readers/inputs/outputs will be disarmed/deactivated during rebooting.",
+        buttons: {
+            confirm: {
+                label: 'Yes',
+                className: 'btn-success'
+            },
+            cancel: {
+                label: 'No',
+                className: 'btn-danger'
+            }
+        },
+        callback: function (result) {
+            if (result === true) {
+                doSystemInitDB(newIp, port, countdownTotal, delay, initialDelay);
+            }
         }
     });
 }
