@@ -326,6 +326,9 @@
                 <div class="form-group">
                     <button type="button" class="btn btn-orange" onclick="systemReboot(event)">Reboot</button>
                 </div>
+                <div class="form-group">
+                    <button type="button" class="btn red" onclick="systemFactoryReset(event)">Factory Reset</button>
+                </div>
             </div>
         </div>
         <div id="message" style="margin-top: 20px;"></div>
@@ -955,6 +958,48 @@ function systemReboot(event) {
     const initialDelay = 20000;
 
     doSystemReboot(newIp, port, countdownTotal, delay, initialDelay);
+}
+
+async function doSystemFactoryReset(newIp, port, countdownTotal, delay, initialDelay) {
+    try {
+        const removeCountdown = showCountdown(countdownTotal);
+
+        doSystemAction(1);
+
+        setTimeout(() => {
+            checkNetworkAvailability(newIp, port, countdownTotal, delay, removeCountdown);
+        }, initialDelay);
+    } catch (error) {
+        console.error("Factory reset and network redirection failed:", error);
+    }
+}
+
+function systemFactoryReset(event) {
+    const newIp = "192.168.168.101";
+    const port = "8000";
+    const countdownTotal = 200;
+    const delay = 3000;
+    const initialDelay = 20000;
+
+    bootbox.confirm({
+        message: "Are you sure you want to reset to factory settings and reboot? All readers/inputs/outputs will be disarmed/deactivated during rebooting.",
+        buttons: {
+            confirm: {
+                label: 'Yes',
+                className: 'btn-success'
+            },
+            cancel: {
+                label: 'No',
+                className: 'btn-danger'
+            }
+        },
+        callback: function (result) {
+            if (result === true) {
+                doSystemFactoryReset(newIp, port, countdownTotal, delay, initialDelay);
+            }
+            console.log('This was logged in the callback: ' + result);
+        }
+    });
 }
 
 function reboot_start() {
