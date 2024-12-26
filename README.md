@@ -1,5 +1,9 @@
 # P900 V5 Webserver Change Log
 
+## Version v3.0.23t21
+
+- Added preventing multiple AJAX requests.
+
 ## Version v3.0.23t20
 
 - Added factory reset and database initialization button.

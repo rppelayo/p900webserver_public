@@ -427,126 +427,115 @@
   });
     </script>
     <script>
-    function checkIBSSStatus(ip, port, step = 'internet') {
-      const statusElement = document.getElementById('ibss_status');
-      $.ajax({
-        url: "/hardware/ibssstatus/",
-        type: "POST",
-        dataType: "json",
-        data: {
-          'ip': ip,
-          'port': port,
-          'step': step,
-          csrfmiddlewaretoken: '{{ csrf_token }}'
-        },
-        success: function(data) {
-          // Define a dictionary to map steps to corresponding actions
-          const stepActionMap = {
-            'ibss': function() {
-              statusElement.textContent = "Internet connection is OK. Checking IBSS status...";
-              statusElement.style.color = "black";
-              checkIBSSStatus(ip, port, 'ibss');
+        let processBusy = false;
+        let prevIBSSIP = '';
+        let prevIBSSPort = '';
+        function checkIBSSStatus(ip, port, step = 'internet') {
+          const statusElement = document.getElementById('ibss_status');
+          $.ajax({
+            url: "/hardware/ibssstatus/",
+            type: "POST",
+            dataType: "json",
+            data: {
+              'ip': ip,
+              'port': port,
+              'step': step,
+              csrfmiddlewaretoken: '{{ csrf_token }}'
             },
-            'internet_fail': function() {
-              statusElement.textContent = "No internet connection.";
-              statusElement.style.color = "red";
+            success: function(data) {
+              const stepActionMap = {
+                'ibss': () => {
+                  updateStatus("Internet connection is OK. Checking IBSS status...", "black", false);
+                  checkIBSSStatus(ip, port, 'ibss');
+                },
+                'internet_fail': () => {
+                  updateStatus("No internet connection.", "red", true);
+                },
+                'auth': () => {
+                  updateStatus("Internet connection is OK. IBSS server is online. Authenticating...", "black", false);
+                  checkIBSSStatus(ip, port, 'auth');
+                },
+                'ibss_offline': () => {
+                  updateStatus("Internet connection is OK. IBSS server is offline or unreachable.", "red", true);
+                },
+                'auth_success': () => {
+                  updateStatus("Authentication successful!", "green", true);
+                },
+                'auth_fail': () => {
+                  updateStatus("Internet connection is OK. IBSS server is online. Authentication failed.", "red", true);
+                },
+                'timeout': () => {
+                  updateStatus("Connection timed out.", "red", true);
+                },
+                'error': () => {
+                  updateStatus("Error checking server status [Code:3]", "red", true);
+                },
+                'invalid_step': () => {
+                  updateStatus("Error checking server status [Code:4]", "red", true);
+                }
+              };
+      
+              if (stepActionMap[data.step]) {
+                stepActionMap[data.step]();
+              } else {
+                updateStatus("Error checking server status [Code:2]", "red", true);
+              }
             },
-            'auth': function() {
-              statusElement.textContent = "Internet connection is OK. IBSS server is online. Authenticating...";
-              statusElement.style.color = "black";
-              checkIBSSStatus(ip, port, 'auth');
-            },
-            'ibss_offline': function() {
-              statusElement.textContent = "Internet connection is OK. IBSS server is offline or unreachable.";
-              statusElement.style.color = "red";
-            },
-            'auth_success': function() {
-              statusElement.textContent = "Authentication successful!";
-              statusElement.style.color = "green";
-            },
-            'auth_fail': function() {
-              statusElement.textContent = "Internet connection is OK. IBSS server is online. Authentication failed.";
-              statusElement.style.color = "red";
-            },
-            'timeout': function() {
-              statusElement.textContent = "Connection timed out.";
-              statusElement.style.color = "red";
-            },
-            'error': function() {
-              statusElement.textContent = "Error checking server status [Code:3]";
-              statusElement.style.color = "red";
-            },
-            'invalid_step': function() {
-              statusElement.textContent = "Error checking server status [Code:4]";
-              statusElement.style.color = "red";
+            error: function() {
+              updateStatus("Error checking server status [Code:1]", "red", true);
             }
-          };
-  
-          // Execute the action based on the step received from the backend
-          if (stepActionMap[data.step]) {
-            stepActionMap[data.step]();
-          } else {
-            // Handle an unknown step if it's not defined in the stepActionMap
-            statusElement.textContent = "Error checking server status [Code:2]";
-            statusElement.style.color = "red";
-          }
-        },
-        error: function(xhr, errmsg, err) {
-          statusElement.textContent = "Error checking server status [Code:1]";
-          statusElement.style.color = "red";
+          });
         }
-      });
-    }
-  
-    function isValidIP(ip) {
-      const ipRegex = /^(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)$/;
-      return ipRegex.test(ip);
-    }
-  
-    function isValidPort(port) {
-      const portNumber = parseInt(port, 10);
-      return portNumber >= 1 && portNumber <= 65535;
-    }
-  
-    function updateIBSSStatus(ip, port) {
-      const statusElement = document.getElementById('ibss_status');
-  
-      if (!isValidIP(ip)) {
-        statusElement.textContent = "IP format is invalid or unsupported";
-        statusElement.style.color = "red";
-        return;
-      }
-  
-      if (!isValidPort(port)) {
-        statusElement.textContent = "Port is invalid";
-        statusElement.style.color = "red";
-        return;
-      }
-  
-      statusElement.textContent = "Checking Internet connection...";
-      statusElement.style.color = "black";
-      checkIBSSStatus(ip, port);
-    }
-  
-    let prevIBSSIP = '';
-    let prevIBSSPort = '';
-    document.getElementById('ibss_ip_address').addEventListener('blur', function() {
-      const ip = this.value;
-      const port = document.getElementById('ibss_port').value;
-      if (ip !== prevIBSSIP) {
-        prevIBSSIP = ip;
-        updateIBSSStatus(ip, port);
-      }
-    });
-  
-    document.getElementById('ibss_port').addEventListener('blur', function() {
-      const port = this.value;
-      const ip = document.getElementById('ibss_ip_address').value;
-      if (port !== prevIBSSPort) {
-        prevIBSSPort = port;
-        updateIBSSStatus(ip, port);
-      }
-    });
+      
+        function isValidIP(ip) {
+          const ipRegex = /^(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)$/;
+          return ipRegex.test(ip);
+        }
+      
+        function isValidPort(port) {
+          const portNumber = parseInt(port, 10);
+          return portNumber >= 1 && portNumber <= 65535;
+        }
+      
+        function updateIBSSStatus(ip, port) {
+          if (!isValidIP(ip)) {
+            updateStatus("IP format is invalid or unsupported", "red", true);
+            return;
+          }
+          if (!isValidPort(port)) {
+            updateStatus("Port is invalid", "red", true);
+            return;
+          }
+          updateStatus("Checking Internet connection...", "black", false);
+          checkIBSSStatus(ip, port);
+        }
+      
+        function updateStatus(message, color, resetBusy) {
+          const statusElement = document.getElementById('ibss_status');
+          statusElement.textContent = message;
+          statusElement.style.color = color;
+          if (resetBusy) {
+            processBusy = false;
+          }
+        }
+      
+        function handleBlur() {
+          if (processBusy) return;
+      
+          processBusy = true;
+          const ip = document.getElementById('ibss_ip_address').value;
+          const port = document.getElementById('ibss_port').value;
+          if (ip !== prevIBSSIP || port !== prevIBSSPort) {
+            prevIBSSIP = ip;
+            prevIBSSPort = port;
+            updateIBSSStatus(ip, port);
+          } else {
+            processBusy = false;
+          }
+        }
+      
+        document.getElementById('ibss_ip_address').addEventListener('blur', handleBlur);
+        document.getElementById('ibss_port').addEventListener('blur', handleBlur);
     </script>
     <script>
   $(document).ready(function() {
