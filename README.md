@@ -1,5 +1,9 @@
 # P900 V5 Webserver Change Log
 
+## Version v3.0.23t22
+
+- Added validating if the direct-to-cloud received data is the acknowledgement response.
+
 ## Version v3.0.23t21
 
 - Added preventing multiple AJAX requests.

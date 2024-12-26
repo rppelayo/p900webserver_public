@@ -3279,7 +3279,9 @@ def check_ibss_status(request):
                     try:
                         response = sock.recv(5)
                         if response:
-                            return JsonResponse({"step": "auth_success"})
+                            ack_bytes = bytes([0xFA, 0xF5, 0x80, 0xAB, 0x25])
+                            if response == ack_bytes:
+                                return JsonResponse({'step': 'auth_success'})
                     except socket.timeout:
                         continue
                 return JsonResponse({"step": "auth_fail"})
