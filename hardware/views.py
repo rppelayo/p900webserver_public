@@ -58,6 +58,7 @@ from report.audit_log import (
 from setting.models import AccessSchedules
 from hardware.forms.lift_output_form import EditLiftOutputForm
 from setting.settings import settings_write, settings_read
+from useracc.views import logout
 from django.db.models import Q
 from cardholder.models import MlgSettings, Mlg
 from django.forms.models import modelformset_factory
@@ -70,7 +71,7 @@ import operator
 import urllib
 import ast
 import time
-
+import traceback
 import timeit
 
 
@@ -3210,11 +3211,8 @@ def set_protocol(request):
     protocol_dict = {"ADNET": 1, "CLEX": 2, "OSDP": 3}
     new_protocol = protocol_dict.get(request.POST.get("protocol"))
     reboot_flag = int(request.POST.get("reboot"))
-
-    modify_flag = 0
-
     try:
-        config = ConfigParser()
+        config = CaseSensitiveConfigParser()
         config.read(FILE_SYSTEM_CONFIG)
         old_protocol = 0
 
@@ -3230,15 +3228,38 @@ def set_protocol(request):
             )
             with open(FILE_SYSTEM_CONFIG, "w") as configfile:
                 config.write(configfile)
+            system("sync")
 
         if reboot_flag == 1:
+            logout(request)
+            config.set("SYSTEM", "Action", "3")
+            # to generate "Reboot" event
+            with open(FILE_SYSTEM_CONFIG, "w") as configfile:
+                config.write(configfile)
             system("sync")
             print("p900upgrade: system reboot...")
-            system("reboot")
-            time.sleep(60)
-    except:
+            subprocess.run(["/root/settings/reboot.sh"], check=True)
+    except Exception as e:
         print("error write system config")
-        pass
+        traceback.print_exc()
+    return HttpResponse(status=204)
+
+
+def set_sysaction(request):
+    new_action = request.POST.get("sysaction")
+    try:
+        logout(request)
+        config = CaseSensitiveConfigParser()
+        config.read(FILE_SYSTEM_CONFIG)
+        if config.get("SYSTEM", "Action", fallback=None) != new_action:
+            config.set("SYSTEM", "Action", new_action)
+            with open(FILE_SYSTEM_CONFIG, "w") as configfile:
+                config.write(configfile)
+        subprocess.run(["touch", "/root/defDB"], check=True)
+        subprocess.run(["sync"], check=True)
+        subprocess.run(["/root/settings/reboot.sh"], check=True)
+    except Exception as e:
+        print(f"Error in set_sysaction: {e}")
     return HttpResponse(status=204)
 
 
@@ -3281,7 +3302,7 @@ def check_ibss_status(request):
                         if response:
                             ack_bytes = bytes([0xFA, 0xF5, 0x80, 0xAB, 0x25])
                             if response == ack_bytes:
-                                return JsonResponse({'step': 'auth_success'})
+                                return JsonResponse({"step": "auth_success"})
                     except socket.timeout:
                         continue
                 return JsonResponse({"step": "auth_fail"})
