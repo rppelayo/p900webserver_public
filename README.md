@@ -1,5 +1,9 @@
 # P900 V5 Webserver Change Log
 
+## Version v3.0.23t23
+
+- Added events related to reboot, db init and factory reset.
+
 ## Version v3.0.23t22
 
 - Added validating if the direct-to-cloud received data is the acknowledgement response.
