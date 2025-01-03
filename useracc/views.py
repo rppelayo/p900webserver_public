@@ -34,7 +34,6 @@ from .forms import (
 )
 from .models import Users, Role, LoginUsers, GroupProfile
 from report.audit_log import log_addition, log_change, log_deletion, login_log
-from hardware.views import scan_module
 from monitoring.models import Event
 
 UDPHOST = "localhost"
@@ -309,6 +308,8 @@ def get_client_ip(request):
 
 
 def login(request):
+    from hardware.views import scan_module
+
     ip = get_client_ip(request)
     max_users = 5
     web_server_version = settings.VERSION
