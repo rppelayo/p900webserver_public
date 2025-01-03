@@ -1,5 +1,9 @@
 # P900 V5 Webserver Change Log
 
+## Version v3.0.23t34
+
+- Fixed circular imports in hardware/views and useracc/views.
+
 ## Version v3.0.23t23
 
 - Added events related to reboot, db init and factory reset.
