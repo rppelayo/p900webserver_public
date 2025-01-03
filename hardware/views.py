@@ -58,7 +58,7 @@ from report.audit_log import (
 from setting.models import AccessSchedules
 from hardware.forms.lift_output_form import EditLiftOutputForm
 from setting.settings import settings_write, settings_read
-from useracc.views import logout
+
 from django.db.models import Q
 from cardholder.models import MlgSettings, Mlg
 from django.forms.models import modelformset_factory
@@ -3208,6 +3208,8 @@ def eth1setting(request):
 
 
 def set_protocol(request):
+    from useracc.views import logout
+
     protocol_dict = {"ADNET": 1, "CLEX": 2, "OSDP": 3}
     new_protocol = protocol_dict.get(request.POST.get("protocol"))
     reboot_flag = int(request.POST.get("reboot"))
@@ -3246,6 +3248,8 @@ def set_protocol(request):
 
 
 def set_sysaction(request):
+    from useracc.views import logout
+
     new_action = request.POST.get("sysaction")
     try:
         logout(request)
