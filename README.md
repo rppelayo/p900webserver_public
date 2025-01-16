@@ -1,6 +1,10 @@
 # P900 V5 Webserver Change Log
 
-## Version v3.0.23t34
+## Version v3.0.23t25
+
+- Added output events.
+
+## Version v3.0.23t24
 
 - Fixed circular imports in hardware/views and useracc/views.
 
