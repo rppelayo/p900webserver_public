@@ -952,6 +952,24 @@ function systemReboot(event) {
     doSystemReboot(newIp, port, countdownTotal, delay, initialDelay);
 }
 
+function doSystemAction(action) {
+    console.log(`action: ${action}`);
+    $.ajax({
+        url : "/hardware/sysaction/",
+        type : "POST",
+        dataType: "json",
+        data : {
+           'sysaction': action,
+            csrfmiddlewaretoken: '{{ csrf_token }}'
+         },
+         success : function() {
+             window.location.href = '/users/login';
+         },
+         error : function(xhr,errmsg,err) {
+         }
+    });
+}
+
 async function doSystemFactoryReset(newIp, port, countdownTotal, delay, initialDelay) {
     try {
         const removeCountdown = showCountdown(countdownTotal);
