@@ -71,10 +71,16 @@ def event_type(type, event_id, device_id):
 
 @register.simple_tag
 def event_message(type, event_id, device_id):
-
     try:
+        if type == 3:
+            if event_id == "96":
+                return f"Output {device_id} activated"
+            elif event_id == "97":
+                return f"Output {device_id} deactivated"
+
         if type in [1, 5]:
             device_id = 1
+
         event = event_type(type, event_id, device_id)
         if event == "Not in Event List" or event is None:
             return "Not in Event List"
@@ -89,36 +95,51 @@ def event_message(type, event_id, device_id):
 @register.simple_tag
 def event_backcolor(type, event_id, device_id):
     try:
+        if type == 3:
+            return EventCategories.objects.get(id=1).back_color
+
         if type in [1, 5]:
             device_id = 1
-        return EventCategories.objects.get(
-            id=event_type(type, event_id, device_id).event_category_id_id
-        ).back_color
-    except:
+
+        event_category_id = event_type(type, event_id, device_id).event_category_id_id
+        return EventCategories.objects.get(id=event_category_id).back_color
+    except EventCategories.DoesNotExist:
+        return EventCategories.objects.get(id=0).back_color
+    except Exception as e:
         return EventCategories.objects.get(id=0).back_color
 
 
 @register.simple_tag
 def event_iconcolor(type, event_id, device_id):
     try:
+        if type == 3:
+            return EventCategories.objects.get(id=1).icon_color
+
         if type in [1, 5]:
             device_id = 1
-        return EventCategories.objects.get(
-            id=event_type(type, event_id, device_id).event_category_id_id
-        ).icon_color
-    except:
+
+        event_category_id = event_type(type, event_id, device_id).event_category_id_id
+        return EventCategories.objects.get(id=event_category_id).icon_color
+    except EventCategories.DoesNotExist:
+        return EventCategories.objects.get(id=0).icon_color
+    except Exception as e:
         return EventCategories.objects.get(id=0).icon_color
 
 
 @register.simple_tag
 def event_iconname(type, event_id, device_id):
     try:
+        if type == 3:
+            return EventCategories.objects.get(id=1).icon_name
+
         if type in [1, 5]:
             device_id = 1
-        return EventCategories.objects.get(
-            id=event_type(type, event_id, device_id).event_category_id_id
-        ).icon_name
-    except:
+
+        event_category_id = event_type(type, event_id, device_id).event_category_id_id
+        return EventCategories.objects.get(id=event_category_id).icon_name
+    except EventCategories.DoesNotExist:
+        return EventCategories.objects.get(id=0).icon_name
+    except Exception as e:
         return EventCategories.objects.get(id=0).icon_name
 
 
