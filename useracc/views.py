@@ -31,6 +31,7 @@ from .forms import (
     PermissionForm,
     FieldSet,
     GroupProfileForm,
+    CustomPasswordChangeForm,
 )
 from .models import Users, Role, LoginUsers, GroupProfile
 from report.audit_log import log_addition, log_change, log_deletion, login_log
@@ -139,11 +140,9 @@ def delete_user(request, pk):
 
 def edit_pw(request, pk):
     title = "Change Password"
-    act_url = "/users/edit_password/" + pk
-    target_user = get_object_or_404(
-        Users, pk=pk
-    )  # The user whose password is being changed
-    current_user = request.user  # The logged-in user performing the action
+    act_url = f"/users/edit_password/{pk}"
+    target_user = get_object_or_404(Users, pk=pk)
+    current_user = request.user
     if request.method == "POST":
         form = CustomPasswordChangeForm(
             user=target_user,
@@ -152,10 +151,9 @@ def edit_pw(request, pk):
             data=request.POST,
         )
         if form.is_valid():
-            # print(form.user)
             form.save()
             update_session_auth_hash(request, form.user)
-            log_change(request, form, None, user)
+            log_change(request, form, None, target_user)
             return redirect("useracc:user_index")
         else:
             return HttpResponse(status=204)

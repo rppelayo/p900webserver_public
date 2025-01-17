@@ -20,39 +20,37 @@ def log_addition(request, form, new_obj):
 
 def log_change(request, form, old_obj, new_obj):
     x_forwarded_for = request.META.get("HTTP_X_FORWARDED_FOR")
-    if x_forwarded_for:
-        ip = x_forwarded_for.split(",")[0]
-    else:
-        ip = request.META.get("REMOTE_ADDR")
-    try:
-        model = form.Meta.model.__name__
-    except:
-        model = new_obj.__class__.__name__
-    audit_obj = AuditLog.objects.log_action(
-        ip_address=ip,
-        user_id=request.user,
-        action_type="Update",
-        content_type=model,
-        object_repr=force_text(new_obj),
+    ip = (
+        x_forwarded_for.split(",")[0]
+        if x_forwarded_for
+        else request.META.get("REMOTE_ADDR")
     )
-    if form.changed_data:
-        print(form.changed_data)
-        try:
+
+    try:
+        model = (
+            form.Meta.model.__name__
+            if hasattr(form.Meta, "model")
+            else new_obj.__class__.__name__
+        )
+        audit_obj = AuditLog.objects.log_action(
+            ip_address=ip,
+            user_id=request.user.id,
+            action_type="Update",
+            content_type=model,
+            object_repr=force_text(new_obj),
+        )
+        if form.changed_data:
             for field in form.changed_data:
-                old_value = getattr(old_obj, field)
-                new_value = getattr(new_obj, field)
-                if not old_value:
-                    old_value = ""
-                if not new_value:
-                    new_value = ""
+                old_value = getattr(old_obj, field, "")
+                new_value = getattr(new_obj, field, "")
                 AuditDetails.objects.log_details(
                     audit_id=audit_obj.id,
                     fieldname=field,
-                    old_value=old_value,
-                    new_value=new_value,
+                    old_value=old_value or "",
+                    new_value=new_value or "",
                 )
-        except:
-            pass
+    except Exception as e:
+        print(f"Error in log_change: {e}")
 
 
 def log_deletion(request, obj):
