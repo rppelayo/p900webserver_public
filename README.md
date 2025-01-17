@@ -1,5 +1,11 @@
 # P900 V5 Webserver Change Log
 
+## Version v3.0.23t26
+
+- Add API for factory reset and db init for bug No. 2.
+- port "Reverse 7 Bytes on 58-bit Wiegand" settings from V4 for bug No. 4.
+- Download card from ibss issue for bug No. 6.
+
 ## Version v3.0.23t25
 
 - Added output events.
