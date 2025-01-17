@@ -2683,6 +2683,13 @@ def communication_index(request):
 
         update_system_config_file(
             filename,
+            "SYSTEM",
+            "Rev_7b_wg",
+            "ENABLE" if data.get("rev_7b_wg") else "DISABLE",
+        )
+
+        update_system_config_file(
+            filename,
             "CANBUS",
             "CanBus0",
             "ENABLE" if data.get("canbus1") else "DISABLE",
@@ -2801,6 +2808,9 @@ def communication_index(request):
         protocol = config.get("READER", "Protocol")
         baud_rate = config.get("READER", "BaudRate")
 
+        rev_7b_wg_dict = {"ENABLE": 1, "DISABLE": 0}
+        rev_7b_wg = rev_7b_wg_dict[config.get("SYSTEM", "Rev_7b_wg")]
+
         canbus0_dict = {"ENABLE": 1, "DISABLE": 0}
         canbus0 = canbus0_dict[config.get("CANBUS", "CanBus0")]
         canbus1_dict = {"ENABLE": 1, "DISABLE": 0}
@@ -2854,6 +2864,7 @@ def communication_index(request):
             "eth1data": eth1data,
             "protocol": protocol,
             "baud_rate": baud_rate,
+            "rev_7b_wg": rev_7b_wg,
             "canbus0": canbus0,
             "canbus1": canbus1,
             "sam": sam,
