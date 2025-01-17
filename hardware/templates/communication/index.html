@@ -219,6 +219,19 @@
                         <input id="baud_rate" class="form-control" type="text" name="baud_rate" value={{ baud_rate }} />
                     </div>
                 </div>
+                <!-- Wiegand Data field -->
+                <div class="form-group">
+                    <div class="col-md-12">
+                        <h3 class="form-subtitle">Wiegand Data</h3>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="col-md-3 control-label">Reverse 7 Bytes on 58-bit Wiegand</label>
+                    <div class="col-md-4">
+                        <input id="rev_7b_wg" class="make-switch" type="checkbox" name="rev_7b_wg" value={{ rev_7b_wg }} {% if rev_7b_wg == 1 %}checked{% endif %} />
+                        <p class="help-block">{{ form.help_text }}</p>
+                    </div>
+                </div>
                 <!-- CAN Bus field -->
                 <div class="form-group">
                     <div class="col-md-12">
@@ -368,6 +381,7 @@
           'mac_address_lan2': document.getElementById('mac_address_lan2').value,
           'protocol': document.querySelector('input[name="protocol"]:checked').value,
           'baud_rate': document.getElementById('baud_rate').value,
+          'rev_7b_wg': document.getElementById('rev_7b_wg').checked,
           'canbus1': document.getElementById('canbus1').checked,
           'canbus2': document.getElementById('canbus2').checked,
           'on_board_sam': document.getElementById('on_board_sam').checked,
@@ -387,7 +401,7 @@
     });
     </script>
     <script>
-  const checkboxIds = ['direct_to_cloud', 'dual_network_port', 'canbus1', 'canbus2', 'on_board_sam', 'roller_shutter_enabled'];
+  const checkboxIds = ['direct_to_cloud', 'dual_network_port', 'rev_7b_wg', 'canbus1', 'canbus2', 'on_board_sam', 'roller_shutter_enabled'];
 
   checkboxIds.forEach(id => {
     let checkbox = document.getElementById(id);
