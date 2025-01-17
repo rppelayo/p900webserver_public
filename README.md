@@ -1,5 +1,9 @@
 # P900 V5 Webserver Change Log
 
+## Version v3.0.23t27
+
+- Fixed user can not edit password.
+
 ## Version v3.0.23t26
 
 - Add API for factory reset and db init for bug No. 2.
