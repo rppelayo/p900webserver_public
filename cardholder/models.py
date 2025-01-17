@@ -93,7 +93,7 @@ class CardholderCard(models.Model):
     ]
 
     id = models.AutoField(primary_key=True)
-    csn = ArrayField(models.IntegerField(), unique=True)
+    csn = models.CharField(blank=True, unique=True, max_length=32)
     pin = models.IntegerField(null=True, blank=True)
     status = models.SmallIntegerField(choices=STATUS_CHOICES, null=True, blank=True)
     function_code = models.SmallIntegerField(null=True, blank=True)
@@ -101,7 +101,7 @@ class CardholderCard(models.Model):
     uag2 = models.SmallIntegerField(null=True, blank=True)
     uag3 = models.SmallIntegerField(null=True, blank=True)
     uag4 = models.SmallIntegerField(null=True, blank=True)
-    mlg = models.ForeignKey("Mlg", on_delete=models.SET_NULL, null=True, blank=True)
+    mlg = models.ForeignKey(Mlg, on_delete=models.SET_NULL, null=True, blank=True)
     exp_day = models.SmallIntegerField(choices=DAY_CHOICES, null=True, blank=True)
     exp_month = models.SmallIntegerField(choices=MONTH_CHOICES, null=True, blank=True)
     exp_year = models.SmallIntegerField(choices=YEAR_CHOICES, null=True, blank=True)
@@ -125,7 +125,7 @@ class CardholderCard(models.Model):
     )
 
     def __str__(self):
-        return str(self.csn)
+        return self.csn
 
 
 class Cardholder(models.Model):
