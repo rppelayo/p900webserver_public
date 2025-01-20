@@ -739,9 +739,6 @@ function updateProtocol(reboot) {
            'protocol': protocolValue,
             csrfmiddlewaretoken: '{{ csrf_token }}'
          },  
-         success : function() {         	 
-         	window.location.reload(true);                                                      	
-         },
          error : function(xhr,errmsg,err) {        	 
                //alert(xhr.status + ": " + xhr.responseText);
          }                                             
@@ -975,9 +972,6 @@ function doSystemAction(action) {
         data : {
            'sysaction': action,
             csrfmiddlewaretoken: '{{ csrf_token }}'
-         },
-         success : function() {
-             window.location.href = '/users/login';
          },
          error : function(xhr,errmsg,err) {
          }
