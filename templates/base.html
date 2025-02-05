@@ -334,6 +334,11 @@
                                         <a href="{% url 'hardware:firmware_upgrade' %}">Firmware</a>
                                     </li>
                                 {% endif %}
+                                {% if perms.hardware.view_diagnostic_logs %}
+                                    <li>
+                                        <a href="{% url 'hardware:diagnostic_logs' %}">Diagnostic Logs</a>
+                                    </li>
+                                {% endif %}
                             </ul>
                         </li>
                         <!-- SCRIPT MENU -->

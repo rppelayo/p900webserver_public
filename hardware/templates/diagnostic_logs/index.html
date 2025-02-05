@@ -1,0 +1,134 @@
+﻿<!DOCTYPE html>
+{% extends "base.html" %}
+{% load static %}
+{% block css %}
+    <link rel="stylesheet"
+          href="{% static 'custom/dashboard/kendo.common.min.css' %}" />
+    <link rel="stylesheet"
+          href="{% static 'custom/dashboard/kendo.default.min.css' %}" />
+    <link rel="stylesheet"
+          href="{% static 'custom/dashboard/kendo.default.mobile.min.css' %}" />
+    <link rel="stylesheet"
+          href="{% static 'custom/dashboard/kendo.common1.css' %}" />
+{% endblock %}
+{% block hardware %}active open{% endblock %}
+{% block title %}
+    <h3 class="page-title">Diagnostic Logs</h3>
+{% endblock %}
+{% block path %}
+    <li>
+        <i class="fa fa-wrench"></i>
+        <a href="#">Hardware</a>
+        <i class="fa fa-angle-right"></i>
+        <a href="#">Diagnostic Logs</a>
+    </li>
+{% endblock %}
+{% block content %}
+    <div class="row">
+        <div class="col-md-12">
+            <div class="k-content" id="progressDiv" style="display: none;">
+                <div id="progressBar" style="width: 100%;"></div>
+            </div>
+            <br>
+            <div class="portlet box blue-hoki">
+                <div class="portlet-title">
+                    <div class="caption">
+                        {% if log_data %}
+                            View Log - {{ filename }}
+                        {% else %}
+                            Diagnostic Logs
+                        {% endif %}
+                    </div>
+                </div>
+                <div class="portlet-body">
+                    {% if log_data %}
+                        <table class="table table-bordered">
+                            <thead>
+                                <tr>
+                                    <th>Timestamp</th>
+                                    <th>Level</th>
+                                    <th>Message</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for log in log_data %}
+                                    <tr>
+                                        <td>{{ log.timestamp }}</td>
+                                        <td>
+                                            {% if log.level == "INFO" %}
+                                                <span style="color: green; font-weight: bold;">{{ log.level }}</span>
+                                            {% elif log.level == "ERROR" %}
+                                                <span style="color: red; font-weight: bold;">{{ log.level }}</span>
+                                            {% else %}
+                                                {{ log.level }}
+                                            {% endif %}
+                                        </td>
+                                        <td>{{ log.message }}</td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                        {% if paginator.num_pages > 1 %}
+                            <nav aria-label="Page navigation">
+                                <ul class="pagination">
+                                    {% with log_data.number as current_page %}
+                                        {% with paginator.num_pages as total_pages %}
+                                            {% for num in paginator.page_range %}
+                                                {% if num == current_page %}
+                                                    <li class="active"><span>{{ num }}</span></li>
+                                                {% elif num == 1 or num == total_pages %}
+                                                    <li><a href="?page={{ num }}">{{ num }}</a></li>
+                                                {% elif num >= current_page|add:"-2" and num <= current_page|add:"2" %}
+                                                    <li><a href="?page={{ num }}">{{ num }}</a></li>
+                                                {% elif num == current_page|add:"-3" or num == current_page|add:"3" %}
+                                                    <li class="disabled"><span>...</span></li>
+                                                {% endif %}
+                                            {% endfor %}
+                                        {% endwith %}
+                                    {% endwith %}
+                                </ul>
+                            </nav>
+                        {% endif %}
+                        <a href="{% url 'hardware:diagnostic_logs' %}" class="btn btn-secondary">Back</a>
+                    {% else %}
+                        {% if log_files %}
+                            <table class="table table-striped">
+                                <thead>
+                                    <tr>
+                                        <th>Log File</th>
+                                        <th>Size</th>
+                                        <th>Last Modified</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for file in log_files %}
+                                        <tr>
+                                            <td>{{ file.name }}</td>
+                                            <td>{{ file.size }}</td>
+                                            <td>{{ file.timestamp }}</td>
+                                            <td>
+                                                <a href="{% url 'hardware:download_log' file.name %}" class="btn btn-sm btn-primary">
+                                                    Download
+                                                </a>
+                                                <a href="{% url 'hardware:view_log' file.name %}" class="btn btn-sm btn-info">
+                                                    View
+                                                </a>
+                                            </td>
+                                        </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        {% else %}
+                            <p>No log files found.</p>
+                        {% endif %}
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}
+{% block scripts %}
+    <script type="text/javascript"
+            src="{% static 'custom/dashboard/kendo.all.min.js' %}"></script>
+{% endblock %}

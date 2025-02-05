@@ -6,9 +6,12 @@ from django.contrib import messages
 from django.conf import settings
 from django.views.decorators.csrf import csrf_exempt
 from django.views.decorators.http import require_POST
+from django.core.paginator import Paginator, EmptyPage
 
 import os
 import re
+import csv
+import datetime
 import stat
 from os import system
 from psycopg2._json import json
@@ -2874,6 +2877,79 @@ def communication_index(request):
             "logname": logname,
         }
         return render(request, "communication/index.html", context)
+
+
+LOGS_DIR = "/root/logs/"
+LOG_PATTERN = re.compile(r"^diagnostic_\d{3}\.csv$")
+
+@csrf_exempt
+def diagnostic_logs(request):
+    log_files = []
+    try:
+        if not os.path.exists(LOGS_DIR):
+            print(f"Log directory {LOGS_DIR} does not exist!")
+            return render(request, "diagnostic_logs/index.html", {"log_files": []})
+
+        for f in os.listdir(LOGS_DIR):
+            file_path = os.path.join(LOGS_DIR, f)
+            if LOG_PATTERN.match(f) and os.path.isfile(file_path):
+                file_size = os.path.getsize(file_path)
+                file_mtime = os.path.getmtime(file_path)
+                size_kb = file_size / 1024
+                size_readable = f"{size_kb:.2f} KB" if size_kb < 1024 else f"{size_kb/1024:.2f} MB"
+                last_modified = datetime.datetime.fromtimestamp(file_mtime).strftime("%Y-%m-%d %H:%M:%S")
+                log_files.append({
+                    "name": f,
+                    "size": size_readable,
+                    "timestamp": last_modified
+                })
+    except Exception as e:
+        print(f"Error reading log files: {e}")
+        log_files = []
+    return render(request, "diagnostic_logs/index.html", {"log_files": log_files})
+
+
+def download_log(request, filename):
+    file_path = os.path.join(LOGS_DIR, filename)
+    if not LOG_PATTERN.match(filename) or not os.path.exists(file_path):
+        raise Http404("Log file not found")
+
+    with open(file_path, "rb") as file:
+        response = HttpResponse(file.read(), content_type="text/csv")
+        response["Content-Disposition"] = f'attachment; filename="{filename}"'
+        return response
+
+
+def view_log(request, filename):
+    file_path = os.path.join(LOGS_DIR, filename)
+    if not LOG_PATTERN.match(filename) or not os.path.exists(file_path):
+        raise Http404("Log file not found")
+
+    log_data = []
+    try:
+        with open(file_path, "r", encoding="utf-8") as file:
+            reader = csv.reader(file)
+            for row in reader:
+                if len(row) == 3:
+                    log_data.append({
+                        "timestamp": row[0],
+                        "level": row[1],
+                        "message": row[2]
+                    })
+    except Exception as e:
+        log_data = [{"timestamp": "Error", "level": "Error", "message": str(e)}]
+
+    paginator = Paginator(log_data, 20)
+    page = request.GET.get('page', paginator.num_pages)
+    try:
+        paginated_logs = paginator.page(page)
+    except EmptyPage:
+        paginated_logs = paginator.page(paginator.num_pages)
+    return render(request, "diagnostic_logs/index.html", {
+        "log_data": paginated_logs,
+        "filename": filename,
+        "paginator": paginator
+    })
 
 
 def restart_network(request):
