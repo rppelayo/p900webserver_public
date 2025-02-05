@@ -81,6 +81,9 @@ urlpatterns = [
         name="platform_script_upload",
     ),
     url(r"^firmware/$", views.firmware_upgrade, name="firmware_upgrade"),
+    url(r"^diagnostic_logs/$", views.diagnostic_logs, name="diagnostic_logs"),
+    url(r"^diagnostic_logs/download/(?P<filename>[\w\.\-]+)/$", views.download_log, name="download_log"),
+    url(r"^diagnostic_logs/view/(?P<filename>[\w\.\-]+)/$", views.view_log, name="view_log"),
     url(r"^export/reader$", views.export_reader_config, name="export_reader_config"),
     url(
         r"^import/(?P<hardware_type>[^/]+)$", views.import_config, name="import_config"
