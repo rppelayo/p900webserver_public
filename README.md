@@ -1,5 +1,9 @@
 # P900 V5 Webserver Change Log
 
+## Version v3.0.23t29
+
+- Added diagnostic logs.
+
 ## Version v3.0.23t28
 
 - Avoid early redirect during reboot.
