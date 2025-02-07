@@ -2923,11 +2923,10 @@ def download_log(request, filename):
 def view_log(request, filename):
     file_path = os.path.join(LOGS_DIR, filename)
     log_data = []
+    message = None
     if not LOG_PATTERN.match(filename) or not os.path.exists(file_path):
         message = f"Log file '{filename}' not found."
     else:
-        message = None
-
         try:
             with open(file_path, "r", encoding="utf-8") as file:
                 reader = csv.reader(file)
