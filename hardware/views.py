@@ -2922,22 +2922,25 @@ def download_log(request, filename):
 
 def view_log(request, filename):
     file_path = os.path.join(LOGS_DIR, filename)
-    if not LOG_PATTERN.match(filename) or not os.path.exists(file_path):
-        raise Http404("Log file not found")
-
     log_data = []
-    try:
-        with open(file_path, "r", encoding="utf-8") as file:
-            reader = csv.reader(file)
-            for row in reader:
-                if len(row) == 3:
-                    log_data.append({
-                        "timestamp": row[0],
-                        "level": row[1],
-                        "message": row[2]
-                    })
-    except Exception as e:
-        log_data = [{"timestamp": "Error", "level": "Error", "message": str(e)}]
+    if not LOG_PATTERN.match(filename) or not os.path.exists(file_path):
+        message = f"Log file '{filename}' not found."
+    else:
+        message = None
+
+        try:
+            with open(file_path, "r", encoding="utf-8") as file:
+                reader = csv.reader(file)
+                for row in reader:
+                    if len(row) == 3:
+                        log_data.append({
+                            "timestamp": row[0],
+                            "level": row[1],
+                            "message": row[2]
+                        })
+        except Exception as e:
+            log_data = []
+            message = f"Error reading file '{filename}': {str(e)}"
 
     paginator = Paginator(log_data, 20)
     page = request.GET.get('page', paginator.num_pages)
@@ -2948,7 +2951,8 @@ def view_log(request, filename):
     return render(request, "diagnostic_logs/index.html", {
         "log_data": paginated_logs,
         "filename": filename,
-        "paginator": paginator
+        "paginator": paginator,
+        "message": message
     })
 
 
