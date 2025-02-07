@@ -41,7 +41,12 @@
                     </div>
                 </div>
                 <div class="portlet-body">
-                    {% if log_data %}
+                    {% if message %}
+                        <div class="alert alert-warning">
+                            <strong>Warning:</strong> {{ message }}
+                        </div>
+                        <a href="{% url 'hardware:diagnostic_logs' %}" class="btn btn-secondary">Back</a>
+                    {% elif log_data %}
                         <table class="table table-bordered">
                             <thead>
                                 <tr>
