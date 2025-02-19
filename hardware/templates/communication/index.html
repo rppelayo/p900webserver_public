@@ -176,6 +176,13 @@
                         <input id="mac_address_lan2" class="form-control" type="text" name="mac_address_lan2" value={{ eth1data.mac_address_lan2 }} />
                     </div>
                 </div>
+                <div class="form-group">
+                    <label class="col-md-3 control-label">Enforce HTTPS</label>
+                    <div class="col-md-4">
+                        <input id="enforce_https" class="make-switch" type="checkbox" name="enforce_https" value={{ enforce_https }} {% if enforce_https == 1 %}checked{% endif %} />
+                        <p class="help-block">{{ form.help_text }}</p>
+                    </div>
+                </div>
                 <!-- RS485(DEV) Protocol field -->
                 <div class="form-group">
                     <div class="col-md-12">
@@ -379,6 +386,7 @@
           'gateway_lan2': document.getElementById('gateway_lan2').value,
           'subnet_mask_lan2': document.getElementById('subnet_mask_lan2').value,
           'mac_address_lan2': document.getElementById('mac_address_lan2').value,
+          'enforce_https': document.getElementById('enforce_https').checked,
           'protocol': document.querySelector('input[name="protocol"]:checked').value,
           'baud_rate': document.getElementById('baud_rate').value,
           'rev_7b_wg': document.getElementById('rev_7b_wg').checked,
@@ -401,7 +409,7 @@
     });
     </script>
     <script>
-  const checkboxIds = ['direct_to_cloud', 'dual_network_port', 'rev_7b_wg', 'canbus1', 'canbus2', 'on_board_sam', 'roller_shutter_enabled'];
+  const checkboxIds = ['direct_to_cloud', 'dual_network_port', 'enforce_https', 'rev_7b_wg', 'canbus1', 'canbus2', 'on_board_sam', 'roller_shutter_enabled'];
 
   checkboxIds.forEach(id => {
     let checkbox = document.getElementById(id);
