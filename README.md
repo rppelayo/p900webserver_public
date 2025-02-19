@@ -1,5 +1,9 @@
 # P900 V5 Webserver Change Log
 
+## Version v3.0.23t31
+
+- Added enforce HTTPS for all pages.
+
 ## Version v3.0.23t30
 
 - Fixed diagnostic logs error message display.
