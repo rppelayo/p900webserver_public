@@ -2613,6 +2613,93 @@ def getmac(interface):
     return default_mac
 
 
+NGINX_CONF_PATH = "/etc/nginx/nginx.conf"
+UWSGI_INI_PATH = "/root/p900webserver/uwsgi.ini"
+SCENARIO_1_NGINX_CONF = """
+worker_processes  1;
+events {
+    worker_connections  1024;
+}
+http {
+    include       mime.types;
+    default_type  application/octet-stream;
+    sendfile        on;
+    keepalive_timeout  65;
+}
+"""
+SCENARIO_2_NGINX_CONF = """
+worker_processes  1;
+events {
+    worker_connections  1024;
+}
+http {
+    include       mime.types;
+    default_type  application/octet-stream;
+    sendfile        on;
+    keepalive_timeout  65;
+    # HTTP Server (Redirect to HTTPS)
+    server {
+        listen       80 default_server;
+        server_name  _;
+        return 301 https://$host$request_uri;
+    }
+    # HTTPS Server
+    server {
+        listen       443 ssl default_server;
+        server_name  _;
+
+        ssl_certificate      /etc/nginx/ssl/certificate.crt;
+        ssl_certificate_key  /etc/nginx/ssl/private.key;
+        ssl_protocols TLSv1.2 TLSv1.3;
+        ssl_ciphers HIGH:!aNULL:!MD5;
+        ssl_prefer_server_ciphers on;
+        ssl_session_cache    shared:SSL:1m;
+        ssl_session_timeout  5m;
+
+        add_header Strict-Transport-Security "max-age=31536000; includeSubDomains" always;
+
+        location / {
+            proxy_pass http://127.0.0.1:8000;
+            proxy_set_header Host $host;
+            proxy_set_header X-Real-IP $remote_addr;
+            proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+            proxy_set_header X-Forwarded-Proto $scheme;
+        }
+    }
+}
+"""
+SCENARIO_1_UWSGI_INI = """
+[uwsgi]
+http = :8000
+env = PYTHONHOME=/usr/local/python
+chdir = /root/p900webserver
+module = p900webserver.wsgi:application
+master = true
+enable-threads = true
+thunder-lock = true
+static-map = /static=/root/p900webserver/static
+static-map = /media=/root/p900webserver/media
+logto = /var/log/uwsgi/uwsgi.log
+logto2 = /var/log/uwsgi/uwsgi_err.log
+pidfile = /var/run/uwsgi/p900webserver.pid
+"""
+SCENARIO_2_UWSGI_INI = """
+[uwsgi]
+http = 127.0.0.1:8000
+env = PYTHONHOME=/usr/local/python
+chdir = /root/p900webserver
+module = p900webserver.wsgi:application
+master = true
+enable-threads = true
+thunder-lock = true
+static-map = /static=/root/p900webserver/static
+static-map = /media=/root/p900webserver/media
+logto = /var/log/uwsgi/uwsgi.log
+logto2 = /var/log/uwsgi/uwsgi_err.log
+pidfile = /var/run/uwsgi/p900webserver.pid
+"""
+
+
 @csrf_exempt
 def communication_index(request):
     if request.method == "POST":
@@ -2745,7 +2832,28 @@ def communication_index(request):
             str(data.get("roller_shutter_trigger_output_zone_number")),
         )
 
-        subprocess.call("/etc/init.d/S40network restart", shell=True)
+        new_enforce_https = "ENABLE" if data.get("enforce_https") else "DISABLE"
+        config = CaseSensitiveConfigParser()
+        config.read(filename)
+        current_enforce_https = config.get("NETWORK", "enforce_https")
+
+        if current_enforce_https != new_enforce_https:
+            if new_enforce_https == "DISABLE":
+                update_system_config_file(
+                    filename, "NETWORK", "enforce_https", "DISABLE"
+                )
+                with open(NGINX_CONF_PATH, "w") as f:
+                    f.write(SCENARIO_1_NGINX_CONF)
+                with open(UWSGI_INI_PATH, "w") as f:
+                    f.write(SCENARIO_1_UWSGI_INI)
+            else:
+                update_system_config_file(
+                    filename, "NETWORK", "enforce_https", "ENABLE"
+                )
+                with open(NGINX_CONF_PATH, "w") as f:
+                    f.write(SCENARIO_2_NGINX_CONF)
+                with open(UWSGI_INI_PATH, "w") as f:
+                    f.write(SCENARIO_2_UWSGI_INI)
 
         return JsonResponse({"status": "success"})
     else:
@@ -2807,6 +2915,8 @@ def communication_index(request):
             "subnet_mask_lan2": subnet_mask_lan2,
             "mac_address_lan2": mac_address_lan2,
         }
+        enforce_https_dict = {"ENABLE": 1, "DISABLE": 0}
+        enforce_https = enforce_https_dict[config.get("NETWORK", "enforce_https")]
 
         protocol = config.get("READER", "Protocol")
         baud_rate = config.get("READER", "BaudRate")
@@ -2865,6 +2975,7 @@ def communication_index(request):
             "dual_network_port": dual_network_port,
             "eth0data": eth0data,
             "eth1data": eth1data,
+            "enforce_https": enforce_https,
             "protocol": protocol,
             "baud_rate": baud_rate,
             "rev_7b_wg": rev_7b_wg,
@@ -2882,6 +2993,7 @@ def communication_index(request):
 LOGS_DIR = "/root/logs/"
 LOG_PATTERN = re.compile(r"^diagnostic_\d{3}\.csv$")
 
+
 @csrf_exempt
 def diagnostic_logs(request):
     log_files = []
@@ -2896,13 +3008,15 @@ def diagnostic_logs(request):
                 file_size = os.path.getsize(file_path)
                 file_mtime = os.path.getmtime(file_path)
                 size_kb = file_size / 1024
-                size_readable = f"{size_kb:.2f} KB" if size_kb < 1024 else f"{size_kb/1024:.2f} MB"
-                last_modified = datetime.datetime.fromtimestamp(file_mtime).strftime("%Y-%m-%d %H:%M:%S")
-                log_files.append({
-                    "name": f,
-                    "size": size_readable,
-                    "timestamp": last_modified
-                })
+                size_readable = (
+                    f"{size_kb:.2f} KB" if size_kb < 1024 else f"{size_kb/1024:.2f} MB"
+                )
+                last_modified = datetime.datetime.fromtimestamp(file_mtime).strftime(
+                    "%Y-%m-%d %H:%M:%S"
+                )
+                log_files.append(
+                    {"name": f, "size": size_readable, "timestamp": last_modified}
+                )
     except Exception as e:
         print(f"Error reading log files: {e}")
         log_files = []
@@ -2932,27 +3046,29 @@ def view_log(request, filename):
                 reader = csv.reader(file)
                 for row in reader:
                     if len(row) == 3:
-                        log_data.append({
-                            "timestamp": row[0],
-                            "level": row[1],
-                            "message": row[2]
-                        })
+                        log_data.append(
+                            {"timestamp": row[0], "level": row[1], "message": row[2]}
+                        )
         except Exception as e:
             log_data = []
             message = f"Error reading file '{filename}': {str(e)}"
 
     paginator = Paginator(log_data, 20)
-    page = request.GET.get('page', paginator.num_pages)
+    page = request.GET.get("page", paginator.num_pages)
     try:
         paginated_logs = paginator.page(page)
     except EmptyPage:
         paginated_logs = paginator.page(paginator.num_pages)
-    return render(request, "diagnostic_logs/index.html", {
-        "log_data": paginated_logs,
-        "filename": filename,
-        "paginator": paginator,
-        "message": message
-    })
+    return render(
+        request,
+        "diagnostic_logs/index.html",
+        {
+            "log_data": paginated_logs,
+            "filename": filename,
+            "paginator": paginator,
+            "message": message,
+        },
+    )
 
 
 def restart_network(request):
