@@ -340,23 +340,21 @@
                     </div>
                     <div class="form-group">
                         <button type="button" class="btn btn-orange" onclick="restart_network()">Restart Network</button>
-                        &nbsp; <span id="network-message" style="font-size: 12px;">
-                    * Network restart is required for changes to take effect. The page will automatically redirect to the new IP address as soon as the network is ready. Please allow up to 70 seconds for the process to complete.</span>
-                </div>
-                <div class="form-group">
-                    <button type="button" class="btn btn-orange" onclick="systemReboot(event)">Reboot</button>
-                </div>
-                <div class="form-group">
-                    <button type="button" class="btn red" onclick="systemFactoryReset(event)">Factory Reset</button>
-                </div>
-                <div class="form-group">
-                    <button type="button" class="btn red" onclick="systemInitDB(event)">Initialize DB</button>
+                    </div>
+                    <div class="form-group">
+                        <button type="button" class="btn btn-orange" onclick="systemReboot(event)">Reboot</button>
+                    </div>
+                    <div class="form-group">
+                        <button type="button" class="btn red" onclick="systemFactoryReset(event)">Factory Reset</button>
+                    </div>
+                    <div class="form-group">
+                        <button type="button" class="btn red" onclick="systemInitDB(event)">Initialize DB</button>
+                    </div>
                 </div>
             </div>
+            <div id="message" style="margin-top: 20px;"></div>
         </div>
-        <div id="message" style="margin-top: 20px;"></div>
-    </div>
-</form>
+    </form>
 </div>
 </div>
 {% endblock %}
@@ -882,19 +880,27 @@ function getCookie(name) {
 }
 
 async function checkNetworkAvailability(newIp, port, countdownTotal, delay, removeCountdown) {
+    const enforceHttps = document.getElementById('enforce_https').checked;
+
+    const baseUrl = enforceHttps 
+        ? `https://${newIp}` 
+        : `http://${newIp}:${port}/`;
+
     for (let i = 0; i < countdownTotal / (delay / 1000); i++) {
         await new Promise((resolve) => setTimeout(resolve, delay));
         try {
-            const response = await fetch(`http://${newIp}:${port}/`, { mode: 'no-cors' });
+            const response = await fetch(baseUrl, { mode: 'no-cors' });
+
             if (response) {
                 removeCountdown();
-                window.location.href = `http://${newIp}:${port}/`;
+                window.location.href = baseUrl;
                 return;
             }
         } catch (error) {
             console.log("Waiting for network to be available...");
         }
     }
+
     alert("Network check failed. Please try reloading manually.");
 }
 
@@ -964,9 +970,9 @@ function doSystemReboot(newIp, port, countdownTotal, delay, initialDelay) {
 function systemReboot(event) {
     const newIp = document.getElementById("ip_address_lan1").value;
     const port = "8000";
-    const countdownTotal = 80;
+    const countdownTotal = 105;
     const delay = 3000;
-    const initialDelay = 20000;
+    const initialDelay = countdownTotal / 2 * 1000;
 
     doSystemReboot(newIp, port, countdownTotal, delay, initialDelay);
 }
