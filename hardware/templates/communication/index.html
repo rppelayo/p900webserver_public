@@ -338,25 +338,30 @@
                                 {% if not perms.hardware.change_communication %}disabled{% endif %}>Save</button>
                         <button type="button" class="btn default" onclick="history.go(-1);">Cancel</button>
                     </div>
+                    <p id="refreshMessage"
+                       style="display: none;
+                              margin-top: 10px;
+                              font-style: italic;
+                              color: #666">
+                        Please allow 6 seconds for the page to refresh after saving the configuration.
+                    </p>
                     <div class="form-group">
                         <button type="button" class="btn btn-orange" onclick="restart_network()">Restart Network</button>
-                        &nbsp; <span id="network-message" style="font-size: 12px;">
-                    * Network restart is required for changes to take effect. The page will automatically redirect to the new IP address as soon as the network is ready. Please allow up to 70 seconds for the process to complete.</span>
-                </div>
-                <div class="form-group">
-                    <button type="button" class="btn btn-orange" onclick="systemReboot(event)">Reboot</button>
-                </div>
-                <div class="form-group">
-                    <button type="button" class="btn red" onclick="systemFactoryReset(event)">Factory Reset</button>
-                </div>
-                <div class="form-group">
-                    <button type="button" class="btn red" onclick="systemInitDB(event)">Initialize DB</button>
+                    </div>
+                    <div class="form-group">
+                        <button type="button" class="btn btn-orange" onclick="systemReboot(event)">Reboot</button>
+                    </div>
+                    <div class="form-group">
+                        <button type="button" class="btn red" onclick="systemFactoryReset(event)">Factory Reset</button>
+                    </div>
+                    <div class="form-group">
+                        <button type="button" class="btn red" onclick="systemInitDB(event)">Initialize DB</button>
+                    </div>
                 </div>
             </div>
+            <div id="message" style="margin-top: 20px;"></div>
         </div>
-        <div id="message" style="margin-top: 20px;"></div>
-    </div>
-</form>
+    </form>
 </div>
 </div>
 {% endblock %}
@@ -681,14 +686,7 @@ function save_eth0(e) {
               alert(xhr.status + ": " + xhr.responseText);
         }
     }); 
-
-    // Display a message
-    var messageDiv = document.getElementById('message');
-    messageDiv.innerHTML = "The configuration has been saved!";
-    // Hide the message after 2 seconds
-    setTimeout(function() {
-      messageDiv.style.display = "none";
-    }, 2000);
+    document.getElementById('refreshMessage').style.display = 'block';
 }
 
 function save_eth1(e) {
@@ -735,9 +733,6 @@ function save_and_update(e) {
 function updateProtocol(reboot) {
 	var protocolValue = $("input[name='protocol']:checked"). val();
 
-	if (reboot == 1) {
-		reboot_start();
-	}
 	$.ajax({
         url : "/hardware/protocol/", 
         type : "POST",
@@ -802,65 +797,15 @@ function setScriptSetting() {
 async function restart_network() {
     const newIp = document.getElementById("ip_address_lan1").value;
     const port = "8000";
-
-    function showCountdown() {
-        const countdownModal = document.createElement("div");
-        countdownModal.style.position = "fixed";
-        countdownModal.style.top = "0";
-        countdownModal.style.left = "0";
-        countdownModal.style.width = "100%";
-        countdownModal.style.height = "100%";
-        countdownModal.style.backgroundColor = "rgba(0, 0, 0, 0.8)";
-        countdownModal.style.color = "#fff";
-        countdownModal.style.display = "flex";
-        countdownModal.style.alignItems = "center";
-        countdownModal.style.justifyContent = "center";
-        countdownModal.style.fontSize = "2em";
-        countdownModal.id = "countdownModal";
-        
-        const countdownText = document.createElement("p");
-        countdownText.id = "countdownText";
-        countdownModal.appendChild(countdownText);
-        document.body.appendChild(countdownModal);
-
-        let countdown = 60;
-        const countdownInterval = setInterval(() => {
-            countdownText.textContent = `Redirecting in ${countdown} seconds...`;
-            countdown--;
-            if (countdown < 0) {
-                clearInterval(countdownInterval);
-            }
-        }, 1000);
-
-        return () => {
-            clearInterval(countdownInterval);
-            document.body.removeChild(countdownModal);
-        };
-    }
-
-    async function checkNetworkAvailability(removeCountdown) {
-        for (let i = 0; i < 20; i++) {
-            await new Promise((resolve) => setTimeout(resolve, 3000));
-            try {
-                const response = await fetch(`http://${newIp}:${port}/`, { mode: 'no-cors' });
-                if (response) {
-                    removeCountdown();
-                    window.location.href = `http://${newIp}:${port}/`;
-                    return;
-                }
-            } catch (error) {
-                console.log("Waiting for network to be available...");
-            }
-        }
-        alert("Network check failed. Please try reloading manually.");
-    }
+    const countdownTotal = 10;
+    const delay = 3000;
+    const initialDelay = 3000;
 
     try {
-        const removeCountdown = showCountdown();
-
+        const removeCountdown = showCountdown(countdownTotal);
         setTimeout(() => {
-            checkNetworkAvailability(removeCountdown);
-        }, 10000);
+            checkNetworkAvailability(newIp, port, countdownTotal, delay, removeCountdown);
+        }, initialDelay);
     } catch (error) {
         console.error("Network restart process failed:", error);
     }
@@ -882,19 +827,27 @@ function getCookie(name) {
 }
 
 async function checkNetworkAvailability(newIp, port, countdownTotal, delay, removeCountdown) {
+    const enforceHttps = document.getElementById('enforce_https').checked;
+
+    const baseUrl = enforceHttps 
+        ? `https://${newIp}` 
+        : `http://${newIp}:${port}/`;
+
     for (let i = 0; i < countdownTotal / (delay / 1000); i++) {
         await new Promise((resolve) => setTimeout(resolve, delay));
         try {
-            const response = await fetch(`http://${newIp}:${port}/`, { mode: 'no-cors' });
+            const response = await fetch(baseUrl, { mode: 'no-cors' });
+
             if (response) {
                 removeCountdown();
-                window.location.href = `http://${newIp}:${port}/`;
+                window.location.href = baseUrl;
                 return;
             }
         } catch (error) {
             console.log("Waiting for network to be available...");
         }
     }
+
     alert("Network check failed. Please try reloading manually.");
 }
 
@@ -964,9 +917,9 @@ function doSystemReboot(newIp, port, countdownTotal, delay, initialDelay) {
 function systemReboot(event) {
     const newIp = document.getElementById("ip_address_lan1").value;
     const port = "8000";
-    const countdownTotal = 80;
+    const countdownTotal = 105;
     const delay = 3000;
-    const initialDelay = 20000;
+    const initialDelay = countdownTotal / 2 * 1000;
 
     doSystemReboot(newIp, port, countdownTotal, delay, initialDelay);
 }
@@ -1069,20 +1022,7 @@ function systemInitDB(event) {
     });
 }
 
-function reboot_start() {
-    start_no = 60;
-    var interval = setInterval(function () {
-        if (start_no <= 60 && start_no >= 0) {
-        	$('#rebootDiv').attr('hidden', false);
-        	$('#reboot_msg').text(start_no);
-        	start_no = start_no - 1;
-        } else {
-            clearInterval(interval);
-            $("#rebootDiv").attr('hidden', true);
-        }
 
-    }, 1000);
-}
     </script>
     <script>
     function sync_ip_address(sourceId, targetId) {
