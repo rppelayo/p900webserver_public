@@ -3354,13 +3354,9 @@ def eth0setting(request):
         system(eth0_value[0])
 
     if modify_flag:
-
-        subprocess.call("/etc/init.d/S40network restart", shell=True)
-        system("sync")
-        print("IP addr changed: system will reboot in 5 sec...")
-        time.sleep(5)
-        print("system rebooting...")
-        system("reboot")
+        subprocess.run(["modprobe", "-r", "bonding"], check=True)
+        subprocess.run(["modprobe", "bonding"], check=True)
+        subprocess.run(["/etc/init.d/S40network", "restart"], check=True)
 
     return HttpResponse(status=204)
 
