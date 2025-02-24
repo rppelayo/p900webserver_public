@@ -3083,6 +3083,102 @@ def restart_network(request):
         return JsonResponse({"status": "error", "message": str(e)}, status=500)
 
 
+@csrf_exempt
+@require_POST
+def initialize_database(request):
+    try:
+        data = json.loads(request.body)
+
+        script_path = data.get("script", "/root/settings/database_initialization.sh")
+
+        expected_path = "/root/settings/database_initialization.sh"
+        if script_path != expected_path:
+            return JsonResponse({"error": "Invalid script path"}, status=403)
+
+        if not os.path.exists(script_path):
+            return JsonResponse(
+                {"error": "Initialization script not found"}, status=404
+            )
+
+        if not os.access(script_path, os.X_OK):
+            return JsonResponse({"error": "Script is not executable"}, status=500)
+
+        try:
+            subprocess.run([script_path], check=True)
+
+            return JsonResponse(
+                {
+                    "message": "Database initialization completed",
+                },
+                status=200,
+            )
+
+        except subprocess.CalledProcessError as e:
+            return JsonResponse(
+                {
+                    "error": "Database initialization failed",
+                    "details": f"Script exited with code {e.returncode}",
+                },
+                status=500,
+            )
+
+    except json.JSONDecodeError as e:
+        return JsonResponse({"error": "Invalid request format"}, status=400)
+
+    except Exception as e:
+        return JsonResponse(
+            {"error": "Internal server error", "details": str(e)}, status=500
+        )
+
+
+@csrf_exempt
+@require_POST
+def factory_reset(request):
+    try:
+        data = json.loads(request.body)
+
+        script_path = data.get("script", "/root/settings/factory_reset.sh")
+
+        expected_path = "/root/settings/factory_reset.sh"
+        if script_path != expected_path:
+            return JsonResponse({"error": "Invalid script path"}, status=403)
+
+        if not os.path.exists(script_path):
+            return JsonResponse(
+                {"error": "Initialization script not found"}, status=404
+            )
+
+        if not os.access(script_path, os.X_OK):
+            return JsonResponse({"error": "Script is not executable"}, status=500)
+
+        try:
+            subprocess.run([script_path], check=True)
+
+            return JsonResponse(
+                {
+                    "message": "Database initialization completed",
+                },
+                status=200,
+            )
+
+        except subprocess.CalledProcessError as e:
+            return JsonResponse(
+                {
+                    "error": "Database initialization failed",
+                    "details": f"Script exited with code {e.returncode}",
+                },
+                status=500,
+            )
+
+    except json.JSONDecodeError as e:
+        return JsonResponse({"error": "Invalid request format"}, status=400)
+
+    except Exception as e:
+        return JsonResponse(
+            {"error": "Internal server error", "details": str(e)}, status=500
+        )
+
+
 def readReaderType():
     protocol = 0
 
