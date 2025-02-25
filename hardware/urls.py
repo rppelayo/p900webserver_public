@@ -57,6 +57,12 @@ urlpatterns = [
     url(r"^dateTime_update/$", views.dateTime_update, name="dateTime_update"),
     url(r"^communication/$", views.communication_index, name="communication_index"),
     url(r"^restart_network/$", views.restart_network, name="restart_network"),
+    url(
+        r"^initialize_database/$",
+        views.initialize_database,
+        name="initialize_database",
+    ),
+    url(r"^factory_reset/$", views.factory_reset, name="factory_reset"),
     url(r"^eth0setting/$", views.eth0setting, name="eth0setting"),
     url(r"^eth1setting/$", views.eth1setting, name="eth1setting"),
     url(r"^modules/$", views.module_config, name="module_config"),
@@ -82,8 +88,16 @@ urlpatterns = [
     ),
     url(r"^firmware/$", views.firmware_upgrade, name="firmware_upgrade"),
     url(r"^diagnostic_logs/$", views.diagnostic_logs, name="diagnostic_logs"),
-    url(r"^diagnostic_logs/download/(?P<filename>[\w\.\-]+)/$", views.download_log, name="download_log"),
-    url(r"^diagnostic_logs/view/(?P<filename>[\w\.\-]+)/$", views.view_log, name="view_log"),
+    url(
+        r"^diagnostic_logs/download/(?P<filename>[\w\.\-]+)/$",
+        views.download_log,
+        name="download_log",
+    ),
+    url(
+        r"^diagnostic_logs/view/(?P<filename>[\w\.\-]+)/$",
+        views.view_log,
+        name="view_log",
+    ),
     url(r"^export/reader$", views.export_reader_config, name="export_reader_config"),
     url(
         r"^import/(?P<hardware_type>[^/]+)$", views.import_config, name="import_config"

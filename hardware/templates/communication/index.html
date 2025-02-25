@@ -943,7 +943,23 @@ async function doSystemFactoryReset(newIp, port, countdownTotal, delay, initialD
     try {
         const removeCountdown = showCountdown(countdownTotal);
 
-        doSystemAction(1);
+        const url = '{% url "hardware:factory_reset" %}';
+
+        const response = await fetch(url, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({
+                script: '/root/settings/factory_reset.sh'
+            })
+        });
+
+        const result = await response.json();
+
+        if (!response.ok) {
+            throw new Error(result.error || 'factory_reset failed');
+        }
 
         setTimeout(() => {
             checkNetworkAvailability(newIp, port, countdownTotal, delay, removeCountdown);
@@ -956,9 +972,9 @@ async function doSystemFactoryReset(newIp, port, countdownTotal, delay, initialD
 function systemFactoryReset(event) {
     const newIp = "192.168.168.101";
     const port = "8000";
-    const countdownTotal = 200;
+    const countdownTotal = 150;
     const delay = 3000;
-    const initialDelay = 20000;
+    const initialDelay = countdownTotal / 2 * 1000;
 
     bootbox.confirm({
         message: "Are you sure you want to reset to factory settings and reboot? All readers/inputs/outputs will be disarmed/deactivated during rebooting.",
@@ -985,13 +1001,33 @@ async function doSystemInitDB(newIp, port, countdownTotal, delay, initialDelay) 
     try {
         const removeCountdown = showCountdown(countdownTotal);
 
-        doSystemAction(2);
+        const url = '{% url "hardware:initialize_database" %}';
+
+        const response = await fetch(url, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({
+                script: '/root/settings/database_initialization.sh'
+            })
+        });
+
+        const result = await response.json();
+
+        if (!response.ok) {
+            throw new Error(result.error || 'Database initialization failed');
+        }
 
         setTimeout(() => {
             checkNetworkAvailability(newIp, port, countdownTotal, delay, removeCountdown);
         }, initialDelay);
     } catch (error) {
-        console.error("Database initialization and network redirection failed:", error);
+        removeCountdown();
+        bootbox.alert({
+            message: `Error initializing database: ${error.message}`,
+            className: 'error-modal'
+        });
     }
 }
 
@@ -1000,7 +1036,7 @@ function systemInitDB(event) {
     const port = "8000";
     const countdownTotal = 150;
     const delay = 3000;
-    const initialDelay = 20000;
+    const initialDelay = countdownTotal / 2 * 1000;
 
     bootbox.confirm({
         message: "Are you sure you want to initialize the database and reboot? All readers/inputs/outputs will be disarmed/deactivated during rebooting.",

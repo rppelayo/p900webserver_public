@@ -1,5 +1,16 @@
 # P900 V5 Webserver Change Log
 
+## Version v3.0.23t32
+
+- Upgraded factory reset and db init.
+
+- /root/settings/database_initialization.sh
+- /root/settings/factory_reset.sh
+- /root/settings/ipconfig.bin.bak
+- /root/settings/systemConfig.ini.bak
+- /etc/init.d/S87instalpsql
+- /etc/init.d/\_S86applnProgram
+
 ## Version v3.0.23t31
 
 - Added enforce HTTPS for all pages.
