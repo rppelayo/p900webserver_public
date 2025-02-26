@@ -8,6 +8,11 @@ urlpatterns = [
     url(r"^new_user/$", views.new_user, name="new_user"),
     url(r"^edit_user/(?P<pk>[^/]+)$", views.edit_user, name="edit_user"),
     url(r"^edit_password/(?P<pk>[^/]+)$", views.edit_pw, name="edit_pw"),
+    url(
+        r"^change_password/(?P<pk>[^/]+)/$",
+        views.change_password,
+        name="change_password",
+    ),
     url(r"^delete_user/(?P<pk>[^/]+)$", views.delete_user, name="delete_user"),
     url(r"^login$", views.login, name="login"),
     url(r"^logout/$", views.logout, name="logout"),

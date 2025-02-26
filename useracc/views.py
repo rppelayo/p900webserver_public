@@ -342,9 +342,20 @@ def login(request):
                         },
                     )
 
+                is_first_login = user.last_login is None
                 user_login(request, user)
                 add_login_event(request, user, ip)
                 scan_module(request)
+
+                if is_first_login and not request.session.get(
+                    "first_login_message_shown", False
+                ):
+                    messages.info(
+                        request,
+                        "This is your first login. Please change your password.",
+                    )
+                    request.session["first_login_message_shown"] = True
+                    return redirect("useracc:change_password", pk=user.pk)
                 return redirect("monitoring:dashboard_view")
 
             except Exception as e:
@@ -362,6 +373,54 @@ def login(request):
         request,
         "user/login.html",
         {"form": form, "web_server_version": web_server_version},
+    )
+
+
+def change_password(request, pk):
+    user = get_object_or_404(Users, pk=pk)
+
+    is_first_login = user.last_login is None
+
+    if request.method == "POST":
+        form = CustomPasswordChangeForm(
+            user=user, current_user=request.user, target_user=user, data=request.POST
+        )
+        if form.is_valid():
+            form.save()
+
+            user.pw_changedon = timezone.now()
+            user.save()
+
+            messages.success(request, "Password successfully changed.")
+
+            storage = messages.get_messages(request)
+            storage.used = True
+
+            if str(request.user.pk) == str(pk):
+                logout(request)
+                if "first_login_message_shown" in request.session:
+                    del request.session["first_login_message_shown"]
+                return redirect("useracc:login")
+            else:
+                return redirect("useracc:user_index")
+    else:
+        form = CustomPasswordChangeForm(
+            user=user, current_user=request.user, target_user=user
+        )
+
+    return render(
+        request,
+        "user/change_password.html",
+        {
+            "form": form,
+            "user": user,
+            "is_first_login": is_first_login,
+            "change_reason": (
+                "This is your first login"
+                if is_first_login
+                else "Your password has expired"
+            ),
+        },
     )
 
 

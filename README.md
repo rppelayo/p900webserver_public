@@ -1,5 +1,9 @@
 # P900 V5 Webserver Change Log
 
+## Version v3.0.23t33
+
+- Added first login check.
+
 ## Version v3.0.23t32
 
 - Upgraded factory reset and db init.
