@@ -45,6 +45,17 @@ class Users(AbstractBaseUser, PermissionsMixin):
         return reverse("edit_user", kwargs={"pk": self.pk})
 
 
+class PasswordHistory(models.Model):
+    user = models.ForeignKey(
+        Users, on_delete=models.CASCADE, related_name="password_history"
+    )
+    password = models.CharField(max_length=128)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["-created_at"]
+
+
 class LoginUsers(models.Model):
     ip_address = models.GenericIPAddressField("IP Address")
     login_id = models.CharField("Login ID", max_length=30)

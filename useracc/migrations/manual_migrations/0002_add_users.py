@@ -5,12 +5,14 @@ from django.db import migrations
 
 def add_manager(apps, schema_editor):
     User = apps.get_model("useracc", "Users")
-    User.objects.create(
+    PasswordHistory = apps.get_model("useracc", "PasswordHistory")
+    manager = User.objects.create(
         login_id="manager",
         idletime_logout=0,
         is_superuser=True,
-        password=make_password("manager"),
+        password=make_password("managermanager"),
     )
+    PasswordHistory.objects.create(user=manager, password=manager.password)
 
 
 def remove_manager(apps, schema_editor):
@@ -20,39 +22,43 @@ def remove_manager(apps, schema_editor):
 
 def add_users(apps, schema_editor):
     User = apps.get_model("useracc", "Users")
+    PasswordHistory = apps.get_model("useracc", "PasswordHistory")
     users_data = [
         {
             "login_id": "user1",
             "idletime_logout": 0,
             "is_superuser": True,
-            "password": make_password("user1"),
+            "password": make_password("user1user1user1"),
         },
         {
             "login_id": "user2",
             "idletime_logout": 0,
             "is_superuser": True,
-            "password": make_password("user2"),
+            "password": make_password("user2user2user2"),
         },
         {
             "login_id": "user3",
             "idletime_logout": 0,
             "is_superuser": True,
-            "password": make_password("user3"),
+            "password": make_password("user3user3user3"),
         },
         {
             "login_id": "user4",
             "idletime_logout": 0,
             "is_superuser": True,
-            "password": make_password("user4"),
+            "password": make_password("user4user4user4"),
         },
         {
             "login_id": "user5",
             "idletime_logout": 0,
             "is_superuser": True,
-            "password": make_password("user5"),
+            "password": make_password("user5user5user5"),
         },
     ]
-    User.objects.bulk_create([User(**data) for data in users_data])
+    users = User.objects.bulk_create([User(**data) for data in users_data])
+    PasswordHistory.objects.bulk_create(
+        [PasswordHistory(user=user, password=user.password) for user in users]
+    )
 
 
 def remove_users(apps, schema_editor):
