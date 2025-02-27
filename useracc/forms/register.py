@@ -1,5 +1,6 @@
 from django import forms
 from useracc.models import Users, Role
+from django.contrib.auth.hashers import check_password
 from django.contrib.auth.models import Group
 from django.core.validators import MinValueValidator
 from django.core.exceptions import ValidationError
@@ -222,6 +223,12 @@ class CustomPasswordChangeForm(forms.Form):
         password = self.cleaned_data.get("new_password1", "").strip()
         if len(password) < 12:
             raise ValidationError("Password must be at least 12 characters long.")
+
+        last_passwords = self.target_user.password_history.all()[:3]
+        for old_password in last_passwords:
+            if check_password(password, old_password.password):
+                raise ValidationError("You cannot reuse any of your last 3 passwords.")
+
         return password
 
     def clean(self):
@@ -242,7 +249,10 @@ class CustomPasswordChangeForm(forms.Form):
         return cleaned_data
 
     def save(self, commit=True):
-        self.target_user.set_password(self.cleaned_data["new_password1"])
+        new_password = self.cleaned_data["new_password1"]
+        self.target_user.set_password(new_password)
         if commit:
+            # Add to password history
+            self.target_user.password_history.create(password=self.target_user.password)
             self.target_user.save()
         return self.target_user
