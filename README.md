@@ -1,5 +1,9 @@
 # P900 V5 Webserver Change Log
 
+## Version v3.0.23t35
+
+- Prevent password reuse of at least three (3) previous passwords.
+
 ## Version v3.0.23t34
 
 - Added enforce 12-character password policy.
