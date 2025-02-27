@@ -1,5 +1,9 @@
 # P900 V5 Webserver Change Log
 
+## Version v3.0.23t34
+
+- Added enforce 12-character password policy.
+
 ## Version v3.0.23t33
 
 - Added first login check.
