@@ -2,6 +2,7 @@ from django import forms
 from useracc.models import Users, Role
 from django.contrib.auth.models import Group
 from django.core.validators import MinValueValidator
+from django.core.exceptions import ValidationError
 from setting.settings import pin_write, pin_read
 from django.contrib.auth.forms import PasswordChangeForm as BasePasswordChangeForm
 
@@ -196,23 +197,52 @@ class EditSuperuserForm(forms.ModelForm):
         return user
 
 
-class CustomPasswordChangeForm(BasePasswordChangeForm):
-    """
-    Custom Password Change Form to hide the old password field when the current user
-    is changing someone else's password.
-    """
+class CustomPasswordChangeForm(forms.Form):
+    old_password = forms.CharField(
+        widget=forms.PasswordInput(attrs={"placeholder": "Old Password"}),
+        label="Old Password",
+        required=False,
+    )
+    new_password1 = forms.CharField(
+        widget=forms.PasswordInput(attrs={"placeholder": "New Password"}),
+        label="New Password",
+    )
+    new_password2 = forms.CharField(
+        widget=forms.PasswordInput(attrs={"placeholder": "Confirm New Password"}),
+        label="Confirm New Password",
+    )
 
-    def __init__(self, *args, **kwargs):
-        current_user = kwargs.pop("current_user", None)
-        target_user = kwargs.pop("target_user", None)
+    def __init__(self, user, current_user, target_user, *args, **kwargs):
+        self.user = user
+        self.current_user = current_user
+        self.target_user = target_user
         super().__init__(*args, **kwargs)
 
-        # Hide old password if current_user is not the same as target_user
-        if current_user and target_user and current_user != target_user:
-            self.fields.pop("old_password")
+    def clean_new_password1(self):
+        password = self.cleaned_data.get("new_password1", "").strip()
+        if len(password) < 12:
+            raise ValidationError("Password must be at least 12 characters long.")
+        return password
 
-    def clean_old_password(self):
-        # Only validate the old password if the field is present (i.e. for own password change)
-        if "old_password" in self.cleaned_data:
-            return super().clean_old_password()
-        return None  # Skip validation if the field is not present
+    def clean(self):
+        cleaned_data = super().clean()
+        new_password1 = cleaned_data.get("new_password1")
+        new_password2 = cleaned_data.get("new_password2")
+
+        if new_password1 and new_password2:
+            new_password1 = new_password1.strip()
+            new_password2 = new_password2.strip()
+
+            if new_password1 != new_password2:
+                raise ValidationError("The two password fields must match.")
+
+            cleaned_data["new_password1"] = new_password1
+            cleaned_data["new_password2"] = new_password2
+
+        return cleaned_data
+
+    def save(self, commit=True):
+        self.target_user.set_password(self.cleaned_data["new_password1"])
+        if commit:
+            self.target_user.save()
+        return self.target_user
