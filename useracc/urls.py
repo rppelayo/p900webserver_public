@@ -30,4 +30,9 @@ urlpatterns = [
         views.enable_disable_user,
         name="enable_disable_user",
     ),
+    url(
+        r"^user_credential_setting/$",
+        views.user_credential_setting,
+        name="user_credential_setting",
+    ),
 ]

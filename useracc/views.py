@@ -4,7 +4,7 @@ from django.contrib.auth import (
     logout as user_logout,
     update_session_auth_hash,
 )
-from django.contrib.auth.decorators import permission_required
+from django.contrib.auth.decorators import permission_required, login_required
 from django.contrib.auth.forms import PasswordChangeForm
 from django.contrib.auth.models import Group, ContentType, Permission
 from django.contrib import messages
@@ -32,6 +32,7 @@ from .forms import (
     FieldSet,
     GroupProfileForm,
     CustomPasswordChangeForm,
+    EditUserCredentialSettingForm,
 )
 from .models import Users, Role, LoginUsers, GroupProfile
 from report.audit_log import log_addition, log_change, log_deletion, login_log
@@ -315,10 +316,49 @@ def login(request):
     if request.method == "POST":
         form = AuthenticationForm(data=request.POST)
         if form.is_valid():
-            user = authenticate(
-                login_id=request.POST["login_id"], password=request.POST["password"]
-            )
+            login_id = request.POST["login_id"]
+            password = request.POST["password"]
+            user = authenticate(login_id=login_id, password=password)
+
+            try:
+                user_obj = Users.objects.get(login_id=login_id)
+                if not user_obj.is_active:
+                    return render(
+                        request,
+                        "user/login.html",
+                        {
+                            "form": form,
+                            "err_msg": "Your account is locked due to too many failed login attempts.",
+                        },
+                    )
+            except Users.DoesNotExist:
+                user_obj = None
+
             if user is None:
+                if user_obj:
+                    user_obj.login_retry += 1
+                    limit = user_obj.login_retry_limit
+                    remaining = limit - user_obj.login_retry
+                    if user_obj.login_retry >= limit:
+                        user_obj.is_active = False
+                        user_obj.save()
+                        return render(
+                            request,
+                            "user/login.html",
+                            {
+                                "form": form,
+                                "err_msg": "Your account is locked due to too many failed login attempts.",
+                            },
+                        )
+                    user_obj.save()
+                    return render(
+                        request,
+                        "user/login.html",
+                        {
+                            "form": form,
+                            "err_msg": f"The login ID or password you entered is incorrect, remaining attempts: {remaining}",
+                        },
+                    )
                 return render(
                     request,
                     "user/login.html",
@@ -560,9 +600,39 @@ def enable_disable_user(request, pk):
     user = get_object_or_404(Users, pk=pk)
 
     user.is_active = not user.is_active
+    if user.is_active:
+        user.login_retry = 0
     user.save()
 
     action = "enabled" if user.is_active else "disabled"
     return JsonResponse(
         {"status": "success", "message": f"User {user.login_id} {action}"}
+    )
+
+
+@login_required
+def user_credential_setting(request):
+    if request.user.login_id != "manager":
+        request.session['err_msg'] = "Only manager can access this page."
+        return redirect("monitoring:dashboard_view")
+
+    users = Users.objects.all()
+    if request.method == "POST":
+        form = EditUserCredentialSettingForm(users, data=request.POST)
+        if form.is_valid():
+            form.save()
+            return render(
+                request,
+                "user/user_credential_setting.html",
+                {
+                    "form": form,
+                    "users": users,
+                    "success_msg": "Retry limits updated successfully.",
+                },
+            )
+    else:
+        form = EditUserCredentialSettingForm(users)
+
+    return render(
+        request, "user/user_credential_setting.html", {"form": form, "users": users}
     )

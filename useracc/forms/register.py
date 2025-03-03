@@ -256,3 +256,40 @@ class CustomPasswordChangeForm(forms.Form):
             self.target_user.password_history.create(password=self.target_user.password)
             self.target_user.save()
         return self.target_user
+
+
+class EditUserCredentialSettingForm(forms.Form):
+    def __init__(self, users, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.users = users
+        for user in users:
+            self.fields[f"retry_limit_{user.id}"] = forms.IntegerField(
+                label=f"Retry Limit for {user.login_id}",
+                initial=user.login_retry_limit,
+                min_value=1,
+                max_value=20,
+                widget=forms.NumberInput(
+                    attrs={"class": "form-control", "style": "width: 80px;"}
+                ),
+            )
+
+    def clean(self):
+        cleaned_data = super().clean()
+        for user in self.users:
+            field_name = f"retry_limit_{user.id}"
+            if field_name in cleaned_data:
+                limit = cleaned_data[field_name]
+                if not isinstance(limit, int) or limit < 1 or limit > 20:
+                    raise ValidationError(
+                        f"Retry limit for {user.login_id} must be between 1 and 20."
+                    )
+        return cleaned_data
+
+    def save(self, commit=True):
+        for user in self.users:
+            field_name = f"retry_limit_{user.id}"
+            if field_name in self.cleaned_data:
+                user.login_retry_limit = self.cleaned_data[field_name]
+                if commit:
+                    user.save()
+        return self.users
