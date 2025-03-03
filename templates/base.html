@@ -170,6 +170,11 @@
                                         <a href="{% url 'useracc:user_index' %}">Users</a>
                                     </li>
                                 {% endif %}
+                                {% if user.login_id == "manager" %}
+                                    <li>
+                                        <a href="{% url 'useracc:user_credential_setting' %}">User Credential Settings</a>
+                                    </li>
+                                {% endif %}
                             </ul>
                         </li>
                         <!-- SETTINGS MENU -->
