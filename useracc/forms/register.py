@@ -272,24 +272,66 @@ class EditUserCredentialSettingForm(forms.Form):
                     attrs={"class": "form-control", "style": "width: 80px;"}
                 ),
             )
+            self.fields[f"expiry_days_{user.id}"] = forms.IntegerField(
+                label=f"Password Expiry Days for {user.login_id}",
+                initial=user.password_expiry_days,
+                min_value=1,
+                max_value=365,
+                widget=forms.NumberInput(
+                    attrs={"class": "form-control", "style": "width: 80px;"}
+                ),
+            )
+            self.fields[f"warning_days_{user.id}"] = forms.IntegerField(
+                label=f"Password Warning Days for {user.login_id}",
+                initial=user.password_warning_days,
+                min_value=1,
+                max_value=90,
+                widget=forms.NumberInput(
+                    attrs={"class": "form-control", "style": "width: 80px;"}
+                ),
+            )
 
     def clean(self):
         cleaned_data = super().clean()
         for user in self.users:
-            field_name = f"retry_limit_{user.id}"
-            if field_name in cleaned_data:
-                limit = cleaned_data[field_name]
+            retry_field = f"retry_limit_{user.id}"
+            if retry_field in cleaned_data:
+                limit = cleaned_data[retry_field]
                 if not isinstance(limit, int) or limit < 1 or limit > 20:
                     raise ValidationError(
                         f"Retry limit for {user.login_id} must be between 1 and 20."
+                    )
+            expiry_field = f"expiry_days_{user.id}"
+            if expiry_field in cleaned_data:
+                expiry = cleaned_data[expiry_field]
+                if not isinstance(expiry, int) or expiry < 1 or expiry > 365:
+                    raise ValidationError(
+                        f"Password expiry days for {user.login_id} must be between 1 and 365."
+                    )
+            warning_field = f"warning_days_{user.id}"
+            if warning_field in cleaned_data:
+                warning = cleaned_data[warning_field]
+                if not isinstance(warning, int) or warning < 1 or warning > 90:
+                    raise ValidationError(
+                        f"Password warning days for {user.login_id} must be between 1 and 90."
+                    )
+                if warning > cleaned_data[expiry_field]:
+                    raise ValidationError(
+                        f"Warning days for {user.login_id} cannot exceed expiry days."
                     )
         return cleaned_data
 
     def save(self, commit=True):
         for user in self.users:
-            field_name = f"retry_limit_{user.id}"
-            if field_name in self.cleaned_data:
-                user.login_retry_limit = self.cleaned_data[field_name]
-                if commit:
-                    user.save()
+            retry_field = f"retry_limit_{user.id}"
+            expiry_field = f"expiry_days_{user.id}"
+            warning_field = f"warning_days_{user.id}"
+            if retry_field in self.cleaned_data:
+                user.login_retry_limit = self.cleaned_data[retry_field]
+            if expiry_field in self.cleaned_data:
+                user.password_expiry_days = self.cleaned_data[expiry_field]
+            if warning_field in self.cleaned_data:
+                user.password_warning_days = self.cleaned_data[warning_field]
+            if commit:
+                user.save()
         return self.users
