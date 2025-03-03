@@ -1,5 +1,10 @@
 # P900 V5 Webserver Change Log
 
+## Version v3.0.23t36
+
+- Revoke user identifications after a pre-defined number of failed logon attempts.
+- Added setting for login_retry_limit only if the current use is manager.
+
 ## Version v3.0.23t35
 
 - Prevent password reuse of at least three (3) previous passwords.
