@@ -21,6 +21,11 @@
     </li>
 {% endblock %}
 {% block content %}
+{% if err_msg %}
+        <div style="color: red; padding: 10px; margin-bottom: 15px; background-color: #ffe6e6; border: 1px solid #ffcccc; border-radius: 4px;">
+            <strong>Error:</strong> {{ err_msg }}
+        </div>
+    {% endif %}
     <div id="divDashboardChart" style="display:none;">
         <ul>
             <li class="dashlabel">

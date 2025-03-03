@@ -1,4 +1,5 @@
 from django.core.urlresolvers import reverse
+from django.core.validators import MinValueValidator, MaxValueValidator
 from django.contrib.auth.models import AbstractBaseUser, UserManager
 from django.contrib.auth.models import Permission, PermissionsMixin
 from django.db import models
@@ -31,6 +32,9 @@ class Users(AbstractBaseUser, PermissionsMixin):
     idletime_logout = models.IntegerField(default=5)
     locked = models.BooleanField(default=False)
     login_retry = models.SmallIntegerField(default=0)
+    login_retry_limit = models.SmallIntegerField(
+        default=5, validators=[MinValueValidator(1), MaxValueValidator(20)]
+    )
     created_on = models.DateTimeField(auto_now_add=True, null=True)
     is_active = models.BooleanField(default=True)
 

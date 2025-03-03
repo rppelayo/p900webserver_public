@@ -720,12 +720,13 @@ def dashboard_view(request):
 
     except socket.error:
         pass
-
+    err_msg = request.session.pop('err_msg', None)
     context = {
         "dipswitchinfo": dipswitchinfo,
         "versioninfo": versioninfo,
         "eth0data": eth0data,
         "databaseinfo": databaseinfo,
+        "err_msg": err_msg,
     }
     return render(request, "dashboard/index.html", context)
 

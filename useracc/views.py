@@ -4,7 +4,7 @@ from django.contrib.auth import (
     logout as user_logout,
     update_session_auth_hash,
 )
-from django.contrib.auth.decorators import permission_required
+from django.contrib.auth.decorators import permission_required, login_required
 from django.contrib.auth.forms import PasswordChangeForm
 from django.contrib.auth.models import Group, ContentType, Permission
 from django.contrib import messages
@@ -32,6 +32,7 @@ from .forms import (
     FieldSet,
     GroupProfileForm,
     CustomPasswordChangeForm,
+    EditUserCredentialSettingForm,
 )
 from .models import Users, Role, LoginUsers, GroupProfile
 from report.audit_log import log_addition, log_change, log_deletion, login_log
@@ -336,7 +337,7 @@ def login(request):
             if user is None:
                 if user_obj:
                     user_obj.login_retry += 1
-                    limit = 10 if login_id == "manager" else 5
+                    limit = user_obj.login_retry_limit
                     remaining = limit - user_obj.login_retry
                     if user_obj.login_retry >= limit:
                         user_obj.is_active = False
@@ -606,4 +607,32 @@ def enable_disable_user(request, pk):
     action = "enabled" if user.is_active else "disabled"
     return JsonResponse(
         {"status": "success", "message": f"User {user.login_id} {action}"}
+    )
+
+
+@login_required
+def user_credential_setting(request):
+    if request.user.login_id != "manager":
+        request.session['err_msg'] = "Only manager can access this page."
+        return redirect("monitoring:dashboard_view")
+
+    users = Users.objects.all()
+    if request.method == "POST":
+        form = EditUserCredentialSettingForm(users, data=request.POST)
+        if form.is_valid():
+            form.save()
+            return render(
+                request,
+                "user/user_credential_setting.html",
+                {
+                    "form": form,
+                    "users": users,
+                    "success_msg": "Retry limits updated successfully.",
+                },
+            )
+    else:
+        form = EditUserCredentialSettingForm(users)
+
+    return render(
+        request, "user/user_credential_setting.html", {"form": form, "users": users}
     )
