@@ -387,6 +387,23 @@ def login(request):
                 add_login_event(request, user, ip)
                 scan_module(request)
 
+                if user.is_password_expired():
+                    messages.error(
+                        request, "Your password has expired. Please change it now."
+                    )
+                    return redirect("useracc:change_password", pk=user.pk)
+
+                if user.is_password_warning_period():
+                    days_left = user.days_until_password_expires()
+                    messages.warning(
+                        request,
+                        f"Your password will expire in {days_left} days. Please consider changing it soon.",
+                    )
+                else:
+                    # Debug print for non-expired, non-warning cases
+                    days_left = user.days_until_password_expires()
+                    print(f"Your password will expire in {days_left} days")
+
                 if is_first_login and not request.session.get(
                     "first_login_message_shown", False
                 ):
@@ -396,6 +413,7 @@ def login(request):
                     )
                     request.session["first_login_message_shown"] = True
                     return redirect("useracc:change_password", pk=user.pk)
+
                 return redirect("monitoring:dashboard_view")
 
             except Exception as e:
@@ -417,7 +435,11 @@ def login(request):
 
 
 def change_password(request, pk):
-    user = get_object_or_404(Users, pk=pk)
+    user = Users.objects.get(pk=pk)
+    days_left = user.days_until_password_expires()
+    print(
+        f"Change password page - User {user.login_id}: Your password will expire in {days_left} days"
+    )
 
     is_first_login = user.last_login is None
 
@@ -613,7 +635,7 @@ def enable_disable_user(request, pk):
 @login_required
 def user_credential_setting(request):
     if request.user.login_id != "manager":
-        request.session['err_msg'] = "Only manager can access this page."
+        request.session["err_msg"] = "Only manager can access this page."
         return redirect("monitoring:dashboard_view")
 
     users = Users.objects.all()
