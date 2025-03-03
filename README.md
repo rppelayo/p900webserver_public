@@ -1,5 +1,12 @@
 # P900 V5 Webserver Change Log
 
+## Version v3.0.23t37
+
+- Added password_expiry_days and password_warning_days for password policy.
+- Added setting for password_expiry_days and password_warning_days only if the current use is manager.
+
+- /root/settings/db.dump
+
 ## Version v3.0.23t36
 
 - Revoke user identifications after a pre-defined number of failed logon attempts.
