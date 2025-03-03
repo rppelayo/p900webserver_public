@@ -315,10 +315,49 @@ def login(request):
     if request.method == "POST":
         form = AuthenticationForm(data=request.POST)
         if form.is_valid():
-            user = authenticate(
-                login_id=request.POST["login_id"], password=request.POST["password"]
-            )
+            login_id = request.POST["login_id"]
+            password = request.POST["password"]
+            user = authenticate(login_id=login_id, password=password)
+
+            try:
+                user_obj = Users.objects.get(login_id=login_id)
+                if not user_obj.is_active:
+                    return render(
+                        request,
+                        "user/login.html",
+                        {
+                            "form": form,
+                            "err_msg": "Your account is locked due to too many failed login attempts.",
+                        },
+                    )
+            except Users.DoesNotExist:
+                user_obj = None
+
             if user is None:
+                if user_obj:
+                    user_obj.login_retry += 1
+                    limit = 10 if login_id == "manager" else 5
+                    remaining = limit - user_obj.login_retry
+                    if user_obj.login_retry >= limit:
+                        user_obj.is_active = False
+                        user_obj.save()
+                        return render(
+                            request,
+                            "user/login.html",
+                            {
+                                "form": form,
+                                "err_msg": "Your account is locked due to too many failed login attempts.",
+                            },
+                        )
+                    user_obj.save()
+                    return render(
+                        request,
+                        "user/login.html",
+                        {
+                            "form": form,
+                            "err_msg": f"The login ID or password you entered is incorrect, remaining attempts: {remaining}",
+                        },
+                    )
                 return render(
                     request,
                     "user/login.html",
@@ -560,6 +599,8 @@ def enable_disable_user(request, pk):
     user = get_object_or_404(Users, pk=pk)
 
     user.is_active = not user.is_active
+    if user.is_active:
+        user.login_retry = 0
     user.save()
 
     action = "enabled" if user.is_active else "disabled"

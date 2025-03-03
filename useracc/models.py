@@ -21,7 +21,6 @@ class Role(models.Model):
 
 
 class Users(AbstractBaseUser, PermissionsMixin):
-
     id = models.UUIDField(primary_key=True, default=uuid.uuid4)
     login_id = models.CharField(max_length=30, unique=True)
     name = models.CharField(max_length=40, blank=True)
@@ -31,7 +30,7 @@ class Users(AbstractBaseUser, PermissionsMixin):
     language = models.CharField(max_length=30, blank=True)
     idletime_logout = models.IntegerField(default=5)
     locked = models.BooleanField(default=False)
-    login_retry = models.SmallIntegerField(null=True)
+    login_retry = models.SmallIntegerField(default=0)
     created_on = models.DateTimeField(auto_now_add=True, null=True)
     is_active = models.BooleanField(default=True)
 

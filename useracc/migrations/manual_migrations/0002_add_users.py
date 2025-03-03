@@ -10,6 +10,7 @@ def add_manager(apps, schema_editor):
         login_id="manager",
         idletime_logout=0,
         is_superuser=True,
+        login_retry=0,
         password=make_password("managermanager"),
     )
     PasswordHistory.objects.create(user=manager, password=manager.password)
@@ -28,30 +29,35 @@ def add_users(apps, schema_editor):
             "login_id": "user1",
             "idletime_logout": 0,
             "is_superuser": True,
+            "login_retry": 0,
             "password": make_password("user1user1user1"),
         },
         {
             "login_id": "user2",
             "idletime_logout": 0,
             "is_superuser": True,
+            "login_retry": 0,
             "password": make_password("user2user2user2"),
         },
         {
             "login_id": "user3",
             "idletime_logout": 0,
             "is_superuser": True,
+            "login_retry": 0,
             "password": make_password("user3user3user3"),
         },
         {
             "login_id": "user4",
             "idletime_logout": 0,
             "is_superuser": True,
+            "login_retry": 0,
             "password": make_password("user4user4user4"),
         },
         {
             "login_id": "user5",
             "idletime_logout": 0,
             "is_superuser": True,
+            "login_retry": 0,
             "password": make_password("user5user5user5"),
         },
     ]
