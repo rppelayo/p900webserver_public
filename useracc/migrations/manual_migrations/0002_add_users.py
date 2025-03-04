@@ -1,6 +1,7 @@
 from __future__ import unicode_literals
 from django.contrib.auth.hashers import make_password
 from django.db import migrations
+from django.utils import timezone
 
 
 def add_manager(apps, schema_editor):
@@ -14,7 +15,8 @@ def add_manager(apps, schema_editor):
         login_retry_limit=10,
         password_expiry_days=90,
         password_warning_days=14,
-        password=make_password("managermanager"),
+        pw_changedon=timezone.now(),
+        password=make_password("0123456789ab"),
     )
     PasswordHistory.objects.create(user=manager, password=manager.password)
 
@@ -36,7 +38,8 @@ def add_users(apps, schema_editor):
             "login_retry_limit": 5,
             "password_expiry_days": 90,
             "password_warning_days": 14,
-            "password": make_password("user1user1user1"),
+            "pw_changedon": timezone.now(),
+            "password": make_password("0123456789ab"),
         },
         {
             "login_id": "user2",
@@ -46,7 +49,8 @@ def add_users(apps, schema_editor):
             "login_retry_limit": 5,
             "password_expiry_days": 90,
             "password_warning_days": 14,
-            "password": make_password("user2user2user2"),
+            "pw_changedon": timezone.now(),
+            "password": make_password("0123456789ab"),
         },
         {
             "login_id": "user3",
@@ -56,7 +60,8 @@ def add_users(apps, schema_editor):
             "login_retry_limit": 5,
             "password_expiry_days": 90,
             "password_warning_days": 14,
-            "password": make_password("user3user3user3"),
+            "pw_changedon": timezone.now(),
+            "password": make_password("0123456789ab"),
         },
         {
             "login_id": "user4",
@@ -66,7 +71,8 @@ def add_users(apps, schema_editor):
             "login_retry_limit": 5,
             "password_expiry_days": 90,
             "password_warning_days": 14,
-            "password": make_password("user4user4user4"),
+            "pw_changedon": timezone.now(),
+            "password": make_password("0123456789ab"),
         },
         {
             "login_id": "user5",
@@ -76,7 +82,8 @@ def add_users(apps, schema_editor):
             "login_retry_limit": 5,
             "password_expiry_days": 90,
             "password_warning_days": 14,
-            "password": make_password("user5user5user5"),
+            "pw_changedon": timezone.now(),
+            "password": make_password("0123456789ab"),
         },
     ]
     users = User.objects.bulk_create([User(**data) for data in users_data])

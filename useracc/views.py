@@ -450,9 +450,6 @@ def change_password(request, pk):
         if form.is_valid():
             form.save()
 
-            user.pw_changedon = timezone.now()
-            user.save()
-
             messages.success(request, "Password successfully changed.")
 
             storage = messages.get_messages(request)
