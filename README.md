@@ -1,5 +1,9 @@
 # P900 V5 Webserver Change Log
 
+## Version v3.0.23t38
+
+- Fixed the issue of pw_changedon updating when the user is updated even if the password is not changed.
+
 ## Version v3.0.23t37
 
 - Added password_expiry_days and password_warning_days for password policy.
