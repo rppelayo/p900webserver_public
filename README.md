@@ -4,6 +4,8 @@
 
 - Fixed the issue of pw_changedon updating when the user is updated even if the password is not changed.
 
+- /root/settings/db.dump
+
 ## Version v3.0.23t37
 
 - Added password_expiry_days and password_warning_days for password policy.
