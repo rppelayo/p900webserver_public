@@ -6,6 +6,7 @@ from django.core.validators import MinValueValidator
 from django.core.exceptions import ValidationError
 from setting.settings import pin_write, pin_read
 from django.contrib.auth.forms import PasswordChangeForm as BasePasswordChangeForm
+from django.db import transaction
 
 # from useracc.views import NAVIKEYPIN_FILE_NAME, NAVIKEYPIN_INFO_BYTES
 # from useracc.views import getNavikeyPin
@@ -218,17 +219,30 @@ class CustomPasswordChangeForm(forms.Form):
         self.current_user = current_user
         self.target_user = target_user
         super().__init__(*args, **kwargs)
+        if user == target_user:
+            self.fields["old_password"].required = True
+
+    def clean_old_password(self):
+        old_password = self.cleaned_data.get("old_password")
+        if self.current_user == self.target_user:
+            if not old_password:
+                raise ValidationError("Old password is required.")
+            if not self.target_user.check_password(old_password):
+                raise ValidationError("Your old password is incorrect.")
+        return old_password
 
     def clean_new_password1(self):
         password = self.cleaned_data.get("new_password1", "").strip()
         if len(password) < 12:
             raise ValidationError("Password must be at least 12 characters long.")
-
+        if self.target_user.check_password(password):
+            raise ValidationError(
+                "Your new password cannot be the same as your current password."
+            )
         last_passwords = self.target_user.password_history.all()[:3]
         for old_password in last_passwords:
             if check_password(password, old_password.password):
                 raise ValidationError("You cannot reuse any of your last 3 passwords.")
-
         return password
 
     def clean(self):
@@ -250,11 +264,19 @@ class CustomPasswordChangeForm(forms.Form):
 
     def save(self, commit=True):
         new_password = self.cleaned_data["new_password1"]
-        self.target_user.set_password(new_password)
         if commit:
-            # Add to password history
-            self.target_user.password_history.create(password=self.target_user.password)
-            self.target_user.save()
+            with transaction.atomic():
+                self.target_user.password_history.create(
+                    password=self.target_user.password
+                )
+                excess_entries = self.target_user.password_history.order_by(
+                    "-created_at"
+                )[3:]
+                for entry in excess_entries:
+                    entry.delete()
+                self.target_user.set_password(new_password, commit=True)
+        else:
+            self.target_user.set_password(new_password, commit=False)
         return self.target_user
 
 

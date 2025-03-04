@@ -26,7 +26,7 @@ class Users(AbstractBaseUser, PermissionsMixin):
     id = models.UUIDField(primary_key=True, default=uuid.uuid4)
     login_id = models.CharField(max_length=30, unique=True)
     name = models.CharField(max_length=40, blank=True)
-    pw_changedon = models.DateTimeField(auto_now=True, null=True)
+    pw_changedon = models.DateTimeField(null=True, blank=True)
     role = models.ForeignKey(Role, blank=True, null=True, on_delete=models.SET_NULL)
     date_format = models.CharField(max_length=30, blank=True)
     language = models.CharField(max_length=30, blank=True)
@@ -69,16 +69,27 @@ class Users(AbstractBaseUser, PermissionsMixin):
         days_left = self.days_until_password_expires()
         return 0 <= days_left <= self.password_warning_days
 
+    def set_password(self, raw_password, commit=True):
+        super().set_password(raw_password)
+        self.pw_changedon = timezone.now()
+        if commit:
+            self.save()
+
 
 class PasswordHistory(models.Model):
     user = models.ForeignKey(
         Users, on_delete=models.CASCADE, related_name="password_history"
     )
-    password = models.CharField(max_length=128)
+    password = models.CharField(max_length=255)
     created_at = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return f"PasswordHistory for {self.user.login_id} at {self.created_at}"
 
     class Meta:
         ordering = ["-created_at"]
+        unique_together = ["user", "password", "created_at"]
+        indexes = [models.Index(fields=["user", "created_at"])]
 
 
 class LoginUsers(models.Model):
