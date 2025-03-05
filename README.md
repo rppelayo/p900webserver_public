@@ -1,5 +1,9 @@
 # P900 V5 Webserver Change Log
 
+## Version v3.0.23t39
+
+- Added toggle for enabling/disabling the password policy.
+
 ## Version v3.0.23t38
 
 - Fixed the issue of pw_changedon updating when the user is updated even if the password is not changed.
