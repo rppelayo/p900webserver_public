@@ -399,10 +399,6 @@ def login(request):
                         request,
                         f"Your password will expire in {days_left} days. Please consider changing it soon.",
                     )
-                else:
-                    # Debug print for non-expired, non-warning cases
-                    days_left = user.days_until_password_expires()
-                    print(f"Your password will expire in {days_left} days")
 
                 if is_first_login and not request.session.get(
                     "first_login_message_shown", False
