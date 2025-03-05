@@ -94,6 +94,7 @@ TEMPLATES = [
                 "django.contrib.messages.context_processors.messages",
                 "django.template.context_processors.media",
                 "hardware.context_processors.scripting_enabled",
+                "hardware.context_processors.password_policy_context",
             ],
             "debug": DEBUG,
         },
@@ -150,7 +151,7 @@ SCRIPT_UPLOAD_STORAGE = "/root/p900webserver/script/import/"
 MAJOR_VERSION = 3
 MINOR_VERSION = 0
 PATCH_VERSION = 23
-VERSION = f"v{MAJOR_VERSION}.{MINOR_VERSION}.{PATCH_VERSION}t38"
+VERSION = f"v{MAJOR_VERSION}.{MINOR_VERSION}.{PATCH_VERSION}t39"
 
 
 RUN_CODE_SH_PATH = os.path.abspath("./run_code.sh")

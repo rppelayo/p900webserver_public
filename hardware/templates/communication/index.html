@@ -239,6 +239,19 @@
                         <p class="help-block">{{ form.help_text }}</p>
                     </div>
                 </div>
+                <!-- Password Policy -->
+                <div class="form-group">
+                    <div class="col-md-12">
+                        <h3 class="form-subtitle">Password Policy</h3>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="col-md-3 control-label">Toggle Password Policy</label>
+                    <div class="col-md-4">
+                        <input id="password_policy" class="make-switch" type="checkbox" name="password_policy" value={{ password_policy }} {% if password_policy == 1 %}checked{% endif %} />
+                        <p class="help-block">{{ form.help_text }}</p>
+                    </div>
+                </div>
                 <!-- CAN Bus field -->
                 <div class="form-group">
                     <div class="col-md-12">
@@ -395,6 +408,7 @@
           'protocol': document.querySelector('input[name="protocol"]:checked').value,
           'baud_rate': document.getElementById('baud_rate').value,
           'rev_7b_wg': document.getElementById('rev_7b_wg').checked,
+          'password_policy': document.getElementById('password_policy').checked,
           'canbus1': document.getElementById('canbus1').checked,
           'canbus2': document.getElementById('canbus2').checked,
           'on_board_sam': document.getElementById('on_board_sam').checked,
@@ -414,7 +428,7 @@
     });
     </script>
     <script>
-  const checkboxIds = ['direct_to_cloud', 'dual_network_port', 'enforce_https', 'rev_7b_wg', 'canbus1', 'canbus2', 'on_board_sam', 'roller_shutter_enabled'];
+  const checkboxIds = ['direct_to_cloud', 'dual_network_port', 'enforce_https', 'rev_7b_wg', 'password_policy', 'canbus1', 'canbus2', 'on_board_sam', 'roller_shutter_enabled'];
 
   checkboxIds.forEach(id => {
     let checkbox = document.getElementById(id);
@@ -922,21 +936,6 @@ function systemReboot(event) {
     const initialDelay = countdownTotal / 2 * 1000;
 
     doSystemReboot(newIp, port, countdownTotal, delay, initialDelay);
-}
-
-function doSystemAction(action) {
-    console.log(`action: ${action}`);
-    $.ajax({
-        url : "/hardware/sysaction/",
-        type : "POST",
-        dataType: "json",
-        data : {
-           'sysaction': action,
-            csrfmiddlewaretoken: '{{ csrf_token }}'
-         },
-         error : function(xhr,errmsg,err) {
-         }
-    });
 }
 
 async function doSystemFactoryReset(newIp, port, countdownTotal, delay, initialDelay) {
