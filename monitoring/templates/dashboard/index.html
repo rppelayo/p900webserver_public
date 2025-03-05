@@ -21,10 +21,12 @@
     </li>
 {% endblock %}
 {% block content %}
-{% if err_msg %}
-        <div style="color: red; padding: 10px; margin-bottom: 15px; background-color: #ffe6e6; border: 1px solid #ffcccc; border-radius: 4px;">
-            <strong>Error:</strong> {{ err_msg }}
-        </div>
+    {% if messages %}
+        <ul class="messages">
+            {% for message in messages %}
+                <li {% if message.tags %}class="{{ message.tags }}"{% endif %}>{{ message }}</li>
+            {% endfor %}
+        </ul>
     {% endif %}
     <div id="divDashboardChart" style="display:none;">
         <ul>
@@ -115,61 +117,99 @@
 {% endblock %}
 {% block pglvl_js %}
     <style>
-                #playlist {
-                    margin: 30px;
-                    width: 300px;
-                    background-color: #ffffff;
-                    border-radius: 4px;
-                    border: 1px solid rgba(0,0,0,.1);
-                    float: left;
-                }
+    #playlist {
+        margin: 30px;
+        width: 300px;
+        background-color: #ffffff;
+        border-radius: 4px;
+        border: 1px solid rgba(0,0,0,.1);
+        float: left;
+    }
 
-                #playlist-title {
-                    height: 40px;
-                    background-color: #20B2AA;
-                    border-radius: 4px 4px 0 0;
-                    border-bottom: 1px solid rgba(0,0,0,.1);
-                }
+    #playlist-title {
+        height: 40px;
+        background-color: #20B2AA;
+        border-radius: 4px 4px 0 0;
+        border-bottom: 1px solid rgba(0,0,0,.1);
+    }
 
-                #playlist-title span {
-                    font-size: 22px;
-                    display:table;
-                    margin-left: auto;
-                    margin-right: auto;
-                    color: #FFFFFF;
-                }
+    #playlist-title span {
+        font-size: 22px;
+        display:table;
+        margin-left: auto;
+        margin-right: auto;
+        color: #FFFFFF;
+    }
 
-               
-                li.sortable {
-                    list-style-type: none;
-                    padding: 6px 8px;
-                    margin: 0;
-                    color: #556B2F;
-                    font-size: 1.2em;
-                    cursor: move;
-                }
+    
+    li.sortable {
+        list-style-type: none;
+        padding: 6px 8px;
+        margin: 0;
+        color: #556B2F;
+        font-size: 1.2em;
+        cursor: move;
+    }
 
-               
-                li.sortable span {
-                    display: block;
-                    float: right;
-                    color: #FF4500;
-                }
-                li.dashlabel {
-                    list-style-type: none;
-                    padding: 6px 8px;
-                    margin: 0;
-                    color: #556B2F;
-                    font-size: 1.2em;
-                    cursor: move;
-                }               
-                li.dashlabel span {
-                    display: inline-block;
-                   	vertical-align: middle;
-                   	margin-right: 2em; 
-    				white-space: nowrap;  
-                    color: #FF4500;
-                }
+    
+    li.sortable span {
+        display: block;
+        float: right;
+        color: #FF4500;
+    }
+    li.dashlabel {
+        list-style-type: none;
+        padding: 6px 8px;
+        margin: 0;
+        color: #556B2F;
+        font-size: 1.2em;
+        cursor: move;
+    }               
+    li.dashlabel span {
+        display: inline-block;
+        vertical-align: middle;
+        margin-right: 2em; 
+        white-space: nowrap;  
+        color: #FF4500;
+    }
+
+    .messages {
+        margin: 20px 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    .messages li {
+        padding: 10px 15px;
+        margin-bottom: 10px;
+        border-radius: 4px;
+        font-size: 1.1em;
+        position: relative;
+    }
+
+    .messages .warning {
+        color: #856404;
+        background-color: #fff3cd;
+        border: 1px solid #ffeeba;
+    }
+
+    .messages .error {
+        color: #721c24;
+        background-color: #f8d7da;
+        border: 1px solid #f5c6cb;
+    }
+
+    .messages .info {
+        color: #0c5460;
+        background-color: #d1ecf1;
+        border: 1px solid #bee5eb;
+    }
+
+    .messages .success {
+        color: #155724;
+        background-color: #d4edda;
+        border: 1px solid #c3e6cb;
+    }
     </style>
     <script type="text/javascript">
     $(document).ready(function() {
