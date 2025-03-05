@@ -2780,6 +2780,13 @@ def communication_index(request):
 
         update_system_config_file(
             filename,
+            "SYSTEM",
+            "password_policy",
+            "ENABLE" if data.get("password_policy") else "DISABLE",
+        )
+
+        update_system_config_file(
+            filename,
             "CANBUS",
             "CanBus0",
             "ENABLE" if data.get("canbus1") else "DISABLE",
@@ -2924,6 +2931,9 @@ def communication_index(request):
         rev_7b_wg_dict = {"ENABLE": 1, "DISABLE": 0}
         rev_7b_wg = rev_7b_wg_dict[config.get("SYSTEM", "Rev_7b_wg")]
 
+        password_policy_dict = {"ENABLE": 1, "DISABLE": 0}
+        password_policy = password_policy_dict[config.get("SYSTEM", "password_policy")]
+
         canbus0_dict = {"ENABLE": 1, "DISABLE": 0}
         canbus0 = canbus0_dict[config.get("CANBUS", "CanBus0")]
         canbus1_dict = {"ENABLE": 1, "DISABLE": 0}
@@ -2979,6 +2989,7 @@ def communication_index(request):
             "protocol": protocol,
             "baud_rate": baud_rate,
             "rev_7b_wg": rev_7b_wg,
+            "password_policy": password_policy,
             "canbus0": canbus0,
             "canbus1": canbus1,
             "sam": sam,
@@ -3510,7 +3521,7 @@ def set_protocol(request):
 
     protocol_dict = {"ADNET": 1, "CLEX": 2, "OSDP": 3}
     new_protocol = protocol_dict.get(request.POST.get("protocol"))
-    reboot_flag = int(request.POST.get("reboot"))
+
     try:
         config = CaseSensitiveConfigParser()
         config.read(FILE_SYSTEM_CONFIG)
@@ -3530,38 +3541,9 @@ def set_protocol(request):
                 config.write(configfile)
             system("sync")
 
-        if reboot_flag == 1:
-            logout(request)
-            config.set("SYSTEM", "Action", "3")
-            # to generate "Reboot" event
-            with open(FILE_SYSTEM_CONFIG, "w") as configfile:
-                config.write(configfile)
-            system("sync")
-            print("p900upgrade: system reboot...")
-            subprocess.run(["/root/settings/reboot.sh"], check=True)
     except Exception as e:
         print("error write system config")
         traceback.print_exc()
-    return HttpResponse(status=204)
-
-
-def set_sysaction(request):
-    from useracc.views import logout
-
-    new_action = request.POST.get("sysaction")
-    try:
-        logout(request)
-        config = CaseSensitiveConfigParser()
-        config.read(FILE_SYSTEM_CONFIG)
-        if config.get("SYSTEM", "Action", fallback=None) != new_action:
-            config.set("SYSTEM", "Action", new_action)
-            with open(FILE_SYSTEM_CONFIG, "w") as configfile:
-                config.write(configfile)
-        subprocess.run(["touch", "/root/defDB"], check=True)
-        subprocess.run(["sync"], check=True)
-        subprocess.run(["/root/settings/reboot.sh"], check=True)
-    except Exception as e:
-        print(f"Error in set_sysaction: {e}")
     return HttpResponse(status=204)
 
 
