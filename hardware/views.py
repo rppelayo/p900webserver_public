@@ -2613,6 +2613,24 @@ def getmac(interface):
     return default_mac
 
 
+def is_password_policy_enabled(config_file=FILE_SYSTEM_CONFIG):
+    if not os.path.exists(config_file):
+        raise FileNotFoundError(f"Configuration file not found: {config_file}")
+
+    config = ConfigParser()
+    config.read(config_file)
+
+    if "SYSTEM" not in config:
+        raise KeyError("Missing [SYSTEM] section in the configuration file.")
+
+    try:
+        password_policy = config.get("SYSTEM", "password_policy")
+    except Exception as e:
+        raise KeyError("Missing 'password_policy' key in the [SYSTEM] section.") from e
+
+    return password_policy == "ENABLE"
+
+
 NGINX_CONF_PATH = "/etc/nginx/nginx.conf"
 UWSGI_INI_PATH = "/root/p900webserver/uwsgi.ini"
 SCENARIO_1_NGINX_CONF = """
