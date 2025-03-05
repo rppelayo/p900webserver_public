@@ -170,7 +170,7 @@
                                         <a href="{% url 'useracc:user_index' %}">Users</a>
                                     </li>
                                 {% endif %}
-                                {% if user.login_id == "manager" %}
+                                {% if user.login_id == "manager" and is_password_policy_enabled %}
                                     <li>
                                         <a href="{% url 'useracc:user_credential_setting' %}">User Credential Settings</a>
                                     </li>

@@ -94,6 +94,7 @@ TEMPLATES = [
                 "django.contrib.messages.context_processors.messages",
                 "django.template.context_processors.media",
                 "hardware.context_processors.scripting_enabled",
+                "hardware.context_processors.password_policy_context",
             ],
             "debug": DEBUG,
         },
