@@ -88,7 +88,6 @@ def edit_user(request, pk):
     else:
         user_role = user_role[0]
 
-    # Determine which form to use for the superuser and regular user
     if is_superuser:
         form = EditSuperuserForm(request.POST or None, instance=user)
     else:
@@ -96,25 +95,19 @@ def edit_user(request, pk):
             request.POST or None, instance=user, initial={"groups": user_role}
         )
 
-    # Handle form validation
     if form.is_valid():
         old_obj = Users.objects.get(pk=user.pk)
         new_obj = form.save(commit=False)
 
-        # Check if a new password is entered
         password = form.cleaned_data.get("password")
         if password:
-            # Set the new password if provided
             new_obj.set_password(password)
 
-        # Save the updated user information (including password if it was changed)
         new_obj.save()
 
-        # If the password was changed, update the session hash to prevent logout
         if password:
             update_session_auth_hash(request, new_obj)
 
-        # Log the change (optional)
         log_change(request, form, old_obj, new_obj)
 
         return redirect("useracc:user_index")
@@ -308,6 +301,7 @@ def get_client_ip(request):
 
 def login(request):
     from hardware.views import scan_module
+    from hardware.views import is_password_policy_enabled
 
     ip = get_client_ip(request)
     max_users = 5
@@ -322,7 +316,7 @@ def login(request):
 
             try:
                 user_obj = Users.objects.get(login_id=login_id)
-                if not user_obj.is_active:
+                if is_password_policy_enabled() and not user_obj.is_active:
                     return render(
                         request,
                         "user/login.html",
@@ -336,29 +330,39 @@ def login(request):
 
             if user is None:
                 if user_obj:
-                    user_obj.login_retry += 1
-                    limit = user_obj.login_retry_limit
-                    remaining = limit - user_obj.login_retry
-                    if user_obj.login_retry >= limit:
-                        user_obj.is_active = False
+                    if is_password_policy_enabled():
+                        user_obj.login_retry += 1
+                        limit = user_obj.login_retry_limit
+                        remaining = limit - user_obj.login_retry
+                        if user_obj.login_retry >= limit:
+                            user_obj.is_active = False
+                            user_obj.save()
+                            return render(
+                                request,
+                                "user/login.html",
+                                {
+                                    "form": form,
+                                    "err_msg": "Your account is locked due to too many failed login attempts.",
+                                },
+                            )
                         user_obj.save()
                         return render(
                             request,
                             "user/login.html",
                             {
                                 "form": form,
-                                "err_msg": "Your account is locked due to too many failed login attempts.",
+                                "err_msg": f"The login ID or password you entered is incorrect, remaining attempts: {remaining}",
                             },
                         )
-                    user_obj.save()
-                    return render(
-                        request,
-                        "user/login.html",
-                        {
-                            "form": form,
-                            "err_msg": f"The login ID or password you entered is incorrect, remaining attempts: {remaining}",
-                        },
-                    )
+                    else:
+                        return render(
+                            request,
+                            "user/login.html",
+                            {
+                                "form": form,
+                                "err_msg": "The login ID or password you entered is incorrect.",
+                            },
+                        )
                 return render(
                     request,
                     "user/login.html",
@@ -387,28 +391,29 @@ def login(request):
                 add_login_event(request, user, ip)
                 scan_module(request)
 
-                if user.is_password_expired():
-                    messages.error(
-                        request, "Your password has expired. Please change it now."
-                    )
-                    return redirect("useracc:change_password", pk=user.pk)
+                if is_password_policy_enabled():
+                    if user.is_password_expired():
+                        messages.error(
+                            request, "Your password has expired. Please change it now."
+                        )
+                        return redirect("useracc:change_password", pk=user.pk)
 
-                if user.is_password_warning_period():
-                    days_left = user.days_until_password_expires()
-                    messages.warning(
-                        request,
-                        f"Your password will expire in {days_left} days. Please consider changing it soon.",
-                    )
+                    if user.is_password_warning_period():
+                        days_left = user.days_until_password_expires()
+                        messages.warning(
+                            request,
+                            f"Your password will expire in {days_left} days. Please consider changing it soon.",
+                        )
 
-                if is_first_login and not request.session.get(
-                    "first_login_message_shown", False
-                ):
-                    messages.info(
-                        request,
-                        "This is your first login. Please change your password.",
-                    )
-                    request.session["first_login_message_shown"] = True
-                    return redirect("useracc:change_password", pk=user.pk)
+                    if is_first_login and not request.session.get(
+                        "first_login_message_shown", False
+                    ):
+                        messages.info(
+                            request,
+                            "This is your first login. Please change your password.",
+                        )
+                        request.session["first_login_message_shown"] = True
+                        return redirect("useracc:change_password", pk=user.pk)
 
                 return redirect("monitoring:dashboard_view")
 

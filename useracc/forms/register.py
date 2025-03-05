@@ -232,17 +232,26 @@ class CustomPasswordChangeForm(forms.Form):
         return old_password
 
     def clean_new_password1(self):
+        from hardware.views import is_password_policy_enabled
+
         password = self.cleaned_data.get("new_password1", "").strip()
-        if len(password) < 12:
-            raise ValidationError("Password must be at least 12 characters long.")
+
+        if is_password_policy_enabled():
+            if len(password) < 12:
+                raise ValidationError("Password must be at least 12 characters long.")
+
+            last_passwords = self.target_user.password_history.all()[:3]
+            for old_password in last_passwords:
+                if check_password(password, old_password.password):
+                    raise ValidationError(
+                        "You cannot reuse any of your last 3 passwords."
+                    )
+
         if self.target_user.check_password(password):
             raise ValidationError(
                 "Your new password cannot be the same as your current password."
             )
-        last_passwords = self.target_user.password_history.all()[:3]
-        for old_password in last_passwords:
-            if check_password(password, old_password.password):
-                raise ValidationError("You cannot reuse any of your last 3 passwords.")
+
         return password
 
     def clean(self):
