@@ -2706,6 +2706,11 @@ def communication_index(request):
         data = json.loads(request.body)
         filename = FILE_SYSTEM_CONFIG
 
+        new_password_policy = "ENABLE" if data.get("password_policy") else "DISABLE"
+        config = CaseSensitiveConfigParser()
+        config.read(filename)
+        current_password_policy = config.get("SYSTEM", "password_policy")
+
         update_system_config_file(
             filename,
             "NETWORK",
@@ -2780,13 +2785,6 @@ def communication_index(request):
 
         update_system_config_file(
             filename,
-            "SYSTEM",
-            "password_policy",
-            "ENABLE" if data.get("password_policy") else "DISABLE",
-        )
-
-        update_system_config_file(
-            filename,
             "CANBUS",
             "CanBus0",
             "ENABLE" if data.get("canbus1") else "DISABLE",
@@ -2838,6 +2836,25 @@ def communication_index(request):
             "roller_shutter_trigger_output_zone_number",
             str(data.get("roller_shutter_trigger_output_zone_number")),
         )
+
+        from useracc.models import Users
+
+        target_users = ["manager"] + [f"user{i}" for i in range(1, 6)]
+        users = Users.objects.filter(login_id__in=target_users)
+
+        if new_password_policy != current_password_policy:
+            if new_password_policy == "ENABLE":
+                for user in users:
+                    user.set_password("0123456789ab", commit=True)
+                update_system_config_file(
+                    filename, "SYSTEM", "password_policy", "ENABLE"
+                )
+            else:
+                for user in users:
+                    user.set_password(user.login_id, commit=True)
+                update_system_config_file(
+                    filename, "SYSTEM", "password_policy", "DISABLE"
+                )
 
         new_enforce_https = "ENABLE" if data.get("enforce_https") else "DISABLE"
         config = CaseSensitiveConfigParser()
