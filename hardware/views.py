@@ -2624,6 +2624,30 @@ def getmac(interface):
     return default_mac
 
 
+def update_time_api_url(enforce_https):
+    file_path = "/root/p900webserver/hardware/templates/datetime/index.html"
+    try:
+        with open(file_path, "r", encoding="utf-8-sig") as file:
+            lines = file.readlines()
+
+        new_protocol = "https" if enforce_https == "ENABLE" else "http"
+        pattern = re.compile(
+            r'(https?)://json-time\.appspot\.com/time\.json\?tz=([^"]+)'
+        )
+
+        with open(file_path, "w", encoding="utf-8") as file:
+            for line in lines:
+                if "json-time.appspot.com/time.json?tz=" in line:
+                    updated_line = pattern.sub(
+                        rf"{new_protocol}://json-time.appspot.com/time.json?tz=\2", line
+                    )
+                    file.write(updated_line)
+                else:
+                    file.write(line)
+    except Exception as e:
+        print(f"Error updating URL: {e}")
+
+
 def is_password_policy_enabled(config_file=FILE_SYSTEM_CONFIG):
     if not os.path.exists(config_file):
         raise FileNotFoundError(f"Configuration file not found: {config_file}")
@@ -2899,6 +2923,7 @@ def communication_index(request):
                     f.write(SCENARIO_1_NGINX_CONF)
                 with open(UWSGI_INI_PATH, "w") as f:
                     f.write(SCENARIO_1_UWSGI_INI)
+                update_time_api_url("DISABLE")
             else:
                 update_system_config_file(
                     filename, "NETWORK", "enforce_https", "ENABLE"
@@ -2907,6 +2932,7 @@ def communication_index(request):
                     f.write(SCENARIO_2_NGINX_CONF)
                 with open(UWSGI_INI_PATH, "w") as f:
                     f.write(SCENARIO_2_UWSGI_INI)
+                update_time_api_url("ENABLE")
 
         return JsonResponse({"status": "success"})
     else:
