@@ -1,5 +1,9 @@
 # P900 V5 Webserver Change Log
 
+## Version v3.0.23t40
+
+- Added password expiry access control.
+
 ## Version v3.0.23t39
 
 - Added toggle for enabling/disabling the password policy.

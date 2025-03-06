@@ -75,6 +75,7 @@ MIDDLEWARE_CLASSES = (
     "django.contrib.auth.middleware.AuthenticationMiddleware",
     "django.contrib.messages.middleware.MessageMiddleware",
     "middlewares.login_required.LoginRequiredMiddleware",
+    "middlewares.password_change.PasswordChangeMiddleware",
 )
 
 ROOT_URLCONF = "p900webserver.urls"
@@ -151,7 +152,7 @@ SCRIPT_UPLOAD_STORAGE = "/root/p900webserver/script/import/"
 MAJOR_VERSION = 3
 MINOR_VERSION = 0
 PATCH_VERSION = 23
-VERSION = f"v{MAJOR_VERSION}.{MINOR_VERSION}.{PATCH_VERSION}t39"
+VERSION = f"v{MAJOR_VERSION}.{MINOR_VERSION}.{PATCH_VERSION}t40"
 
 
 RUN_CODE_SH_PATH = os.path.abspath("./run_code.sh")
