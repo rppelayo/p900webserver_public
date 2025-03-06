@@ -75,6 +75,7 @@ MIDDLEWARE_CLASSES = (
     "django.contrib.auth.middleware.AuthenticationMiddleware",
     "django.contrib.messages.middleware.MessageMiddleware",
     "middlewares.login_required.LoginRequiredMiddleware",
+    "middlewares.password_change.PasswordChangeMiddleware",
 )
 
 ROOT_URLCONF = "p900webserver.urls"
