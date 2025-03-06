@@ -12,7 +12,7 @@ class PasswordChangeMiddleware:
                 resolver_match = resolve(request.path_info)
                 if not (
                     resolver_match.namespace == "useracc"
-                    and resolver_match.url_name == "change_password"
+                    and resolver_match.url_name in ["change_password", "logout"]
                 ):
                     messages.error(
                         request, "Your password has expired. Please change it now."
