@@ -217,8 +217,12 @@
                       success : function(json) { 
                       	window.location.reload(true);                                                      	
                       },
-                      error : function(xhr,errmsg,err) {
+                      error: function(xhr, errmsg, err) {
+                        if (xhr.status === 500) {
+                            alert("Server error: Failed to update time");
+                        } else {
                             alert(xhr.status + ": " + xhr.responseText);
+                        }
                       }                                             
                 });                   
                 return true;
@@ -277,7 +281,7 @@
 	}
 	
 	function getTime(zone, success) {
-	    var url = 'http://json-time.appspot.com/time.json?tz=' + zone,
+	    var url = 'https://json-time.appspot.com/time.json?tz=' + zone,
 	        ud = 'json' + (+new Date());
 	    window[ud]= function(o){
 	        success && success(new Date(o.datetime));

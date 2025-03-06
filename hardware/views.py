@@ -2526,17 +2526,26 @@ def datetime_index(request):
 
 
 def datetime_json(request):
+    if request.method != "POST":
+        return JsonResponse({"error": "POST required"}, status=405)
+
     date_time = request.POST.getlist("datetime_value[]")
+    if len(date_time) != 6:
+        return JsonResponse({"error": "Invalid datetime format"}, status=400)
+
+    try:
+        date_time = list(map(int, date_time))
+        if date_time[0] < 2000:
+            return JsonResponse({"error": "Year must be ≥2000"}, status=400)
+    except ValueError:
+        return JsonResponse({"error": "Invalid number format"}, status=400)
 
     try:
         sock_udp = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
-    except socket.error:
-        print("Failed to create socket")
-        return HttpResponse(status=204)
+    except socket.error as e:
+        print(f"Socket creation failed: {e}")
+        return JsonResponse({"error": "Socket error"}, status=500)
 
-    date_time = list(map(int, date_time))
-    if date_time[0] < 2000:
-        return HttpResponse(status=204)
     send_byte = [
         0x80,
         0x0D,
@@ -2551,14 +2560,16 @@ def datetime_json(request):
         date_time[5],
     ]
     send_byte = calc_checksum(send_byte)
-    send_byte = bytearray(send_byte)
-    try:
-        sock_udp.sendto(send_byte, (UDPHOST, UDPPORT))
-    except:
-        pass
-    sock_udp.close()
 
-    return HttpResponse(status=204)
+    try:
+        sock_udp.sendto(bytearray(send_byte), (UDPHOST, UDPPORT))
+    except Exception as e:
+        print(f"UDP send failed: {e}")
+        return JsonResponse({"error": "UDP send failed"}, status=500)
+    finally:
+        sock_udp.close()
+
+    return JsonResponse({"status": "success"})
 
 
 def datetime_json2(request):
@@ -2611,6 +2622,30 @@ def getmac(interface):
         print(f"Error reading {mac_file}: {e}")
 
     return default_mac
+
+
+def update_time_api_url(enforce_https):
+    file_path = "/root/p900webserver/hardware/templates/datetime/index.html"
+    try:
+        with open(file_path, "r", encoding="utf-8-sig") as file:
+            lines = file.readlines()
+
+        new_protocol = "https" if enforce_https == "ENABLE" else "http"
+        pattern = re.compile(
+            r'(https?)://json-time\.appspot\.com/time\.json\?tz=([^"]+)'
+        )
+
+        with open(file_path, "w", encoding="utf-8") as file:
+            for line in lines:
+                if "json-time.appspot.com/time.json?tz=" in line:
+                    updated_line = pattern.sub(
+                        rf"{new_protocol}://json-time.appspot.com/time.json?tz=\2", line
+                    )
+                    file.write(updated_line)
+                else:
+                    file.write(line)
+    except Exception as e:
+        print(f"Error updating URL: {e}")
 
 
 def is_password_policy_enabled(config_file=FILE_SYSTEM_CONFIG):
@@ -2888,6 +2923,7 @@ def communication_index(request):
                     f.write(SCENARIO_1_NGINX_CONF)
                 with open(UWSGI_INI_PATH, "w") as f:
                     f.write(SCENARIO_1_UWSGI_INI)
+                update_time_api_url("DISABLE")
             else:
                 update_system_config_file(
                     filename, "NETWORK", "enforce_https", "ENABLE"
@@ -2896,6 +2932,7 @@ def communication_index(request):
                     f.write(SCENARIO_2_NGINX_CONF)
                 with open(UWSGI_INI_PATH, "w") as f:
                     f.write(SCENARIO_2_UWSGI_INI)
+                update_time_api_url("ENABLE")
 
         return JsonResponse({"status": "success"})
     else:
