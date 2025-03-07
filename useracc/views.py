@@ -132,33 +132,6 @@ def delete_user(request, pk):
     return redirect("useracc:user_index")
 
 
-def edit_pw(request, pk):
-    title = "Change Password"
-    act_url = f"/users/edit_password/{pk}"
-    target_user = get_object_or_404(Users, pk=pk)
-    current_user = request.user
-    if request.method == "POST":
-        form = CustomPasswordChangeForm(
-            user=target_user,
-            current_user=current_user,
-            target_user=target_user,
-            data=request.POST,
-        )
-        if form.is_valid():
-            form.save()
-            update_session_auth_hash(request, form.user)
-            log_change(request, form, None, target_user)
-            return redirect("useracc:user_index")
-        else:
-            return HttpResponse(status=204)
-    else:
-        form = CustomPasswordChangeForm(
-            user=target_user, current_user=current_user, target_user=target_user
-        )
-    context = {"form": form, "title": title, "act_url": act_url}
-    return render(request, "modal_form.html", context)
-
-
 @permission_required("useracc.view_role", raise_exception=True)
 def permission_index(request):
     title = "Roles"
