@@ -264,7 +264,7 @@ class CustomPasswordChangeForm(forms.Form):
             new_password2 = new_password2.strip()
 
             if new_password1 != new_password2:
-                raise ValidationError("The two password fields must match.")
+                raise ValidationError("The two new password fields must match.")
 
             cleaned_data["new_password1"] = new_password1
             cleaned_data["new_password2"] = new_password2
