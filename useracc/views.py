@@ -453,6 +453,8 @@ def change_password(request, pk):
                 if is_first_login
                 else "Your password has expired"
             ),
+            "is_manager_changing_other": request.user.login_id == "manager"
+            and request.user != user,
         },
     )
 

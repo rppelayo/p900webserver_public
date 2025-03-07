@@ -219,17 +219,26 @@ class CustomPasswordChangeForm(forms.Form):
         self.current_user = current_user
         self.target_user = target_user
         super().__init__(*args, **kwargs)
-        if user == target_user:
+
+        if (
+            self.current_user.login_id == "manager"
+            and self.current_user != self.target_user
+        ):
+            if "old_password" in self.fields:
+                del self.fields["old_password"]
+        elif self.current_user == self.target_user:
             self.fields["old_password"].required = True
 
     def clean_old_password(self):
-        old_password = self.cleaned_data.get("old_password")
-        if self.current_user == self.target_user:
-            if not old_password:
-                raise ValidationError("Old password is required.")
-            if not self.target_user.check_password(old_password):
-                raise ValidationError("Your old password is incorrect.")
-        return old_password
+        if "old_password" in self.fields:
+            old_password = self.cleaned_data.get("old_password")
+            if self.current_user == self.target_user:
+                if not old_password:
+                    raise ValidationError("Old password is required.")
+                if not self.target_user.check_password(old_password):
+                    raise ValidationError("Your old password is incorrect.")
+            return old_password
+        return None
 
     def clean_new_password1(self):
         from hardware.views import is_password_policy_enabled
