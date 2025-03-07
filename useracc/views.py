@@ -415,7 +415,8 @@ def change_password(request, pk):
         f"Change password page - User {user.login_id}: Your password will expire in {days_left} days"
     )
 
-    is_first_login = user.last_login is None
+    is_first_login = request.user == user and user.last_login is None
+    is_password_expired = request.user == user and days_left <= 0
 
     if request.method == "POST":
         form = CustomPasswordChangeForm(
@@ -448,13 +449,12 @@ def change_password(request, pk):
             "form": form,
             "user": user,
             "is_first_login": is_first_login,
+            "is_password_expired": is_password_expired,
             "change_reason": (
                 "This is your first login"
                 if is_first_login
                 else "Your password has expired"
             ),
-            "is_manager_changing_other": request.user.login_id == "manager"
-            and request.user != user,
         },
     )
 
