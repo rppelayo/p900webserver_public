@@ -62,15 +62,12 @@
                                                             onclick="location.href='{% url 'useracc:edit_user' a.id %}'">
                                                         <i class="fa fa-pencil"></i>
                                                     </button>
-                                                    <button {% if a != curr_user and not perms.useracc.change_users %}disabled{% endif %}
-                                                            class="btn blue-madison pull-right tooltips modalbtn"
-                                                            data-placement="bottom"
-                                                            data-original-title="Change Password"
-                                                            data-toggle="modal"
-                                                            data-target="#modal"
-                                                            data-url="{% url 'useracc:edit_pw' a.id %}">
+                                                    <a href="{% url 'useracc:change_password' a.id %}"
+                                                       {% if a != curr_user and not perms.useracc.change_users %}class="btn blue-madison pull-right tooltips disabled" {% else %}class="btn blue-madison pull-right tooltips"{% endif %}
+                                                       data-placement="bottom"
+                                                       data-original-title="Change Password">
                                                         <i class="fa fa-key"></i>
-                                                    </button>
+                                                    </a>
                                                 </td>
                                             </tr>
                                         {% endfor %}
@@ -82,15 +79,12 @@
                                             </td>
                                             <td>{{ curr_user.last_login }}</td>
                                             <td>
-                                                <button {% if not perms.useracc.change_users %}disabled{% endif %}
-                                                        class="btn blue-madison pull-right tooltips modalbtn"
-                                                        data-placement="bottom"
-                                                        data-original-title="Change Password"
-                                                        data-toggle="modal"
-                                                        data-target="#modal"
-                                                        data-url="{% url 'useracc:edit_pw' curr_user.id %}">
+                                                <a href="{% url 'useracc:change_password' curr_user.id %}"
+                                                   {% if not perms.useracc.change_users %}class="btn blue-madison pull-right tooltips disabled" {% else %}class="btn blue-madison pull-right tooltips"{% endif %}
+                                                   data-placement="bottom"
+                                                   data-original-title="Change Password">
                                                     <i class="fa fa-key"></i>
-                                                </button>
+                                                </a>
                                             </td>
                                         </tr>
                                     {% endif %}
