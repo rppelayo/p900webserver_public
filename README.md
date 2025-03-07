@@ -1,5 +1,9 @@
 # P900 V5 Webserver Change Log
 
+## Version v3.0.23t42
+
+- Unified the password change flow for login redirection and webpage links.
+
 ## Version v3.0.23t41
 
 - Fixed error when setting datatime.
