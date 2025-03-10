@@ -16,7 +16,7 @@ def add_manager(apps, schema_editor):
         password_expiry_days=90,
         password_warning_days=14,
         pw_changedon=timezone.now(),
-        password=make_password("0123456789ab"),
+        password=make_password("manager"),
     )
     PasswordHistory.objects.create(user=manager, password=manager.password)
 
@@ -39,7 +39,7 @@ def add_users(apps, schema_editor):
             "password_expiry_days": 90,
             "password_warning_days": 14,
             "pw_changedon": timezone.now(),
-            "password": make_password("0123456789ab"),
+            "password": make_password("user1"),
         },
         {
             "login_id": "user2",
@@ -50,7 +50,7 @@ def add_users(apps, schema_editor):
             "password_expiry_days": 90,
             "password_warning_days": 14,
             "pw_changedon": timezone.now(),
-            "password": make_password("0123456789ab"),
+            "password": make_password("user2"),
         },
         {
             "login_id": "user3",
@@ -61,7 +61,7 @@ def add_users(apps, schema_editor):
             "password_expiry_days": 90,
             "password_warning_days": 14,
             "pw_changedon": timezone.now(),
-            "password": make_password("0123456789ab"),
+            "password": make_password("user3"),
         },
         {
             "login_id": "user4",
@@ -72,7 +72,7 @@ def add_users(apps, schema_editor):
             "password_expiry_days": 90,
             "password_warning_days": 14,
             "pw_changedon": timezone.now(),
-            "password": make_password("0123456789ab"),
+            "password": make_password("user4"),
         },
         {
             "login_id": "user5",
@@ -83,7 +83,7 @@ def add_users(apps, schema_editor):
             "password_expiry_days": 90,
             "password_warning_days": 14,
             "pw_changedon": timezone.now(),
-            "password": make_password("0123456789ab"),
+            "password": make_password("user5"),
         },
     ]
     users = User.objects.bulk_create([User(**data) for data in users_data])
