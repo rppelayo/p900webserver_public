@@ -2898,6 +2898,7 @@ def communication_index(request):
         if new_password_policy != current_password_policy:
             if new_password_policy == "ENABLE":
                 for user in users:
+                    user.last_login = None
                     user.set_password("0123456789ab", commit=True)
                 update_system_config_file(
                     filename, "SYSTEM", "password_policy", "ENABLE"
