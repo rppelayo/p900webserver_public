@@ -14,6 +14,7 @@ from django.utils import timezone
 from django.contrib.auth.signals import user_logged_in
 from django.conf import settings
 from django.core.exceptions import ObjectDoesNotExist
+from django.db.models import F
 from django.http import JsonResponse
 
 from monitoring.views import calc_checksum
@@ -45,7 +46,15 @@ UDPPORT = 50001
 @permission_required("useracc.view_users", raise_exception=True)
 def user_index(request):
     title = "Users"
-    users = Users.objects.order_by("login_id")
+    users = (
+        Users.objects.annotate(formatted_last_login=F("last_login"))
+        .values("id", "login_id", "name", "formatted_last_login")
+        .order_by("login_id")
+    )
+
+    for user in users:
+        user["formatted_last_login"] = str(user["formatted_last_login"])[0:19]
+
     curr_user = request.user
     context = {"title": title, "users": users, "curr_user": curr_user}
 

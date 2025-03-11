@@ -2899,6 +2899,14 @@ def communication_index(request):
             if new_password_policy == "ENABLE":
                 for user in users:
                     user.last_login = None
+                    user.idletime_logout = 0
+                    user.login_retry = 0
+                    user.password_expiry_days = 90
+                    user.password_warning_days = 14
+                    if user.login_id == "manager":
+                        user.login_retry_limit = 10
+                    else:
+                        user.login_retry_limit = 5
                     user.set_password("0123456789ab", commit=True)
                 update_system_config_file(
                     filename, "SYSTEM", "password_policy", "ENABLE"

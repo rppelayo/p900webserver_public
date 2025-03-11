@@ -1,5 +1,10 @@
 # P900 V5 Webserver Change Log
 
+## Version v3.0.23t45
+
+- Reset all user security settings when toggling password policy to ENABLE.
+- Fixed a user last_login display issue.
+
 ## Version v3.0.23t44
 
 - Reset last_login to None for all users when toggling password policy to ENABLE.
