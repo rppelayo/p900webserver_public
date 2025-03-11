@@ -1,5 +1,9 @@
 # P900 V5 Webserver Change Log
 
+## Version v3.0.23t44
+
+- Reset last_login to None for all users when toggling password policy to ENABLE.
+
 ## Version v3.0.23t43
 
 - Updated default password to accommodate disabled password policy.
