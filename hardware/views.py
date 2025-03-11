@@ -2903,7 +2903,7 @@ def communication_index(request):
                     user.login_retry = 0
                     user.password_expiry_days = 90
                     user.password_warning_days = 14
-                    if user.login_id == "master":
+                    if user.login_id == "manager":
                         user.login_retry_limit = 10
                     else:
                         user.login_retry_limit = 5
