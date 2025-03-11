@@ -3,6 +3,7 @@
 ## Version v3.0.23t45
 
 - Reset all user security settings when toggling password policy to ENABLE.
+- Fixed a user last_login display issue.
 
 ## Version v3.0.23t44
 
