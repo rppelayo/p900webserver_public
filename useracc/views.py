@@ -368,6 +368,14 @@ def login(request):
                         },
                     )
 
+                if (
+                    is_password_policy_enabled()
+                    and user_obj
+                    and user_obj.login_retry > 0
+                ):
+                    user_obj.login_retry = 0
+                    user_obj.save()
+
                 is_first_login = user.last_login is None
                 user_login(request, user)
                 add_login_event(request, user, ip)

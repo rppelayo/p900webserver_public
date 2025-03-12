@@ -1,5 +1,9 @@
 # P900 V5 Webserver Change Log
 
+## Version v3.0.23t46
+
+- Added resetting login_retry to 0 when successful login.
+
 ## Version v3.0.23t45
 
 - Reset all user security settings when toggling password policy to ENABLE.
