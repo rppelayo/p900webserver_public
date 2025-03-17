@@ -1,5 +1,9 @@
 # P900 V5 Webserver Change Log
 
+## Version v3.0.23t47
+
+- Enhanced first-time login password change flow.
+
 ## Version v3.0.23t46
 
 - Added resetting login_retry to 0 when successful login.

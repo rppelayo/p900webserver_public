@@ -377,6 +377,7 @@ def login(request):
                     user_obj.save()
 
                 is_first_login = user.last_login is None
+
                 user_login(request, user)
                 add_login_event(request, user, ip)
                 scan_module(request)
@@ -386,6 +387,7 @@ def login(request):
                         messages.error(
                             request, "Your password has expired. Please change it now."
                         )
+                        request.session["password_change_reason"] = "expired"
                         return redirect("useracc:change_password", pk=user.pk)
 
                     if user.is_password_warning_period():
@@ -395,14 +397,8 @@ def login(request):
                             f"Your password will expire in {days_left} days. Please consider changing it soon.",
                         )
 
-                    if is_first_login and not request.session.get(
-                        "first_login_message_shown", False
-                    ):
-                        messages.info(
-                            request,
-                            "This is your first login. Please change your password.",
-                        )
-                        request.session["first_login_message_shown"] = True
+                    if is_first_login:
+                        request.session["password_change_reason"] = "first_login"
                         return redirect("useracc:change_password", pk=user.pk)
 
                 return redirect("monitoring:dashboard_view")
@@ -432,8 +428,24 @@ def change_password(request, pk):
         f"Change password page - User {user.login_id}: Your password will expire in {days_left} days"
     )
 
+    original_last_login = None
     is_first_login = request.user == user and user.last_login is None
+
+    if (
+        not is_first_login
+        and request.session.get("password_change_reason") == "first_login"
+    ):
+        is_first_login = True
+        original_last_login = user.last_login
+        user.last_login = None
+        user.save(update_fields=["last_login"])
+
     is_password_expired = request.user == user and days_left <= 0
+    if (
+        not is_password_expired
+        and request.session.get("password_change_reason") == "expired"
+    ):
+        is_password_expired = True
 
     if request.method == "POST":
         form = CustomPasswordChangeForm(
@@ -442,15 +454,23 @@ def change_password(request, pk):
         if form.is_valid():
             form.save()
 
+            if is_first_login:
+                if original_last_login is not None:
+                    user.last_login = original_last_login
+                else:
+                    user.last_login = timezone.now()
+                user.save(update_fields=["last_login"])
+
             messages.success(request, "Password successfully changed.")
 
             storage = messages.get_messages(request)
             storage.used = True
 
+            if "password_change_reason" in request.session:
+                del request.session["password_change_reason"]
+
             if str(request.user.pk) == str(pk):
                 logout(request)
-                if "first_login_message_shown" in request.session:
-                    del request.session["first_login_message_shown"]
                 return redirect("useracc:login")
             else:
                 return redirect("useracc:user_index")
