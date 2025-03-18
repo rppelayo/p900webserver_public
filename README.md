@@ -1,5 +1,9 @@
 # P900 V5 Webserver Change Log
 
+## Version v3.0.23t48
+
+- Population of readers, inputs, and outputs for Reader slave modules.
+
 ## Version v3.0.23t47
 
 - Enhanced first-time login password change flow.
