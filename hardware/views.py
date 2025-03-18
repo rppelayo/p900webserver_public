@@ -732,19 +732,39 @@ def input_index(request):
 
         modules = request.session.get("modules", [])
 
+        online_modules = []
+        for module in modules:
+            module_address = module.get("address")
+
+            db_module = ModuleConfig.objects.filter(address=module_address).first()
+
+            if db_module:
+                module_status = db_module.status
+                module_isolate = db_module.is_isolate
+            else:
+                module_status = module.get("status")
+                module_isolate = module.get("is_isolate", 0)
+
+            if module_status == 1 and module_isolate == 0:
+                online_modules.append(module)
+
         masterboard_exists = any(
-            module.get("is_masterboard", False) for module in modules
+            module.get("is_masterboard", False) for module in online_modules
         )
 
         if not masterboard_exists:
             is_p904 = is_masterboard_type_p904()
             masterboard_model = "P904" if is_p904 else "P908"
 
-            modules.append(
-                {"address": 128, "model_no": masterboard_model, "is_masterboard": True}
+            online_modules.append(
+                {
+                    "address": 128,
+                    "model_no": masterboard_model,
+                    "is_masterboard": True,
+                    "status": 1,
+                    "is_isolate": 0,
+                }
             )
-
-            request.session["modules"] = modules
 
         module_configs = {
             (129, "P914"): {"first_id": 25, "count": 16},
@@ -781,9 +801,8 @@ def input_index(request):
             (128, "P908"): {"first_id": 1, "count": 24},
         }
 
-        for module in modules:
+        for module in online_modules:
             address = module["address"]
-            print("Module address:", address)
             model_no = module["model_no"]
 
             config = module_configs.get((address, model_no))
