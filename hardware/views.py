@@ -729,14 +729,14 @@ def input_index(request):
 
         if command != "S" or subcommand != "I":
             return HttpResponse(status=204)
-            
+
         modules = request.session.get("modules", [])
-        
+
         for module in modules:
             address = module["address"]
             print("Module address:", address)
             model_no = module["model_no"]
-            
+
             module_configs = {
                 (129, "P914"): {"first_id": 25, "count": 16},
                 (129, "P918"): {"first_id": 25, "count": 24},
@@ -769,20 +769,22 @@ def input_index(request):
                 (143, "P920"): {"first_id": 417, "count": 32},
                 (143, "P930"): {"first_id": 417, "count": 8},
             }
-            
+
             config = module_configs.get((address, model_no))
             if not config:
                 continue
-                
+
             first_id = config["first_id"]
             count = config["count"]
-            
-            module_inputs = list(DeviceInputs.objects.filter(
-                device_zone__gte=first_id,
-                device_zone__lt=first_id + count,
-                is_active=True
-            ).order_by("id"))
-            
+
+            module_inputs = list(
+                DeviceInputs.objects.filter(
+                    device_zone__gte=first_id,
+                    device_zone__lt=first_id + count,
+                    is_active=True,
+                ).order_by("id")
+            )
+
             if not module_inputs:
                 for i in range(count):
                     input_id = first_id + i
@@ -800,9 +802,9 @@ def input_index(request):
                             is_active=True,
                         )
                     )
-            
+
             board_config.extend(module_inputs)
-        
+
         for i in board_config:
             status = int.from_bytes(
                 recvdata[(4 + i.device_zone) : (4 + i.device_zone) + 1],
@@ -3668,6 +3670,9 @@ def update_module(request):
         sock_udp.close()
     except Exception as e:
         print(f"UDP send error: {e}")
+
+    request.session["modules"] = all_modules
+    request.session.modified = True
 
     readControllerType()
     return JsonResponse(all_modules, safe=False)
