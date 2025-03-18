@@ -515,8 +515,8 @@ def input_index(request):
                 module_status = db_module.status
                 module_isolate = db_module.is_isolate
             else:
-                module_status = module.get("status")
-                module_isolate = module.get("is_isolate", 0)
+                module_status = module.get("status", 0)
+                module_isolate = module.get("is_isolate", 1)
 
             if module_status == 1 and module_isolate == 0:
                 online_modules.append(module)
@@ -804,18 +804,74 @@ def arm_input(request, pk):
     return HttpResponse(json.dumps(online_ctrl), content_type="application/json")
 
 
+# @permission_required("hardware.view_devicereaders", raise_exception=True)
+# def reader_index(request):
+#     board_config = DeviceReaders.objects.filter(is_active=True).order_by("id")
+#     readers = []
+#     try:
+#         sock_udp = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+#     except socket.error:
+#         print("Failed to create socket")
+#         return HttpResponse(status=204)
+
+#     send_byte = [0x80, 0x07, 0x78, 0x53, 0x52]
+#     send_byte = calc_checksum([0x80, 0x07, 0x78, 0x53, 0x52])
+#     send_byte = bytearray(send_byte)
+
+#     try:
+#         sock_udp.sendto(send_byte, (UDPHOST, UDPPORT))
+#         recvdata = recv_timeout(sock_udp)
+#         command = chr(recvdata[3])
+#         subcommand = chr(recvdata[4])
+#         if command != "S" or subcommand != "R":
+#             return HttpResponse(status=204)
+
+#         for i in board_config:
+#             name = i.name
+#             status = int.from_bytes(
+#                 recvdata[(4 + i.device_zone) : (4 + i.device_zone) + 1],
+#                 "big",
+#                 signed=False,
+#             )
+#             reader_mode = status & 0x07
+#             reader_status = status & 0x78
+
+#             if status & 0x80:
+#                 reader_isolate = "Isolate"
+#             else:
+#                 reader_isolate = "Normal"
+
+#             rdr_dict = {
+#                 "id": i.device_zone,
+#                 "name": i.name,
+#                 "reader_status": reader_status,
+#                 "reader_mode": reader_mode,
+#                 "device_zone": i.device_zone,
+#                 "reader_isolate": reader_isolate,
+#             }
+#             readers.append(rdr_dict)
+#     except:
+#         pass
+
+#     context = {
+#         "readers": readers,
+#     }
+#     sock_udp.close()
+#     return render(request, "reader/index.html", context)
+
+
 @permission_required("hardware.view_devicereaders", raise_exception=True)
 def reader_index(request):
-    board_config = DeviceReaders.objects.filter(is_active=True).order_by("id")
+    board_config = []
     readers = []
+
     try:
         sock_udp = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
     except socket.error:
         print("Failed to create socket")
         return HttpResponse(status=204)
 
-    send_byte = [0x80, 0x07, 0x78, 0x53, 0x52]
-    send_byte = calc_checksum(send_byte)
+    send_byte = calc_checksum([0x80, 0x07, 0x78, 0x53, 0x52])
     send_byte = bytearray(send_byte)
 
     try:
@@ -823,41 +879,143 @@ def reader_index(request):
         recvdata = recv_timeout(sock_udp)
         command = chr(recvdata[3])
         subcommand = chr(recvdata[4])
+
         if command != "S" or subcommand != "R":
             return HttpResponse(status=204)
 
-        for i in board_config:
-            name = i.name
-            status = int.from_bytes(
-                recvdata[(4 + i.device_zone) : (4 + i.device_zone) + 1],
-                "big",
-                signed=False,
-            )
-            reader_mode = status & 0x07
-            reader_status = status & 0x78
+        modules = request.session.get("modules", [])
 
-            if status & 0x80:
-                reader_isolate = "Isolate"
+        online_modules = []
+        for module in modules:
+            module_address = module.get("address")
+
+            db_module = ModuleConfig.objects.filter(address=module_address).first()
+
+            if db_module:
+                module_status = db_module.status
+                module_isolate = db_module.is_isolate
             else:
-                reader_isolate = "Normal"
+                module_status = module.get("status", 0)
+                module_isolate = module.get("is_isolate", 1)
 
-            rdr_dict = {
-                "id": i.device_zone,
-                "name": i.name,
-                "reader_status": reader_status,
-                "reader_mode": reader_mode,
-                "device_zone": i.device_zone,
-                "reader_isolate": reader_isolate,
-            }
-            readers.append(rdr_dict)
-    except:
+            if module_status == 1 and module_isolate == 0:
+                online_modules.append(module)
+
+        masterboard_exists = any(
+            module.get("is_masterboard", False) for module in online_modules
+        )
+
+        if not masterboard_exists:
+            is_p904 = is_masterboard_type_p904()
+            masterboard_model = "P904" if is_p904 else "P908"
+
+            online_modules.append(
+                {
+                    "address": 128,
+                    "model_no": masterboard_model,
+                    "is_masterboard": True,
+                    "status": 1,
+                    "is_isolate": 0,
+                }
+            )
+
+        module_configs = {
+            (129, "P914"): {"first_id": 17, "count": 8},
+            (129, "P918"): {"first_id": 17, "count": 16},
+            (130, "P914"): {"first_id": 33, "count": 8},
+            (130, "P918"): {"first_id": 33, "count": 16},
+            (131, "P914"): {"first_id": 49, "count": 8},
+            (131, "P918"): {"first_id": 49, "count": 16},
+            (132, "P914"): {"first_id": 65, "count": 8},
+            (132, "P918"): {"first_id": 65, "count": 16},
+            (133, "P914"): {"first_id": 81, "count": 8},
+            (133, "P918"): {"first_id": 81, "count": 16},
+            (134, "P914"): {"first_id": 97, "count": 8},
+            (134, "P918"): {"first_id": 97, "count": 16},
+            (135, "P914"): {"first_id": 113, "count": 8},
+            (135, "P918"): {"first_id": 113, "count": 16},
+            (136, "P920"): {"first_id": 129, "count": 0},
+            (136, "P930"): {"first_id": 129, "count": 0},
+            (137, "P920"): {"first_id": 129, "count": 0},
+            (137, "P930"): {"first_id": 129, "count": 0},
+            (138, "P920"): {"first_id": 129, "count": 0},
+            (138, "P930"): {"first_id": 129, "count": 0},
+            (139, "P920"): {"first_id": 129, "count": 0},
+            (139, "P930"): {"first_id": 129, "count": 0},
+            (140, "P920"): {"first_id": 129, "count": 0},
+            (140, "P930"): {"first_id": 129, "count": 0},
+            (141, "P920"): {"first_id": 129, "count": 0},
+            (141, "P930"): {"first_id": 129, "count": 0},
+            (142, "P920"): {"first_id": 129, "count": 0},
+            (142, "P930"): {"first_id": 129, "count": 0},
+            (143, "P920"): {"first_id": 129, "count": 0},
+            (143, "P930"): {"first_id": 129, "count": 0},
+            (128, "P904"): {"first_id": 1, "count": 8},
+            (128, "P908"): {"first_id": 1, "count": 16},
+        }
+
+        for module in online_modules:
+            address = module["address"]
+            model_no = module["model_no"]
+
+            config = module_configs.get((address, model_no))
+            if not config:
+                continue
+
+            first_id = config["first_id"]
+            count = config["count"]
+
+            module_readers = list(
+                DeviceReaders.objects.filter(
+                    device_zone__gte=first_id,
+                    device_zone__lt=first_id + count,
+                    is_active=True,
+                ).order_by("id")
+            )
+
+            if not module_readers:
+                for i in range(count):
+                    reader_id = first_id + i
+                    module_readers.append(
+                        DeviceReaders(
+                            id=reader_id,
+                            name=f"Reader {reader_id}",
+                            device_zone=reader_id,
+                            is_active=True,
+                        )
+                    )
+            board_config.extend(module_readers)
+
+            for i in board_config:
+                status = int.from_bytes(
+                    recvdata[(4 + i.device_zone) : (4 + i.device_zone) + 1],
+                    "big",
+                    signed=False,
+                )
+                reader_mode = status & 0x07
+                reader_status = status & 0x78
+
+                if status & 0x80:
+                    reader_isolate = "Isolate"
+                else:
+                    reader_isolate = "Normal"
+
+                rdr_dict = {
+                    "id": i.device_zone,
+                    "name": i.name,
+                    "reader_status": reader_status,
+                    "reader_mode": reader_mode,
+                    "device_zone": i.device_zone,
+                    "reader_isolate": reader_isolate,
+                }
+                readers.append(rdr_dict)
+    except Exception as e:
+        print("Error:", str(e))
         pass
 
-    context = {
-        "readers": readers,
-    }
     sock_udp.close()
-    return render(request, "reader/index.html", context)
+    readers = sorted(readers, key=lambda x: x["device_zone"])
+    return render(request, "reader/index.html", {"readers": readers})
 
 
 @permission_required("hardware.view_devicereaders", raise_exception=True)
