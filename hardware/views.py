@@ -732,43 +732,59 @@ def input_index(request):
 
         modules = request.session.get("modules", [])
 
+        masterboard_exists = any(
+            module.get("is_masterboard", False) for module in modules
+        )
+
+        if not masterboard_exists:
+            is_p904 = is_masterboard_type_p904()
+            masterboard_model = "P904" if is_p904 else "P908"
+
+            modules.append(
+                {"address": 128, "model_no": masterboard_model, "is_masterboard": True}
+            )
+
+            request.session["modules"] = modules
+
+        module_configs = {
+            (129, "P914"): {"first_id": 25, "count": 16},
+            (129, "P918"): {"first_id": 25, "count": 24},
+            (130, "P914"): {"first_id": 49, "count": 16},
+            (130, "P918"): {"first_id": 49, "count": 24},
+            (131, "P914"): {"first_id": 73, "count": 16},
+            (131, "P918"): {"first_id": 73, "count": 24},
+            (132, "P914"): {"first_id": 97, "count": 16},
+            (132, "P918"): {"first_id": 97, "count": 24},
+            (133, "P914"): {"first_id": 121, "count": 16},
+            (133, "P918"): {"first_id": 121, "count": 24},
+            (134, "P914"): {"first_id": 145, "count": 16},
+            (134, "P918"): {"first_id": 145, "count": 24},
+            (135, "P914"): {"first_id": 169, "count": 16},
+            (135, "P918"): {"first_id": 169, "count": 24},
+            (136, "P920"): {"first_id": 193, "count": 32},
+            (136, "P930"): {"first_id": 193, "count": 8},
+            (137, "P920"): {"first_id": 225, "count": 32},
+            (137, "P930"): {"first_id": 225, "count": 8},
+            (138, "P920"): {"first_id": 257, "count": 32},
+            (138, "P930"): {"first_id": 257, "count": 8},
+            (139, "P920"): {"first_id": 289, "count": 32},
+            (139, "P930"): {"first_id": 289, "count": 8},
+            (140, "P920"): {"first_id": 321, "count": 32},
+            (140, "P930"): {"first_id": 321, "count": 8},
+            (141, "P920"): {"first_id": 353, "count": 32},
+            (141, "P930"): {"first_id": 353, "count": 8},
+            (142, "P920"): {"first_id": 385, "count": 32},
+            (142, "P930"): {"first_id": 385, "count": 8},
+            (143, "P920"): {"first_id": 417, "count": 32},
+            (143, "P930"): {"first_id": 417, "count": 8},
+            (128, "P904"): {"first_id": 1, "count": 16},
+            (128, "P908"): {"first_id": 1, "count": 24},
+        }
+
         for module in modules:
             address = module["address"]
             print("Module address:", address)
             model_no = module["model_no"]
-
-            module_configs = {
-                (129, "P914"): {"first_id": 25, "count": 16},
-                (129, "P918"): {"first_id": 25, "count": 24},
-                (130, "P914"): {"first_id": 49, "count": 16},
-                (130, "P918"): {"first_id": 49, "count": 24},
-                (131, "P914"): {"first_id": 73, "count": 16},
-                (131, "P918"): {"first_id": 73, "count": 24},
-                (132, "P914"): {"first_id": 97, "count": 16},
-                (132, "P918"): {"first_id": 97, "count": 24},
-                (133, "P914"): {"first_id": 121, "count": 16},
-                (133, "P918"): {"first_id": 121, "count": 24},
-                (134, "P914"): {"first_id": 145, "count": 16},
-                (134, "P918"): {"first_id": 145, "count": 24},
-                (135, "P914"): {"first_id": 169, "count": 16},
-                (135, "P918"): {"first_id": 169, "count": 24},
-                (136, "P920"): {"first_id": 193, "count": 32},
-                (136, "P930"): {"first_id": 193, "count": 8},
-                (137, "P920"): {"first_id": 225, "count": 32},
-                (137, "P930"): {"first_id": 225, "count": 8},
-                (138, "P920"): {"first_id": 257, "count": 32},
-                (138, "P930"): {"first_id": 257, "count": 8},
-                (139, "P920"): {"first_id": 289, "count": 32},
-                (139, "P930"): {"first_id": 289, "count": 8},
-                (140, "P920"): {"first_id": 321, "count": 32},
-                (140, "P930"): {"first_id": 321, "count": 8},
-                (141, "P920"): {"first_id": 353, "count": 32},
-                (141, "P930"): {"first_id": 353, "count": 8},
-                (142, "P920"): {"first_id": 385, "count": 32},
-                (142, "P930"): {"first_id": 385, "count": 8},
-                (143, "P920"): {"first_id": 417, "count": 32},
-                (143, "P930"): {"first_id": 417, "count": 8},
-            }
 
             config = module_configs.get((address, model_no))
             if not config:
@@ -830,6 +846,9 @@ def input_index(request):
         pass
 
     sock_udp.close()
+
+    inputs = sorted(inputs, key=lambda x: x["device_zone"])
+
     return render(request, "input/index.html", {"inputs": inputs})
 
 
