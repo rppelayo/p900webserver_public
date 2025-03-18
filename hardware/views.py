@@ -152,8 +152,7 @@ def is_duplicate_output(board_config, id, name, device_zone):
 
 @permission_required("hardware.view_deviceoutputs", raise_exception=True)
 def output_index(request):
-
-    board_config = list(DeviceOutputs.objects.filter(is_active=True).order_by("id"))
+    board_config = []
     outputs = []
 
     try:
@@ -162,8 +161,7 @@ def output_index(request):
         print("Failed to create socket")
         return HttpResponse(status=204)
 
-    send_byte = [0x80, 0x07, 0x78, 0x53, 0x4F]
-    send_byte = calc_checksum(send_byte)
+    send_byte = calc_checksum([0x80, 0x07, 0x78, 0x53, 0x4F])
     send_byte = bytearray(send_byte)
 
     try:
@@ -174,326 +172,103 @@ def output_index(request):
         if command != "S" or subcommand != "O":
             return HttpResponse(status=204)
         modules = request.session.get("modules", [])
+
+        online_modules = []
         for module in modules:
-            if module["address"] == 136:
-                if module["model_no"] == "P920":
-                    first_id_value = 97
-                    first_name_value = f"Output {first_id_value}"
-                    first_device_zone_value = first_id_value
-                    if not is_duplicate_output(
-                        board_config,
-                        first_id_value,
-                        first_name_value,
-                        first_device_zone_value,
-                    ):
+            module_address = module["address"]
+            db_module = ModuleConfig.objects.filter(address=module_address).first()
 
-                        for i in range(8):
-                            board_config.append(
-                                DeviceOutputs(
-                                    id=97 + i,
-                                    name=f"Output {97 + i}",
-                                    device_zone=97 + i,
-                                    is_active=True,
-                                )
-                            )
-                elif module["model_no"] == "P930":
-                    first_id_value = 97
-                    first_name_value = f"Output {first_id_value}"
-                    first_device_zone_value = first_id_value
-                    if not is_duplicate_output(
-                        board_config,
-                        first_id_value,
-                        first_name_value,
-                        first_device_zone_value,
-                    ):
-                        for i in range(32):
-                            board_config.append(
-                                DeviceOutputs(
-                                    id=97 + i,
-                                    name=f"Output {97 + i}",
-                                    device_zone=97 + i,
-                                    is_active=True,
-                                )
-                            )
-            if module["address"] == 137:
-                if module["model_no"] == "P920":
-                    first_id_value = 129
-                    first_name_value = f"Output {first_id_value}"
-                    first_device_zone_value = first_id_value
-                    if not is_duplicate_output(
-                        board_config,
-                        first_id_value,
-                        first_name_value,
-                        first_device_zone_value,
-                    ):
-                        for i in range(8):
-                            board_config.append(
-                                DeviceOutputs(
-                                    id=129 + i,
-                                    name=f"Output {129 + i}",
-                                    device_zone=129 + i,
-                                    is_active=True,
-                                )
-                            )
-                elif module["model_no"] == "P930":
-                    first_id_value = 129
-                    first_name_value = f"Output {first_id_value}"
-                    first_device_zone_value = first_id_value
-                    if not is_duplicate_output(
-                        board_config,
-                        first_id_value,
-                        first_name_value,
-                        first_device_zone_value,
-                    ):
-                        for i in range(32):
-                            board_config.append(
-                                DeviceOutputs(
-                                    id=129 + i,
-                                    name=f"Output {129 + i}",
-                                    device_zone=129 + i,
-                                    is_active=True,
-                                )
-                            )
+            if db_module:
+                module_status = db_module.status
+                module_isolate = db_module.is_isolate
+            else:
+                module_status = module.get("status", 0)
+                module_isolate = module.get("is_isolate", 1)
 
-            if module["address"] == 138:
-                if module["model_no"] == "P920":
-                    first_id_value = 161
-                    first_name_value = f"Output {first_id_value}"
-                    first_device_zone_value = first_id_value
-                    if not is_duplicate_output(
-                        board_config,
-                        first_id_value,
-                        first_name_value,
-                        first_device_zone_value,
-                    ):
-                        for i in range(8):
-                            board_config.append(
-                                DeviceOutputs(
-                                    id=161 + i,
-                                    name=f"Output {161 + i}",
-                                    device_zone=161 + i,
-                                    is_active=True,
-                                )
-                            )
-                elif module["model_no"] == "P930":
-                    first_id_value = 161
-                    first_name_value = f"Output {first_id_value}"
-                    first_device_zone_value = first_id_value
-                    if not is_duplicate_output(
-                        board_config,
-                        first_id_value,
-                        first_name_value,
-                        first_device_zone_value,
-                    ):
-                        for i in range(32):
-                            board_config.append(
-                                DeviceOutputs(
-                                    id=161 + i,
-                                    name=f"Output {161 + i}",
-                                    device_zone=161 + i,
-                                    is_active=True,
-                                )
-                            )
+            if module_status == 1 and module_isolate == 0:
+                online_modules.append(module)
 
-            if module["address"] == 139:
-                if module["model_no"] == "P920":
-                    first_id_value = 193
-                    first_name_value = f"Output {first_id_value}"
-                    first_device_zone_value = first_id_value
-                    if not is_duplicate_output(
-                        board_config,
-                        first_id_value,
-                        first_name_value,
-                        first_device_zone_value,
-                    ):
-                        for i in range(8):
-                            board_config.append(
-                                DeviceOutputs(
-                                    id=193 + i,
-                                    name=f"Output {193 + i}",
-                                    device_zone=193 + i,
-                                    is_active=True,
-                                )
-                            )
-                elif module["model_no"] == "P930":
-                    first_id_value = 193
-                    first_name_value = f"Output {first_id_value}"
-                    first_device_zone_value = first_id_value
-                    if not is_duplicate_output(
-                        board_config,
-                        first_id_value,
-                        first_name_value,
-                        first_device_zone_value,
-                    ):
-                        for i in range(32):
-                            board_config.append(
-                                DeviceOutputs(
-                                    id=193 + i,
-                                    name=f"Output {193 + i}",
-                                    device_zone=193 + i,
-                                    is_active=True,
-                                )
-                            )
+        masterboard_exists = any(
+            module.get("is_masterboard", False) for module in online_modules
+        )
 
-            if module["address"] == 140:
-                if module["model_no"] == "P920":
-                    first_id_value = 225
-                    first_name_value = f"Output {first_id_value}"
-                    first_device_zone_value = first_id_value
-                    if not is_duplicate_output(
-                        board_config,
-                        first_id_value,
-                        first_name_value,
-                        first_device_zone_value,
-                    ):
-                        for i in range(8):
-                            board_config.append(
-                                DeviceOutputs(
-                                    id=225 + i,
-                                    name=f"Output {225 + i}",
-                                    device_zone=225 + i,
-                                    is_active=True,
-                                )
-                            )
-                elif module["model_no"] == "P930":
-                    first_id_value = 225
-                    first_name_value = f"Output {first_id_value}"
-                    first_device_zone_value = first_id_value
-                    if not is_duplicate_output(
-                        board_config,
-                        first_id_value,
-                        first_name_value,
-                        first_device_zone_value,
-                    ):
-                        for i in range(32):
-                            board_config.append(
-                                DeviceOutputs(
-                                    id=225 + i,
-                                    name=f"Output {225 + i}",
-                                    device_zone=225 + i,
-                                    is_active=True,
-                                )
-                            )
+        if not masterboard_exists:
+            is_p904 = is_masterboard_type_p904()
+            masterboard_model = "P904" if is_p904 else "P908"
+            online_modules.append(
+                {
+                    "address": 128,
+                    "model_no": masterboard_model,
+                    "is_masterboard": True,
+                    "status": 1,
+                    "isolate": 0,
+                }
+            )
 
-            if module["address"] == 141:
-                if module["model_no"] == "P920":
-                    first_id_value = 257
-                    first_name_value = f"Output {first_id_value}"
-                    first_device_zone_value = first_id_value
-                    if not is_duplicate_output(
-                        board_config,
-                        first_id_value,
-                        first_name_value,
-                        first_device_zone_value,
-                    ):
-                        for i in range(8):
-                            board_config.append(
-                                DeviceOutputs(
-                                    id=257 + i,
-                                    name=f"Output {257 + i}",
-                                    device_zone=257 + i,
-                                    is_active=True,
-                                )
-                            )
-                elif module["model_no"] == "P930":
-                    first_id_value = 257
-                    first_name_value = f"Output {first_id_value}"
-                    first_device_zone_value = first_id_value
-                    if not is_duplicate_output(
-                        board_config,
-                        first_id_value,
-                        first_name_value,
-                        first_device_zone_value,
-                    ):
-                        for i in range(32):
-                            board_config.append(
-                                DeviceOutputs(
-                                    id=257 + i,
-                                    name=f"Output {257 + i}",
-                                    device_zone=257 + i,
-                                    is_active=True,
-                                )
-                            )
+        module_configs = {
+            (129, "P914"): {"first_id": 13, "count": 4},
+            (129, "P918"): {"first_id": 13, "count": 12},
+            (130, "P914"): {"first_id": 25, "count": 4},
+            (130, "P918"): {"first_id": 25, "count": 12},
+            (131, "P914"): {"first_id": 37, "count": 4},
+            (131, "P918"): {"first_id": 37, "count": 12},
+            (132, "P914"): {"first_id": 49, "count": 4},
+            (132, "P918"): {"first_id": 49, "count": 12},
+            (133, "P914"): {"first_id": 61, "count": 4},
+            (133, "P918"): {"first_id": 61, "count": 12},
+            (134, "P914"): {"first_id": 73, "count": 4},
+            (134, "P918"): {"first_id": 73, "count": 12},
+            (135, "P914"): {"first_id": 85, "count": 4},
+            (135, "P918"): {"first_id": 85, "count": 12},
+            (136, "P920"): {"first_id": 97, "count": 8},
+            (136, "P930"): {"first_id": 97, "count": 32},
+            (137, "P920"): {"first_id": 129, "count": 8},
+            (137, "P930"): {"first_id": 129, "count": 32},
+            (138, "P920"): {"first_id": 161, "count": 8},
+            (138, "P930"): {"first_id": 161, "count": 32},
+            (139, "P920"): {"first_id": 193, "count": 8},
+            (139, "P930"): {"first_id": 193, "count": 32},
+            (140, "P920"): {"first_id": 225, "count": 8},
+            (140, "P930"): {"first_id": 225, "count": 32},
+            (141, "P920"): {"first_id": 257, "count": 8},
+            (141, "P930"): {"first_id": 257, "count": 32},
+            (142, "P920"): {"first_id": 289, "count": 8},
+            (142, "P930"): {"first_id": 289, "count": 32},
+            (143, "P920"): {"first_id": 321, "count": 8},
+            (143, "P930"): {"first_id": 321, "count": 32},
+            (128, "P904"): {"first_id": 1, "count": 4},
+            (128, "P908"): {"first_id": 1, "count": 12},
+        }
+        for module in online_modules:
+            address = module["address"]
+            model_no = module["model_no"]
 
-            if module["address"] == 142:
-                if module["model_no"] == "P920":
-                    first_id_value = 289
-                    first_name_value = f"Output {first_id_value}"
-                    first_device_zone_value = first_id_value
-                    if not is_duplicate_output(
-                        board_config,
-                        first_id_value,
-                        first_name_value,
-                        first_device_zone_value,
-                    ):
-                        for i in range(8):
-                            board_config.append(
-                                DeviceOutputs(
-                                    id=289 + i,
-                                    name=f"Output {289 + i}",
-                                    device_zone=289 + i,
-                                    is_active=True,
-                                )
-                            )
-                elif module["model_no"] == "P930":
-                    first_id_value = 289
-                    first_name_value = f"Output {first_id_value}"
-                    first_device_zone_value = first_id_value
-                    if not is_duplicate_output(
-                        board_config,
-                        first_id_value,
-                        first_name_value,
-                        first_device_zone_value,
-                    ):
-                        for i in range(32):
-                            board_config.append(
-                                DeviceOutputs(
-                                    id=289 + i,
-                                    name=f"Output {289 + i}",
-                                    device_zone=289 + i,
-                                    is_active=True,
-                                )
-                            )
+            config = module_configs.get((address, model_no))
+            if not config:
+                continue
 
-            if module["address"] == 143:
-                if module["model_no"] == "P920":
-                    first_id_value = 321
-                    first_name_value = f"Output {first_id_value}"
-                    first_device_zone_value = first_id_value
-                    if not is_duplicate_output(
-                        board_config,
-                        first_id_value,
-                        first_name_value,
-                        first_device_zone_value,
-                    ):
-                        for i in range(8):
-                            board_config.append(
-                                DeviceOutputs(
-                                    id=321 + i,
-                                    name=f"Output {321 + i}",
-                                    device_zone=321 + i,
-                                    is_active=True,
-                                )
-                            )
-                elif module["model_no"] == "P930":
-                    first_id_value = 321
-                    first_name_value = f"Output {first_id_value}"
-                    first_device_zone_value = first_id_value
-                    if not is_duplicate_output(
-                        board_config,
-                        first_id_value,
-                        first_name_value,
-                        first_device_zone_value,
-                    ):
-                        for i in range(32):
-                            board_config.append(
-                                DeviceOutputs(
-                                    id=321 + i,
-                                    name=f"Output {321 + i}",
-                                    device_zone=321 + i,
-                                    is_active=True,
-                                )
-                            )
+            first_id = config["first_id"]
+            count = config["count"]
+
+            module_outputs = list(
+                DeviceOutputs.objects.filter(
+                    device_zone__gte=first_id,
+                    device_zone__lt=first_id + count,
+                    is_active=True,
+                ).order_by("id")
+            )
+            if not module_outputs:
+                for i in range(count):
+                    output_id = first_id + i
+                    module_outputs.append(
+                        DeviceOutputs(
+                            id=output_id,
+                            name=f"Output {output_id}",
+                            device_zone=output_id,
+                            is_active=True,
+                        )
+                    )
+            board_config.extend(module_outputs)
 
         for i in board_config:
             status = int.from_bytes(
@@ -514,16 +289,14 @@ def output_index(request):
             }
             outputs.append(output_dict)
 
-        print("Outputs:", outputs)
     except Exception as e:
         print("Error:", str(e))
         pass
 
-    context = {
-        "outputs": outputs,
-    }
     sock_udp.close()
-    return render(request, "output/index.html", context)
+
+    outputs = sorted(outputs, key=lambda x: x["device_zone"])
+    return render(request, "output/index.html", {"outputs": outputs})
 
 
 @permission_required("hardware.change_deviceoutputs", raise_exception=True)
@@ -709,16 +482,16 @@ def is_duplicate_input(board_config, id, name, device_zone):
 
 @permission_required("hardware.view_deviceinputs", raise_exception=True)
 def input_index(request):
-    board_config = list(DeviceInputs.objects.filter(is_active=True).order_by("id"))
+    board_config = []
     inputs = []
+
     try:
         sock_udp = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
     except socket.error:
         print("Failed to create socket")
         return HttpResponse(status=204)
 
-    send_byte = [0x80, 0x07, 0x78, 0x53, 0x49]
-    send_byte = calc_checksum(send_byte)
+    send_byte = calc_checksum([0x80, 0x07, 0x78, 0x53, 0x49])
     send_byte = bytearray(send_byte)
 
     try:
@@ -729,421 +502,116 @@ def input_index(request):
 
         if command != "S" or subcommand != "I":
             return HttpResponse(status=204)
+
         modules = request.session.get("modules", [])
+
+        online_modules = []
         for module in modules:
-            if module["address"] == 136:
-                if module["model_no"] == "P920":
-                    first_id_value = 193
-                    first_name_value = f"Input {first_id_value}"
-                    first_device_zone_value = first_id_value
-                    if not is_duplicate_input(
-                        board_config,
-                        first_id_value,
-                        first_name_value,
-                        first_device_zone_value,
-                    ):
-                        for i in range(32):
-                            board_config.append(
-                                DeviceInputs(
-                                    id=193 + i,
-                                    name=f"Input {193 + i}",
-                                    device_zone=193 + i,
-                                    alarm_eventact=1,
-                                    restore_eventact=1,
-                                    fault_eventact=1,
-                                    global_alarm_eventact=1,
-                                    global_restore_eventact=1,
-                                    global_fault_eventact=1,
-                                    is_active=True,
-                                )
-                            )
-                elif module["model_no"] == "P930":
-                    first_id_value = 193
-                    first_name_value = f"Input {first_id_value}"
-                    first_device_zone_value = first_id_value
-                    if not is_duplicate_input(
-                        board_config,
-                        first_id_value,
-                        first_name_value,
-                        first_device_zone_value,
-                    ):
-                        for i in range(8):
-                            board_config.append(
-                                DeviceInputs(
-                                    id=193 + i,
-                                    name=f"Input {193 + i}",
-                                    device_zone=193 + i,
-                                    alarm_eventact=1,
-                                    restore_eventact=1,
-                                    fault_eventact=1,
-                                    global_alarm_eventact=1,
-                                    global_restore_eventact=1,
-                                    global_fault_eventact=1,
-                                    is_active=True,
-                                )
-                            )
-            if module["address"] == 137:
-                if module["model_no"] == "P920":
-                    first_id_value = 225
-                    first_name_value = f"Input {first_id_value}"
-                    first_device_zone_value = first_id_value
-                    if not is_duplicate_input(
-                        board_config,
-                        first_id_value,
-                        first_name_value,
-                        first_device_zone_value,
-                    ):
-                        for i in range(32):
-                            board_config.append(
-                                DeviceInputs(
-                                    id=225 + i,
-                                    name=f"Input {225 + i}",
-                                    device_zone=225 + i,
-                                    alarm_eventact=1,
-                                    restore_eventact=1,
-                                    fault_eventact=1,
-                                    global_alarm_eventact=1,
-                                    global_restore_eventact=1,
-                                    global_fault_eventact=1,
-                                    is_active=True,
-                                )
-                            )
-                elif module["model_no"] == "P930":
-                    first_id_value = 225
-                    first_name_value = f"Input {first_id_value}"
-                    first_device_zone_value = first_id_value
-                    if not is_duplicate_input(
-                        board_config,
-                        first_id_value,
-                        first_name_value,
-                        first_device_zone_value,
-                    ):
-                        for i in range(8):
-                            board_config.append(
-                                DeviceInputs(
-                                    id=225 + i,
-                                    name=f"Input {225 + i}",
-                                    device_zone=225 + i,
-                                    alarm_eventact=1,
-                                    restore_eventact=1,
-                                    fault_eventact=1,
-                                    global_alarm_eventact=1,
-                                    global_restore_eventact=1,
-                                    global_fault_eventact=1,
-                                    is_active=True,
-                                )
-                            )
-            if module["address"] == 138:
-                if module["model_no"] == "P920":
-                    first_id_value = 257
-                    first_name_value = f"Input {first_id_value}"
-                    first_device_zone_value = first_id_value
-                    if not is_duplicate_input(
-                        board_config,
-                        first_id_value,
-                        first_name_value,
-                        first_device_zone_value,
-                    ):
-                        for i in range(32):
-                            board_config.append(
-                                DeviceInputs(
-                                    id=257 + i,
-                                    name=f"Input {257 + i}",
-                                    device_zone=257 + i,
-                                    alarm_eventact=1,
-                                    restore_eventact=1,
-                                    fault_eventact=1,
-                                    global_alarm_eventact=1,
-                                    global_restore_eventact=1,
-                                    global_fault_eventact=1,
-                                    is_active=True,
-                                )
-                            )
-                elif module["model_no"] == "P930":
-                    first_id_value = 257
-                    first_name_value = f"Input {first_id_value}"
-                    first_device_zone_value = first_id_value
-                    if not is_duplicate_input(
-                        board_config,
-                        first_id_value,
-                        first_name_value,
-                        first_device_zone_value,
-                    ):
-                        for i in range(8):
-                            board_config.append(
-                                DeviceInputs(
-                                    id=257 + i,
-                                    name=f"Input {257 + i}",
-                                    device_zone=257 + i,
-                                    alarm_eventact=1,
-                                    restore_eventact=1,
-                                    fault_eventact=1,
-                                    global_alarm_eventact=1,
-                                    global_restore_eventact=1,
-                                    global_fault_eventact=1,
-                                    is_active=True,
-                                )
-                            )
+            module_address = module.get("address")
 
-            if module["address"] == 139:
-                if module["model_no"] == "P920":
-                    first_id_value = 289
-                    first_name_value = f"Input {first_id_value}"
-                    first_device_zone_value = first_id_value
-                    if not is_duplicate_input(
-                        board_config,
-                        first_id_value,
-                        first_name_value,
-                        first_device_zone_value,
-                    ):
-                        for i in range(32):
-                            board_config.append(
-                                DeviceInputs(
-                                    id=289 + i,
-                                    name=f"Input {289 + i}",
-                                    device_zone=289 + i,
-                                    alarm_eventact=1,
-                                    restore_eventact=1,
-                                    fault_eventact=1,
-                                    global_alarm_eventact=1,
-                                    global_restore_eventact=1,
-                                    global_fault_eventact=1,
-                                    is_active=True,
-                                )
-                            )
-                elif module["model_no"] == "P930":
-                    first_id_value = 289
-                    first_name_value = f"Input {first_id_value}"
-                    first_device_zone_value = first_id_value
-                    if not is_duplicate_input(
-                        board_config,
-                        first_id_value,
-                        first_name_value,
-                        first_device_zone_value,
-                    ):
-                        for i in range(8):
-                            board_config.append(
-                                DeviceInputs(
-                                    id=289 + i,
-                                    name=f"Input {289 + i}",
-                                    device_zone=289 + i,
-                                    alarm_eventact=1,
-                                    restore_eventact=1,
-                                    fault_eventact=1,
-                                    global_alarm_eventact=1,
-                                    global_restore_eventact=1,
-                                    global_fault_eventact=1,
-                                    is_active=True,
-                                )
-                            )
+            db_module = ModuleConfig.objects.filter(address=module_address).first()
 
-            if module["address"] == 140:
-                if module["model_no"] == "P920":
-                    first_id_value = 321
-                    first_name_value = f"Input {first_id_value}"
-                    first_device_zone_value = first_id_value
-                    if not is_duplicate_input(
-                        board_config,
-                        first_id_value,
-                        first_name_value,
-                        first_device_zone_value,
-                    ):
-                        for i in range(32):
-                            board_config.append(
-                                DeviceInputs(
-                                    id=321 + i,
-                                    name=f"Input {321 + i}",
-                                    device_zone=321 + i,
-                                    alarm_eventact=1,
-                                    restore_eventact=1,
-                                    fault_eventact=1,
-                                    global_alarm_eventact=1,
-                                    global_restore_eventact=1,
-                                    global_fault_eventact=1,
-                                    is_active=True,
-                                )
-                            )
-                elif module["model_no"] == "P930":
-                    first_id_value = 321
-                    first_name_value = f"Input {first_id_value}"
-                    first_device_zone_value = first_id_value
-                    if not is_duplicate_input(
-                        board_config,
-                        first_id_value,
-                        first_name_value,
-                        first_device_zone_value,
-                    ):
-                        for i in range(8):
-                            board_config.append(
-                                DeviceInputs(
-                                    id=321 + i,
-                                    name=f"Input {321 + i}",
-                                    device_zone=321 + i,
-                                    alarm_eventact=1,
-                                    restore_eventact=1,
-                                    fault_eventact=1,
-                                    global_alarm_eventact=1,
-                                    global_restore_eventact=1,
-                                    global_fault_eventact=1,
-                                    is_active=True,
-                                )
-                            )
+            if db_module:
+                module_status = db_module.status
+                module_isolate = db_module.is_isolate
+            else:
+                module_status = module.get("status", 0)
+                module_isolate = module.get("is_isolate", 1)
 
-            if module["address"] == 141:
-                if module["model_no"] == "P920":
-                    first_id_value = 353
-                    first_name_value = f"Input {first_id_value}"
-                    first_device_zone_value = first_id_value
-                    if not is_duplicate_input(
-                        board_config,
-                        first_id_value,
-                        first_name_value,
-                        first_device_zone_value,
-                    ):
-                        for i in range(32):
-                            board_config.append(
-                                DeviceInputs(
-                                    id=353 + i,
-                                    name=f"Input {353 + i}",
-                                    device_zone=353 + i,
-                                    alarm_eventact=1,
-                                    restore_eventact=1,
-                                    fault_eventact=1,
-                                    global_alarm_eventact=1,
-                                    global_restore_eventact=1,
-                                    global_fault_eventact=1,
-                                    is_active=True,
-                                )
-                            )
-                elif module["model_no"] == "P930":
-                    first_id_value = 353
-                    first_name_value = f"Input {first_id_value}"
-                    first_device_zone_value = first_id_value
-                    if not is_duplicate_input(
-                        board_config,
-                        first_id_value,
-                        first_name_value,
-                        first_device_zone_value,
-                    ):
-                        for i in range(8):
-                            board_config.append(
-                                DeviceInputs(
-                                    id=353 + i,
-                                    name=f"Input {353 + i}",
-                                    device_zone=353 + i,
-                                    alarm_eventact=1,
-                                    restore_eventact=1,
-                                    fault_eventact=1,
-                                    global_alarm_eventact=1,
-                                    global_restore_eventact=1,
-                                    global_fault_eventact=1,
-                                    is_active=True,
-                                )
-                            )
+            if module_status == 1 and module_isolate == 0:
+                online_modules.append(module)
 
-            if module["address"] == 142:
-                if module["model_no"] == "P920":
-                    first_id_value = 385
-                    first_name_value = f"Input {first_id_value}"
-                    first_device_zone_value = first_id_value
-                    if not is_duplicate_input(
-                        board_config,
-                        first_id_value,
-                        first_name_value,
-                        first_device_zone_value,
-                    ):
-                        for i in range(32):
-                            board_config.append(
-                                DeviceInputs(
-                                    id=385 + i,
-                                    name=f"Input {385 + i}",
-                                    device_zone=385 + i,
-                                    alarm_eventact=1,
-                                    restore_eventact=1,
-                                    fault_eventact=1,
-                                    global_alarm_eventact=1,
-                                    global_restore_eventact=1,
-                                    global_fault_eventact=1,
-                                    is_active=True,
-                                )
-                            )
-                elif module["model_no"] == "P930":
-                    first_id_value = 385
-                    first_name_value = f"Input {first_id_value}"
-                    first_device_zone_value = first_id_value
-                    if not is_duplicate_input(
-                        board_config,
-                        first_id_value,
-                        first_name_value,
-                        first_device_zone_value,
-                    ):
-                        for i in range(8):
-                            board_config.append(
-                                DeviceInputs(
-                                    id=385 + i,
-                                    name=f"Input {385 + i}",
-                                    device_zone=385 + i,
-                                    alarm_eventact=1,
-                                    restore_eventact=1,
-                                    fault_eventact=1,
-                                    global_alarm_eventact=1,
-                                    global_restore_eventact=1,
-                                    global_fault_eventact=1,
-                                    is_active=True,
-                                )
-                            )
+        masterboard_exists = any(
+            module.get("is_masterboard", False) for module in online_modules
+        )
 
-            if module["address"] == 143:
-                if module["model_no"] == "P920":
-                    first_id_value = 417
-                    first_name_value = f"Input {first_id_value}"
-                    first_device_zone_value = first_id_value
-                    if not is_duplicate_input(
-                        board_config,
-                        first_id_value,
-                        first_name_value,
-                        first_device_zone_value,
-                    ):
-                        for i in range(32):
-                            board_config.append(
-                                DeviceInputs(
-                                    id=417 + i,
-                                    name=f"Input {417 + i}",
-                                    device_zone=417 + i,
-                                    alarm_eventact=1,
-                                    restore_eventact=1,
-                                    fault_eventact=1,
-                                    global_alarm_eventact=1,
-                                    global_restore_eventact=1,
-                                    global_fault_eventact=1,
-                                    is_active=True,
-                                )
-                            )
-                elif module["model_no"] == "P930":
-                    first_id_value = 417
-                    first_name_value = f"Input {first_id_value}"
-                    first_device_zone_value = first_id_value
-                    if not is_duplicate_input(
-                        board_config,
-                        first_id_value,
-                        first_name_value,
-                        first_device_zone_value,
-                    ):
-                        for i in range(8):
-                            board_config.append(
-                                DeviceInputs(
-                                    id=417 + i,
-                                    name=f"Input {417 + i}",
-                                    device_zone=417 + i,
-                                    alarm_eventact=1,
-                                    restore_eventact=1,
-                                    fault_eventact=1,
-                                    global_alarm_eventact=1,
-                                    global_restore_eventact=1,
-                                    global_fault_eventact=1,
-                                    is_active=True,
-                                )
-                            )
+        if not masterboard_exists:
+            is_p904 = is_masterboard_type_p904()
+            masterboard_model = "P904" if is_p904 else "P908"
+
+            online_modules.append(
+                {
+                    "address": 128,
+                    "model_no": masterboard_model,
+                    "is_masterboard": True,
+                    "status": 1,
+                    "is_isolate": 0,
+                }
+            )
+
+        module_configs = {
+            (129, "P914"): {"first_id": 25, "count": 16},
+            (129, "P918"): {"first_id": 25, "count": 24},
+            (130, "P914"): {"first_id": 49, "count": 16},
+            (130, "P918"): {"first_id": 49, "count": 24},
+            (131, "P914"): {"first_id": 73, "count": 16},
+            (131, "P918"): {"first_id": 73, "count": 24},
+            (132, "P914"): {"first_id": 97, "count": 16},
+            (132, "P918"): {"first_id": 97, "count": 24},
+            (133, "P914"): {"first_id": 121, "count": 16},
+            (133, "P918"): {"first_id": 121, "count": 24},
+            (134, "P914"): {"first_id": 145, "count": 16},
+            (134, "P918"): {"first_id": 145, "count": 24},
+            (135, "P914"): {"first_id": 169, "count": 16},
+            (135, "P918"): {"first_id": 169, "count": 24},
+            (136, "P920"): {"first_id": 193, "count": 32},
+            (136, "P930"): {"first_id": 193, "count": 8},
+            (137, "P920"): {"first_id": 225, "count": 32},
+            (137, "P930"): {"first_id": 225, "count": 8},
+            (138, "P920"): {"first_id": 257, "count": 32},
+            (138, "P930"): {"first_id": 257, "count": 8},
+            (139, "P920"): {"first_id": 289, "count": 32},
+            (139, "P930"): {"first_id": 289, "count": 8},
+            (140, "P920"): {"first_id": 321, "count": 32},
+            (140, "P930"): {"first_id": 321, "count": 8},
+            (141, "P920"): {"first_id": 353, "count": 32},
+            (141, "P930"): {"first_id": 353, "count": 8},
+            (142, "P920"): {"first_id": 385, "count": 32},
+            (142, "P930"): {"first_id": 385, "count": 8},
+            (143, "P920"): {"first_id": 417, "count": 32},
+            (143, "P930"): {"first_id": 417, "count": 8},
+            (128, "P904"): {"first_id": 1, "count": 16},
+            (128, "P908"): {"first_id": 1, "count": 24},
+        }
+
+        for module in online_modules:
+            address = module["address"]
+            model_no = module["model_no"]
+
+            config = module_configs.get((address, model_no))
+            if not config:
+                continue
+
+            first_id = config["first_id"]
+            count = config["count"]
+
+            module_inputs = list(
+                DeviceInputs.objects.filter(
+                    device_zone__gte=first_id,
+                    device_zone__lt=first_id + count,
+                    is_active=True,
+                ).order_by("id")
+            )
+
+            if not module_inputs:
+                for i in range(count):
+                    input_id = first_id + i
+                    module_inputs.append(
+                        DeviceInputs(
+                            id=input_id,
+                            name=f"Input {input_id}",
+                            device_zone=input_id,
+                            alarm_eventact=1,
+                            restore_eventact=1,
+                            fault_eventact=1,
+                            global_alarm_eventact=1,
+                            global_restore_eventact=1,
+                            global_fault_eventact=1,
+                            is_active=True,
+                        )
+                    )
+
+            board_config.extend(module_inputs)
 
         for i in board_config:
             status = int.from_bytes(
@@ -1165,17 +633,15 @@ def input_index(request):
             }
             inputs.append(input_dict)
 
-        print("Inputs:", inputs)
     except Exception as e:
         print("Error:", str(e))
         pass
 
-    context = {
-        "inputs": inputs,
-    }
-
     sock_udp.close()
-    return render(request, "input/index.html", context)
+
+    inputs = sorted(inputs, key=lambda x: x["device_zone"])
+
+    return render(request, "input/index.html", {"inputs": inputs})
 
 
 @permission_required("hardware.view_deviceinputs", raise_exception=True)
@@ -1338,18 +804,74 @@ def arm_input(request, pk):
     return HttpResponse(json.dumps(online_ctrl), content_type="application/json")
 
 
+# @permission_required("hardware.view_devicereaders", raise_exception=True)
+# def reader_index(request):
+#     board_config = DeviceReaders.objects.filter(is_active=True).order_by("id")
+#     readers = []
+#     try:
+#         sock_udp = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+#     except socket.error:
+#         print("Failed to create socket")
+#         return HttpResponse(status=204)
+
+#     send_byte = [0x80, 0x07, 0x78, 0x53, 0x52]
+#     send_byte = calc_checksum([0x80, 0x07, 0x78, 0x53, 0x52])
+#     send_byte = bytearray(send_byte)
+
+#     try:
+#         sock_udp.sendto(send_byte, (UDPHOST, UDPPORT))
+#         recvdata = recv_timeout(sock_udp)
+#         command = chr(recvdata[3])
+#         subcommand = chr(recvdata[4])
+#         if command != "S" or subcommand != "R":
+#             return HttpResponse(status=204)
+
+#         for i in board_config:
+#             name = i.name
+#             status = int.from_bytes(
+#                 recvdata[(4 + i.device_zone) : (4 + i.device_zone) + 1],
+#                 "big",
+#                 signed=False,
+#             )
+#             reader_mode = status & 0x07
+#             reader_status = status & 0x78
+
+#             if status & 0x80:
+#                 reader_isolate = "Isolate"
+#             else:
+#                 reader_isolate = "Normal"
+
+#             rdr_dict = {
+#                 "id": i.device_zone,
+#                 "name": i.name,
+#                 "reader_status": reader_status,
+#                 "reader_mode": reader_mode,
+#                 "device_zone": i.device_zone,
+#                 "reader_isolate": reader_isolate,
+#             }
+#             readers.append(rdr_dict)
+#     except:
+#         pass
+
+#     context = {
+#         "readers": readers,
+#     }
+#     sock_udp.close()
+#     return render(request, "reader/index.html", context)
+
+
 @permission_required("hardware.view_devicereaders", raise_exception=True)
 def reader_index(request):
-    board_config = DeviceReaders.objects.filter(is_active=True).order_by("id")
+    board_config = []
     readers = []
+
     try:
         sock_udp = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
     except socket.error:
         print("Failed to create socket")
         return HttpResponse(status=204)
 
-    send_byte = [0x80, 0x07, 0x78, 0x53, 0x52]
-    send_byte = calc_checksum(send_byte)
+    send_byte = calc_checksum([0x80, 0x07, 0x78, 0x53, 0x52])
     send_byte = bytearray(send_byte)
 
     try:
@@ -1357,41 +879,143 @@ def reader_index(request):
         recvdata = recv_timeout(sock_udp)
         command = chr(recvdata[3])
         subcommand = chr(recvdata[4])
+
         if command != "S" or subcommand != "R":
             return HttpResponse(status=204)
 
-        for i in board_config:
-            name = i.name
-            status = int.from_bytes(
-                recvdata[(4 + i.device_zone) : (4 + i.device_zone) + 1],
-                "big",
-                signed=False,
-            )
-            reader_mode = status & 0x07
-            reader_status = status & 0x78
+        modules = request.session.get("modules", [])
 
-            if status & 0x80:
-                reader_isolate = "Isolate"
+        online_modules = []
+        for module in modules:
+            module_address = module.get("address")
+
+            db_module = ModuleConfig.objects.filter(address=module_address).first()
+
+            if db_module:
+                module_status = db_module.status
+                module_isolate = db_module.is_isolate
             else:
-                reader_isolate = "Normal"
+                module_status = module.get("status", 0)
+                module_isolate = module.get("is_isolate", 1)
 
-            rdr_dict = {
-                "id": i.device_zone,
-                "name": i.name,
-                "reader_status": reader_status,
-                "reader_mode": reader_mode,
-                "device_zone": i.device_zone,
-                "reader_isolate": reader_isolate,
-            }
-            readers.append(rdr_dict)
-    except:
+            if module_status == 1 and module_isolate == 0:
+                online_modules.append(module)
+
+        masterboard_exists = any(
+            module.get("is_masterboard", False) for module in online_modules
+        )
+
+        if not masterboard_exists:
+            is_p904 = is_masterboard_type_p904()
+            masterboard_model = "P904" if is_p904 else "P908"
+
+            online_modules.append(
+                {
+                    "address": 128,
+                    "model_no": masterboard_model,
+                    "is_masterboard": True,
+                    "status": 1,
+                    "is_isolate": 0,
+                }
+            )
+
+        module_configs = {
+            (129, "P914"): {"first_id": 17, "count": 8},
+            (129, "P918"): {"first_id": 17, "count": 16},
+            (130, "P914"): {"first_id": 33, "count": 8},
+            (130, "P918"): {"first_id": 33, "count": 16},
+            (131, "P914"): {"first_id": 49, "count": 8},
+            (131, "P918"): {"first_id": 49, "count": 16},
+            (132, "P914"): {"first_id": 65, "count": 8},
+            (132, "P918"): {"first_id": 65, "count": 16},
+            (133, "P914"): {"first_id": 81, "count": 8},
+            (133, "P918"): {"first_id": 81, "count": 16},
+            (134, "P914"): {"first_id": 97, "count": 8},
+            (134, "P918"): {"first_id": 97, "count": 16},
+            (135, "P914"): {"first_id": 113, "count": 8},
+            (135, "P918"): {"first_id": 113, "count": 16},
+            (136, "P920"): {"first_id": 129, "count": 0},
+            (136, "P930"): {"first_id": 129, "count": 0},
+            (137, "P920"): {"first_id": 129, "count": 0},
+            (137, "P930"): {"first_id": 129, "count": 0},
+            (138, "P920"): {"first_id": 129, "count": 0},
+            (138, "P930"): {"first_id": 129, "count": 0},
+            (139, "P920"): {"first_id": 129, "count": 0},
+            (139, "P930"): {"first_id": 129, "count": 0},
+            (140, "P920"): {"first_id": 129, "count": 0},
+            (140, "P930"): {"first_id": 129, "count": 0},
+            (141, "P920"): {"first_id": 129, "count": 0},
+            (141, "P930"): {"first_id": 129, "count": 0},
+            (142, "P920"): {"first_id": 129, "count": 0},
+            (142, "P930"): {"first_id": 129, "count": 0},
+            (143, "P920"): {"first_id": 129, "count": 0},
+            (143, "P930"): {"first_id": 129, "count": 0},
+            (128, "P904"): {"first_id": 1, "count": 8},
+            (128, "P908"): {"first_id": 1, "count": 16},
+        }
+
+        for module in online_modules:
+            address = module["address"]
+            model_no = module["model_no"]
+
+            config = module_configs.get((address, model_no))
+            if not config:
+                continue
+
+            first_id = config["first_id"]
+            count = config["count"]
+
+            module_readers = list(
+                DeviceReaders.objects.filter(
+                    device_zone__gte=first_id,
+                    device_zone__lt=first_id + count,
+                    is_active=True,
+                ).order_by("id")
+            )
+
+            if not module_readers:
+                for i in range(count):
+                    reader_id = first_id + i
+                    module_readers.append(
+                        DeviceReaders(
+                            id=reader_id,
+                            name=f"Reader {reader_id}",
+                            device_zone=reader_id,
+                            is_active=True,
+                        )
+                    )
+            board_config.extend(module_readers)
+
+            for i in board_config:
+                status = int.from_bytes(
+                    recvdata[(4 + i.device_zone) : (4 + i.device_zone) + 1],
+                    "big",
+                    signed=False,
+                )
+                reader_mode = status & 0x07
+                reader_status = status & 0x78
+
+                if status & 0x80:
+                    reader_isolate = "Isolate"
+                else:
+                    reader_isolate = "Normal"
+
+                rdr_dict = {
+                    "id": i.device_zone,
+                    "name": i.name,
+                    "reader_status": reader_status,
+                    "reader_mode": reader_mode,
+                    "device_zone": i.device_zone,
+                    "reader_isolate": reader_isolate,
+                }
+                readers.append(rdr_dict)
+    except Exception as e:
+        print("Error:", str(e))
         pass
 
-    context = {
-        "readers": readers,
-    }
     sock_udp.close()
-    return render(request, "reader/index.html", context)
+    readers = sorted(readers, key=lambda x: x["device_zone"])
+    return render(request, "reader/index.html", {"readers": readers})
 
 
 @permission_required("hardware.view_devicereaders", raise_exception=True)
@@ -3286,6 +2910,19 @@ def readReaderType():
     return protocol
 
 
+def is_masterboard_type_p904():
+    try:
+        with open(MASTERBOARDTYPE_FILE_NAME, "r") as infile:
+            master_type = infile.read(4)
+            if master_type == "P904":
+                return True
+    except Exception as e:
+        print(e)
+        pass
+
+    return False
+
+
 def readControllerType():
     try:
         DeviceReaders.objects.all().update(is_active=False)
@@ -4002,6 +3639,9 @@ def update_module(request):
         sock_udp.close()
     except Exception as e:
         print(f"UDP send error: {e}")
+
+    request.session["modules"] = all_modules
+    request.session.modified = True
 
     readControllerType()
     return JsonResponse(all_modules, safe=False)
@@ -5403,9 +5043,6 @@ def handle_eventact_config(file):
         print(e)
         print("FILE CORRUPT")
     restore_log(request, file, "EventAction", str(error))
-
-
-readControllerType()
 
 
 class CaseSensitiveConfigParser(ConfigParser):
