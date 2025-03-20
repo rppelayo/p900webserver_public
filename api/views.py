@@ -60,7 +60,7 @@ from requests.auth import HTTPBasicAuth
 
 UDPHOST = "localhost"
 UDPPORT = 50001
-ACCESSLIMIT_FILE_NAME = "/root/settings/accessLimit.bin"
+ACCESSLIMIT_FILE_NAME = "/root/p900backups/accessLimit.bin"
 ACCESSLIMIT_MAX_SUM = 64
 ACCESSLIMIT_INFO_BYTES = 8
 WEB_API_DICTIONARY = {
@@ -968,7 +968,6 @@ def getAccessLimit(reader_id):
 @csrf_exempt
 def api_login(request):
     ip = get_client_ip(request)
-    # limit this api for local requests only (e.g. Navikey)
     if ip != "127.0.0.1":
         return JsonResponse(
             {"status": "failed", "message": "Access denied: Local requests only"},
@@ -980,6 +979,22 @@ def api_login(request):
         password = request.POST.get("password")
         user = authenticate(username=username, password=password)
         if user is not None:
+            if user.last_login is None:
+                return JsonResponse(
+                    {
+                        "status": "failed",
+                        "message": "First time login, please use Webserver.",
+                    }
+                )
+
+            if user.is_password_expired():
+                return JsonResponse(
+                    {
+                        "status": "failed",
+                        "message": "Password expired, please use Webserver.",
+                    }
+                )
+
             cleanup_expired_sessions()
             remove_existing_user_sessions(ip)
             login(request, user)

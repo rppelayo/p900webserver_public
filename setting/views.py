@@ -42,7 +42,7 @@ from hardware.views import (
 )
 
 # region Holiday
-HOLIDAY_FILE_NAME = "/root/settings/holiday.bin"
+HOLIDAY_FILE_NAME = "/root/p900backups/holiday.bin"
 HOLIDAY_INFO_BYTES = 360
 
 
