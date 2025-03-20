@@ -1,5 +1,10 @@
 # P900 V5 Webserver Change Log
 
+## Version v3.0.23t49
+
+- Added password policy on Nextion display.
+- Added /root/p900backups/ and /root/p900scripts/ directories to separate backups and scripts.
+
 ## Version v3.0.23t48
 
 - Population of readers, inputs, and outputs for Reader slave modules.
