@@ -950,7 +950,7 @@ async function doSystemFactoryReset(newIp, port, countdownTotal, delay, initialD
                 'Content-Type': 'application/json',
             },
             body: JSON.stringify({
-                script: '/root/settings/factory_reset.sh'
+                script: '/root/p900scripts/factory_reset.sh'
             })
         });
 
@@ -1008,7 +1008,7 @@ async function doSystemInitDB(newIp, port, countdownTotal, delay, initialDelay) 
                 'Content-Type': 'application/json',
             },
             body: JSON.stringify({
-                script: '/root/settings/database_initialization.sh'
+                script: '/root/p900scripts/database_initialization.sh'
             })
         });
 

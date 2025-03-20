@@ -81,18 +81,18 @@ import timeit
 UDPHOST = "localhost"
 UDPPORT = 50001
 
-DEVICEGROUP_FILE_NAME = "/root/settings/devicegroup.bin"
+DEVICEGROUP_FILE_NAME = "/root/p900backups/devicegroup.bin"
 DEVICEGROUP_MAX_SUM = 54
 DEVICEGROUP_INFO_BYTES = 58
-ACTION_FILE_NAME = "/root/settings/action.bin"
+ACTION_FILE_NAME = "/root/p900backups/action.bin"
 ACTION_MAX_SUM = 50
 ACTION_INFO_BYTES = 6
-ACCESSLIMIT_FILE_NAME = "/root/settings/accessLimit.bin"
+ACCESSLIMIT_FILE_NAME = "/root/p900backups/accessLimit.bin"
 ACCESSLIMIT_MAX_SUM = 64
 ACCESSLIMIT_INFO_BYTES = 8
-LIFTASSIGNMENT_FILE_NAME = "/root/settings/liftReaderOutputAssignment.bin"
+LIFTASSIGNMENT_FILE_NAME = "/root/p900backups/liftReaderOutputAssignment.bin"
 LIFTASSIGNMENT_INFO_BYTES = 176 + 8
-MASTERBOARDTYPE_FILE_NAME = "/root/settings/masterboardType.bin"
+MASTERBOARDTYPE_FILE_NAME = "/root/p900backups/masterboardType.bin"
 
 FILE_SYSTEM_CONFIG = "/root/systemConfig.ini"
 
@@ -2706,7 +2706,7 @@ def communication_index(request):
         return render(request, "communication/index.html", context)
 
 
-LOGS_DIR = "/root/logs/"
+LOGS_DIR = "/root/p900logs/"
 LOG_PATTERN = re.compile(r"^diagnostic_\d{3}\.csv$")
 
 
@@ -2805,9 +2805,9 @@ def initialize_database(request):
     try:
         data = json.loads(request.body)
 
-        script_path = data.get("script", "/root/settings/database_initialization.sh")
+        script_path = data.get("script", "/root/p900scripts/database_initialization.sh")
 
-        expected_path = "/root/settings/database_initialization.sh"
+        expected_path = "/root/p900scripts/database_initialization.sh"
         if script_path != expected_path:
             return JsonResponse({"error": "Invalid script path"}, status=403)
 
@@ -2853,9 +2853,9 @@ def factory_reset(request):
     try:
         data = json.loads(request.body)
 
-        script_path = data.get("script", "/root/settings/factory_reset.sh")
+        script_path = data.get("script", "/root/p900scripts/factory_reset.sh")
 
-        expected_path = "/root/settings/factory_reset.sh"
+        expected_path = "/root/p900scripts/factory_reset.sh"
         if script_path != expected_path:
             return JsonResponse({"error": "Invalid script path"}, status=403)
 

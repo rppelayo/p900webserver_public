@@ -60,12 +60,12 @@ import socket
 UDPHOST = "localhost"
 UDPPORT = 50001
 
-LIFTGROUP_FILE_NAME = "/root/settings/liftgroup.bin"
+LIFTGROUP_FILE_NAME = "/root/p900backups/liftgroup.bin"
 LIFTGROUP_MAX_SUM = 256
 LIFTGROUP_INFO_BYTES = 176
-LIFTGROUPNAME_FILE_NAME = "/root/settings/liftgroupName.bin"
+LIFTGROUPNAME_FILE_NAME = "/root/p900backups/liftgroupName.bin"
 LIFTGROUPNAME_INFO_BYTES = 32
-LIFTASSIGNMENT_FILE_NAME = "/root/settings/liftReaderOutputAssignment.bin"
+LIFTASSIGNMENT_FILE_NAME = "/root/p900backups/liftReaderOutputAssignment.bin"
 LIFTASSIGNMENT_INFO_BYTES = 176 + 8
 
 # region Cardholder

@@ -45,14 +45,14 @@
 
 - Fixed the issue of pw_changedon updating when the user is updated even if the password is not changed.
 
-- /root/settings/db.dump
+- /root/p900backups/db.dump
 
 ## Version v3.0.23t37
 
 - Added password_expiry_days and password_warning_days for password policy.
 - Added setting for password_expiry_days and password_warning_days only if the current use is manager.
 
-- /root/settings/db.dump
+- /root/p900backups/db.dump
 
 ## Version v3.0.23t36
 
@@ -75,10 +75,10 @@
 
 - Upgraded factory reset and db init.
 
-- /root/settings/database_initialization.sh
-- /root/settings/factory_reset.sh
-- /root/settings/ipconfig.bin.bak
-- /root/settings/systemConfig.ini.bak
+- /root/p900scripts/database_initialization.sh
+- /root/p900scripts/factory_reset.sh
+- /root/p900backups/ipconfig.bin.bak
+- /root/p900backups/systemConfig.ini.bak
 - /etc/init.d/S87instalpsql
 - /etc/init.d/\_S86applnProgram
 

@@ -60,7 +60,7 @@ from requests.auth import HTTPBasicAuth
 
 UDPHOST = "localhost"
 UDPPORT = 50001
-ACCESSLIMIT_FILE_NAME = "/root/settings/accessLimit.bin"
+ACCESSLIMIT_FILE_NAME = "/root/p900backups/accessLimit.bin"
 ACCESSLIMIT_MAX_SUM = 64
 ACCESSLIMIT_INFO_BYTES = 8
 WEB_API_DICTIONARY = {
