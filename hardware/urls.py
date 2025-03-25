@@ -57,6 +57,7 @@ urlpatterns = [
     url(r"^dateTime_update/$", views.dateTime_update, name="dateTime_update"),
     url(r"^communication/$", views.communication_index, name="communication_index"),
     url(r"^restart_network/$", views.restart_network, name="restart_network"),
+    url(r"^system_reboot/$", views.system_reboot, name="system_reboot"),
     url(
         r"^initialize_database/$",
         views.initialize_database,

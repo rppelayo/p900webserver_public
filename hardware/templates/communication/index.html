@@ -738,74 +738,30 @@ alert("You have entered an invalid "+message+" address!")
 return (false)  
 }
 
-function save_and_update(e) {
-    savehost(e);
-    save_eth0(e);
-    save_eth1(e);
-}
-
-function updateProtocol(reboot) {
-	var protocolValue = $("input[name='protocol']:checked"). val();
-
-	$.ajax({
-        url : "/hardware/protocol/", 
-        type : "POST",
-        dataType: "json", 
-        data : {
-           'reboot': reboot,
-           'protocol': protocolValue,
-            csrfmiddlewaretoken: '{{ csrf_token }}'
-         },  
-         error : function(xhr,errmsg,err) {        	 
-               //alert(xhr.status + ": " + xhr.responseText);
-         }                                             
-	}); 
-}
-
-function setProtocol() {
-    var reboot = 0;
-    bootbox.confirm({
-	    message: "Setting only take effect after controller reboot. Do you want to reboot controller?",
-	    buttons: {
-	        confirm: {
-	            label: 'Yes',
-	            className: 'btn-success'
-	        },
-	        cancel: {
-	            label: 'No',
-	            className: 'btn-danger'
-	        }
-	    },
-	    callback: function (result) {
-	    	if (result == true) {
-	    		updateProtocol(1);        
-	    	} else {
-	    		updateProtocol(0);
-	    	}
-	        console.log('This was logged in the callback: ' + result);
-	    }	
-
-	});              
-} 
-
-function setScriptSetting() {
-	var settingValue = $("input[name='pythonScript']:checked").length;
-
-	$.ajax({
-        url : "/hardware/pythonscript/", 
-        type : "POST",
-        dataType: "json", 
-        data : {
-           'setting': settingValue,
-            csrfmiddlewaretoken: '{{ csrf_token }}'
-         },  
-         success : function() {         	 
-         	window.location.reload(true);                                                      	
-         },
-         error : function(xhr,errmsg,err) {        	 
-               //alert(xhr.status + ": " + xhr.responseText);
-         }                                             
-	}); 
+function system_reboot() {
+    fetch('/hardware/system_reboot/', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+            'X-CSRFToken': getCookie('csrftoken')
+        },
+        body: JSON.stringify({
+            action: 'reboot'
+        })
+    })
+    .then(response => {
+        if (!response.ok) {
+            throw new Error('Network response was not ok');
+        }
+        return response.json();
+    })
+    .then(data => {
+        console.log('Reboot initiated:', data);
+    })
+    .catch(error => {
+        console.error('Error during reboot:', error);
+        bootbox.alert('Failed to initiate reboot: ' + error.message);
+    });
 }
 
 async function restart_network() {
@@ -918,7 +874,7 @@ function doSystemReboot(newIp, port, countdownTotal, delay, initialDelay) {
             if (result === true) {
                 const removeCountdown = showCountdown(countdownTotal);
 
-                updateProtocol(1);
+                system_reboot();
 
                 setTimeout(() => {
                     checkNetworkAvailability(newIp, port, countdownTotal, delay, removeCountdown);
