@@ -2775,6 +2775,16 @@ def restart_network(request):
         return JsonResponse({"status": "error", "message": str(e)}, status=500)
 
 
+def system_reboot(request):
+    try:
+        subprocess.run(["reboot"], check=True)
+        return JsonResponse(
+            {"status": "success", "message": "System rebooted successfully"}
+        )
+    except subprocess.CalledProcessError as e:
+        return JsonResponse({"status": "error", "message": str(e)}, status=500)
+
+
 @csrf_exempt
 @require_POST
 def initialize_database(request):
