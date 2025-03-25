@@ -152,7 +152,6 @@ def is_duplicate_output(board_config, id, name, device_zone):
 
 @permission_required("hardware.view_deviceoutputs", raise_exception=True)
 def output_index(request):
-    board_config = []
     outputs = []
 
     try:
@@ -171,11 +170,12 @@ def output_index(request):
         subcommand = chr(recvdata[4])
         if command != "S" or subcommand != "O":
             return HttpResponse(status=204)
+
         modules = request.session.get("modules", [])
 
         online_modules = []
         for module in modules:
-            module_address = module["address"]
+            module_address = module.get("address")
             db_module = ModuleConfig.objects.filter(address=module_address).first()
 
             if db_module:
@@ -201,7 +201,7 @@ def output_index(request):
                     "model_no": masterboard_model,
                     "is_masterboard": True,
                     "status": 1,
-                    "isolate": 0,
+                    "is_isolate": 0,
                 }
             )
 
@@ -239,62 +239,76 @@ def output_index(request):
             (128, "P904"): {"first_id": 1, "count": 4},
             (128, "P908"): {"first_id": 1, "count": 12},
         }
+
+        processed_device_zones = set()
+
         for module in online_modules:
             address = module["address"]
             model_no = module["model_no"]
 
             config = module_configs.get((address, model_no))
             if not config:
+                print(f"No module found for module Address {address}, Model {model_no}")
                 continue
 
             first_id = config["first_id"]
             count = config["count"]
 
-            module_outputs = list(
-                DeviceOutputs.objects.filter(
-                    device_zone__gte=first_id,
-                    device_zone__lt=first_id + count,
-                    is_active=True,
-                ).order_by("id")
-            )
-            if not module_outputs:
-                for i in range(count):
-                    output_id = first_id + i
-                    module_outputs.append(
-                        DeviceOutputs(
-                            id=output_id,
-                            name=f"Output {output_id}",
-                            device_zone=output_id,
-                            is_active=True,
-                        )
-                    )
-            board_config.extend(module_outputs)
+            module_outputs = []
+            for i in range(count):
+                output_id = first_id + i
+                output_dev = DeviceOutputs.objects.filter(
+                    device_zone=output_id, is_active=True
+                ).first()
 
-        for i in board_config:
-            status = int.from_bytes(
-                recvdata[(4 + i.device_zone) : (4 + i.device_zone) + 1],
-                "big",
-                signed=False,
-            )
-            output_mode = status & 0x2F
-            output_status = 1 if status & 0x40 else 0
-            output_isolate = "Isolate" if status & 0x80 else "Normal"
-            output_dict = {
-                "id": i.device_zone,
-                "name": i.name,
-                "output_status": output_status,
-                "output_mode": output_mode,
-                "device_zone": i.device_zone,
-                "output_isolate": output_isolate,
-            }
-            outputs.append(output_dict)
+                if not output_dev:
+                    output_dev = DeviceOutputs(
+                        id=output_id,
+                        name=f"Output {output_id}",
+                        device_zone=output_id,
+                        is_active=True,
+                    )
+
+                module_outputs.append(output_dev)
+
+            for output_dev in module_outputs:
+                if output_dev.device_zone in processed_device_zones:
+                    continue
+
+                status_idx = 4 + output_dev.device_zone
+                if status_idx >= len(recvdata):
+                    print(
+                        f"Warning: Status byte out of bounds for device zone {output_dev.device_zone}"
+                    )
+                    status = 0
+                else:
+                    status = int.from_bytes(
+                        recvdata[status_idx : status_idx + 1],
+                        "big",
+                        signed=False,
+                    )
+
+                output_mode = status & 0x2F
+                output_status = 1 if status & 0x40 else 0
+                output_isolate = "Isolate" if status & 0x80 else "Normal"
+
+                output_dict = {
+                    "id": output_dev.device_zone,
+                    "name": output_dev.name,
+                    "output_status": output_status,
+                    "output_mode": output_mode,
+                    "device_zone": output_dev.device_zone,
+                    "output_isolate": output_isolate,
+                }
+
+                processed_device_zones.add(output_dev.device_zone)
+                outputs.append(output_dict)
 
     except Exception as e:
         print("Error:", str(e))
         pass
 
     sock_udp.close()
-
     outputs = sorted(outputs, key=lambda x: x["device_zone"])
     return render(request, "output/index.html", {"outputs": outputs})
 
