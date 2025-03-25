@@ -482,7 +482,6 @@ def is_duplicate_input(board_config, id, name, device_zone):
 
 @permission_required("hardware.view_deviceinputs", raise_exception=True)
 def input_index(request):
-    board_config = []
     inputs = []
 
     try:
@@ -574,71 +573,81 @@ def input_index(request):
             (128, "P908"): {"first_id": 1, "count": 24},
         }
 
+        processed_device_zones = set()
+
         for module in online_modules:
             address = module["address"]
             model_no = module["model_no"]
 
             config = module_configs.get((address, model_no))
             if not config:
+                print(f"No module found for module Address {address}, Model {model_no}")
                 continue
 
             first_id = config["first_id"]
             count = config["count"]
 
-            module_inputs = list(
-                DeviceInputs.objects.filter(
-                    device_zone__gte=first_id,
-                    device_zone__lt=first_id + count,
-                    is_active=True,
-                ).order_by("id")
-            )
+            module_inputs = []
+            for i in range(count):
+                input_id = first_id + i
+                input_dev = DeviceInputs.objects.filter(
+                    device_zone=input_id, is_active=True
+                ).first()
 
-            if not module_inputs:
-                for i in range(count):
-                    input_id = first_id + i
-                    module_inputs.append(
-                        DeviceInputs(
-                            id=input_id,
-                            name=f"Input {input_id}",
-                            device_zone=input_id,
-                            alarm_eventact=1,
-                            restore_eventact=1,
-                            fault_eventact=1,
-                            global_alarm_eventact=1,
-                            global_restore_eventact=1,
-                            global_fault_eventact=1,
-                            is_active=True,
-                        )
+                if not input_dev:
+                    input_dev = DeviceInputs(
+                        id=input_id,
+                        name=f"Input {input_id}",
+                        device_zone=input_id,
+                        alarm_eventact=1,
+                        restore_eventact=1,
+                        fault_eventact=1,
+                        global_alarm_eventact=1,
+                        global_restore_eventact=1,
+                        global_fault_eventact=1,
+                        is_active=True,
                     )
 
-            board_config.extend(module_inputs)
+                module_inputs.append(input_dev)
 
-        for i in board_config:
-            status = int.from_bytes(
-                recvdata[(4 + i.device_zone) : (4 + i.device_zone) + 1],
-                "big",
-                signed=False,
-            )
-            input_status = status & 0x2F
-            input_mode = "ARM" if status & 0x40 else "DISARM"
-            input_isolate = "Isolate" if status & 0x80 else "Normal"
+            for input_dev in module_inputs:
+                if input_dev.device_zone in processed_device_zones:
+                    continue
 
-            input_dict = {
-                "id": i.device_zone,
-                "name": i.name,
-                "input_status": input_status,
-                "input_mode": input_mode,
-                "device_zone": i.device_zone,
-                "input_isolate": input_isolate,
-            }
-            inputs.append(input_dict)
+                status_idx = 4 + input_dev.device_zone
+                if status_idx >= len(recvdata):
+                    print(
+                        f"Warning: Status byte out of bounds for device zone {input_dev.device_zone}"
+                    )
+                    status = 0
+                else:
+                    status = int.from_bytes(
+                        recvdata[status_idx : status_idx + 1],
+                        "big",
+                        signed=False,
+                    )
+
+                input_status = status & 0x2F
+                input_mode = "ARM" if status & 0x40 else "DISARM"
+                input_isolate = "Isolate" if status & 0x80 else "Normal"
+
+                input_dict = {
+                    "id": input_dev.device_zone,
+                    "name": input_dev.name,
+                    "input_status": input_status,
+                    "input_mode": input_mode,
+                    "device_zone": input_dev.device_zone,
+                    "input_isolate": input_isolate,
+                }
+
+                processed_device_zones.add(input_dev.device_zone)
+                inputs.append(input_dict)
 
     except Exception as e:
         print("Error:", str(e))
         pass
 
     sock_udp.close()
-
     inputs = sorted(inputs, key=lambda x: x["device_zone"])
 
     return render(request, "input/index.html", {"inputs": inputs})
