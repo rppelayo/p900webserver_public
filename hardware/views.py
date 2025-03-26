@@ -171,22 +171,18 @@ def output_index(request):
         if command != "S" or subcommand != "O":
             return HttpResponse(status=204)
 
-        modules = request.session.get("modules", [])
+        db_modules = ModuleConfig.objects.filter(status=1, is_isolate=0)
+        modules = [
+            {
+                "address": m.address,
+                "model_no": m.model_no,
+                "status": m.status,
+                "is_isolate": m.is_isolate,
+            }
+            for m in db_modules
+        ]
 
-        online_modules = []
-        for module in modules:
-            module_address = module.get("address")
-            db_module = ModuleConfig.objects.filter(address=module_address).first()
-
-            if db_module:
-                module_status = db_module.status
-                module_isolate = db_module.is_isolate
-            else:
-                module_status = module.get("status", 0)
-                module_isolate = module.get("is_isolate", 1)
-
-            if module_status == 1 and module_isolate == 0:
-                online_modules.append(module)
+        online_modules = modules
 
         masterboard_exists = any(
             module.get("is_masterboard", False) for module in online_modules
@@ -516,23 +512,18 @@ def input_index(request):
         if command != "S" or subcommand != "I":
             return HttpResponse(status=204)
 
-        modules = request.session.get("modules", [])
+        db_modules = ModuleConfig.objects.filter(status=1, is_isolate=0)
+        modules = [
+            {
+                "address": m.address,
+                "model_no": m.model_no,
+                "status": m.status,
+                "is_isolate": m.is_isolate,
+            }
+            for m in db_modules
+        ]
 
-        online_modules = []
-        for module in modules:
-            module_address = module.get("address")
-
-            db_module = ModuleConfig.objects.filter(address=module_address).first()
-
-            if db_module:
-                module_status = db_module.status
-                module_isolate = db_module.is_isolate
-            else:
-                module_status = module.get("status", 0)
-                module_isolate = module.get("is_isolate", 1)
-
-            if module_status == 1 and module_isolate == 0:
-                online_modules.append(module)
+        online_modules = modules
 
         masterboard_exists = any(
             module.get("is_masterboard", False) for module in online_modules
@@ -541,7 +532,6 @@ def input_index(request):
         if not masterboard_exists:
             is_p904 = is_masterboard_type_p904()
             masterboard_model = "P904" if is_p904 else "P908"
-
             online_modules.append(
                 {
                     "address": 128,
@@ -849,23 +839,18 @@ def reader_index(request):
         if command != "S" or subcommand != "R":
             return HttpResponse(status=204)
 
-        modules = request.session.get("modules", [])
+        db_modules = ModuleConfig.objects.filter(status=1, is_isolate=0)
+        modules = [
+            {
+                "address": m.address,
+                "model_no": m.model_no,
+                "status": m.status,
+                "is_isolate": m.is_isolate,
+            }
+            for m in db_modules
+        ]
 
-        online_modules = []
-        for module in modules:
-            module_address = module.get("address")
-
-            db_module = ModuleConfig.objects.filter(address=module_address).first()
-
-            if db_module:
-                module_status = db_module.status
-                module_isolate = db_module.is_isolate
-            else:
-                module_status = module.get("status", 0)
-                module_isolate = module.get("is_isolate", 1)
-
-            if module_status == 1 and module_isolate == 0:
-                online_modules.append(module)
+        online_modules = modules
 
         masterboard_exists = any(
             module.get("is_masterboard", False) for module in online_modules
@@ -874,7 +859,6 @@ def reader_index(request):
         if not masterboard_exists:
             is_p904 = is_masterboard_type_p904()
             masterboard_model = "P904" if is_p904 else "P908"
-
             online_modules.append(
                 {
                     "address": 128,

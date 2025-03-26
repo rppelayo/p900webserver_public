@@ -1,5 +1,9 @@
 # P900 V5 Webserver Change Log
 
+## Version v3.0.23t52
+
+- Refactored the reader, input, and output index view.
+
 ## Version v3.0.23t51
 
 - Added system reboot.
