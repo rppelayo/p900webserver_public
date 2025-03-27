@@ -1,5 +1,9 @@
 # P900 V5 Webserver Change Log
 
+## Version v3.0.23t53
+
+- Enhanced the can slave module relocations.
+
 ## Version v3.0.23t52
 
 - Refactored the reader, input, and output index view.
