@@ -1,5 +1,9 @@
 # P900 V5 Webserver Change Log
 
+## Version v3.0.23t54
+
+- Enhanced the events update for the event monitoring page.
+
 ## Version v3.0.23t53
 
 - Enhanced the can slave module relocations.
