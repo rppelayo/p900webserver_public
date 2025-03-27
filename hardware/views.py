@@ -3521,57 +3521,63 @@ def update_module(request):
     modules = json.loads(request.POST.get("modules"))
     modules_id = [m["module_id"] for m in modules]
 
-    relocation_check = {}
-
-    existing_modules = {
+    existing_by_id = {
         m.module_id: m for m in ModuleConfig.objects.filter(module_id__in=modules_id)
     }
+    existing_by_address = {m.address: m for m in ModuleConfig.objects.all()}
 
+    new_state = {}
+    used_module_ids = set()
     for mod in modules:
-        module_id = mod["module_id"]
         new_address = mod.get("address")
-        current_address = (
-            existing_modules.get(module_id).address
-            if module_id in existing_modules
-            else None
-        )
-
-        if new_address != current_address:
-            if module_id in relocation_check:
-                if relocation_check[module_id] != new_address:
-                    return JsonResponse(
-                        {
-                            "error": f"Cannot relocate the same module ID {module_id} to multiple addresses in one operation."
-                        },
-                        status=400,
-                    )
-            else:
-                relocation_check[module_id] = new_address
-
-    relocation_map = {}
-    for mod in modules:
         module_id = mod["module_id"]
-        new_address = mod.get("address")
-        current_address = (
-            existing_modules.get(module_id).address
-            if module_id in existing_modules
-            else None
-        )
 
-        if module_id in existing_modules and current_address != new_address:
-            m = existing_modules[module_id]
+        if new_address in new_state:
+            return JsonResponse(
+                {"error": f"Multiple modules assigned to address {new_address}"},
+                status=400,
+            )
 
-            relocation_map[new_address] = {
+        if module_id in used_module_ids and module_id != "":
+            return JsonResponse(
+                {"error": f"Module ID {module_id} assigned to multiple locations"},
+                status=400,
+            )
+        used_module_ids.add(module_id)
+
+        if module_id in existing_by_id:
+            m = existing_by_id[module_id]
+            new_state[new_address] = {
+                "module_id": module_id,
                 "status": m.status,
-                "is_isolate": m.is_isolate,
-                "description": m.description,
+                "is_isolate": mod.get("is_isolate", m.is_isolate),
+                "description": mod.get("description", m.description),
                 "bom_rev": m.bom_rev,
                 "test_date": m.test_date,
                 "serial_no": m.serial_no,
                 "model_no": m.model_no,
-                "module_id": module_id,
             }
-            relocation_map[current_address] = {
+        else:
+            new_state[new_address] = {
+                "module_id": module_id,
+                "status": 0,
+                "is_isolate": mod.get("is_isolate", 0),
+                "description": mod.get("description", ""),
+                "bom_rev": "",
+                "test_date": "",
+                "serial_no": "",
+                "model_no": "",
+            }
+
+    updates = {}
+    for address in set(list(existing_by_address.keys()) + list(new_state.keys())):
+        current = existing_by_address.get(address)
+        new = new_state.get(address)
+
+        if not current and new:
+            updates[address] = new
+        elif current and not new:
+            updates[address] = {
                 "module_id": "",
                 "status": 0,
                 "is_isolate": 0,
@@ -3581,12 +3587,13 @@ def update_module(request):
                 "serial_no": "",
                 "model_no": "",
             }
+        elif current and new and current.module_id != new["module_id"]:
+            updates[address] = new
 
-    for address, data in relocation_map.items():
-        ModuleConfig.objects.filter(address=address).update(**data)
+    for address, data in updates.items():
+        ModuleConfig.objects.update_or_create(address=address, defaults=data)
 
     all_modules = list(ModuleConfig.objects.exclude(module_id="").values())
-
     try:
         sock_udp = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
         for idx, mod in enumerate(all_modules):
