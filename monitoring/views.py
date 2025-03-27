@@ -261,7 +261,6 @@ def event_test(request):
     return render(request, "testing.html", context)
 
 
-# region Event
 @permission_required("monitoring.view_event", raise_exception=True)
 def event_view(request):
     from monitoring.models import Event
@@ -341,65 +340,78 @@ def event_view(request):
 
 def event_update(request):
     global latest_eventid
+    global last_processed_event_id
     try:
         sock_udp = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
-    except socket.error as e:
-        return HttpResponse(status=204)
-
-    send_byte = [0x80, 0x07, 0x78, 0x21, 0x00]
-    send_byte = calc_checksum(send_byte)
-    send_byte = bytearray(send_byte)
-
-    try:
-        sock_udp.sendto(send_byte, (UDPHOST, UDPPORT))
+        send_byte = calc_checksum([0x80, 0x07, 0x78, 0x21, 0x00])
+        sock_udp.sendto(bytearray(send_byte), (UDPHOST, UDPPORT))
         recvdata = recv_timeout(sock_udp)
         command = recvdata[3]
         subcommand = recvdata[4]
+        record_event = int.from_bytes(recvdata[5:9], "big", signed=False)
+
         if command != 33 or subcommand != 1:
+            sock_udp.close()
             return HttpResponse(status=204)
 
-        record_event = int.from_bytes(recvdata[5 : 5 + 4], "big", signed=False)
+        from monitoring.models import Event
 
-        if record_event != latest_eventid or latest_eventid == 0:
-            if latest_eventid == 0:
-                latest_eventid = record_event
-            else:
-                latest_eventid += 1
-                if latest_eventid > MAX_EVENT:
-                    latest_eventid = 1
-            from monitoring.models import Event
+        if "latest_eventid" not in globals():
+            latest_eventid = 0
+        if "last_processed_event_id" not in globals():
+            try:
+                last_processed_event_id = Event.objects.latest("id").id
+            except Event.DoesNotExist:
+                last_processed_event_id = 0
 
-            event = Event.objects.get(pk=latest_eventid)
+        if record_event > latest_eventid:
+            latest_eventid = record_event
+            try:
+                new_events = Event.objects.filter(
+                    id__gt=last_processed_event_id
+                ).order_by("id")
+                if not new_events.exists():
+                    sock_udp.close()
+                    return HttpResponse(status=204)
 
-            event_data = {
-                "eventkey": event.id,
-                "datevalue": str(event.event_time)[0:19],
-                "event_message": event_tags.event_message(
-                    event.devicetype, event.eventid, event.deviceid
-                ),
-                "device_tag": event_tags.device_tag(event.deviceid, event.devicetype),
-                "cardid": event_tags.cardholder_name(event.cardid),
-                "backcolor": event_tags.event_backcolor(
-                    event.devicetype, event.eventid, event.deviceid
-                ),
-                "color": event_tags.event_iconcolor(
-                    event.devicetype, event.eventid, event.deviceid
-                ),
-                "icon": event_tags.event_iconname(
-                    event.devicetype, event.eventid, event.deviceid
-                ),
-            }
-            sock_udp.close()
-            return HttpResponse(json.dumps(event_data), content_type="application/json")
+                event_data_list = []
+                for event in new_events:
+                    event_data = {
+                        "eventkey": event.id,
+                        "datevalue": str(event.event_time)[0:19],
+                        "event_message": event_tags.event_message(
+                            event.devicetype, event.eventid, event.deviceid
+                        ),
+                        "device_tag": event_tags.device_tag(
+                            event.deviceid, event.devicetype
+                        ),
+                        "cardid": event_tags.cardholder_name(event.cardid),
+                        "backcolor": event_tags.event_backcolor(
+                            event.devicetype, event.eventid, event.deviceid
+                        ),
+                        "color": event_tags.event_iconcolor(
+                            event.devicetype, event.eventid, event.deviceid
+                        ),
+                        "icon": event_tags.event_iconname(
+                            event.devicetype, event.eventid, event.deviceid
+                        ),
+                    }
+                    event_data_list.append(event_data)
+
+                last_processed_event_id = new_events.latest("id").id
+                sock_udp.close()
+                return HttpResponse(
+                    json.dumps(event_data_list), content_type="application/json"
+                )
+            except Event.DoesNotExist:
+                sock_udp.close()
+                return HttpResponse(status=204)
         else:
             sock_udp.close()
             return HttpResponse(status=204)
-    except Exception as e:
+    except Exception:
         sock_udp.close()
         return HttpResponse(status=204)
-
-
-# endregion
 
 
 # region Alert
@@ -720,7 +732,7 @@ def dashboard_view(request):
 
     except socket.error:
         pass
-    err_msg = request.session.pop('err_msg', None)
+    err_msg = request.session.pop("err_msg", None)
     context = {
         "dipswitchinfo": dipswitchinfo,
         "versioninfo": versioninfo,
