@@ -92,64 +92,67 @@
         padding-top: 5px;
         padding-left: 5px;
         padding-right: 5px;
-        /*padding-bottom:4px;*/
         font-size: x-large;
         display: inline-block;
     }
     </style>
     <script type="text/javascript">
     jQuery(document).ready(function () {
-        var updateInterval = 10000;
-        var maxInterval = 10000;
+        var updateInterval = 1000;
+        var maxInterval = 3000;
         var minInterval = 1000;
         var noEventCounter = 0;
+        var intervalId = null;
 
         function adjustInterval() {
             if (noEventCounter >= 3 && updateInterval < maxInterval) {
                 updateInterval += 1000;
-            } else if (updateInterval > minInterval) {
+                clearInterval(intervalId);
+                intervalId = setInterval(eventupdate, updateInterval);
+            } else if (noEventCounter === 0 && updateInterval > minInterval) {
                 updateInterval = minInterval;
+                clearInterval(intervalId);
+                intervalId = setInterval(eventupdate, updateInterval);
             }
         }
 
         function eventupdate() {
-            var eventdataFunc = null;
-            debugger;
-            var getURL = "/monitoring/event_update/";
-
-            eventdataFunc = $.ajax({
-                url: getURL,
+            $.ajax({
+                url: "/monitoring/event_update/",
                 type: 'GET',
-                dataType: 'json'
-            });
-
-            eventdataFunc.then(function (data, textStatus, jqXHR) {
+                dataType: 'json',
+                timeout: 2500
+            }).then(function (data, textStatus, jqXHR) {
                 if (jqXHR.status !== 200) {
                     noEventCounter++;
                     adjustInterval();
                     return;
                 }
-
                 noEventCounter = 0;
                 adjustInterval();
 
                 var $tableBody = $('#event_table').find("tbody"),
-                    $trLast = $tableBody.find("tr:first"),
-                    $trNew = $trLast.clone();
-                $trNew.find('td:eq(1)').html('<span class="iconBox" id="iconbox_1" style="background-color:' + data.backcolor + '; color:' + data.color + '"><i id="icon_1" style="font-size:20pt" class="fa ' + data.icon + '"></i></span>');
-                $trNew.find('td:eq(2)').html(data.datevalue);
-                $trNew.find('td:eq(3)').html(data.device_tag);
-                $trNew.find('td:eq(4)').html(data.event_message);
-                $trNew.find('td:eq(5)').html(data.cardid);
-                $tableBody.find('tr:gt(0):last').remove();
-                $trLast.before($trNew);
-            });
+                    $trLast = $tableBody.find("tr:first");
+                
+                data.forEach(function(eventData) {
+                    var $trNew = $trLast.clone();
+                    $trNew.find('td:eq(1)').html('<span class="iconBox" style="background-color:' + eventData.backcolor + '; color:' + eventData.color + '"><i style="font-size:20pt" class="fa ' + eventData.icon + '"></i></span>');
+                    $trNew.find('td:eq(2)').html(eventData.datevalue);
+                    $trNew.find('td:eq(3)').html(eventData.device_tag);
+                    $trNew.find('td:eq(4)').html(eventData.event_message);
+                    $trNew.find('td:eq(5)').html(eventData.cardid);
+                    $trLast.before($trNew);
+                });
 
-            clearInterval(intervalId);
-            intervalId = setInterval(eventupdate, updateInterval);
+                var maxRows = 10;
+                $tableBody.find('tr:gt(' + maxRows + ')').remove();
+            }).fail(function () {
+                noEventCounter++;
+                adjustInterval();
+            });
         }
 
-        var intervalId = setInterval(eventupdate, updateInterval);
+        intervalId = setInterval(eventupdate, updateInterval);
     });
     </script>
 {% endblock %}
