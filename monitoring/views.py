@@ -1,5 +1,6 @@
 # Create your views here.
 from django.core.paginator import Paginator, PageNotAnInteger
+from django.core.cache import cache
 from django.contrib.auth.decorators import permission_required
 from django.db.models import Max
 from django.http import JsonResponse, HttpResponse
@@ -20,7 +21,7 @@ from .forms import (
     KonvaFloorplanSectorForm,
     KonvaFloorplanCommandForm,
 )
-from .models import FloorPlans, Alarm, KonvaFloorPlans
+from .models import FloorPlans, Alarm, KonvaFloorPlans, Event
 from .templatetags import event_tags
 from cardholder.models import CardholderCard
 from general.models import EventType
@@ -33,7 +34,7 @@ import itertools
 import threading
 
 
-MAX_EVENT = 50000
+MAX_EVENT = 1000000
 MAX_DISPLAYEVENT = 50
 latest_eventid = 0
 dev_event_type = EventType.objects.all().values()
@@ -263,8 +264,6 @@ def event_test(request):
 
 @permission_required("monitoring.view_event", raise_exception=True)
 def event_view(request):
-    from monitoring.models import Event
-
     global latest_eventid
     event = []
     try:
@@ -338,79 +337,93 @@ def event_view(request):
         return HttpResponse(status=204)
 
 
+@permission_required("monitoring.view_event", raise_exception=True)
 def event_update(request):
-    global latest_eventid
-    global last_processed_event_id
     try:
         sock_udp = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
-        send_byte = calc_checksum([0x80, 0x07, 0x78, 0x21, 0x00])
-        sock_udp.sendto(bytearray(send_byte), (UDPHOST, UDPPORT))
+
+        send_byte = [0x80, 0x07, 0x78, 0x21, 0x00]
+        send_byte = calc_checksum(send_byte)
+        send_byte = bytearray(send_byte)
+
+        sock_udp.sendto(send_byte, (UDPHOST, UDPPORT))
         recvdata = recv_timeout(sock_udp)
+
         command = recvdata[3]
         subcommand = recvdata[4]
-        record_event = int.from_bytes(recvdata[5:9], "big", signed=False)
-
         if command != 33 or subcommand != 1:
             sock_udp.close()
             return HttpResponse(status=204)
 
-        from monitoring.models import Event
+        latest_id = int.from_bytes(recvdata[5 : 5 + 4], "big", signed=False)
 
-        if "latest_eventid" not in globals():
-            latest_eventid = 0
-        if "last_processed_event_id" not in globals():
-            try:
-                last_processed_event_id = Event.objects.latest("id").id
-            except Event.DoesNotExist:
-                last_processed_event_id = 0
+        last_updated_id = cache.get("last_updated_event_id", 0)
 
-        if record_event > latest_eventid:
-            latest_eventid = record_event
-            try:
-                new_events = Event.objects.filter(
-                    id__gt=last_processed_event_id
-                ).order_by("id")
-                if not new_events.exists():
-                    sock_udp.close()
-                    return HttpResponse(status=204)
-
-                event_data_list = []
-                for event in new_events:
-                    event_data = {
-                        "eventkey": event.id,
-                        "datevalue": str(event.event_time)[0:19],
-                        "event_message": event_tags.event_message(
-                            event.devicetype, event.eventid, event.deviceid
-                        ),
-                        "device_tag": event_tags.device_tag(
-                            event.deviceid, event.devicetype
-                        ),
-                        "cardid": event_tags.cardholder_name(event.cardid),
-                        "backcolor": event_tags.event_backcolor(
-                            event.devicetype, event.eventid, event.deviceid
-                        ),
-                        "color": event_tags.event_iconcolor(
-                            event.devicetype, event.eventid, event.deviceid
-                        ),
-                        "icon": event_tags.event_iconname(
-                            event.devicetype, event.eventid, event.deviceid
-                        ),
-                    }
-                    event_data_list.append(event_data)
-
-                last_processed_event_id = new_events.latest("id").id
-                sock_udp.close()
-                return HttpResponse(
-                    json.dumps(event_data_list), content_type="application/json"
-                )
-            except Event.DoesNotExist:
-                sock_udp.close()
-                return HttpResponse(status=204)
-        else:
+        if latest_id == last_updated_id:
             sock_udp.close()
             return HttpResponse(status=204)
-    except Exception:
-        sock_udp.close()
+
+        events_to_return = []
+
+        try:
+            latest_event = Event.objects.get(id=latest_id)
+            events_to_return.append(latest_event)
+
+            if latest_id == 1 and last_updated_id > (MAX_EVENT // 2):
+                second_latest = (
+                    Event.objects.filter(id__lt=MAX_EVENT).order_by("-id").first()
+                )
+            elif latest_id > 1:
+                second_latest = Event.objects.filter(id=latest_id - 1).first()
+            else:
+                second_latest = (
+                    Event.objects.filter(id__lt=MAX_EVENT).order_by("-id").first()
+                )
+
+            if second_latest:
+                events_to_return.append(second_latest)
+
+            event_data_list = []
+            for event in events_to_return:
+                event_data = {
+                    "id": event.id,
+                    "backcolor": event_tags.event_backcolor(
+                        event.devicetype, event.eventid, event.deviceid
+                    ),
+                    "color": event_tags.event_iconcolor(
+                        event.devicetype, event.eventid, event.deviceid
+                    ),
+                    "icon": event_tags.event_iconname(
+                        event.devicetype, event.eventid, event.deviceid
+                    ),
+                    "datevalue": str(event.event_time)[0:19],
+                    "device_tag": event_tags.device_tag(
+                        event.deviceid, event.devicetype
+                    ),
+                    "event_message": event_tags.event_message(
+                        event.devicetype, event.eventid, event.deviceid
+                    ),
+                    "cardid": (
+                        event_tags.cardholder_name(event.cardid)
+                        if event.devicetype != 7
+                        else ""
+                    ),
+                }
+                event_data_list.append(event_data)
+
+            cache.set("last_updated_event_id", latest_id, timeout=None)
+
+            sock_udp.close()
+            return JsonResponse(event_data_list, safe=False)
+
+        except Event.DoesNotExist:
+            sock_udp.close()
+            return HttpResponse(status=204)
+
+    except Exception as e:
+        print(f"Unhandled exception in event_update: {e}")
+        if "sock_udp" in locals():
+            sock_udp.close()
         return HttpResponse(status=204)
 
 
