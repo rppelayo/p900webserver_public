@@ -1,5 +1,9 @@
 # P900 V5 Webserver Change Log
 
+## Version v3.0.23t55
+
+- Improved the events auto-refresh/update.
+
 ## Version v3.0.23t54
 
 - Enhanced the events update for the event monitoring page.
