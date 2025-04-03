@@ -156,3 +156,10 @@ VERSION = f"v{MAJOR_VERSION}.{MINOR_VERSION}.{PATCH_VERSION}t55"
 
 
 RUN_CODE_SH_PATH = os.path.abspath("./run_code.sh")
+
+CACHES = {
+    "default": {
+        "BACKEND": "django.core.cache.backends.filebased.FileBasedCache",
+        "LOCATION": path.join(PROJECT_ROOT, "cache"),
+    }
+}

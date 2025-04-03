@@ -185,3 +185,6 @@ exportFile.dmp
 
 # IDEA files
 .idea/
+
+## File-based cache
+cache/
