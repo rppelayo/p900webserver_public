@@ -3596,11 +3596,16 @@ def update_module(request):
     all_modules = list(ModuleConfig.objects.exclude(module_id="").values())
     try:
         sock_udp = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+
+        module_no_mapping = {"P918": 0x07, "P914": 0x08, "P920": 0x09, "P930": 0x0A}
+
         for idx, mod in enumerate(all_modules):
             module_id = mod["module_id"]
-            is_isolate = mod.get("is_isolate", 0)
+            is_isolate = mod.get("is_isolate", 1)
+            device_type = module_no_mapping.get(mod.get("model_no", ""), 0x08)
+
             send_byte = (
-                [0x80, 0x1A, 0x74, 0x03, len(all_modules), idx + 1]
+                [0x80, 0x1B, 0x74, 0x03, len(all_modules), idx + 1]
                 + list(
                     reversed(
                         [
@@ -3609,7 +3614,7 @@ def update_module(request):
                         ]
                     )
                 )
-                + [mod["address"], is_isolate]
+                + [mod["address"], is_isolate, device_type]
             )
             send_byte = calc_checksum(send_byte)
             sock_udp.sendto(bytearray(send_byte), (UDPHOST, UDPPORT))
