@@ -3606,14 +3606,7 @@ def update_module(request):
 
             send_byte = (
                 [0x80, 0x1B, 0x74, 0x03, len(all_modules), idx + 1]
-                + list(
-                    reversed(
-                        [
-                            int(module_id[i : i + 2], 16)
-                            for i in range(0, len(module_id), 2)
-                        ]
-                    )
-                )
+                + [int(module_id[i : i + 2], 16) for i in range(0, len(module_id), 2)]
                 + [mod["address"], is_isolate, device_type]
             )
             send_byte = calc_checksum(send_byte)
