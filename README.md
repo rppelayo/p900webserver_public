@@ -1,5 +1,9 @@
 # P900 V5 Webserver Change Log
 
+## Version v3.0.23t57
+
+- Fixed the issue of the mac address not being extracted correctly.
+
 ## Version v3.0.23t56
 
 - Improved the module update.
