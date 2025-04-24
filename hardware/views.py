@@ -2556,11 +2556,20 @@ def communication_index(request):
         subnet_mask_lan2 = ""
         mac_address_lan2 = ""
         with open("/etc/network/interfaces") as network_file:
+            mac_address_lan1 = None
+            mac_address_lan2 = None
+            ip_address_lan1 = None
+            ip_address_lan2 = None
+            gateway_lan1 = None
+            gateway_lan2 = None
+            subnet_mask_lan1 = None
+            subnet_mask_lan2 = None
+
             for line in network_file:
                 if line.strip():
                     words = line.split()
                     try:
-                        if words[0] == "address":
+                        if words[0] == "address" and words[1].count(".") == 3:
                             ip_address_lan2 = words[1]
                             ip_address_lan1 = words[1]
                         elif words[0] == "gateway":
@@ -2569,10 +2578,17 @@ def communication_index(request):
                         elif words[0] == "netmask":
                             subnet_mask_lan2 = words[1]
                             subnet_mask_lan1 = words[1]
-                    except ValueError:
-                        pass
-        mac_address_lan1 = getmac("eth0")
-        mac_address_lan2 = getmac("eth1")
+                        elif (
+                            words[0] == "pre-up" and "ip link set eth0 address" in line
+                        ):
+                            mac_address_lan1 = words[6]
+                        elif (
+                            words[0] == "pre-up" and "ip link set eth1 address" in line
+                        ):
+                            mac_address_lan2 = words[6]
+                    except IndexError:
+                        continue
+
         eth0data = {
             "controller_name_lan1": controller_name_lan1,
             "ip_address_lan1": ip_address_lan1,
@@ -3265,7 +3281,7 @@ def check_ibss_status(request):
                 mac_bytes = bytes.fromhex(mac.replace(":", ""))
                 max_attempts = 12
                 for attempt in range(max_attempts):
-                    packet = b"\x80\x7D" + (attempt + 1).to_bytes(1, "big") + mac_bytes
+                    packet = b"\x80\x7d" + (attempt + 1).to_bytes(1, "big") + mac_bytes
                     checksum = sum(packet).to_bytes(2, "big")
                     packet += bytes([byte & 0x7F for byte in checksum])
                     sock.sendall(packet)
