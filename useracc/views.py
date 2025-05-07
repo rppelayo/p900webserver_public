@@ -48,7 +48,7 @@ def user_index(request):
     title = "Users"
     users = (
         Users.objects.annotate(formatted_last_login=F("last_login"))
-        .values("id", "login_id", "name", "formatted_last_login")
+        .values("id", "login_id", "name", "formatted_last_login", "is_active")
         .order_by("login_id")
     )
 

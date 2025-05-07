@@ -24,7 +24,7 @@ class Role(models.Model):
 
 class Users(AbstractBaseUser, PermissionsMixin):
     id = models.UUIDField(primary_key=True, default=uuid.uuid4)
-    login_id = models.CharField(max_length=30, unique=True)
+    login_id = models.CharField(max_length=30, unique=True, blank=False)
     name = models.CharField(max_length=40, blank=True)
     pw_changedon = models.DateTimeField(null=True, blank=True)
     role = models.ForeignKey(Role, blank=True, null=True, on_delete=models.SET_NULL)
