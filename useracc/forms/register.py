@@ -18,7 +18,7 @@ class NewUserForm(forms.ModelForm):
     Form for adding a new user.
     """
 
-    login_id = forms.CharField(widget=forms.widgets.TextInput, label="Login ID")
+    login_id = forms.CharField(widget=forms.widgets.TextInput, label="Login ID", required=True)
     name = forms.CharField(
         widget=forms.widgets.TextInput, label="User Name", required=False
     )
@@ -50,17 +50,20 @@ class NewUserForm(forms.ModelForm):
         ]
 
     def clean(self):
-        """
-        Verify that the values entered into the password fields match.
-        """
         cleaned_data = super(NewUserForm, self).clean()
+        login_id = cleaned_data.get("login_id", "").strip()
 
-        if "password1" in self.cleaned_data and "password2" in self.cleaned_data:
-            if self.cleaned_data["password1"] != self.cleaned_data["password2"]:
-                raise forms.ValidationError(
-                    "Passwords don't match. Please enter the correct password again."
-                )
-        return self.cleaned_data
+        if not login_id:
+            raise forms.ValidationError("Login ID is required.")
+
+        password1 = cleaned_data.get("password1")
+        password2 = cleaned_data.get("password2")
+
+        if password1 and password2 and password1 != password2:
+            raise forms.ValidationError("Passwords don't match. Please enter the correct password again.")
+
+        return cleaned_data
+
 
     def save(self, commit=True):
         user = super(NewUserForm, self).save(commit=False)
