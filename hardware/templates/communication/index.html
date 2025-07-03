@@ -351,13 +351,6 @@
                                 {% if not perms.hardware.change_communication %}disabled{% endif %}>Save</button>
                         <button type="button" class="btn default" onclick="history.go(-1);">Cancel</button>
                     </div>
-                    <p id="refreshMessage"
-                       style="display: none;
-                              margin-top: 10px;
-                              font-style: italic;
-                              color: #666">
-                        Please allow 6 seconds for the page to refresh after saving the configuration.
-                    </p>
                     <div class="form-group">
                         <button type="button" class="btn btn-orange" onclick="restart_network()">Restart Network</button>
                     </div>
@@ -700,7 +693,6 @@ function save_eth0(e) {
               alert(xhr.status + ": " + xhr.responseText);
         }
     }); 
-    document.getElementById('refreshMessage').style.display = 'block';
 }
 
 function save_eth1(e) {

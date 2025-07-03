@@ -2285,8 +2285,8 @@ http {
         listen       443 ssl default_server;
         server_name  _;
 
-        ssl_certificate      /etc/nginx/ssl/certificate.crt;
-        ssl_certificate_key  /etc/nginx/ssl/private.key;
+        ssl_certificate      /etc/nginx/ssl/p900_selfsigned.crt;
+        ssl_certificate_key  /etc/nginx/ssl/p900_selfsigned.key;
         ssl_protocols TLSv1.2 TLSv1.3;
         ssl_ciphers HIGH:!aNULL:!MD5;
         ssl_prefer_server_ciphers on;
