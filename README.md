@@ -1,5 +1,10 @@
 # P900 V5 Webserver Change Log
 
+## Version v3.0.23t59
+
+- removed message as it is no longer relevant
+- fixed incorrect cert name on nginx config
+
 ## Version v3.0.23t58
 
 - Prevent adding user with blank login ID.
