@@ -3859,12 +3859,13 @@ def firmware_upgrade(request):
             upgrade_error = upgradeP900()
 
             if upgrade_error == "":
+                os.makedirs("/tmp/upload", exist_ok=True)
                 try:
-                    os.mknod("/root/upload/UpgradePending")
+                    os.mknod("/tmp/upload/UpgradePending")
                 except:
                     pass
                 try:
-                    os.mknod("/root/upload/upgrade_pending")
+                    os.mknod("/tmp/upload/upgrade_pending")
                     upgrade_msg = "File uploaded successfully. P900 Upgrade will start after few seconds."
                 except:
                     print("upgrade_pending.txt file exists")
@@ -3915,15 +3916,15 @@ def upgradeP900():
     webserver_zip_pattern = re.compile(r".*p900webserver.*\.zip$")
     webserver_md5_pattern = re.compile(r".*p900webserver.*\.md5$")
 
-    for file in os.listdir("/root/upload"):
+    for file in os.listdir("/tmp/upload"):
         if master_zip_pattern.match(file):
-            FILE_P900MASTER = os.path.join("/root/upload", file)
+            FILE_P900MASTER = os.path.join("/tmp/upload", file)
         elif master_md5_pattern.match(file):
-            FILE_P900MASTER_MD5 = os.path.join("/root/upload", file)
+            FILE_P900MASTER_MD5 = os.path.join("/tmp/upload", file)
         elif webserver_zip_pattern.match(file):
-            FILE_P900WEBSERVER = os.path.join("/root/upload", file)
+            FILE_P900WEBSERVER = os.path.join("/tmp/upload", file)
         elif webserver_md5_pattern.match(file):
-            FILE_P900WEBSERVER_MD5 = os.path.join("/root/upload", file)
+            FILE_P900WEBSERVER_MD5 = os.path.join("/tmp/upload", file)
 
     if (
         not FILE_P900WEBSERVER
