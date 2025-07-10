@@ -1,5 +1,9 @@
 # P900 V5 Webserver Change Log
 
+## Version v3.0.23t61
+
+- Updated firmware upgrade storage path in settings.py
+
 ## Version v3.0.23t60
 
 - Changed firmware upload folder to /tmp/upload
