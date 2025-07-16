@@ -3164,11 +3164,6 @@ def eth0setting(request):
     if ethhost != eth0_value[0]:
         system(eth0_value[0])
 
-    if modify_flag:
-        subprocess.run(["modprobe", "-r", "bonding"], check=True)
-        subprocess.run(["modprobe", "bonding"], check=True)
-        subprocess.run(["/etc/init.d/S40network", "restart"], check=True)
-
     return HttpResponse(status=204)
 
 
@@ -3207,15 +3202,6 @@ def eth1setting(request):
     ethhost = socket.gethostname()
     if ethhost != eth1_value[0]:
         system(eth1_value[0])
-
-    if modify_flag:
-
-        subprocess.call("/etc/init.d/S40network restart", shell=True)
-        system("sync")
-        print("IP addr changed: system will reboot in 5 sec...")
-        time.sleep(5)
-        print("system rebooting...")
-        system("reboot")
 
     return HttpResponse(status=204)
 
@@ -3951,7 +3937,6 @@ def upgradeP900():
         error_msg = "P900 Upgrade fail: Please upload both MD5 file and archive file, and ensure files' name are correct."
 
     return error_msg
-
 
 def export_reader_config(request):
     data = {}

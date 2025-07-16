@@ -54,7 +54,29 @@
     background-color: #FFA500;
     color: #fff;
   }
-    </style>
+
+  #splashScreen {
+    display: none;
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.7);
+    z-index: 9999;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .spinner {
+    width: 40px;
+    height: 40px;
+    border: 5px solid #f3f3f3;
+    border-top: 5px solid #3498db;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin: 0 auto;
+  }
+   </style>
 {% endblock %}
 {% block hardware %}active open{% endblock %}
 {% block title %}<h3 class="page-title">Communication</h3>{% endblock %}
@@ -369,6 +391,23 @@
         </div>
     </form>
 </div>
+</div>
+</div>
+<div id="upgradeOverlay" style="display: none;
+            position: fixed;
+            z-index: 9999;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background-color: rgba(0,0,0,0.7);
+            color: white;
+            font-size: 24px;
+            text-align: center;
+            padding-top: 200px;">
+            <div>
+                <i class="fa fa-spinner fa-spin fa-3x fa-fw"></i><br/>
+                System is upgrading. Please wait...<br/>
+                The system will automatically redirect to the login page when ready.
+            </div>
 </div>
 {% endblock %}
 {% block scripts %}
@@ -686,8 +725,16 @@ function save_eth0(e) {
           'eth0value[]' : eth0value,
           csrfmiddlewaretoken: '{{ csrf_token }}'
         },  
+        beforeSend: function () {
+            document.querySelector("#upgradeOverlay div").innerHTML = `
+                <i class="fa fa-spinner fa-spin fa-3x fa-fw"></i><br/>
+                Updating... Please wait...<br/>
+            `;
+            document.getElementById("upgradeOverlay").style.display = "block";
+        },
         success : function() {         	 
-        window.location.reload(true);                                                      	
+            document.getElementById("upgradeOverlay").style.display = "none";
+            window.location.reload(true);                                                      	
         },
         error : function(xhr,errmsg,err) {        	 
               alert(xhr.status + ": " + xhr.responseText);
@@ -710,6 +757,13 @@ function save_eth1(e) {
            'eth1value[]' : eth0value,
             csrfmiddlewaretoken: '{{ csrf_token }}'
          },  
+         beforeSend: function () {
+            document.querySelector("#upgradeOverlay div").innerHTML = `
+                <i class="fa fa-spinner fa-spin fa-3x fa-fw"></i><br/>
+                Updating... Please wait...<br/>
+            `;
+            document.getElementById("upgradeOverlay").style.display = "block";
+         },
          success : function() {         	 
          	window.location.reload(true);                                                      	
          },
@@ -763,10 +817,16 @@ async function restart_network() {
     const delay = 3000;
     const initialDelay = 3000;
 
+    document.querySelector("#upgradeOverlay div").innerHTML = `
+            <i class="fa fa-spinner fa-spin fa-3x fa-fw"></i><br/>
+            System is doing a Network Reset... Please wait...<br/>
+        `;
+
+    document.getElementById("upgradeOverlay").style.display = "block";
+
     try {
-        const removeCountdown = showCountdown(countdownTotal);
         setTimeout(() => {
-            checkNetworkAvailability(newIp, port, countdownTotal, delay, removeCountdown);
+            checkNetworkAvailability(newIp, port, countdownTotal, delay);
         }, initialDelay);
     } catch (error) {
         console.error("Network restart process failed:", error);
@@ -788,20 +848,32 @@ function getCookie(name) {
     return cookieValue;
 }
 
-async function checkNetworkAvailability(newIp, port, countdownTotal, delay, removeCountdown) {
-    const enforceHttps = document.getElementById('enforce_https').checked;
+async function checkNetworkAvailability(newIp, port, countdownTotal, delay, disableHttps = false, forceHttpOnly = false) {
+    const enforceHttps = document.getElementById('enforce_https')?.checked;
 
-    const baseUrl = enforceHttps 
-        ? `https://${newIp}` 
+    const useHttps = (!disableHttps && enforceHttps && !forceHttpOnly);
+    const baseUrl = useHttps
+        ? `https://${newIp}`
         : `http://${newIp}:${port}/`;
+
+    if (!useHttps) {
+        console.log("HTTPS disabled or forceHttpOnly = true - will redirect directly after countdown");
+
+        setTimeout(() => {
+            document.getElementById("upgradeOverlay").style.display = "none";
+            window.location.href = baseUrl;
+        }, countdownTotal * 1000);
+
+        return;
+    }
 
     for (let i = 0; i < countdownTotal / (delay / 1000); i++) {
         await new Promise((resolve) => setTimeout(resolve, delay));
+
         try {
             const response = await fetch(baseUrl, { mode: 'no-cors' });
-
             if (response) {
-                removeCountdown();
+                document.getElementById("upgradeOverlay").style.display = "none";
                 window.location.href = baseUrl;
                 return;
             }
@@ -813,43 +885,33 @@ async function checkNetworkAvailability(newIp, port, countdownTotal, delay, remo
     alert("Network check failed. Please try reloading manually.");
 }
 
-function showCountdown(countdownTotal) {
-    const countdownModal = document.createElement("div");
-    countdownModal.style.position = "fixed";
-    countdownModal.style.top = "0";
-    countdownModal.style.left = "0";
-    countdownModal.style.width = "100%";
-    countdownModal.style.height = "100%";
-    countdownModal.style.backgroundColor = "rgba(0, 0, 0, 0.8)";
-    countdownModal.style.color = "#fff";
-    countdownModal.style.display = "flex";
-    countdownModal.style.alignItems = "center";
-    countdownModal.style.justifyContent = "center";
-    countdownModal.style.fontSize = "2em";
-    countdownModal.id = "countdownModal";
-
-    const countdownText = document.createElement("p");
-    countdownText.id = "countdownText";
-    countdownModal.appendChild(countdownText);
-    document.body.appendChild(countdownModal);
-
-    let countdown = countdownTotal;
-    const countdownInterval = setInterval(() => {
-        countdownText.textContent = `Redirecting in ${countdown} seconds...`;
-        countdown--;
-        if (countdown < 0) {
-            clearInterval(countdownInterval);
-        }
-    }, 1000);
-
-    return () => {
-        clearInterval(countdownInterval);
-        document.body.removeChild(countdownModal);
-    };
-}
 
 function doSystemReboot(newIp, port, countdownTotal, delay, initialDelay) {
     if (event) event.preventDefault();
+
+    document.querySelector("#upgradeOverlay div").innerHTML = `
+            <i class="fa fa-spinner fa-spin fa-3x fa-fw"></i><br/>
+            System is doing a Reboot... Please wait...<br/>
+        `;
+
+    document.getElementById("upgradeOverlay").style.display = "block";
+
+    system_reboot();
+
+    setTimeout(() => {
+        setTimeout(() => {
+            checkNetworkAvailability(newIp, port, countdownTotal, delay);
+        }, initialDelay);
+    }, initialDelay);
+}
+
+function systemReboot(event) {
+    const newIp = document.getElementById("ip_address_lan1").value;
+    const port = "8000";
+    const countdownTotal = 105;
+    const delay = 3000;
+    const initialDelay = countdownTotal / 2 * 1000;
+
     bootbox.confirm({
         message: "Are you sure you want to reboot the controller? All readers/inputs/outputs will be disarmed/deactivated during rebooting.",
         buttons: {
@@ -864,31 +926,20 @@ function doSystemReboot(newIp, port, countdownTotal, delay, initialDelay) {
         },
         callback: function (result) {
             if (result === true) {
-                const removeCountdown = showCountdown(countdownTotal);
-
-                system_reboot();
-
-                setTimeout(() => {
-                    checkNetworkAvailability(newIp, port, countdownTotal, delay, removeCountdown);
-                }, initialDelay);
+                doSystemReboot(newIp, port, countdownTotal, delay, initialDelay);
             }
         }
     });
 }
 
-function systemReboot(event) {
-    const newIp = document.getElementById("ip_address_lan1").value;
-    const port = "8000";
-    const countdownTotal = 105;
-    const delay = 3000;
-    const initialDelay = countdownTotal / 2 * 1000;
-
-    doSystemReboot(newIp, port, countdownTotal, delay, initialDelay);
-}
-
 async function doSystemFactoryReset(newIp, port, countdownTotal, delay, initialDelay) {
     try {
-        const removeCountdown = showCountdown(countdownTotal);
+        document.querySelector("#upgradeOverlay div").innerHTML = `
+            <i class="fa fa-spinner fa-spin fa-3x fa-fw"></i><br/>
+            System is doing a Factory Reset... Please wait...<br/>
+        `;
+
+        document.getElementById("upgradeOverlay").style.display = "block";
 
         const url = '{% url "hardware:factory_reset" %}';
 
@@ -909,7 +960,7 @@ async function doSystemFactoryReset(newIp, port, countdownTotal, delay, initialD
         }
 
         setTimeout(() => {
-            checkNetworkAvailability(newIp, port, countdownTotal, delay, removeCountdown);
+            checkNetworkAvailability(newIp, port, countdownTotal, delay, false, true);
         }, initialDelay);
     } catch (error) {
         console.error("Factory reset and network redirection failed:", error);
@@ -946,7 +997,12 @@ function systemFactoryReset(event) {
 
 async function doSystemInitDB(newIp, port, countdownTotal, delay, initialDelay) {
     try {
-        const removeCountdown = showCountdown(countdownTotal);
+        document.querySelector("#upgradeOverlay div").innerHTML = `
+            <i class="fa fa-spinner fa-spin fa-3x fa-fw"></i><br/>
+            System is doing Database Initialization... Please wait...<br/>
+        `;
+
+        document.getElementById("upgradeOverlay").style.display = "block";
 
         const url = '{% url "hardware:initialize_database" %}';
 
@@ -967,10 +1023,10 @@ async function doSystemInitDB(newIp, port, countdownTotal, delay, initialDelay) 
         }
 
         setTimeout(() => {
-            checkNetworkAvailability(newIp, port, countdownTotal, delay, removeCountdown);
+            checkNetworkAvailability(newIp, port, countdownTotal, delay);
         }, initialDelay);
     } catch (error) {
-        removeCountdown();
+        document.getElementById("upgradeOverlay").style.display = "none";
         bootbox.alert({
             message: `Error initializing database: ${error.message}`,
             className: 'error-modal'
