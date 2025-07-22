@@ -734,7 +734,7 @@ function save_eth0(e) {
         },
         success : function() {         	 
             document.getElementById("upgradeOverlay").style.display = "none";
-            window.location.reload(true);                                                      	
+            bootbox.alert("Settings saved successfully. Please click 'Restart Network' to apply changes.");                                                   	
         },
         error : function(xhr,errmsg,err) {        	 
               alert(xhr.status + ": " + xhr.responseText);
@@ -784,8 +784,8 @@ alert("You have entered an invalid "+message+" address!")
 return (false)  
 }
 
-function system_reboot() {
-    fetch('/hardware/system_reboot/', {
+async function system_reboot() {
+    return fetch('/hardware/system_reboot/', {
         method: 'POST',
         headers: {
             'Content-Type': 'application/json',
@@ -813,25 +813,24 @@ function system_reboot() {
 async function restart_network() {
     const newIp = document.getElementById("ip_address_lan1").value;
     const port = "8000";
-    const countdownTotal = 10;
+    const countdownTotal = 100;
     const delay = 3000;
-    const initialDelay = 3000;
+    const initialDelay = 15000;
 
     document.querySelector("#upgradeOverlay div").innerHTML = `
-            <i class="fa fa-spinner fa-spin fa-3x fa-fw"></i><br/>
-            System is doing a Network Reset... Please wait...<br/>
-        `;
+        <i class="fa fa-spinner fa-spin fa-3x fa-fw"></i><br/>
+        System is doing a Network Reset... Please wait...<br/>
+    `;
 
     document.getElementById("upgradeOverlay").style.display = "block";
 
-    try {
-        setTimeout(() => {
-            checkNetworkAvailability(newIp, port, countdownTotal, delay);
-        }, initialDelay);
-    } catch (error) {
-        console.error("Network restart process failed:", error);
-    }
+    await system_reboot();
+
+    await new Promise(res => setTimeout(res, initialDelay));
+
+    await waitForNetwork(newIp, port, countdownTotal, delay);
 }
+
 
 function getCookie(name) {
     let cookieValue = null;
@@ -848,46 +847,22 @@ function getCookie(name) {
     return cookieValue;
 }
 
-async function checkNetworkAvailability(newIp, port, countdownTotal, delay, disableHttps = false, forceHttpOnly = false) {
+async function waitForNetwork(newIp, port, countdownTotal, delay) {
     const enforceHttps = document.getElementById('enforce_https')?.checked;
+    const useHttps = enforceHttps;
+    const scheme = useHttps ? 'https' : 'http';
+    const redirectUrl = `${scheme}://${newIp}${useHttps ? '' : ':' + port}/users/login`;
 
-    const useHttps = (!disableHttps && enforceHttps && !forceHttpOnly);
-    const baseUrl = useHttps
-        ? `https://${newIp}`
-        : `http://${newIp}:${port}/`;
+    console.log("Network change in progress...");
 
-    if (!useHttps) {
-        console.log("HTTPS disabled or forceHttpOnly = true - will redirect directly after countdown");
+    await new Promise(r => setTimeout(r, countdownTotal * 1000));
 
-        setTimeout(() => {
-            document.getElementById("upgradeOverlay").style.display = "none";
-            window.location.href = baseUrl;
-        }, countdownTotal * 1000);
-
-        return;
-    }
-
-    for (let i = 0; i < countdownTotal / (delay / 1000); i++) {
-        await new Promise((resolve) => setTimeout(resolve, delay));
-
-        try {
-            const response = await fetch(baseUrl, { mode: 'no-cors' });
-            if (response) {
-                document.getElementById("upgradeOverlay").style.display = "none";
-                window.location.href = baseUrl;
-                return;
-            }
-        } catch (error) {
-            console.log("Waiting for network to be available...");
-        }
-    }
-
-    alert("Network check failed. Please try reloading manually.");
+    console.log("Redirecting to new IP:", redirectUrl);
+    window.location.href = redirectUrl;
 }
 
-
-function doSystemReboot(newIp, port, countdownTotal, delay, initialDelay) {
-    if (event) event.preventDefault();
+async function doSystemReboot(newIp, port, countdownTotal, delay, initialDelay) {
+    event?.preventDefault();
 
     document.querySelector("#upgradeOverlay div").innerHTML = `
             <i class="fa fa-spinner fa-spin fa-3x fa-fw"></i><br/>
@@ -896,20 +871,20 @@ function doSystemReboot(newIp, port, countdownTotal, delay, initialDelay) {
 
     document.getElementById("upgradeOverlay").style.display = "block";
 
-    system_reboot();
+    await system_reboot().catch(err => {
+            console.warn('Reboot request failed (ok if server is down):', err);
+    })
+        
+    await new Promise(r => setTimeout(r, initialDelay));
 
-    setTimeout(() => {
-        setTimeout(() => {
-            checkNetworkAvailability(newIp, port, countdownTotal, delay);
-        }, initialDelay);
-    }, initialDelay);
+    await waitForNetwork(newIp, port, countdownTotal, delay);
 }
 
 function systemReboot(event) {
     const newIp = document.getElementById("ip_address_lan1").value;
     const port = "8000";
     const countdownTotal = 105;
-    const delay = 3000;
+    const delay = 15000;
     const initialDelay = countdownTotal / 2 * 1000;
 
     bootbox.confirm({
@@ -959,13 +934,13 @@ async function doSystemFactoryReset(newIp, port, countdownTotal, delay, initialD
             throw new Error(result.error || 'factory_reset failed');
         }
 
-        setTimeout(() => {
-            checkNetworkAvailability(newIp, port, countdownTotal, delay, false, true);
-        }, initialDelay);
+        await new Promise(r => setTimeout(r, initialDelay));
+        await waitForNetwork(newIp, port, countdownTotal, delay);
     } catch (error) {
         console.error("Factory reset and network redirection failed:", error);
     }
 }
+
 
 function systemFactoryReset(event) {
     const newIp = "192.168.168.101";
@@ -1022,9 +997,8 @@ async function doSystemInitDB(newIp, port, countdownTotal, delay, initialDelay) 
             throw new Error(result.error || 'Database initialization failed');
         }
 
-        setTimeout(() => {
-            checkNetworkAvailability(newIp, port, countdownTotal, delay);
-        }, initialDelay);
+        await new Promise(r => setTimeout(r, initialDelay));
+        await waitForNetwork(newIp, port, countdownTotal, delay);
     } catch (error) {
         document.getElementById("upgradeOverlay").style.display = "none";
         bootbox.alert({
@@ -1033,6 +1007,7 @@ async function doSystemInitDB(newIp, port, countdownTotal, delay, initialDelay) 
         });
     }
 }
+
 
 function systemInitDB(event) {
     const newIp = document.getElementById("ip_address_lan1").value;
