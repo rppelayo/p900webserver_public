@@ -106,6 +106,23 @@
                 {% endblock %}
             </div>
         </div>
+        <div id="upgradeOverlay" style="display: none;
+            position: fixed;
+            z-index: 9999;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background-color: rgba(0,0,0,0.7);
+            color: white;
+            font-size: 24px;
+            text-align: center;
+            padding-top: 200px;">
+            <div>
+                <i class="fa fa-spinner fa-spin fa-3x fa-fw"></i><br/>
+                System is upgrading. Please wait...<br/>
+                The system will automatically redirect to the login page when ready.
+            </div>
+        </div>
+
     </div>
 {% endblock %}
 {% block pglvl_js %}
@@ -150,6 +167,36 @@
                     console.log("Error during upload:", xhr.responseJSON.error);
                 }
             });
+        }
+
+        function waitForServerReboot() {
+            let seenOffline = false;
+
+            const check = async () => {
+                try {
+                    const res = await fetch("/status/ping/", { cache: "no-store" });
+                    if (res.ok) {
+                        if (seenOffline) {
+                            // Server is back after going down
+                            console.log("server is back");
+                            window.location.href = "/users/login";
+                        } else {
+                            // Server hasn't gone down yet, wait more
+                            console.log("server is still up");
+                            setTimeout(check, 3000);
+                        }
+                    } else {
+                        throw new Error("Bad response");
+                    }
+                } catch (e) {
+                    // Server is unreachable — now we wait for it to come back
+                    console.log("server is unreachable");
+                    seenOffline = true;
+                    setTimeout(check, 5000);
+                }
+            };
+
+            setTimeout(check, 5000);  // initial delay before polling starts
         }
 
         jQuery(document).ready(function () {
@@ -200,6 +247,12 @@
                         closeInSeconds: 15,
                         icon: "check" 
                     });
+
+                    // If upgrade triggered, start polling server for reboot readiness
+                    if (upgrade_msg.includes("Upgrade will start")) {
+                        document.getElementById("upgradeOverlay").style.display = "block";
+                        waitForServerReboot();
+                    }
                 }
             }	
         });

@@ -6,6 +6,7 @@ from django.contrib import messages
 from django.conf import settings
 from django.views.decorators.csrf import csrf_exempt
 from django.views.decorators.http import require_POST
+from django.views.decorators.http import require_GET
 from django.core.paginator import Paginator, EmptyPage
 
 import os
@@ -3937,6 +3938,10 @@ def upgradeP900():
         error_msg = "P900 Upgrade fail: Please upload both MD5 file and archive file, and ensure files' name are correct."
 
     return error_msg
+
+@require_GET
+def server_ready(request):
+    return JsonResponse({"status": "ok", "ready": True})
 
 def export_reader_config(request):
     data = {}
