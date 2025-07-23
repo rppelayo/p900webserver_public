@@ -6,6 +6,7 @@ from django.contrib import messages
 from django.conf import settings
 from django.views.decorators.csrf import csrf_exempt
 from django.views.decorators.http import require_POST
+from django.views.decorators.http import require_GET
 from django.core.paginator import Paginator, EmptyPage
 
 import os
@@ -3164,11 +3165,6 @@ def eth0setting(request):
     if ethhost != eth0_value[0]:
         system(eth0_value[0])
 
-    if modify_flag:
-        subprocess.run(["modprobe", "-r", "bonding"], check=True)
-        subprocess.run(["modprobe", "bonding"], check=True)
-        subprocess.run(["/etc/init.d/S40network", "restart"], check=True)
-
     return HttpResponse(status=204)
 
 
@@ -3207,15 +3203,6 @@ def eth1setting(request):
     ethhost = socket.gethostname()
     if ethhost != eth1_value[0]:
         system(eth1_value[0])
-
-    if modify_flag:
-
-        subprocess.call("/etc/init.d/S40network restart", shell=True)
-        system("sync")
-        print("IP addr changed: system will reboot in 5 sec...")
-        time.sleep(5)
-        print("system rebooting...")
-        system("reboot")
 
     return HttpResponse(status=204)
 
@@ -3952,6 +3939,9 @@ def upgradeP900():
 
     return error_msg
 
+@require_GET
+def server_ready(request):
+    return JsonResponse({"status": "ok", "ready": True})
 
 def export_reader_config(request):
     data = {}
