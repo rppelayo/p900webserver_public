@@ -1,5 +1,17 @@
 # P900 V5 Webserver Change Log
 
+## Version v3.0.23t64
+
+- Fix issues with changing IP address, rebooting, restarting network and factory reset
+
+## Version v3.0.23t63
+
+- Added splash screen while firmware upgrade process is on going
+
+## Version v3.0.23t62
+
+- Change countdown to loading screen for reboot, factory reset and initialize db
+
 ## Version v3.0.23t61
 
 - Updated firmware upgrade storage path in settings.py
