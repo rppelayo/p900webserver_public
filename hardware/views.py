@@ -5039,3 +5039,25 @@ def update_system_config_file(filename, section, option, value):
 
     with open(filename, "w") as f:
         config.write(f)
+
+def upload_certificates(request):
+    if request.method == 'POST':
+        crt_file = request.FILES.get('crt_file')
+        key_file = request.FILES.get('key_file')
+
+        crt_path = '/etc/ssl/myca.crt'
+        key_path = '/etc/ssl/myca.key'
+
+        if crt_file and key_file:
+            with open(crt_path, 'wb') as f:
+                for chunk in crt_file.chunks():
+                    f.write(chunk)
+            with open(key_path, 'wb') as f:
+                for chunk in key_file.chunks():
+                    f.write(chunk)
+
+            return JsonResponse({"success": True})
+        else:
+            return JsonResponse({"error": "Both .crt and .key files are required."}, status=400)
+
+    return JsonResponse({"error": "Invalid request"}, status=400)

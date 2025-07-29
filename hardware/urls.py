@@ -123,5 +123,6 @@ urlpatterns = [
     ),
     url(r"^pythonscript/$", views.set_pythonscript, name="set_pythonscript"),
     url(r"^pythonscript/setting$", views.scriptSetting, name="scriptSetting"),
-    url(r"^status/ping/$", views.server_ready, name="ping")
+    url(r"^status/ping/$", views.server_ready, name="ping"),
+    url(r"^upload-certificates/$", views.upload_certificates, name="upload_certificates")
 ]
