@@ -934,9 +934,25 @@ async function waitForNetwork(newIp, port, countdownTotal, delay) {
 
     console.log("Network change in progress...");
 
-    await new Promise(r => setTimeout(r, countdownTotal * 1000));
+    const maxAttempts = Math.ceil((countdownTotal * 1000) / delay);
 
-    console.log("Redirecting to new IP:", redirectUrl);
+    for (let attempt = 0; attempt < maxAttempts; attempt++) {
+        try {
+            const response = await fetch(redirectUrl, { cache: 'no-store' });
+            if (response.status === 502) {
+                console.log("Server returned 502, retrying...");
+            } else {
+                console.log("Network available, redirecting to new IP:", redirectUrl);
+                window.location.href = redirectUrl;
+                return;
+            }
+        } catch (err) {
+            console.log("Network not ready, retrying...");
+       }
+       await new Promise(r => setTimeout(r, delay));
+    }
+
+    console.log("Max attempts reached. Redirecting to new IP:", redirectUrl);
     window.location.href = redirectUrl;
 }
 
