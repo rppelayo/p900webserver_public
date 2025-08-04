@@ -2763,8 +2763,23 @@ def view_log(request, filename):
         },
     )
 
+def force_logout(request):
+    from django.contrib.auth import logout as django_logout
+    from useracc.views import add_logout_event
+    from useracc.models import LoginUsers
+
+    session_key = request.session.session_key
+    try:
+        add_logout_event(request)
+        LoginUsers.objects.filter(session=session_key).delete()
+    except Exception as e:
+        print(f"Error during logout: {e}")
+
+    django_logout(request)
+
 
 def restart_network(request):
+    force_logout(request)
     try:
         subprocess.run(["modprobe", "-r", "bonding"], check=True)
         subprocess.run(["modprobe", "bonding"], check=True)
@@ -2777,6 +2792,7 @@ def restart_network(request):
 
 
 def system_reboot(request):
+    force_logout(request)
     try:
         subprocess.run(["reboot"], check=True)
         return JsonResponse(
@@ -2789,6 +2805,7 @@ def system_reboot(request):
 @csrf_exempt
 @require_POST
 def initialize_database(request):
+    force_logout(request)
     try:
         data = json.loads(request.body)
 
@@ -2837,6 +2854,7 @@ def initialize_database(request):
 @csrf_exempt
 @require_POST
 def factory_reset(request):
+    force_logout(request)
     try:
         data = json.loads(request.body)
 
@@ -5039,3 +5057,25 @@ def update_system_config_file(filename, section, option, value):
 
     with open(filename, "w") as f:
         config.write(f)
+
+def upload_certificates(request):
+    if request.method == 'POST':
+        crt_file = request.FILES.get('crt_file')
+        key_file = request.FILES.get('key_file')
+
+        crt_path = '/etc/ssl/myca.crt'
+        key_path = '/etc/ssl/myca.key'
+
+        if crt_file and key_file:
+            with open(crt_path, 'wb') as f:
+                for chunk in crt_file.chunks():
+                    f.write(chunk)
+            with open(key_path, 'wb') as f:
+                for chunk in key_file.chunks():
+                    f.write(chunk)
+
+            return JsonResponse({"success": True})
+        else:
+            return JsonResponse({"error": "Both .crt and .key files are required."}, status=400)
+
+    return JsonResponse({"error": "Invalid request"}, status=400)
