@@ -1,5 +1,9 @@
 # P900 V5 Webserver Change Log
 
+## Version v3.0.23t66
+
+- Fixed event page live update
+
 ## Version v3.0.23t65
 
 - Allow user to upload own certificate; fix for reboot/restart network loading times; "suspicious operation" errorr 

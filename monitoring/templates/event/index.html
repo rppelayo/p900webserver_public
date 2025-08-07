@@ -105,6 +105,15 @@
         var intervalId = null;
         var maxRows = 20;
         var lastResponseTime = 0;
+        var lastEventId = 0;
+
+        var $initialTableBody = $('#event_table').find("tbody");
+        $initialTableBody.find("tr").each(function () {
+            var eventId = parseInt($(this).find("td:first").text(), 10);
+            if (!isNaN(eventId) && eventId > lastEventId) {
+                lastEventId = eventId;
+            }
+        });
 
         function adjustInterval(responseTime) {
             if (responseTime > 4000 && updateInterval < maxInterval) {
@@ -130,6 +139,7 @@
                 url: "/monitoring/event_update/",
                 type: 'GET',
                 dataType: 'json',
+                data: { last_id: lastEventId },
                 timeout: 10000
             }).then(function (data, textStatus, jqXHR) {
                 var responseTime = performance.now() - startTime;
@@ -175,6 +185,9 @@
                     $trNew.find('td:eq(5)').html(eventData.cardid);
                     $tableBody.prepend($trNew);
                     existingIds.add(eventData.id.toString());
+                    if (data.length > 0) {
+                        lastEventId = data[data.length - 1].id;
+                    }
                 });
 
                 $tableBody.find('tr:gt(' + (maxRows - 1) + ')').remove();
