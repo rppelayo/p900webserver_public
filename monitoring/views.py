@@ -1,6 +1,5 @@
 # Create your views here.
 from django.core.paginator import Paginator, PageNotAnInteger
-from django.core.cache import cache
 from django.contrib.auth.decorators import permission_required
 from django.db.models import Max
 from django.http import JsonResponse, HttpResponse
@@ -357,68 +356,59 @@ def event_update(request):
 
         latest_id = int.from_bytes(recvdata[5 : 5 + 4], "big", signed=False)
 
-        last_updated_id = cache.get("last_updated_event_id", 0)
-
-        if latest_id == last_updated_id:
-            sock_udp.close()
-            return HttpResponse(status=204)
-
-        events_to_return = []
-
         try:
-            latest_event = Event.objects.get(id=latest_id)
-            events_to_return.append(latest_event)
+            last_id = int(request.GET.get("last_id", latest_id))
+        except ValueError:
+            last_id = latest_id
 
-            if latest_id == 1 and last_updated_id > (MAX_EVENT // 2):
-                second_latest = (
-                    Event.objects.filter(id__lt=MAX_EVENT).order_by("-id").first()
-                )
-            elif latest_id > 1:
-                second_latest = Event.objects.filter(id=latest_id - 1).first()
-            else:
-                second_latest = (
-                    Event.objects.filter(id__lt=MAX_EVENT).order_by("-id").first()
-                )
-
-            if second_latest:
-                events_to_return.append(second_latest)
-
-            event_data_list = []
-            for event in events_to_return:
-                event_data = {
-                    "id": event.id,
-                    "backcolor": event_tags.event_backcolor(
-                        event.devicetype, event.eventid, event.deviceid
-                    ),
-                    "color": event_tags.event_iconcolor(
-                        event.devicetype, event.eventid, event.deviceid
-                    ),
-                    "icon": event_tags.event_iconname(
-                        event.devicetype, event.eventid, event.deviceid
-                    ),
-                    "datevalue": str(event.event_time)[0:19],
-                    "device_tag": event_tags.device_tag(
-                        event.deviceid, event.devicetype
-                    ),
-                    "event_message": event_tags.event_message(
-                        event.devicetype, event.eventid, event.deviceid
-                    ),
-                    "cardid": (
-                        event_tags.cardholder_name(event.cardid)
-                        if event.devicetype != 7
-                        else ""
-                    ),
-                }
-                event_data_list.append(event_data)
-
-            cache.set("last_updated_event_id", latest_id, timeout=None)
-
-            sock_udp.close()
-            return JsonResponse(event_data_list, safe=False)
-
-        except Event.DoesNotExist:
+        if latest_id == last_id:
             sock_udp.close()
             return HttpResponse(status=204)
+
+        if last_id < latest_id:
+            events = Event.objects.filter(id__gt=last_id, id__lte=latest_id).order_by(
+                "id"
+            )
+        else:
+            events = chain(
+                Event.objects.filter(id__gt=last_id).order_by("id"),
+                Event.objects.filter(id__lte=latest_id).order_by("id"),
+            )
+
+        events = list(events)[:2]
+
+        event_data_list = []
+        for event in events:
+            event_data = {
+                "id": event.id,
+                "backcolor": event_tags.event_backcolor(
+                    event.devicetype, event.eventid, event.deviceid
+                ),
+                "color": event_tags.event_iconcolor(
+                    event.devicetype, event.eventid, event.deviceid
+                ),
+                "icon": event_tags.event_iconname(
+                    event.devicetype, event.eventid, event.deviceid
+                ),
+                "datevalue": str(event.event_time)[0:19],
+                "device_tag": event_tags.device_tag(event.deviceid, event.devicetype),
+                "event_message": event_tags.event_message(
+                    event.devicetype, event.eventid, event.deviceid
+                ),
+                "cardid": (
+                    event_tags.cardholder_name(event.cardid)
+                    if event.devicetype != 7
+                    else ""
+                ),
+            }
+            event_data_list.append(event_data)
+
+        if not event_data_list:
+            sock_udp.close()
+            return HttpResponse(status=204)
+
+        sock_udp.close()
+        return JsonResponse(event_data_list, safe=False)
 
     except Exception as e:
         print(f"Unhandled exception in event_update: {e}")
