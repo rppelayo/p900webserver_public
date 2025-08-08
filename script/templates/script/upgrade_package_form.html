@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+{% extends "script/upgrade_package_index.html" %}
+{% load widget_tweaks %}
+{% load static %}
+{% block form %}
+    <div class="portlet-body form">
+        <form class="form-horizontal"
+              method="post"
+              enctype="multipart/form-data"
+              action="">
+            {% csrf_token %}
+            <div class="form-body">
+                <div class="form-group">
+                    <label class="col-md-3 control-label">{{ form.name.label }}</label>
+                    <div class="col-md-6">{{ form.name }}</div>
+                    {% if form.name.errors %}
+                    <div class="col-md-3">
+                        <span class="help-block text-danger">{{ form.name.errors.0 }}</span>
+                    </div>
+                    {% endif %}
+                </div>
+                <div class="form-group">
+                    <label class="col-md-3 control-label">Upgrade Package</label>
+                    <div class="col-md-6">{{ form.package_file }}</div>
+                    {% if form.package_file.errors %}
+                    <div class="col-md-3">
+                        <span class="help-block text-danger">{{ form.package_file.errors.0 }}</span>
+                    </div>
+                    {% endif %}
+                </div>
+                <div class="form-group">
+                    <div class="col-md-6 col-md-offset-3">
+                        <div class="alert alert-info">
+                            <strong>Package Requirements:</strong>
+                            <ul style="margin-bottom: 0;">
+                                <li>Must be a .tar.gz or .tgz compressed archive</li>
+                                <li>Should contain an upgrade script (upgrade.sh, install.sh, upgrade.py, or install.py)</li>
+                                <li>Optional: Include a manifest.txt file for file validation</li>
+                                <li>Maximum file size: 100MB</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                {% for hidden in form.hidden_fields %}{{ hidden }}{% endfor %}
+                {% if form.non_field_errors %}
+                <div class="form-group">
+                    <div class="col-md-6 col-md-offset-3">
+                        <div class="alert alert-danger">
+                            {% for error in form.non_field_errors %}
+                            {{ error }}
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+                {% endif %}
+            </div>
+            <div class="form-actions">
+                <div class="col-md-offset-3 col-md-9">
+                    <button type="submit" class="btn blue">Upload Package</button>
+                    <button type="button" class="btn default" onclick="history.go(-1);">Cancel</button>
+                </div>
+            </div>
+        </form>
+    </div>
+{% endblock %} 

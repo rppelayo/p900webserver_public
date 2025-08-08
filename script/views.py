@@ -16,13 +16,17 @@ from django.shortcuts import get_object_or_404, render, redirect
 from django.views.decorators.csrf import csrf_exempt
 from django.conf import settings
 
-from .forms import ScriptForm, SafelistForm
-from .models import Script, Safelist
+from .forms import ScriptForm, SafelistForm, UpgradePackageForm
+from .models import Script, Safelist, UpgradePackage
 from report.audit_log import log_addition, log_change, log_deletion, schedule_log
 
 import json
 import subprocess
 import sys
+import os
+import tarfile
+import hashlib
+import shutil
 from pathlib import Path
 
 
@@ -105,6 +109,109 @@ def delete_script(request, pk):
     script.delete()
     log_deletion(request, script)
     return redirect("script:script_index")
+
+
+# Upgrade Package Views
+@permission_required("script.view_script", raise_exception=True)
+def upgrade_package_index(request):
+    title = "Upgrade Packages"
+    packages = UpgradePackage.objects.all().order_by("-uploaded_at")
+    context = {"title": title, "packages": packages}
+    return render(request, "script/upgrade_package_index.html", context)
+
+
+@permission_required("script.add_script", raise_exception=True)
+def new_upgrade_package(request):
+    title = "Upload Upgrade Package"
+    index_temp = "script/upgrade_package_index.html"
+    
+    if request.method == "POST":
+        form = UpgradePackageForm(request.POST, request.FILES)
+        if form.is_valid():
+            package = form.save(commit=False)
+            package.status = "pending"
+            package.save()
+            
+            # Process the package asynchronously
+            process_upgrade_package(package)
+            
+            log_addition(request, form, package)
+            return redirect("script:upgrade_package_index")
+    else:
+        form = UpgradePackageForm()
+
+    context = {
+        "title": title,
+        "form": form,
+        "index_temp": index_temp,
+    }
+    return render(request, "script/upgrade_package_form.html", context)
+
+
+@permission_required("script.delete_script", raise_exception=True)
+def delete_upgrade_package(request, pk):
+    package = get_object_or_404(UpgradePackage, pk=pk)
+    package.delete()
+    log_deletion(request, package)
+    return redirect("script:upgrade_package_index")
+
+
+def process_upgrade_package(package):
+    """Process an uploaded upgrade package"""
+    try:
+        package.status = "processing"
+        package.save()
+        
+        # Extract the package
+        extract_dir = package.extract_package()
+        
+        # Validate manifest if present
+        manifest_valid, manifest_message = package.validate_manifest(extract_dir)
+        if not manifest_valid:
+            package.status = "failed"
+            package.upgrade_log = f"Manifest validation failed: {manifest_message}"
+            package.save()
+            return
+        
+        # Find and execute upgrade script
+        upgrade_script = package.find_upgrade_script(extract_dir)
+        if not upgrade_script:
+            package.status = "failed"
+            package.upgrade_log = "No upgrade script found in package"
+            package.save()
+            return
+        
+        # Make script executable and run it
+        os.chmod(upgrade_script, 0o755)
+        
+        # Execute the upgrade script
+        result = subprocess.run(
+            [upgrade_script],
+            cwd=extract_dir,
+            capture_output=True,
+            text=True,
+            timeout=300  # 5 minute timeout
+        )
+        
+        if result.returncode == 0:
+            package.status = "completed"
+            package.upgrade_log = f"Upgrade completed successfully\n{result.stdout}"
+        else:
+            package.status = "failed"
+            package.upgrade_log = f"Upgrade failed\nStdout: {result.stdout}\nStderr: {result.stderr}"
+        
+        package.save()
+        
+        # Clean up extraction directory
+        try:
+            shutil.rmtree(extract_dir)
+        except:
+            pass
+            
+    except Exception as e:
+        package.status = "failed"
+        package.upgrade_log = f"Error processing package: {str(e)}"
+        package.save()
 
 
 @permission_required("script.view_safelist", raise_exception=True)

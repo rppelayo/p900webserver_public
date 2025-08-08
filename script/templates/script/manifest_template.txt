@@ -1,0 +1,12 @@
+# Sample Manifest File
+# This file should be included in your upgrade package as manifest.txt
+# Format: filename sha256_hash
+# Each line should contain a filename and its SHA256 hash separated by a space
+
+# Example entries (replace with actual files and hashes):
+# p900master.zip a1b2c3d4e5f6789012345678901234567890abcdef1234567890abcdef123456
+# p900webserver.zip f1e2d3c4b5a6789012345678901234567890abcdef1234567890abcdef123456
+# upgrade.sh 1234567890abcdef1234567890abcdef1234567890abcdef1234567890abcdef1234
+
+# To generate hashes for your files, use:
+# sha256sum filename > manifest.txt 

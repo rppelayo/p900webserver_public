@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+{% extends "base.html" %}
+{% load widget_tweaks static %}
+{% block script %}active open{% endblock %}
+{% block title %}<h3 class="page-title">{{ title }}</h3>{% endblock %}
+{% block path %}
+    <li>
+        <i class="fa fa-file-text"></i>
+        <a href="#">Script</a>
+        <i class="fa fa-angle-right"></i>
+        <a href="#">{{ title }}</a>
+    </li>
+{% endblock %}
+{% block content %}
+    <div class="row">
+        <div class="col-md-12">
+            <div class="portlet box blue-hoki">
+                <div class="portlet-title">
+                    <div class="caption">{{ title }}</div>
+                    <div class="actions">
+                        <a href="{% url 'script:new_upgrade_package' %}" class="btn btn-sm blue">
+                            <i class="fa fa-plus"></i> Upload Package
+                        </a>
+                    </div>
+                </div>
+                <div class="portlet-body">
+                    <div class="table-responsive">
+                        <table class="table table-striped table-bordered table-hover">
+                            <thead>
+                                <tr>
+                                    <th>Package Name</th>
+                                    <th>Status</th>
+                                    <th>Uploaded</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for package in packages %}
+                                <tr>
+                                    <td>{{ package.name }}</td>
+                                    <td>
+                                        <span class="label label-{% if package.status == 'completed' %}success{% elif package.status == 'failed' %}danger{% elif package.status == 'processing' %}warning{% else %}default{% endif %}">
+                                            {{ package.get_status_display }}
+                                        </span>
+                                    </td>
+                                    <td>{{ package.uploaded_at|date:"Y-m-d H:i" }}</td>
+                                    <td>
+                                        <a href="{% url 'script:delete_upgrade_package' package.id %}" 
+                                           class="btn btn-xs red"
+                                           onclick="return confirm('Are you sure you want to delete this package?')">
+                                            <i class="fa fa-trash"></i> Delete
+                                        </a>
+                                        {% if package.upgrade_log %}
+                                        <button type="button" 
+                                                class="btn btn-xs blue" 
+                                                onclick="showLog('{{ package.upgrade_log|escapejs }}')">
+                                            <i class="fa fa-eye"></i> View Log
+                                        </button>
+                                        {% endif %}
+                                    </td>
+                                </tr>
+                                {% empty %}
+                                <tr>
+                                    <td colspan="4" class="text-center">No upgrade packages uploaded yet.</td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Log Modal -->
+    <div class="modal fade" id="logModal" tabindex="-1" role="dialog">
+        <div class="modal-dialog modal-lg" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal">&times;</button>
+                    <h4 class="modal-title">Upgrade Log</h4>
+                </div>
+                <div class="modal-body">
+                    <pre id="logContent" style="max-height: 400px; overflow-y: auto;"></pre>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}
+{% block pglvl_js %}
+    <script>
+        function showLog(logContent) {
+            document.getElementById('logContent').textContent = logContent;
+            $('#logModal').modal('show');
+        }
+    </script>
+{% endblock %} 
