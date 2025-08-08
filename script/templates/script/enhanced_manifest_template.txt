@@ -1,0 +1,27 @@
+# Enhanced Manifest File
+# This file should be included in your upgrade package as manifest.txt
+# Format: filename sha256_hash destination_path
+# Each line should contain: filename sha256_hash destination_path
+# 
+# Destination paths can be:
+# - Absolute paths: /root/p900webserver/
+# - Relative to package root: ./webserver/
+# - Special keywords: SYSTEM, WEBSERVER, MASTER, CONFIG, etc.
+
+# Example entries (replace with actual files and hashes):
+# p900master.zip a1b2c3d4e5f6789012345678901234567890abcdef1234567890abcdef123456 /usr/local/bin/
+# p900webserver.zip f1e2d3c4b5a6789012345678901234567890abcdef1234567890abcdef123456 /root/p900webserver/
+# config.json 1234567890abcdef1234567890abcdef1234567890abcdef1234567890abcdef1234 /etc/p900/
+# upgrade.sh 1234567890abcdef1234567890abcdef1234567890abcdef1234567890abcdef1234 SCRIPT
+
+# Special destination keywords:
+# SYSTEM - System-wide installation
+# WEBSERVER - Web server files
+# MASTER - Master firmware files
+# CONFIG - Configuration files
+# SCRIPT - Upgrade script (not installed, just validated)
+# BACKUP - Backup files
+# LOGS - Log files
+
+# To generate hashes for your files, use:
+# sha256sum filename > manifest.txt 

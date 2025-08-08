@@ -20,6 +20,26 @@
                 </div>
                 {% block form %}
                     <div class="portlet-body form">
+                        <div class="alert alert-info">
+                            <h4><i class="fa fa-info-circle"></i> New Upgrade System</h4>
+                            <p>The firmware upgrade system has been updated to use upgrade packages. Please use the new upgrade package system for all firmware and webserver updates.</p>
+                            <p><strong>What changed:</strong></p>
+                            <ul>
+                                <li>Single upgrade package upload instead of separate files</li>
+                                <li>Automatic extraction and validation</li>
+                                <li>Built-in manifest validation for security</li>
+                                <li>Centralized upgrade management</li>
+                            </ul>
+                            <a href="{% url 'script:upgrade_package_index' %}" class="btn btn-primary">
+                                <i class="fa fa-upload"></i> Go to Upgrade Packages
+                            </a>
+                        </div>
+                        
+                        <div class="alert alert-warning">
+                            <h4><i class="fa fa-exclamation-triangle"></i> Legacy System (Deprecated)</h4>
+                            <p>The old separate upload system is still available but will be removed in a future version. Please migrate to the new upgrade package system.</p>
+                        </div>
+                        
                         <form class="form-horizontal"
                               id="upgradeForm"
                               method="post"
@@ -49,9 +69,9 @@
                                                 onclick="uploadPlatformScript()">Upload</button>
                                     </div>
                                 </div>
-                                <!-- Firmware Section -->
+                                <!-- Legacy Firmware Section (Deprecated) -->
                                 <div class="form-group">
-                                    <label class="col-md-3 control-label">Firmware</label>
+                                    <label class="col-md-3 control-label">Legacy Firmware (Deprecated)</label>
                                     <div class="col-md-3">
                                         <input class="form-control"
                                                id="id_form-0-path"
@@ -68,7 +88,7 @@
                                     </div>
                                 </div>
                                 <div class="form-group">
-                                    <label class="col-md-3 control-label">Web server</label>
+                                    <label class="col-md-3 control-label">Legacy Web server (Deprecated)</label>
                                     <div class="col-md-3">
                                         <input class="form-control"
                                                id="id_form-2-path"

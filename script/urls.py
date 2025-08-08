@@ -13,4 +13,9 @@ urlpatterns = [
         r"^safelist/delete/(?P<pk>\d+)$", views.delete_safelist, name="delete_safelist"
     ),
     url(r"execute$", views.execute, name="execute"),
+    
+    # Upgrade Package URLs
+    url(r"^upgrade/$", views.upgrade_package_index, name="upgrade_package_index"),
+    url(r"^upgrade/new$", views.new_upgrade_package, name="new_upgrade_package"),
+    url(r"^upgrade/delete/(?P<pk>\d+)$", views.delete_upgrade_package, name="delete_upgrade_package"),
 ]
